@@ -9,8 +9,18 @@ const labels={
   'hi':'लूपबैक पता|मॉडल खोज की समीक्षा करें|खोज में कॉन्फ़िगर किया क्रेडेंशियल शामिल करें|उपलब्ध मॉडल|कनेक्ट हुआ। कोई उपयुक्त मॉडल नहीं मिला।|इस पते और पोर्ट पर किसी सेवा ने कनेक्शन स्वीकार नहीं किया।|सेवा का समय समाप्त हो गया।|सिस्टम ने पहुँच अस्वीकार की।|प्रमाणीकरण अस्वीकार।|चयनित मॉडल नहीं मिला।|उत्तर चयनित API से मेल नहीं खाता।|सेवा उपलब्ध नहीं है।|क्रेडेंशियल आवश्यक है।'
 } satisfies Record<Locale,string>;
 const ids=['address','inventory','auth','available','empty','connection_refused','timeout','access_denied','credential_denied','model_unavailable','invalid_response','network_error','missing_credential'] as const;
+const invalidProposal: Record<Locale,string> = {
+  en:'Invalid proposal. Review the request and ask for a single JSON object using a supported calculation.',
+  'pt-BR':'Proposta inválida. Revise o pedido e solicite um único objeto JSON com um cálculo disponível.',
+  es:'Propuesta no válida. Revise la solicitud y pida un único objeto JSON con un cálculo disponible.',
+  fr:'Proposition invalide. Vérifiez la demande et demandez un seul objet JSON pour un calcul pris en charge.',
+  ar:'المقترح غير صالح. راجع الطلب واطلب كائن JSON واحدًا لحساب مدعوم.',
+  'zh-CN':'提案无效。请检查请求，并要求返回一个使用受支持计算的 JSON 对象。',
+  hi:'प्रस्ताव अमान्य है। अनुरोध की समीक्षा करें और किसी समर्थित गणना के लिए एक ही JSON ऑब्जेक्ट माँगें।'
+};
 export function routeLabels(locale:Locale){
   const parts=labels[locale].split('|');
   if(parts.length!==ids.length)throw new Error('Missing route translation');
-  return Object.fromEntries(ids.map((id,i)=>[id,parts[i]])) as Record<typeof ids[number],string>;
+  return {...Object.fromEntries(ids.map((id,i)=>[id,parts[i]])) as Record<typeof ids[number],string>,
+    invalid_proposal:invalidProposal[locale]};
 }

@@ -11,6 +11,15 @@ import en from '../src/locales/en.json' with { type:'json' };
 
 const locales=Object.keys(LOCALES) as Locale[];
 const hash=(v:string)=>createHash('sha256').update(v).digest('hex');
+test('a 0.6.0 formula run opens as history and reproduces only after a user action',async({page})=>{
+  await open(page);
+  const raw=await readFile('../../evidence/objective-06/formula-studio/formula-run.json','utf8');
+  await page.getByTestId('formula-file').setInputFiles({name:'earlier.formula-run.json',mimeType:'application/json',buffer:Buffer.from(raw)});
+  await expect(page.getByTestId('formula-historical')).toContainText('3/2');
+  await expect(page.getByTestId('formula-result')).toHaveCount(0);
+  const replay=await run(page,'en','3/2');
+  expect(replay.result_value.exactness).toBe('exact');
+});
 async function language(page:Page,locale:Locale) {
   const settings=page.locator('details.settings');
   await settings.locator('summary').click();await settings.locator('select').first().selectOption(locale);

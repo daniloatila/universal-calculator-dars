@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DARS Intelligence proposals: legacy v1 and registered calculations v2",
+  "description": "The Rust engine is authoritative. Applications also check original JSON tokens, UTF-8 budgets, permitted characters, bounded draft structure and calculation domains. The destination and credentials are chosen outside this document.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "calculate"
+        },
+        "tool": {
+          "const": "compound_interest"
+        },
+        "principal": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d{0,39})(?:\\.\\d{1,32})?$"
+        },
+        "rate": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9]\\d{0,39})(?:\\.\\d{1,32})?$"
+        },
+        "periods": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        },
+        "period": {
+          "enum": [
+            "month",
+            "year"
+          ]
+        },
+        "currency": {
+          "enum": [
+            "BRL",
+            "USD",
+            "EUR",
+            "GBP",
+            "JPY",
+            "CNY",
+            "INR",
+            "CHF",
+            "CAD",
+            "AUD"
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "tool",
+        "principal",
+        "rate",
+        "periods",
+        "period",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "calculate"
+        },
+        "tool": {
+          "const": "expression"
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[0-9A-Za-z+*/^().,!%\\s-]+$"
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "tool",
+        "expression"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "question"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "declined"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "explanation"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "kind": {
+          "const": "draft"
+        },
+        "studio": {
+          "enum": [
+            "notebook",
+            "formula",
+            "automation"
+          ]
+        },
+        "document": {
+          "type": "object",
+          "maxProperties": 48
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "studio",
+        "document"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "kind": {
+          "const": "calculate"
+        },
+        "module": {
+          "const": "converter"
+        },
+        "operation": {
+          "const": "convert"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]{0,39})(?:\\.[0-9]{1,32})?$"
+            },
+            "from": {
+              "enum": [
+                "mm",
+                "cm",
+                "m",
+                "km",
+                "in",
+                "ft"
+              ]
+            },
+            "to": {
+              "enum": [
+                "mm",
+                "cm",
+                "m",
+                "km",
+                "in",
+                "ft"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "module",
+        "operation",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "kind": {
+          "const": "calculate"
+        },
+        "module": {
+          "const": "statistics"
+        },
+        "operation": {
+          "const": "descriptive"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]{0,39})(?:\\.[0-9]{1,32})?$"
+              }
+            },
+            "population": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "values",
+            "population"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "module",
+        "operation",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "kind": {
+          "const": "calculate"
+        },
+        "module": {
+          "const": "physics-engineering"
+        },
+        "operation": {
+          "const": "ohm"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "voltage": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]{0,39})(?:\\.[0-9]{1,32})?$"
+            },
+            "voltageUnit": {
+              "enum": [
+                "V",
+                "mV"
+              ]
+            },
+            "resistance": {
+              "type": "string",
+              "pattern": "^(?=[0-9.]*[1-9])(?:0|[1-9][0-9]{0,39})(?:\\.[0-9]{1,32})?$"
+            },
+            "resistanceUnit": {
+              "enum": [
+                "ohm",
+                "kohm"
+              ]
+            }
+          },
+          "required": [
+            "voltage",
+            "voltageUnit",
+            "resistance",
+            "resistanceUnit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "module",
+        "operation",
+        "parameters"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

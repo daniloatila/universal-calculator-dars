@@ -1,7 +1,7 @@
 import { createModuleWork } from './module-work';
 import type { ModuleActivation } from './module-manager';
 import type { AdaptivePolicy } from './adaptive';
-import { validateCapability } from './capability-catalog';
+import { usesFinancialMetrics, validateCapability } from './capability-catalog';
 import { parseCalculationProof } from './calculation-proof';
 import type { CalculationProof } from './calculation-proof';
 import type { ToolRequest } from './tool-runtime';
@@ -61,13 +61,16 @@ function createSession(signal: AbortSignal, own?: (worker: Worker) => void) {
     const frozen = structuredClone(request);
     return single(requestSignal, async s => {
       const reply = await work.submit({
-        request: frozen, createWorker: () => owned(workers[c.module]!),
+        request: usesFinancialMetrics(c.module,c.operation) ? {...frozen,transfer_context:true} : frozen,
+        createWorker: () => owned(workers[c.module]!),
         progress: c.module === 'simulation' ? { update() {}, watchdogMs: 15000 } : undefined,
         decode(raw: unknown) {
           if (!raw || typeof raw !== 'object') throw new Error('invalid_response');
-          const r = raw as { ok?: boolean; proof?: unknown; code?: string };
+          const r = raw as { ok?: boolean; proof?: unknown; code?: string; value?: unknown };
           if (r.ok === false && typeof r.code === 'string') return { error: r.code } as const;
-          const proof = r.ok === true && parseCalculationProof(r.proof);
+          const record = c.module==='standard' && r.proof && typeof r.proof==='object' && typeof r.value==='string'
+            ? {...r.proof,standard_value:r.value} : r.proof;
+          const proof = r.ok === true && parseCalculationProof(record);
           if (!proof || proof.module !== c.module || proof.operation !== c.operation || proof.algorithm_version!==c.algorithm ||
             proof.expression !== (c.module === 'standard' ? frozen.input : frozen.original_input ?? frozen.input))
             throw new Error('invalid_response');

@@ -98,3 +98,29 @@ test('refuse an unaudited answer, respect cancellation, discard stale session wr
   assert.equal(lib.resolve(f.id,f.version),undefined);
   await lib.verifyAndAdd(f,evaluate);assert.equal((await lib.execute(f.id,f.version,{},evaluate)).value,'1/2');
 });
+
+test('chained irrational formulas replay the child expression and retain the original Rust proof',async()=>{
+  const lib=new FormulaLibrary(),base=standard();
+  const input={name:'x',unit:'1',type:'rational' as const,default:'2'};
+  const root={...base,id:'root-value',expression:'sqrt(x)',parameters:[input],
+    tests:[{name:'bounded root',inputs:{},expected:'1.414213562373095',unit:'1',tolerance:'0.000000000000001'}]};
+  await lib.verifyAndAdd(root,evaluate);
+  const square={...base,id:'replay-square',expression:'r * r',parameters:[input],
+    dependencies:[{name:'r',id:root.id,version:root.version,arguments:{x:'x'}}],
+    tests:[{name:'root squared',inputs:{},expected:'2',unit:'1',tolerance:'0.00000000000000001'}]};
+  await lib.verifyAndAdd(square,evaluate);
+  const result=await lib.execute(square.id,square.version,{},evaluate);
+  assert.match(result.proof.expression,/sqrt/u);
+  assert.equal(result.receipt.dependencies[0]?.result_value.exactness,'approximate');
+  assert.deepEqual(result.receipt.result_value,result.transfer);
+  assert.equal(result.proof.expression.includes('1.41421356'),false);
+});
+
+test('affine temperatures require an explicit difference and matching scale',()=>{
+  const values=new Map([['a',{value:'20',unit:'degC'}],['b',{value:'12',unit:'degC'}],['d',{value:'4',unit:'delta_degC'}]]);
+  assert.throws(()=>compileFormula('a+b',values,'degC'),/unit/);
+  assert.throws(()=>compileFormula('a*d',values,'degC*delta_degC'),/unit/);
+  assert.throws(()=>compileFormula('a-b',values,'degC'),/unit/);
+  assert.doesNotThrow(()=>compileFormula('a-b',values,'delta_degC'));
+  assert.doesNotThrow(()=>compileFormula('a+d',values,'degC'));
+});

@@ -22,6 +22,15 @@ const verification={
   ar:['اكتمل التدفق','يتضمن مدخلات أو نتائج تقريبية'],
 };
 type Demo=keyof typeof examples;
+const transferLabels={
+  en:['Version 1 document. Running uses the current rules for units and uncertainty.','Historical outputs','Prepare a version 2 copy','Transferred value','Decision'],
+  'pt-BR':['Documento da versão 1. A execução usa as regras atuais de unidades e incerteza.','Resultados históricos','Preparar cópia na versão 2','Valor transferido','Decisão'],
+  es:['Documento de versión 1. La ejecución usa las reglas actuales de unidades e incertidumbre.','Resultados históricos','Preparar una copia de versión 2','Valor transferido','Decisión'],
+  fr:['Document de version 1. Le calcul utilise les règles actuelles des unités et des incertitudes.','Résultats historiques','Préparer une copie de version 2','Valeur transférée','Décision'],
+  'zh-CN':['版本 1 文档。运行时使用当前单位和不确定性规则。','历史结果','准备版本 2 副本','传递值','判定'],
+  hi:['संस्करण 1 दस्तावेज़। चलाने पर इकाई और अनिश्चितता के वर्तमान नियम लागू होंगे।','ऐतिहासिक परिणाम','संस्करण 2 की प्रति तैयार करें','स्थानांतरित मान','निर्णय'],
+  ar:['مستند الإصدار الأول. يطبّق التشغيل قواعد الوحدات وعدم اليقين الحالية.','النتائج التاريخية','إعداد نسخة بالإصدار الثاني','القيمة المنقولة','القرار'],
+};
 const format=(v:unknown)=>JSON.stringify(v,null,2);
 const labels={
   en:['Flow','Finance','Business','Statistics','Science','Load example','Flow definition','Run','Cancel','Open flow','Save flow','Select local data','Results','Save proof','Ready','Running','Failed','Cancelled','Steps','Source file','Verified by the engine','Data distribution','The file is open for review. Run it when ready.'],
@@ -65,7 +74,8 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
       const c=new AbortController();controller.current=c;setStatus(15);setError('');setReceipt(undefined);setProgress('');
       try {
         const flow=parseFlow(draft.text);
-        const result=await runFlow(flow,session,file,c.signal,(n,id)=>{if(serial.current===current)setProgress(n+' · '+id);});
+        const result=await runFlow(flow,session,file,c.signal,(n,id)=>{if(serial.current===current)setProgress(n+' · '+id);},
+          flow.version===1?'apply-v2-semantics':undefined);
         if(current!==serial.current || scope.signal.aborted)return;
         if(historic && result.status==='verified' && !matchesHistoric(result,historic)) {
           setStatus(16);setError('replay_mismatch');return;
@@ -84,8 +94,10 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
     const bars=series && typeof series==='object' && !Array.isArray(series) && Array.isArray(series.series)
       ? series.series.map(v=>Number(v)) : [];
     let editable:Record<string,unknown>={};
+    let legacy=false;
     try {
       const parsed=JSON.parse(draft.text);
+      legacy=parsed?.version===1;
       if (parsed?.inputs && typeof parsed.inputs==='object' && !Array.isArray(parsed.inputs)) editable=parsed.inputs;
     } catch { /* The editable JSON can be incomplete while typing. */ }
     return <section className="flow-studio" data-testid="automation-studio">
@@ -110,7 +122,14 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
           const original=historic;change(draft);setHistoric(original);setFile(e.target.files?.[0]);
         }}/></label></div>
       {file && <p>{t[19]} · <bdi>{file.name}</bdi></p>}
-      <div className="flow-toolbar"><button data-testid="flow-run" disabled={status===15} onClick={()=>void start()}>{t[7]}</button>
+      {legacy && <p>{transferLabels[locale][0]}</p>}
+      {historic?.version===1 && <details><summary>{transferLabels[locale][1]}</summary>
+        <pre dir="ltr">{format(historic.outputs)}</pre></details>}
+      {legacy && <button data-testid="flow-migrate" onClick={()=>{
+        try{change({...draft,text:format({...parseFlow(draft.text),version:2})});}
+        catch{setError('invalid_input');setStatus(16);}
+      }}>{transferLabels[locale][2]}</button>}
+      <div className="flow-toolbar"><button data-testid="flow-run" disabled={status===15 || historic?.version===1} onClick={()=>void start()}>{t[7]}</button>
         <button disabled={status!==15} onClick={()=>controller.current?.abort()}>{t[8]}</button>
         <button onClick={()=>{try{const flow=parseFlow(draft.text);download(flow.id+'.darsflow',format(flow));}
           catch{setError('invalid_input');setStatus(16);}}}>{t[10]}</button>
@@ -121,7 +140,10 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
         {bars.length>0 && bars.every(Number.isFinite) && <figure><figcaption>{t[21]}</figcaption>
           {bars.map((n,i)=><div key={i}><meter min={0} max={Math.max(1,...bars)} value={n}/> {n}</div>)}</figure>}
         <details><summary>{t[18]} ({receipt.trace.length})</summary><ol>{receipt.trace.map((step,i)=><li key={i}><bdi>{step.step} · {step.op}</bdi>
-          {step.proof && <span> · {t[20]} · <bdi>{step.proof.exactness}</bdi></span>}</li>)}</ol></details></>}
+          {step.proof && <span> · {t[20]} · <bdi>{step.proof.exactness}</bdi></span>}
+          {step.value && <span> · {transferLabels[locale][3]} · <bdi>{step.value.canonical} {step.value.unit} ({step.value.exactness})</bdi>
+            {step.value.interval && <bdi> [{step.value.interval.lower}, {step.value.interval.upper}]</bdi>}</span>}
+          {step.outcome && <span> · {transferLabels[locale][4]} · <bdi>{step.outcome}</bdi></span>}</li>)}</ol></details></>}
     </section>;
   }
   return {Workspace,snapshot:()=>state,setPolicy:session.setPolicy,getResources:session.getResources,dispose:session.dispose};

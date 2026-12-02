@@ -1,5 +1,7 @@
 import { hasUniqueKeys, parseCalculationProof } from './calculation-proof.ts';
 import type { CalculationProof } from './calculation-proof.ts';
+import { isTransferValue, type TransferValue } from './transfer-value.ts';
+import { boundedJsonBytes } from './json-budget.ts';
 import { isLocale, type Locale } from './i18n.ts';
 import { localizedDecimal } from './locale-format.ts';
 
@@ -27,6 +29,9 @@ export interface NotebookOutput {
   unit: string;
   display?: string;
   exactness?: CalculationProof['exactness'];
+  transfer?: TransferValue;
+  fieldValues?: Record<string,TransferValue>;
+  tableSources?: Record<string,string>;
   fields?: Record<string, string>;
   table?: string[][];
   series?: string[][];
@@ -40,13 +45,13 @@ export interface NotebookRecord {
   operation: NotebookKind;
   source: string;
   origin: Locale;
-  inputs: Record<string, { value: string; unit: string }>;
+  inputs: Record<string, { value: string; unit: string; transfer?:TransferValue }>;
   output: NotebookOutput;
 }
 export type Records = Record<string, NotebookRecord>;
 export const notebookLimits = { fileBytes: 2 * 1024 * 1024, cells: 128, source: 4096, edges: 512, calls: 256, depth: 32, tableRows: 128, tableColumns: 12, historyBytes: 1024 * 1024 };
 const encoder = new TextEncoder();
-export function sizeOf(value: unknown) { return encoder.encode(JSON.stringify(value)).byteLength; }
+export function sizeOf(value: unknown) { return boundedJsonBytes(value,notebookLimits.fileBytes); }
 export function object(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
@@ -86,14 +91,19 @@ export function validTable(value: unknown): value is string[][] {
   return Array.isArray(value) && value.length <= notebookLimits.tableRows && value.every(row =>
     Array.isArray(row) && row.length <= notebookLimits.tableColumns && row.every(field => text(field, 4096)));
 }
-function validRecord(v: unknown, cellId: string): v is NotebookRecord {
+function validRecord(v: unknown, cellId: string, typed:boolean): v is NotebookRecord {
   if (!object(v) || !hasKeys(v,['cell','dependencies','changed','operation','source','origin','inputs','output']) ||
       v.cell !== cellId || !notebookKinds.some(k => k === v.operation) || !text(v.source, notebookLimits.source) ||
       typeof v.origin !== 'string' || !isLocale(v.origin) || !object(v.inputs) || !object(v.output)) return false;
   if (![v.dependencies,v.changed].every(list => Array.isArray(list) && list.length <= notebookLimits.cells && list.every(id)) ||
-      Object.entries(v.inputs).some(([k,s])=> !id(k) || !object(s) || !hasKeys(s,['value','unit']) || !text(s.value,8192) || !text(s.unit,40))) return false;
+      Object.entries(v.inputs).some(([k,s])=> !id(k) || !object(s) || !hasKeys(s,typed?['value','unit','transfer']:['value','unit']) ||
+        (s.transfer!==undefined && !isTransferValue(s.transfer)) || !text(s.value,8192) || !text(s.unit,40))) return false;
   const o=v.output;
-  return hasKeys(o,['value','unit','display','exactness','fields','table','series','proofs','formula']) && text(o.value,32768) && text(o.unit,40) &&
+  return hasKeys(o,['value','unit','display','exactness','fields','table','series','proofs','formula',...(typed?['transfer','fieldValues','tableSources']:[])]) && text(o.value,32768) && text(o.unit,40) &&
+    (o.transfer===undefined || isTransferValue(o.transfer)) &&
+    (o.fieldValues===undefined || (object(o.fieldValues) && Object.entries(o.fieldValues).every(([k,v])=>id(k)&&isTransferValue(v)))) &&
+    (o.tableSources===undefined || (object(o.tableSources) && Object.entries(o.tableSources).every(([k,v])=>
+      /^\d{1,3},\d{1,2}$/u.test(k)&&typeof v==='string'&&/^@[a-z][a-z0-9_]{0,39}(?:\.[a-z][a-z0-9_]{0,39})?$/u.test(v)))) &&
     (o.display===undefined || text(o.display,4096)) && (o.exactness===undefined || ['exact','approximate','symbolic'].includes(String(o.exactness))) &&
     (!Object.hasOwn(o,'fields') || (object(o.fields) && Object.entries(o.fields).every(([k,a]) => id(k) && text(a,4096)))) &&
     (!Object.hasOwn(o,'table') || validTable(o.table)) && (!Object.hasOwn(o,'series') || validTable(o.series)) &&
@@ -104,7 +114,7 @@ function validRecord(v: unknown, cellId: string): v is NotebookRecord {
 export function openNotebook(source: string): { document: NotebookDocument; historical: Records; migrated: boolean } {
   const value=readJson(source,notebookLimits.fileBytes);
   if (!object(value) || value.format !== 'dars-notebook') fail('invalid_input');
-  if (value.version !== 1 && value.version !== 0) fail('unsupported');
+  if (value.version !== 2 && value.version !== 1 && value.version !== 0) fail('unsupported');
   const draft=value.version===0;
   if (!hasKeys(value, draft ? ['format','version','title','cells','notation'] : ['format','version','title','cells','metadata','history','formulaDefinitions']) ||
       !text(value.title,120) || !Array.isArray(value.cells) || value.cells.length > notebookLimits.cells ||
@@ -120,7 +130,7 @@ export function openNotebook(source: string): { document: NotebookDocument; hist
   if (value.history!==undefined) {
     if (!object(value.history) || Object.keys(value.history).length>cells.length) fail('invalid_input');
     for(const [key,entry] of Object.entries(value.history)) {
-      if (!cells.some(c=>c.id===key) || !validRecord(entry,key)) fail('invalid_input');
+      if (!cells.some(c=>c.id===key) || !validRecord(entry,key,value.version===2)) fail('invalid_input');
       historical[key]=entry;
     }
   }
@@ -146,8 +156,9 @@ export function saveNotebook(document:NotebookDocument, records:Records, verifie
     add(value.definition);
   }
   for(const record of Object.values(verified)) if(record.output.formula) fromReceipt(record.output.formula.receipt,0);
-  const payload={...document,...(definitions.size?{formulaDefinitions:[...definitions.values()]}:{}),history:records};
-  if(sizeOf(payload)>notebookLimits.fileBytes) fail('limit');
+  const hasTypedHistory=Object.values(records).some(({output,inputs})=>output.transfer||output.tableSources||Object.values(inputs).some(v=>v.transfer));
+  const payload={...document,version:hasTypedHistory?2:1,...(definitions.size?{formulaDefinitions:[...definitions.values()]}:{}),history:records};
+  boundedJsonBytes(payload,notebookLimits.fileBytes-1);
   const content=JSON.stringify(payload)+'\n';
   openNotebook(content);
   return content;

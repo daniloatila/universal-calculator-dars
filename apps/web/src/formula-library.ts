@@ -1,9 +1,11 @@
-import { parseCalculationProof } from './calculation-proof.ts';
+import { hasUniqueKeys, parseCalculationProof } from './calculation-proof.ts';
 import type { CalculationProof } from './calculation-proof.ts';
 import { compileFormula, compatibleUnits, fail, FormulaError } from './formula-expression.ts';
 import { formulaBytes, validateFormula, validateFormulaInputs } from './formula-definition.ts';
 import type { FormulaDefinition, FormulaInputs, FormulaParameter } from './formula-definition.ts';
 import type { LocalizedDraft } from './locale-format.ts';
+import { dependentValue, derivedValue, hasSpecializedContext, isTransferValue, literalValue, type TransferValue } from './transfer-value.ts';
+import { boundedJsonBytes } from './json-budget.ts';
 import rectangle from '../../../community/formulas/rectangle-area.json' with {type:'json'};
 import interest from '../../../community/formulas/simple-interest.json' with {type:'json'};
 import mean from '../../../community/formulas/arithmetic-mean.json' with {type:'json'};
@@ -16,13 +18,52 @@ export type FormulaTestResult = { name: string; observed: string; unit?: string;
 export type FormulaReceipt = {
   schema: 1; kind: 'dars-formula-run'; definition: FormulaDefinition; inputs: FormulaInputs;
   tests: FormulaTestResult[]; proof: CalculationProof; dependencies: FormulaReceipt[];
+  input_values: Record<string,TransferValue>; result_value: TransferValue;
   source_notation?: { expression:LocalizedDraft; inputs:Record<string,LocalizedDraft> };
 };
-export type FormulaResult = { value: string; unit: string; proof: CalculationProof; receipt: FormulaReceipt };
+export type FormulaResult = { value: string; unit: string; proof: CalculationProof; receipt: FormulaReceipt; transfer: TransferValue };
 type Entry = { definition: FormulaDefinition; tests?: FormulaTestResult[]; bytes: number };
-type Operation = { signal?: AbortSignal; nodes: number; deadline: number; evaluate: FormulaEvaluate };
+type Operation = { signal?: AbortSignal; nodes: number; retainedBytes: number; deadline: number; evaluate: FormulaEvaluate };
 const pin = (id: string,version: string)=>id+'@'+version;
 export const communityFormulas = [rectangle,interest,mean,speed].map(validateFormula);
+
+/** Read a historical run without registering definitions or executing any calculation. */
+export function openFormulaRun(text:string) {
+  if (formulaBytes(text)>256*1024 || !hasUniqueKeys(text,48)) fail('complexity');
+  const definitions=new Map<string,FormulaDefinition>();
+  let nodes=0;
+  function visit(raw:unknown,depth:number) {
+    if (++nodes>256 || depth>8 || !raw || typeof raw!=='object' || Array.isArray(raw)) fail('schema');
+    const r=raw as Record<string,unknown>;
+    if(r.schema!==1 || r.kind!=='dars-formula-run' || !Array.isArray(r.dependencies) || !Array.isArray(r.tests)) fail('schema');
+    const definition=validateFormula(r.definition), inputs=validateFormulaInputs(r.inputs);
+    const proof=parseCalculationProof(r.proof);
+    if(!proof || proof.module!=='standard' || proof.operation!=='evaluate') fail('schema');
+    const types=r.input_values;
+    let standalone=true;
+    if(types!==undefined || r.result_value!==undefined) {
+      if(!types || typeof types!=='object' || Array.isArray(types) || !isTransferValue(r.result_value) ||
+        Object.keys(types).length!==Object.keys(inputs).length) fail('schema');
+      for(const [name,v] of Object.entries(types)) {
+        if(!Object.hasOwn(inputs,name)||!isTransferValue(v)||v.unit!==inputs[name]!.unit ||
+          compare(v.canonical,inputs[name]!.value)!==0n) fail('schema');
+        if(v.provenance.kind!=='literal'||v.exactness!=='exact'||hasSpecializedContext(v)) standalone=false;
+      }
+    }
+    if(r.dependencies.length!==definition.dependencies.length) fail('reference');
+    for(const [i,child] of r.dependencies.entries()) {
+      const imported=visit(child,depth+1).definition,link=definition.dependencies[i]!;
+      if(imported.id!==link.id || imported.version!==link.version) fail('reference');
+    }
+    const key=pin(definition.id,definition.version),earlier=definitions.get(key);
+    if(earlier && JSON.stringify(earlier)!==JSON.stringify(definition)) fail('version_conflict');
+    definitions.set(key,definition);
+    if(definitions.size>32) fail('complexity');
+    return {definition,inputs,storedResult:proof.result,standalone};
+  }
+  const root=visit(JSON.parse(text),0);
+  return {...root,definitions:[...definitions.values()]};
+}
 
 /** Compare bounded canonical scalar encodings for type/domain/test predicates only. */
 function rational(text: string): [bigint,bigint] {
@@ -57,7 +98,7 @@ function guard(op:Operation) {
   if (++op.nodes>256) fail('complexity');
 }
 function begin(evaluate:FormulaEvaluate,signal?:AbortSignal):Operation {
-  return {evaluate,signal,nodes:0,deadline:performance.now()+45000};
+  return {evaluate,signal,nodes:0,retainedBytes:0,deadline:performance.now()+45000};
 }
 function errorCode(error:unknown) {
   return error instanceof Error ? error.message : typeof error === 'string' ? error : 'failure';
@@ -119,8 +160,8 @@ export class FormulaLibrary {
       }
       if ('error' in test || !compatibleUnits(test.unit,actual.unit)) fail('test_failed');
       const proof=actual.proof;
-      const bound=proof.exactness==='exact'?'0':proof.error_bound;
-      if (bound===null || (proof.exactness!=='exact' && !test.tolerance) ||
+      const bound=actual.transfer.exactness==='exact'?'0':proof.exactness==='approximate'?proof.error_bound:null;
+      if (bound===null || (actual.transfer.exactness!=='exact' && !test.tolerance) ||
         !within(proof.result,test.expected,test.tolerance??'0',bound)) fail('test_failed');
       tests.push({name:test.name,observed:proof.result,unit:actual.unit,exactness:proof.exactness});
     }
@@ -144,46 +185,77 @@ export class FormulaLibrary {
     this.entries.set(key,{definition,bytes,tests});
     return structuredClone(tests);
   }
-  private async run(f:FormulaDefinition,raw:FormulaInputs,op:Operation,retain:boolean):Promise<FormulaResult> {
+  private async run(f:FormulaDefinition,raw:FormulaInputs,op:Operation,retain:boolean,
+    transfers: Readonly<Record<string, TransferValue>> = {},
+    expansions: ReadonlyMap<string,string> = new Map()):Promise<FormulaResult> {
     guard(op);
     const given=validateFormulaInputs(raw);
     const inputs:FormulaInputs={};
-    const bindings=new Map<string,{value:string;unit:string}>();
+    const bindings=new Map<string,{value:string;unit:string;verifiedExpression?:string}>();
+    const inputValues: Record<string, TransferValue> = Object.create(null);
+    const boundValues = new Map<string, TransferValue>();
+    if (Object.keys(transfers).some(key => !Object.hasOwn(given,key))) fail('input');
     if (Object.keys(given).some(name=>!f.parameters.some(p=>p.name===name))) fail('input');
     for (const p of f.parameters) {
       const supplied=given[p.name]??(p.default!==undefined?{value:p.default,unit:p.unit}:undefined);
       if (!supplied) fail('input');
       if (!compatibleUnits(supplied.unit,p.unit)) fail('unit');
+      const v=transfers[p.name] ?? literalValue(supplied.value,p.unit,p.name);
+      if (!isTransferValue(v) || compare(v.canonical,supplied.value)!==0n || !compatibleUnits(v.unit,p.unit)) fail('input');
+      // V1 parameters declare units, with no fields for tax basis, rate convention or statistical population.
+      if (transfers[p.name] && hasSpecializedContext(v) && v.dimension!=='absolute_temperature') fail('unit');
+      if (v.exactness==='approximate') {
+        if (p.type==='integer') fail('constraint');
+        if (p.min!==undefined && (!v.interval || compare(v.interval.lower,p.min)<0n)) fail('constraint');
+        if (p.max!==undefined && (!v.interval || compare(v.interval.upper,p.max)>0n)) fail('constraint');
+      }
       checkDomain(p,supplied.value);
-      inputs[p.name]=supplied; bindings.set(p.name,supplied);
+      inputs[p.name]=supplied; bindings.set(p.name,{...supplied,verifiedExpression:expansions.get(p.name)});
+      inputValues[p.name]=v; boundValues.set(p.name,v);
     }
     const dependencies:FormulaReceipt[]=[];
     for (const link of f.dependencies) {
       const entry=this.entries.get(pin(link.id,link.version));
       if (!entry) fail('reference');
       if (!entry.tests) entry.tests=await this.checked(entry,op);
-      const mapped=Object.fromEntries(Object.entries(link.arguments).map(([key,ref])=>[key,bindings.get(ref)??fail('reference')]));
-      const result=await this.run(entry.definition,mapped,op,retain);
-      if (result.proof.exactness!=='exact') fail('inexact_dependency');
-      bindings.set(link.name,{value:result.value,unit:result.unit});
+      const mapped: FormulaInputs={}, inherited: Record<string,TransferValue>={};
+      const childExpressions=new Map<string,string>();
+      for (const [key,ref] of Object.entries(link.arguments)) {
+        const input=bindings.get(ref)??fail('reference');
+        mapped[key]={value:input.value,unit:input.unit}; inherited[key]=boundValues.get(ref)??fail('reference');
+        if(input.verifiedExpression) childExpressions.set(key,input.verifiedExpression);
+      }
+      const result=await this.run(entry.definition,mapped,op,retain,inherited,childExpressions);
+      bindings.set(link.name,{value:result.value,unit:result.unit,verifiedExpression:result.proof.expression});
+      boundValues.set(link.name,result.transfer);
       if (retain) dependencies.push(result.receipt);
     }
     const compiled=compileFormula(f.expression,bindings,f.unit);
     const proof=parseCalculationProof(await op.evaluate(compiled,op.signal));
     guard(op);
     if (!proof || proof.module!=='standard'||proof.operation!=='evaluate'||proof.expression!==compiled) fail('unverified');
-    const receipt:FormulaReceipt={schema:1,kind:'dars-formula-run',definition:f,inputs,tests:this.entries.get(pin(f.id,f.version))?.tests??[],proof,dependencies};
-    if (retain && formulaBytes(JSON.stringify(receipt))>256*1024) fail('complexity');
-    return {value:proof.result,unit:f.unit,proof,receipt};
+    const source=pin(f.id,f.version);
+    const transfer=dependentValue(derivedValue(proof,[],f.unit,source),Object.values(inputValues),source);
+    const childSources=f.dependencies.map(link=>pin(link.id,link.version));
+    transfer.provenance.parents=[...new Set([...transfer.provenance.parents,...childSources])];
+    const receipt:FormulaReceipt={schema:1,kind:'dars-formula-run',definition:f,inputs,input_values:inputValues,
+      result_value:transfer,tests:this.entries.get(pin(f.id,f.version))?.tests??[],proof,dependencies};
+    if (retain) {
+      const ownBytes=boundedJsonBytes({...receipt,dependencies:[]},256*1024-op.retainedBytes);
+      op.retainedBytes+=ownBytes+dependencies.length;
+      boundedJsonBytes(receipt,256*1024);
+    }
+    return {value:proof.result,unit:f.unit,proof,receipt,transfer};
   }
-  async execute(id:string,version:string,inputs:FormulaInputs,evaluate:FormulaEvaluate,signal?:AbortSignal) {
+  async execute(id:string,version:string,inputs:FormulaInputs,evaluate:FormulaEvaluate,signal?:AbortSignal,
+    transfers: Readonly<Record<string, TransferValue>> = {}) {
     const epoch=this.generation;
     const entry=this.entries.get(pin(id,version));
     if (!entry) fail('reference');
     this.graph(entry.definition,new Map());
     const op=begin(evaluate,signal);
     if (!entry.tests) entry.tests=await this.checked(entry,op);
-    const result=await this.run(entry.definition,inputs,op,true);
+    const result=await this.run(entry.definition,inputs,op,true,transfers);
     if (epoch!==this.generation) fail('cancelled');
     return structuredClone(result);
   }

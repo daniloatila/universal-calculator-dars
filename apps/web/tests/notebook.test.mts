@@ -4,6 +4,10 @@ import { dirtyCells, financialNotebook, newCell, notebookLimits, openNotebook, p
 import { notebookLabels } from '../src/notebook-labels.ts';
 import { runNotebook } from '../src/notebook-engine.ts';
 import type { CalculationProof } from '../src/calculation-proof.ts';
+import { readFile } from 'node:fs/promises';
+import init,{ evaluate_value_record_json } from '../src/wasm/dars_wasm.js';
+import initScience,{evaluate_tool_json} from '../src/tool-wasm/scientific/dars_tool_wasm.js';
+import {boundedJsonBytes} from '../src/json-budget.ts';
 import type { ToolRequest } from '../src/tool-runtime.ts';
 
 const demo=()=>financialNotebook('pt-BR',notebookLabels['pt-BR'].sampleNames);
@@ -60,13 +64,17 @@ test('temporary graph work enforces abort, cumulative document budget and depend
   await assert.rejects(runNotebook(doc,{},[],opts,AbortSignal.abort(),10000),/cancelled/);
   await assert.rejects(runNotebook(doc,{},[],opts,new AbortController().signal,30),/resource_budget/);
 });
-test('numeric dependency checking refuses incompatible units and approximate upstream values',async()=>{
+test('numeric dependencies refuse incompatible units and preserve uncertain scientific inputs',async()=>{
   const base=newCell('variable',[],'en');base.id='first';base.source='3';base.unit='m';
   const ref={...newCell('expression',[base],'en'),id:'out',source:'@first*2'};
   const doc:NotebookDocument={format:'dars-notebook',version:1,title:'units',cells:[base,ref]};
-  // Only dispatcher sequencing and type rejection are tested by this stub. Browser tests run Rust.
-  const stub=(r:ToolRequest)=>Promise.resolve({result:r.input,exactness:'exact'} as CalculationProof);
-  const opts={run:stub,formula:async():Promise<never>=>{throw new Error('unreachable');}};
+  await init({module_or_path:await readFile(new URL('../src/wasm/dars_wasm_bg.wasm',import.meta.url))});
+  await initScience({module_or_path:await readFile(new URL('../src/tool-wasm/scientific/dars_tool_wasm_bg.wasm',import.meta.url))});
+  const run=async(r:ToolRequest):Promise<CalculationProof>=>{
+    const reply=JSON.parse(r.module==='standard'?evaluate_value_record_json(r.input,'{}'):evaluate_tool_json(JSON.stringify(r)));
+    assert(reply.ok,JSON.stringify(reply));return reply.proof;
+  };
+  const opts={run,formula:async():Promise<never>=>{throw new Error('unreachable');}};
   const unit=await runNotebook(doc,{},[],opts,new AbortController().signal,100000);
   assert.equal(unit.errors.out,'unit');assert.equal(unit.calls,1);
   const resultCell={...ref,kind:'result' as const,id:'alias',source:'@first'};
@@ -74,7 +82,29 @@ test('numeric dependency checking refuses incompatible units and approximate ups
   const linked=await runNotebook({...doc,cells:[base,resultCell,proofCell]}, {},[],opts,new AbortController().signal,100000);
   assert.deepEqual(linked.records.verification!.output.proofs,linked.records.first!.output.proofs);
   assert.equal(linked.calls,1);
-  const approx={...doc,cells:[{...base,kind:'scientific' as const,unit:'1'},ref]};
-  const value=await runNotebook(approx,{},[],{...opts,run:async()=>({result:'3.00',exactness:'approximate'} as CalculationProof)},new AbortController().signal,100000);
-  assert.equal(value.errors.out,'type');assert.equal(value.calls,1);
+  const approx={...doc,cells:[{...base,kind:'scientific' as const,symbol:undefined,source:'sqrt(2)',unit:'1'},ref]};
+  const value=await runNotebook(approx,{},[],opts,new AbortController().signal,300000);
+  assert.deepEqual(Object.keys(value.errors),[]);
+  assert.equal(value.records.out!.output.exactness,'approximate');
+  assert.equal(value.records.out!.output.transfer?.interval,undefined);
+  assert.deepEqual(value.records.out!.output.transfer?.provenance.parents,['first']);
+  const standard={...approx,cells:[{...base,kind:'expression' as const,symbol:undefined,source:'sqrt(2)',unit:'1'},ref]};
+  const replay=await runNotebook(standard,{},[],opts,new AbortController().signal,300000);
+  assert.deepEqual(Object.keys(replay.errors),[]);
+  assert.match(replay.records.out!.output.proofs![0]!.expression,/sqrt/);
+  assert.ok(replay.records.out!.output.transfer?.interval);
+  const exported=saveNotebook(standard,replay.records,replay.records);
+  assert.equal(JSON.parse(exported).version,2);
+  const historic=openNotebook(exported).historical;
+  assert.deepEqual(historic.out!.output.transfer,replay.records.out!.output.transfer);
+});
+
+test('repeated JSON records are charged before serialization, with exact UTF-8 quoting cost',()=>{
+  const leaf={text:'€𐐀"'+String.fromCharCode(12,0,0xd800),numbers:[0,-1,1e-10]};
+  const values=[leaf,leaf,leaf],size=Buffer.byteLength(JSON.stringify(values));
+  assert.equal(boundedJsonBytes(values,size),size);
+  assert.throws(()=>boundedJsonBytes(values,size-1),/resource_budget/);
+  let shared:unknown='x';for(let i=0;i<18;i++) shared=[shared,shared];
+  assert.throws(()=>boundedJsonBytes(shared,400),/resource_budget/);
+  assert.equal(boundedJsonBytes({ok:true},32),11);
 });

@@ -42,11 +42,27 @@ pub(super) fn dispatch(
     operation: &str,
     input: &str,
     options: &Map<String, Value>,
+    transfer: bool,
+    descriptors: &mut Option<Value>,
 ) -> Result<(Computation, &'static str, &'static [&'static str]), MathError> {
     macro_rules! run {
         ($tool:ident, $version:literal, $references:expr) => {{
             let result = if operation == "scenario_compare" {
                 comparison::evaluate(module, input, options)?
+            } else if transfer {
+                let mut raw = metric_catalog::RawMetrics::default();
+                let result = evaluate_scenario(module, operation, input, options, &mut raw)?;
+                let metrics = metric_catalog::catalog(
+                    module,
+                    operation,
+                    &parse(&result.normalized)?,
+                    &parse(&result.result)?,
+                    &money(options)?,
+                    &result,
+                    &raw,
+                );
+                *descriptors = Some(transfer_metrics(metrics)?);
+                result
             } else {
                 $tool::evaluate(operation, input, options)?
             };
@@ -113,6 +129,42 @@ pub(super) fn dispatch(
         ),
         _ => Err(MathError::Unsupported),
     }
+}
+
+/// Export only scalar metrics covered by the same catalog as the scenario comparator.
+/// Large canonical values are omitted rather than replacing them with a rounded exact input.
+fn transfer_metrics(metrics: Vec<metric_catalog::Metric>) -> Result<Value, MathError> {
+    let mut descriptors = Map::new();
+    let mut used = 0;
+    for metric in metrics {
+        let canonical = metric
+            .value
+            .as_ref()
+            .filter(|value| value.numer().bits() + value.denom().bits() <= 8200)
+            .map(ToString::to_string);
+        let context: BTreeMap<_, _> = metric
+            .context
+            .into_iter()
+            .map(|(key, value)| {
+                let text = match value {
+                    Value::String(s) => s,
+                    other => other.to_string(),
+                };
+                (key, text)
+            })
+            .collect();
+        let entry = serde_json::json!({
+            "semantic": metric.semantic_id, "unit": metric.unit, "context": context,
+            "required": metric.required_context, "canonical": canonical,
+            "exactness": metric.exactness, "presentation": metric.presentation, "source": metric.source
+        });
+        used += metric.key.len() + entry.to_string().len() + 8;
+        if used > 40 * 1024 || descriptors.len() >= 64 {
+            return Err(MathError::ResourceBudget);
+        }
+        descriptors.insert(metric.key.to_owned(), entry);
+    }
+    Ok(Value::Object(descriptors))
 }
 
 fn evaluate_scenario(

@@ -12,7 +12,7 @@ import './calculation-proof.css';
 const fieldOrder: readonly (keyof CalculationProof)[] = [
   'result', 'exactness', 'module', 'operation', 'expression', 'expression_locale', 'normalized', 'variables', 'standard_bindings', 'units', 'options',
   'domain', 'method', 'formula', 'precision', 'tolerance', 'rounding', 'error_bound', 'assumptions',
-  'constraints', 'references', 'schema', 'engine_version', 'algorithm_version',
+  'constraints', 'references', 'schema', 'engine_version', 'algorithm_version', 'standard_value','transfer_metrics',
 ];
 
 type ProofTextPresentation = (field: keyof CalculationProof, text: string) => string;
@@ -25,6 +25,7 @@ function FieldValue({ record, field, locale, format, localizeText }: {
   localizeText?: ProofTextPresentation;
 }): ReactNode {
   if (field === 'exactness') return proofLabels[locale].exactness[record.exactness];
+  if (field === 'transfer_metrics') return <pre dir="ltr">{JSON.stringify(record.transfer_metrics,null,2)}</pre>;
   const value = record[field];
   if (field === 'expression_locale') return record.expression_locale && <bdi>{LOCALES[record.expression_locale].name}</bdi>;
   if (field === 'standard_bindings') {

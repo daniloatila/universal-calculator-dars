@@ -36,3 +36,5 @@ O proprietário aprovou formalmente o Objetivo 05 com 95/100 e autorizou o Objet
 ## Revisão do Objetivo 06
 
 Os 25 módulos e o gateway opcional passaram pela verificação técnica do código auditado. A entrada em READY_FOR_REVIEW exige quatro jobs aprovados no commit de evidências. A decisão do proprietário sobre o Objetivo 06 está pendente. [0.6.0](../../evidence/objective-06/REPORT.pt-BR.md)
+
+A auditoria independente da 0.6.0 atribuiu 88/100 e solicitou correção da semântica de valores entre motores e verificação das condições de inferência local. A aprovação do Objetivo 06 está pendente.

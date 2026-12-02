@@ -88,3 +88,97 @@ export async function verifyIntelligenceLocal(page,expect,out){
     await expect.poll(()=>page.workers().length).toBe(0);
   }
 }
+
+/** Additional 0.6.1 checks in a separate application process with a fresh six-call budget. */
+export async function verifyIntelligenceRevision(page,expect,out) {
+  const id=name=>page.getByTestId('intelligence-'+name);
+  const calls=[];
+  let connectionClosed=false,verifiedAmount;
+  const server=createServer(async(req,res)=>{
+    let payload='';for await(const part of req)payload+=part.toString();
+    const envelope=JSON.parse(JSON.parse(payload).messages.at(-1).content);
+    calls.push({path:req.url,purpose:envelope.purpose});
+    let reply;
+    if(envelope.purpose==='explain'){
+      const evidence=JSON.parse(envelope.user_data);
+      verifiedAmount=JSON.parse(evidence.proof.result).amount_exact;
+      reply=JSON.stringify({schema:1,kind:'explanation',text:'Synthetic explanation of the verified amount.'});
+    }else if(envelope.user_data==='Closing the panel cancels this request'){
+      res.on('close',()=>{connectionClosed=true;});
+      return;
+    }else if(envelope.user_data===investment)reply=JSON.stringify(financial);
+    else if(envelope.user_data==='Malformed example')reply='{';
+    else reply=JSON.stringify({schema:1,kind:'calculate',tool:'expression',expression:'2+3'});
+    res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({choices:[{message:{content:reply}}]}));
+  });
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const port=String(server.address().port);
+  const closeServer=async()=>{
+    if(!server.listening)return;
+    const closed=once(server,'close');server.close();server.closeAllConnections();await closed;
+  };
+  async function open(){
+    const operations=page.locator('details.operations');
+    if(await operations.getAttribute('open')===null)await operations.locator('summary').click();
+    await page.getByTestId('open-intelligence').click();
+    await expect(id('mode')).toHaveValue('disabled');
+    await id('mode').selectOption('local');
+    await id('provider').selectOption('compatible');
+    await id('port').fill(port);await id('model').fill('synthetic-contract');
+  }
+  async function prepare(text){
+    await id('request').fill(text);
+    await id('preview').click();
+    await expect(id('send')).toBeEnabled();
+  }
+  async function calculate(){
+    await id('validate').click();await id('run').click();await expect(id('status')).toHaveText('Verified by Rust');
+  }
+  try{
+    await open();
+    await id('timeout').fill('120');
+    for(const field of ['port','host','provider','request']){
+      await prepare('Prepare without transmitting');
+      if(field==='port')await id('port').fill('1234');
+      if(field==='host')await id('host').selectOption('::1');
+      if(field==='provider')await id('provider').selectOption('ollama');
+      if(field==='request')await id('request').fill('Edited review');
+      await expect(id('send')).toHaveCount(0);assert.equal(calls.length,0);
+      await id('provider').selectOption('compatible');await id('host').selectOption('127.0.0.1');
+      await id('port').fill(port);await id('model').fill('synthetic-contract');
+    }
+    await prepare('Synthetic expression');await id('send').click();await calculate();
+    await expect(id('result')).toHaveText('5');
+    await prepare(investment);await id('send').click();await calculate();
+    const amount=JSON.parse(await id('result').textContent()).amount_exact;
+    assert.equal(amount,'1126825030131969720661201/100000000000000000000');
+    const purpose=id('panel').getByRole('combobox').filter({has:page.locator('option[value="explain"]')});
+    await purpose.selectOption('explain');
+    await prepare('Explain the verified result');await id('send').click();
+    await expect(id('status')).toHaveText('Unverified');
+    await expect(id('panel').getByText('Synthetic explanation of the verified amount.',{exact:true})).toBeVisible();
+    assert.equal(verifiedAmount,amount);
+    await purpose.selectOption('propose');await prepare('Malformed example');await id('send').click();
+    await expect(id('status')).toContainText('Invalid proposal');await expect(id('run')).toHaveCount(0);
+    await prepare('Closing the panel cancels this request');await id('send').click();
+    await expect.poll(()=>calls.length).toBe(5);
+    await expect(id('elapsed')).toContainText('/ 120 s');
+    await id('panel').locator('header button').click();await expect(id('panel')).toHaveCount(0);
+    await expect.poll(()=>connectionClosed,{timeout:10000}).toBe(true);
+    await closeServer();await open();await id('discover').click();await id('send').click();
+    await expect(id('status')).toContainText('No service accepted the connection');
+    assert.equal(calls.length,5);
+    assert(calls.every(call=>call.path==='/v1/chat/completions'));
+    await writeFile(join(out,'intelligence-revision.json'),JSON.stringify({
+      provider:'synthetic compatible HTTP server on numeric loopback; real packaged WebView2 and native IPC',
+      reviewEditsRevoked:['port','address','provider','body'],requestsBeforeFirstGrant:0,
+      simpleExpression:'5',compoundInterestExact:amount,explanationReceivedVerifiedAmount:true,
+      explanationDisplayedAsUnverified:true,malformedProposalDeclined:true,
+      panelClosureCancelledInflightSocket:connectionClosed,closedPortReported:true,acceptedFixtureRequests:calls.length,
+      inferenceDeadlineSelectedSeconds:120,trainedModel:false,
+    },null,2)+'\n');
+  }finally{
+    await closeServer();
+    if(await id('panel').count())await id('panel').locator('header button').click();
+  }
+}

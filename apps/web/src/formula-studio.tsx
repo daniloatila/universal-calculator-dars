@@ -3,7 +3,7 @@ import { createCapabilitySession } from './capability-session';
 import { proofLabels } from './calculation-proof-labels';
 import { formulaLabels } from './formula-labels';
 import { FORMULA_FILE_BYTES, formulaBytes } from './formula-definition';
-import { communityFormulas, decodeFormula, formulaLibrary } from './formula-library';
+import { communityFormulas, decodeFormula, FormulaLibrary, formulaLibrary, openFormulaRun } from './formula-library';
 import type { FormulaDefinition, FormulaInputs, FormulaResult, FormulaTestResult } from './formula-library';
 import { editLocalizedDraft, localizedDecimal, localizeExpression, normalizeExpression } from './locale-format';
 import type { LocalizedDraft } from './locale-format';
@@ -13,7 +13,9 @@ import type { ModuleActivation } from './module-manager';
 import type { ModuleWorkspaceProps, PrimaryModule } from './module-registry';
 import './formula-studio.css';
 
-export type FormulaState = { source: string; expression: LocalizedDraft; inputs: Record<string,LocalizedDraft> };
+export type FormulaState = { source: string; expression: LocalizedDraft; inputs: Record<string,LocalizedDraft>; historical?:ReturnType<typeof openFormulaRun> };
+const historyLabel:Record<Locale,string>={en:'Historical result', 'pt-BR':'Resultado histórico',es:'Resultado histórico',fr:'Résultat historique','zh-CN':'历史结果',ar:'النتيجة السابقة',hi:'ऐतिहासिक परिणाम'};
+const sourceRequired:Record<Locale,string>={en:'Recalculate transferred inputs in the source notebook or flow.', 'pt-BR':'Recalcule as entradas transferidas no caderno ou fluxo de origem.',es:'Recalcule las entradas transferidas en el cuaderno o flujo de origen.',fr:'Recalculez les entrées dans le carnet ou le flux source.','zh-CN':'请在原笔记本或流程中重新计算传入值。',ar:'أعد حساب المدخلات المنقولة في الدفتر أو التدفق الأصلي.',hi:'स्थानांतरित इनपुट को मूल नोटबुक या फ़्लो में दोबारा गणना करें।'};
 const format=(value:unknown)=>JSON.stringify(value,null,2);
 function openDefinition(def:FormulaDefinition,locale:Locale):FormulaState {
   const notation=localizedDecimal(locale);
@@ -76,9 +78,17 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
       if (!file) return;
       const revision=++tick.current;active.current?.abort();active.current=undefined;setBusy(false);
       try {
-        if (file.size>FORMULA_FILE_BYTES) throw new Error('complexity');
-        const decoded=decodeFormula(await file.text());
-        if(revision===tick.current) select(decoded);
+        if (file.size>256*1024) throw new Error('complexity');
+        const text=await file.text();
+        if(revision!==tick.current) return;
+        if(JSON.parse(text)?.kind==='dars-formula-run') {
+          const historical=openFormulaRun(text);
+          const state=openDefinition(historical.definition,locale);
+          for(const [name,input] of Object.entries(historical.inputs)) {
+            state.inputs[name]={text:localizeExpression(input.value,localizedDecimal(locale)),locale};
+          }
+          change({...state,historical});
+        } else select(decodeFormula(text));
       } catch (err) { if(revision===tick.current) setError(err instanceof Error?err.message:'schema'); }
     }
     async function perform(verify:boolean) {
@@ -87,8 +97,18 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
       setError('');setChecks(undefined);setResult(undefined);setBusy(true);
       const start=performance.now();
       try {
+        let calls=0;
+        const checkedEvaluate=(expression:string,signal?:AbortSignal)=>{
+          if(++calls>256) throw new Error('complexity');
+          if(performance.now()-start>45000) throw new Error('timeout');
+          return evaluate(expression,signal);
+        };
         const f=decodeFormula(draft.source);
-        const validations=await formulaLibrary.verifyAndAdd(f,evaluate,controller.signal);
+        const library=draft.historical?new FormulaLibrary():formulaLibrary;
+        for(const dependency of draft.historical?.definitions??[]) {
+          if(dependency.id!==f.id || dependency.version!==f.version) await library.verifyAndAdd(dependency,checkedEvaluate,controller.signal);
+        }
+        const validations=await library.verifyAndAdd(f,checkedEvaluate,controller.signal);
         if (tick.current!==revision) return;
         setChecks(validations);refresh(n=>n+1);
         if (!verify) {
@@ -97,7 +117,8 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
             const d=draft.inputs[p.name];
             if (d?.text.trim()) inputs[p.name]={value:normalizeExpression(d.text.trim(),localizedDecimal(d.locale)),unit:p.unit};
           }
-          const calculated=await formulaLibrary.execute(f.id,f.version,inputs,evaluate,controller.signal);
+          if(draft.historical && !draft.historical.standalone) throw new Error('source_required');
+          const calculated=await library.execute(f.id,f.version,inputs,checkedEvaluate,controller.signal);
           calculated.receipt.source_notation={expression:{...draft.expression},inputs:Object.fromEntries(
             f.parameters.filter(p=>draft.inputs[p.name]?.text.trim()).map(p=>[p.name,{...draft.inputs[p.name]!}]))};
           if (tick.current===revision) setResult(calculated);
@@ -163,13 +184,16 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
         })}</div></fieldset>}
         <div className="formula-tools">
           <button type="button" onClick={()=>void perform(true)} disabled={busy||!definition} data-testid="formula-verify">{t.verify}</button>
-          <button type="button" className="formula-run" onClick={()=>void perform(false)} disabled={busy||!definition} data-testid="formula-run">{t.run}</button>
+          <button type="button" className="formula-run" onClick={()=>void perform(false)} disabled={busy||!definition||draft.historical?.standalone===false} data-testid="formula-run">{t.run}</button>
           {busy&&<button type="button" onClick={()=>{tick.current++;active.current?.abort();setBusy(false);setError('cancelled');}}>{t.cancel}</button>}
         </div>
+        {draft.historical && <p data-testid="formula-historical">{historyLabel[locale]} · <bdi>{draft.historical.storedResult}</bdi>
+          {!draft.historical.standalone && <> · {sourceRequired[locale]}</>}</p>}
         {(!definition||error)&&<p role="alert">{t.failure}. {t.hint} <bdi>{error||'schema'}</bdi></p>}
         {checks&&<details><summary>{t.tests} ({checks.length})</summary><ul>{checks.map(row=><li key={row.name}>{row.name} · <bdi>{row.observed} {row.unit}</bdi></li>)}</ul></details>}
         {result&&<section className="formula-output" aria-label={t.result}>
           <strong data-testid="formula-result" data-value={result.value} data-unit={result.unit}><bdi>{result.value} {result.unit==='1'?'':result.unit}</bdi></strong>
+          {result.transfer.exactness==='approximate' && <small>{proofLabels[locale].exactness.approximate}</small>}
           <button type="button" onClick={()=>save(result.receipt.definition.id+'.formula-run.json',format(result.receipt))}>{t.exportRun}</button>
           <details className="formula-proof"><summary>{proofLabels[locale].title}</summary>
             <p><bdi>{result.receipt.definition.id} · {result.receipt.definition.version}</bdi></p>

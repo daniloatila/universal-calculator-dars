@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Locale } from './i18n';
 import type { ToolRequest } from './tool-runtime';
 import type { CalculationProof } from './calculation-proof';
-import { command, investment, nativeGateway, nextGeneration, parseProposal, providers, readRecipe, resultRecord, toRequest } from './intelligence-contract';
+import { command, explanationInput, investment, nativeGateway, nextGeneration, parseProposal, providers, readRecipe, resultRecord, serializeRecord, toRequest } from './intelligence-contract';
 import type { Calculation, Mode, Preview, Proposal, Provider, Purpose, Source } from './intelligence-contract';
 import { routeLabels } from './intelligence-route-labels';
 import { intelligenceLabels } from './intelligence-labels';
@@ -13,8 +13,19 @@ type Props={locale:Locale;offline:boolean;onClose:()=>void;execute?:(r:ToolReque
 type Status='proposal'|'question'|'awaiting'|'validated'|'executing'|'verified'|'failed'|'cancelled'|'unverified';
 type Note='denied'|'network'|'limit'|'removed'|'updated'|'unavailable'|'offline';
 const names:Record<Provider,string>={ollama:'Ollama',lm_studio:'LM Studio',compatible:'OpenAI-compatible',openai:'OpenAI',anthropic:'Anthropic',gemini:'Google Gemini'};
-function download(value:unknown,filename:string){
-  const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));
+function RequestTime({locale,grant}:{locale:Locale;grant:Preview}){
+  const [started]=useState(()=>performance.now());
+  const [elapsed,setElapsed]=useState(0);
+  useEffect(()=>{
+    const timer=window.setInterval(()=>setElapsed(Math.floor((performance.now()-started)/1000)),500);
+    return ()=>window.clearInterval(timer);
+  },[started]);
+  const labels=intelligenceLabels(locale);
+  return <p data-testid="intelligence-elapsed">{grant.purpose==='inventory'?routeLabels(locale).inventory:labels.response}
+    {' · '}{Math.min(elapsed,grant.timeoutSeconds)} / {grant.timeoutSeconds} s</p>;
+}
+function download(text:string,filename:string){
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),0);
 }
 function errorNote(e:unknown):Note{
@@ -34,6 +45,7 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
   const [purpose,setPurpose]=useState<Purpose>('propose'),[timeout,setTimeoutValue]=useState('15');
   const [maxTokens,setMaxTokens]=useState('256'),[context,setContext]=useState('4096'),[persist,setPersist]=useState(false);
   const [preview,setPreview]=useState<Preview>(),[proposal,setProposal]=useState<Proposal>(),[source,setSource]=useState<Source>(null);
+  const [sending,setSending]=useState<Preview>();
   const [record,setRecord]=useState<ReturnType<typeof resultRecord>>(),[status,setStatus]=useState<Status>('proposal');
   const [note,setNote]=useState<Note>(),[busyState,setBusy]=useState(false),[recognized,setRecognized]=useState('');
   const [hasSpeech,setHasSpeech]=useState(false),[hasVoice,setHasVoice]=useState(false);
@@ -43,7 +55,7 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
   const modeRef=useRef(mode),offlineRef=useRef(offline); modeRef.current=mode;offlineRef.current=offline;
   const closeRef=useRef(onClose);closeRef.current=onClose;
   function stop(){
-    setTransportNote(undefined);active.current?.abort();active.current=undefined;setBusy(false);setPreview(undefined);setNote(undefined);
+    setTransportNote(undefined);active.current?.abort();active.current=undefined;setBusy(false);setPreview(undefined);setSending(undefined);setNote(undefined);
     if(native&&generation.current)void command({action:'cancel',generation:generation.current}).catch(()=>{});
   }
   function configure(value:Mode,block:boolean){
@@ -77,11 +89,11 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
   },[locale,inspectVoice]);
 
   function edit(){
-    stop();
+    configure(modeRef.current,offlineRef.current);
     if(status==='awaiting'||status==='executing')setStatus(record?'verified':'proposal');
   }
   function chooseMode(value:Mode){
-    configure(value,offline);setMode(value);setProvider(value==='external'?'openai':'ollama');setModel('');setPort('11434');setPersist(false);setAuth(false);setHost("127.0.0.1");setModels(undefined);
+    configure(value,offline);setMode(value);setProvider(value==='external'?'openai':'ollama');setModel('');setPort('11434');setTimeoutValue('15');setPersist(false);setAuth(false);setHost("127.0.0.1");setModels(undefined);
     if(key.current)key.current.value=''; setStatus(record?'verified':'proposal');
   }
   function chooseProvider(value:Provider){
@@ -110,29 +122,32 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
       if(offlineRef.current&&mode==='external')throw new Error('permission_denied');
       if(!inspect&&purpose==='explain'&&!record)throw new Error('invalid_input');
       const query={provider,model:inspect?'':model,host:mode==='local'?host:'127.0.0.1',port:mode==='local'?Number(port):0,purpose:inspect?'inventory':purpose,authenticate:inspect&&auth,
-        content:inspect?'':purpose==='explain'?JSON.stringify({question:content,proof:record!.proof}):content,
-        maxTokens:Number(maxTokens),contextTokens:Number(context),timeoutSeconds:Number(timeout)};
+        content:inspect?'':purpose==='explain'?explanationInput(content,record!):content,
+        maxTokens:Number(maxTokens),contextTokens:Number(context),timeoutSeconds:inspect?Math.min(10,Number(timeout)):Number(timeout)};
       const grant=await command<Preview>({action:'prepare',query,generation:generation.current});
       signal.throwIfAborted();setPreview(grant);setStatus('awaiting');
     });
   }
   function send(){
     if(!preview)return;
-    const grant=preview;setPreview(undefined);setStatus('executing');
+    const grant=preview;setPreview(undefined);setSending(grant);setStatus('executing');
     if(grant.purpose==='propose'){setRecord(undefined);setProposal(undefined);setSource(null);}
     if(grant.purpose==='inventory')setModels(undefined);
     void guarded(async signal=>{
-      const text=await command<string>({action:'send',ticket:grant.ticket,generation:generation.current});
+      let text:string;
+      try{text=await command<string>({action:'send',ticket:grant.ticket,generation:generation.current});}
+      finally{if(!signal.aborted)setSending(undefined);}
       signal.throwIfAborted();
       if(grant.purpose==='inventory'){
         const found:unknown=JSON.parse(text);
         if(!Array.isArray(found)||found.length>256||!found.every(v=>typeof v==='string'&&v.length<=100))throw new Error('invalid_response');
         setModels(found);setStatus(record?'verified':'proposal');return;
       }
-      const reply=parseProposal(text);
+      let reply:Proposal;
+      try{reply=parseProposal(text);}catch{throw new Error('invalid_proposal');}
       if(grant.purpose==='explain'){
         const attribution={provider:grant.provider,model:grant.model};
-        if(reply.kind!=='explanation')throw new Error('invalid_response');
+        if(reply.kind!=='explanation')throw new Error('invalid_proposal');
         setRecord(old=>old&&({...old,explanation:{verified:false,text:reply.text,source:attribution}}));
         setProposal(reply);setStatus('unverified');setSource(attribution);
       }else accept(reply,{provider:grant.provider,model:grant.model});
@@ -176,7 +191,7 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
         {mode==='local'&&<label>{l.port}<input data-testid="intelligence-port" type="number" min={1024} max={65535} value={port} onChange={e=>{edit();setModels(undefined);setAuth(false);setPort(e.target.value);}}/></label>}
         <label>{l.maxTokens}<input type="number" min={32} max={1024} value={maxTokens} onChange={e=>{edit();setMaxTokens(e.target.value);}}/></label>
         <label>{l.context}<input type="number" min={128} max={4096} value={context} onChange={e=>{edit();setContext(e.target.value);}}/></label>
-        <label>{l.timeout}<input type="number" min={1} max={30} value={timeout} onChange={e=>{edit();setTimeoutValue(e.target.value);}}/></label>
+        <label>{l.timeout}<input data-testid="intelligence-timeout" type="number" min={1} max={mode==='local'?120:30} value={timeout} onChange={e=>{edit();setTimeoutValue(e.target.value);}}/></label>
       </div>
       {mode==='local'&&<div>
         <label><input type="checkbox" checked={auth} onChange={e=>{edit();setAuth(e.target.checked);}}/>{routes.auth}</label>
@@ -186,8 +201,8 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
             <option value="">—</option>{models.map(v=><option key={v}>{v}</option>)}</select></label>}</div>}
       </div>}
       {native&&<details><summary>{l.key}</summary>
-        <label>{l.key}<input type="password" ref={key} autoComplete="new-password" maxLength={1024}/></label>
-        {mode==='external'&&navigator.platform.startsWith('Win')&&<label><input type="checkbox" checked={persist} onChange={e=>setPersist(e.target.checked)}/>{l.persist}</label>}
+        <label>{l.key}<input type="password" ref={key} autoComplete="new-password" maxLength={1024} onChange={edit}/></label>
+        {mode==='external'&&navigator.platform.startsWith('Win')&&<label><input type="checkbox" checked={persist} onChange={e=>{edit();setPersist(e.target.checked);}}/>{l.persist}</label>}
         <button type="button" disabled={disabled} onClick={()=>credentials(false)}>{l.save}</button>
         <button type="button" disabled={busyState} onClick={()=>credentials(true)}>{l.forget}</button>
       </details>}
@@ -199,7 +214,7 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
         <h3>{l.awaiting}</h3>
         <dl><dt>{l.provider}</dt><dd>{names[preview.provider]}</dd><dt>{l.model}</dt><dd>{preview.model}</dd>
           <dt>{l.destination}</dt><dd dir="ltr">{preview.preflight&&<>GET {preview.preflight}<br/></>}{preview.purpose==='inventory'?'GET':'POST'} {preview.destination}</dd><dt>{l.purpose}</dt><dd>{preview.purpose==='inventory'?routes.inventory:l[preview.purpose]}</dd>
-          <dt>{l.bytes}</dt><dd>{preview.bytes}</dd><dt>{l.maxTokens}</dt><dd>{preview.maxTokens}</dd></dl>
+          <dt>{l.bytes}</dt><dd>{preview.bytes}</dd><dt>{l.maxTokens}</dt><dd>{preview.maxTokens}</dd><dt>{l.timeout}</dt><dd>{preview.timeoutSeconds}</dd></dl>
         <details open><summary>{l.body}</summary><pre dir="ltr">{preview.body}</pre></details><p>{l.irreversible}</p>
         <button type="button" disabled={disabled} data-testid="intelligence-send" onClick={send}>{l.authorize}</button>
       </section>}
@@ -209,6 +224,7 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
       <label>{l.import}<input data-testid="intelligence-import" type="file" accept=".json,.darsai,application/json" onChange={e=>{const file=e.target.files?.[0];e.target.value='';read(file);}}/></label>
       <p>{l.importNote}</p>
       <output data-testid="intelligence-status" aria-live="polite">{l[status]}{transportNote?' · '+routes[transportNote]:''}{note?' · '+l[note]:''}</output>
+      {sending&&<RequestTime locale={locale} grant={sending}/>}
       {(busyState||preview)&&<button type="button" onClick={()=>{stop();setStatus('cancelled');}}>{l.cancel}</button>}
       {proposal&&<section><h3>{proposal.kind==='explanation'?l.explanation:l.inputs}</h3>
         {proposal.kind==='calculate'?<>
@@ -216,10 +232,10 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
           <button data-testid="intelligence-validate" type="button" disabled={busyState} onClick={()=>{toRequest(proposal);setStatus('validated');}}>{l.review}</button>
           <button data-testid="intelligence-run" type="button" disabled={!execute||busyState||status!=='validated'} onClick={()=>run(proposal)}>{l.run}</button>
         </>:proposal.kind==='draft'?<><p>{l.draft}</p><pre dir="ltr">{JSON.stringify(proposal.document,null,2)}</pre>
-          <button type="button" onClick={()=>download(proposal.document,'proposal-'+proposal.studio+'.json')}>{l.draft}</button></>:<p>{proposal.text}</p>}
+          <button type="button" onClick={()=>download(JSON.stringify(proposal.document,null,2),'proposal-'+proposal.studio+'.json')}>{l.draft}</button></>:<p>{proposal.text}</p>}
       </section>}
       {record&&<section><h3>{l.result}</h3><pre data-testid="intelligence-result" dir="ltr">{record.proof.result}</pre>
-        <button type="button" onClick={()=>download(record,'calculation.darsai')}>{l.export}</button></section>}
+        <button type="button" onClick={()=>{try{download(serializeRecord(record),'calculation.darsai');}catch{setNote('limit');}}}>{l.export}</button></section>}
     </section>
     <details><summary>{l.media}</summary>
       <label>{l.image}<input data-testid="intelligence-image" type="file" accept="image/png" onChange={e=>{

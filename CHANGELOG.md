@@ -2,6 +2,14 @@
 
 [Português brasileiro](docs/pt-BR/changelog.md)
 
+## 0.6.1 · Objective 06 corrective revision
+
+The independent review of 0.6.0 scored 88/100 and requested corrections to cross-engine value semantics and verification of local inference availability. Owner approval of Objective 06 is pending.
+
+- Transferred values carry their origin, currency, unit and uncertainty. Workflows require explicit exchange terms and support indeterminate decisions.
+- Formula Studio re-evaluates irrational dependencies in Rust. Notebook tables and exported history retain the types of referenced values.
+- Intelligence exposes five registered calculation routes with per-request authorization.
+
 ## 0.6.0 · Productivity, automation and optional AI
 
 - Added Math Notebook, Formula Studio and Automation Studio with versioned local documents, bounded execution and replayable Rust proofs.

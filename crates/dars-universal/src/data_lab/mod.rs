@@ -577,6 +577,7 @@ impl Dataset {
             operation: "dataset".into(),
             input: descriptor.clone(),
             original_input: None,
+            transfer_context: false,
             options: Map::new(),
         };
         let computation = self.computation(descriptor)?;

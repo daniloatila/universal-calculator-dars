@@ -118,6 +118,8 @@ struct Request {
     operation: String,
     input: String,
     original_input: Option<String>,
+    #[serde(default)]
+    transfer_context: bool,
     #[serde(default, deserialize_with = "unique_options")]
     options: Map<String, Value>,
 }
@@ -216,6 +218,7 @@ fn valid_proof_map(fields: &BTreeMap<String, String>) -> bool {
 
 fn dispatch(
     request: &Request,
+    _metrics: &mut Option<Value>,
 ) -> Result<(Computation, &'static str, &'static [&'static str]), MathError> {
     match request.module.as_str() {
         #[cfg(feature = "algebra")]
@@ -340,9 +343,14 @@ fn dispatch(
             ],
         )),
         #[cfg(feature = "finance")]
-        module if finance::MODULES.contains(&module) => {
-            finance::dispatch(module, &request.operation, &request.input, &request.options)
-        }
+        module if finance::MODULES.contains(&module) => finance::dispatch(
+            module,
+            &request.operation,
+            &request.input,
+            &request.options,
+            request.transfer_context,
+            _metrics,
+        ),
         #[cfg(feature = "statistics")]
         "statistics" => Ok((
             statistics::evaluate(&request.operation, &request.input, &request.options)?,
@@ -435,8 +443,21 @@ fn execute_allowed(input: &str, allowed: Option<&[&str]>) -> Result<Value, MathE
     if allowed.is_some_and(|modules| !modules.contains(&request.module.as_str())) {
         return Err(MathError::Unsupported);
     }
-    let (result, algorithm, references) = dispatch(&request)?;
-    proof_response(&request, normalized_limit, result, algorithm, references)
+    if request.transfer_context
+        && !matches!(
+            request.module.as_str(),
+            "financial" | "investment" | "loans" | "tax" | "business"
+        )
+    {
+        return Err(MathError::Unsupported);
+    }
+    let mut metrics = None;
+    let (result, algorithm, references) = dispatch(&request, &mut metrics)?;
+    let mut response = proof_response(&request, normalized_limit, result, algorithm, references)?;
+    if let Some(metrics) = metrics {
+        response["proof"]["transfer_metrics"] = metrics;
+    }
+    Ok(response)
 }
 
 fn proof_response(

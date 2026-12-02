@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DARS transferable value v1",
+  "description": "Numeric strings use bounded rational or decimal syntax. The runtime checks interval ordering, finite bounds and semantic compatibility.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "kind": {
+      "enum": [
+        "scalar",
+        "quantity",
+        "money",
+        "financial",
+        "statistic",
+        "opaque"
+      ]
+    },
+    "canonical": {
+      "type": "string",
+      "maxLength": 9900
+    },
+    "display": {
+      "type": "string",
+      "maxLength": 9900
+    },
+    "unit": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "dimension": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "exactness": {
+      "enum": [
+        "exact",
+        "approximate"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "maxProperties": 72,
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 4096
+      }
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "maxItems": 64
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "literal",
+            "engine",
+            "derived",
+            "unit_conversion",
+            "currency_conversion",
+            "displayed_scalar"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "maxItems": 256
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "module": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "operation": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "algorithm": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "engine": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "notation": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "parents"
+      ],
+      "additionalProperties": false
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "type": "string",
+          "maxLength": 9900
+        },
+        "upper": {
+          "type": "string",
+          "maxLength": 9900
+        }
+      },
+      "required": [
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false
+    },
+    "precision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tolerance": {
+      "type": "string",
+      "maxLength": 9900
+    },
+    "errorEstimate": {
+      "type": "string",
+      "maxLength": 9900
+    },
+    "limitation": {
+      "type": "string",
+      "maxLength": 2048
+    }
+  },
+  "required": [
+    "version",
+    "kind",
+    "canonical",
+    "display",
+    "unit",
+    "dimension",
+    "exactness",
+    "context",
+    "required",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

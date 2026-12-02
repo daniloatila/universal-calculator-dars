@@ -170,6 +170,11 @@ async function checkDesktop(record) {
     const previous = new Map(initial.map((row) => [row.pid, row.cpu]));
     const cpuSeconds = final.reduce((sum, row) => sum + Math.max(row.cpu - (previous.get(row.pid) ?? 0), 0), 0);
     const memory = final.reduce((sum, row) => sum + row.rss, 0);
+    if (process.argv.includes("--intelligence-revision")) {
+      const { verifyIntelligenceRevision } = await import("./verify-intelligence-windows.mjs");
+      await verifyIntelligenceRevision(page, expect, artifactRoot);
+      assert.deepEqual([...external], []);
+    }
     return {
       launchToFirstResultMs,
       idleSampleMs: Math.round(intervalMs),

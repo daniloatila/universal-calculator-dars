@@ -510,3 +510,139 @@ fn empty_invalid_and_remote_inventories_are_distinct() {
     assert!(serde_json::from_str::<Loopback>(r#""localhost""#).is_err());
     assert!(serde_json::from_str::<Loopback>(r#""192.168.0.1""#).is_err());
 }
+
+#[test]
+fn extended_deadline_is_exclusive_to_local_generation_and_keeps_discovery_bounded() {
+    let mut local = query(Provider::Ollama, 11434);
+    local.timeout_seconds = 120;
+    assert_eq!(
+        state().prepare(local.clone()).unwrap()["timeoutSeconds"],
+        120
+    );
+    local.timeout_seconds += 1;
+    assert_eq!(state().prepare(local.clone()), Err("limit"));
+    local.model.clear();
+    local.content.clear();
+    local.purpose = Purpose::Inventory;
+    local.timeout_seconds = DISCOVERY_SECONDS;
+    assert!(state().prepare(local.clone()).is_ok());
+    local.timeout_seconds += 1;
+    assert_eq!(state().prepare(local), Err("limit"));
+    let mut external = query(Provider::Openai, 0);
+    let mut broker = State {
+        mode: Mode::External,
+        ..State::default()
+    };
+    external.timeout_seconds = 30;
+    assert!(broker.prepare(external.clone()).is_ok());
+    external.timeout_seconds += 1;
+    assert_eq!(broker.prepare(external), Err("limit"));
+}
+
+#[test]
+fn editing_destination_content_or_provider_replaces_the_grant_and_expiry_prevents_sending() {
+    let original = query(Provider::Compatible, 1234);
+    let mut edits = vec![original.clone(); 4];
+    edits[0].host = Loopback::V6;
+    edits[1].port = 1235;
+    edits[2].provider = Provider::LmStudio;
+    edits[3].content = "Different synthetic request".into();
+    for edit in edits {
+        let mut broker = state();
+        let first = broker.prepare(original.clone()).unwrap();
+        let second = broker.prepare(edit).unwrap();
+        assert_ne!(first["ticket"], second["ticket"]);
+        assert!(
+            first["destination"] != second["destination"]
+                || first["body"] != second["body"]
+                || first["provider"] != second["provider"]
+        );
+        assert!(matches!(
+            broker.take(first["ticket"].as_u64().unwrap()),
+            Err("consent_expired")
+        ));
+        assert!(broker.calls.is_empty());
+    }
+    let mut broker = state();
+    let ticket = broker.prepare(original).unwrap()["ticket"]
+        .as_u64()
+        .unwrap();
+    broker.pending.as_mut().unwrap().created -= Duration::from_secs(121);
+    assert!(matches!(broker.take(ticket), Err("consent_expired")));
+    assert!(broker.calls.is_empty());
+}
+
+#[tokio::test]
+async fn replacing_credentials_or_enabling_offline_revokes_the_previous_grant_before_io() {
+    let gateway = Gateway(Mutex::new(state()));
+    let prepare = || Action::Prepare {
+        query: query(Provider::Compatible, 1234),
+        generation: 1,
+    };
+    let first = gateway.perform(prepare()).await.unwrap()["ticket"]
+        .as_u64()
+        .unwrap();
+    gateway
+        .perform(Action::Credential {
+            provider: Provider::Compatible,
+            host: Loopback::V4,
+            port: 1234,
+            secret: "synthetic-test-value".into(),
+            persist: false,
+            generation: 1,
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        gateway
+            .perform(Action::Send {
+                ticket: first,
+                generation: 1
+            })
+            .await,
+        Err("consent_expired")
+    );
+    gateway
+        .perform(Action::Configure {
+            mode: Mode::External,
+            offline: false,
+            generation: 2,
+        })
+        .await
+        .unwrap();
+    let external = gateway
+        .perform(Action::Prepare {
+            query: query(Provider::Openai, 0),
+            generation: 2,
+        })
+        .await
+        .unwrap();
+    let ticket = external["ticket"].as_u64().unwrap();
+    gateway
+        .perform(Action::Configure {
+            mode: Mode::External,
+            offline: true,
+            generation: 3,
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        gateway
+            .perform(Action::Send {
+                ticket,
+                generation: 2
+            })
+            .await,
+        Err("permission_denied")
+    );
+    assert_eq!(
+        gateway
+            .perform(Action::Send {
+                ticket,
+                generation: 3
+            })
+            .await,
+        Err("consent_expired")
+    );
+    assert!(gateway.0.lock().unwrap().calls.is_empty());
+}

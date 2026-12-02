@@ -1,0 +1,472 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DARS Automation Studio flow v2",
+  "description": "Bounded local execution with typed value projection, explicit currency and displayed-scalar conversions, and three-valued decisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "inputs",
+    "steps",
+    "outputs"
+  ],
+  "properties": {
+    "format": {
+      "$ref": "automation-flow-v1.schema.json#/properties/format"
+    },
+    "version": {
+      "const": 2
+    },
+    "id": {
+      "$ref": "automation-flow-v1.schema.json#/properties/id"
+    },
+    "inputs": {
+      "$ref": "automation-flow-v1.schema.json#/properties/inputs"
+    },
+    "steps": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/steps"
+        },
+        {
+          "minItems": 1
+        }
+      ]
+    },
+    "outputs": {
+      "$ref": "automation-flow-v1.schema.json#/properties/outputs"
+    }
+  },
+  "$defs": {
+    "id": {
+      "$ref": "automation-flow-v1.schema.json#/properties/id"
+    },
+    "value": {
+      "$ref": "automation-flow-v1.schema.json#/$defs/value"
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 96,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "let"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "arithmetic"
+            },
+            "left": {
+              "$ref": "#/$defs/value"
+            },
+            "operator": {
+              "enum": [
+                "+",
+                "-",
+                "*",
+                "/",
+                "^"
+              ]
+            },
+            "right": {
+              "$ref": "#/$defs/value"
+            },
+            "unit": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "left",
+            "operator",
+            "right"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "call"
+            },
+            "module": {
+              "type": "string"
+            },
+            "operation": {
+              "type": "string"
+            },
+            "input": {
+              "$ref": "#/$defs/value"
+            },
+            "options": {
+              "type": "object",
+              "maxProperties": 16,
+              "additionalProperties": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "module",
+            "operation",
+            "input"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "formula"
+            },
+            "formula": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "formula",
+            "version",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "comparison"
+            },
+            "reference": {
+              "$ref": "#/$defs/value"
+            },
+            "alternative": {
+              "$ref": "#/$defs/value"
+            },
+            "metric": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,31}$",
+              "not": {
+                "enum": [
+                  "constructor",
+                  "prototype",
+                  "__proto__"
+                ]
+              }
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "reference",
+            "alternative",
+            "metric"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "dataset"
+            },
+            "config": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "config"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "each"
+            },
+            "items": {
+              "$ref": "#/$defs/value"
+            },
+            "body": {
+              "$ref": "#/$defs/steps"
+            },
+            "result": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "items",
+            "body",
+            "result"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "choose"
+            },
+            "left": {
+              "$ref": "#/$defs/value"
+            },
+            "compare": {
+              "enum": [
+                "eq",
+                "lt",
+                "gt"
+              ]
+            },
+            "right": {
+              "$ref": "#/$defs/value"
+            },
+            "then": {
+              "$ref": "#/$defs/steps"
+            },
+            "else": {
+              "$ref": "#/$defs/steps"
+            },
+            "result": {
+              "$ref": "#/$defs/id"
+            },
+            "indeterminate": {
+              "$ref": "#/$defs/steps"
+            },
+            "tolerance": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "left",
+            "compare",
+            "right",
+            "then",
+            "else",
+            "result"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "tolerance"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "compare": {
+                    "const": "eq"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "collect"
+            },
+            "items": {
+              "$ref": "#/$defs/value"
+            },
+            "field": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,31}$",
+              "not": {
+                "enum": [
+                  "constructor",
+                  "prototype",
+                  "__proto__"
+                ]
+              }
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "items",
+            "field"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "export"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "chart"
+            },
+            "values": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "convert_currency"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "to": {
+              "$ref": "#/$defs/value"
+            },
+            "rate": {
+              "$ref": "#/$defs/value"
+            },
+            "reference_date": {
+              "$ref": "#/$defs/value"
+            },
+            "rate_source": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "value",
+            "to",
+            "rate",
+            "reference_date",
+            "rate_source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "op": {
+              "const": "extract_scalar"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            },
+            "purpose": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "id",
+            "op",
+            "value",
+            "purpose"
+          ]
+        }
+      ]
+    }
+  }
+}

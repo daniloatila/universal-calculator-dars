@@ -4,22 +4,22 @@ import { capabilities } from './capability-catalog';
 import type { CapabilitySession } from './capability-session';
 import type { ToolRequest } from './tool-runtime';
 import { executeFormula } from './formula-library';
-import { compileFormula, compatibleUnits } from './formula-expression';
+import { arithmeticPlan, arithmeticValue, compareValues, convertedCurrency, currencyConversionPlan, literalValue } from './transfer-value';
+import type { TransferValue } from './transfer-value';
+import { expose, fromProof, isObject as obj, jsonBytes as size, leaf, literal, mapTree, numericToken, protect, quantity } from './automation-values';
+import type { FlowAnnotation, Json, ObjectValue } from './automation-values';
 import { isLocale } from './i18n';
 import { localizedDecimal, normalizeSignedDigits } from './locale-format';
 
-type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
-type ObjectValue = { [key: string]: Json };
 type Statement = { id: string; op: string; [key: string]: Json };
 export interface AutomationFlow {
-  format: 'dars-flow'; version: 1; id: string;
+  format: 'dars-flow'; version: 1 | 2; id: string;
   inputs: ObjectValue; steps: Statement[]; outputs: string[];
 }
 const maxDocument = 128 * 1024;
 const identifier = /^[a-z][a-z0-9_]{0,31}$/;
 const blocked = new Set(['constructor','prototype','__proto__']);
 const isName = (k: unknown): k is string => typeof k === 'string' && identifier.test(k) && !blocked.has(k);
-function obj(v: unknown): v is ObjectValue { return !!v && typeof v === 'object' && !Array.isArray(v); }
 function invalid(reason = 'invalid_input'): never { throw new Error(reason); }
 function keys(v: ObjectValue, allowed: readonly string[]) {
   if (Object.keys(v).some(k => !allowed.includes(k) || blocked.has(k))) invalid();
@@ -27,38 +27,15 @@ function keys(v: ObjectValue, allowed: readonly string[]) {
 const fields: Record<string,string[]> = {
   let:['value'], call:['module','operation','input','options'], arithmetic:['left','operator','right','unit'],
   formula:['formula','version','arguments'], dataset:['config'], each:['items','body','result'],
-  choose:['left','compare','right','then','else','result'],
+  choose:['left','compare','right','tolerance','then','else','indeterminate','result'],
+  convert_currency:['value','to','rate','reference_date','rate_source'],
+  extract_scalar:['value','purpose'],
   collect:['items','field'], export:['value'], chart:['values'], comparison:['reference','alternative','metric'],
 };
-const numeric = /^-?(?:\d{1,1300}(?:\.\d{1,256})?|\d{1,1300}\/[1-9]\d{0,1299})(?:[eE][+-]?\d{1,3})?$/;
-const safeValue = (value: unknown): string => typeof value === 'number' && Number.isSafeInteger(value)
-  ? String(value) : typeof value === 'string' && numeric.test(value) ? value : invalid('domain');
 function structuredResult(text: string): Json {
   // Preserve non-integer number tokens exactly as printed by Rust. Counts that fit the JS integer range remain counts.
   return JSON.parse(text.replace(/"(?:[^"\\]|\\[\s\S])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, token =>
     token.startsWith('"') || /^-?\d+$/.test(token) && Number.isSafeInteger(Number(token)) ? token : JSON.stringify(token))) as Json;
-}
-// References may repeat the same large object thousands of times. Count its serialized
-// size without first materializing that expansion in a single string.
-function size(value:unknown):number {
-  const seen=new WeakMap<object,number>(),encoder=new TextEncoder();
-  function count(v:unknown):number {
-    if(v===null || typeof v!=='object') return encoder.encode(JSON.stringify(v)).length;
-    const known=seen.get(v);
-    if(known!==undefined) return known;
-    let bytes=2;
-    if(Array.isArray(v)){
-      bytes+=Math.max(0,v.length-1);
-      for(const item of v)bytes+=count(item);
-    } else {
-      let comma=0;
-      for(const [key,item] of Object.entries(v)) if(item!==undefined){
-        bytes+=comma+count(key)+1+count(item);comma=1;
-      }
-    }
-    seen.set(v,bytes);return bytes;
-  }
-  return count(value);
 }
 function inputValue(value: Json): Json {
   if (!obj(value) || value.type!=='decimal') return value;
@@ -96,7 +73,7 @@ export function parseFlow(text: string): AutomationFlow {
   const doc: unknown = JSON.parse(text);
   if (!hasUniqueKeys(text,24) || !obj(doc)) invalid();
   keys(doc,['format','version','id','inputs','steps','outputs']);
-  if (doc.format !== 'dars-flow' || doc.version !== 1 || !isName(doc.id) || !obj(doc.inputs) ||
+  if (doc.format !== 'dars-flow' || (doc.version !== 1 && doc.version !== 2) || !isName(doc.id) || !obj(doc.inputs) ||
     !Array.isArray(doc.steps) || !doc.steps.length || !Array.isArray(doc.outputs) || !doc.outputs.length || doc.outputs.length > 16) invalid();
   const available = new Set(Object.keys(doc.inputs));
   if (available.size>32 || [...available].some(k=>!isName(k))) invalid();
@@ -109,16 +86,20 @@ export function parseFlow(text: string): AutomationFlow {
       if (++total>96 || !obj(s) || !isName(s.id) || env.has(s.id) || !isName(s.op) || !Object.hasOwn(fields,s.op)) invalid();
       keys(s,['id','op',...fields[s.op]!]);
       for (const field of fields[s.op]!) {
+        if ((field==='tolerance' || field==='indeterminate') && s[field]===undefined) continue;
         if (field==='options') { if (s.options!==undefined && !obj(s.options)) invalid(); }
         else if (field==='unit') { if (s.unit!==undefined && typeof s.unit!=='string') invalid('unit'); }
         else if (!Object.hasOwn(s,field)) invalid();
-        if (!['body','then','else','result'].includes(field) && s[field]!==undefined)
+        if (!['body','then','else','indeterminate','result'].includes(field) && s[field]!==undefined)
           visit(s[field]!,k=>{if(!env.has(k)) invalid('invalid_reference');});
       }
       if (s.op==='call' && !capabilities.some(c=>c.input!=='file' && c.module===s.module && c.operation===s.operation)) invalid('unsupported');
       if (s.op==='arithmetic' && !['+','-','*','/','^'].includes(String(s.operator))) invalid();
       if (s.op==='choose' && !['eq','lt','gt'].includes(String(s.compare))) invalid();
-      for (const branch of ['body','then','else']) if (s[branch]!==undefined) {
+      if (doc.version===1 && (s.op==='convert_currency' || s.op==='extract_scalar' || s.tolerance!==undefined || s.indeterminate!==undefined)) invalid('unsupported');
+      if (s.op==='extract_scalar' && (typeof s.purpose!=='string' || !s.purpose.trim() || s.purpose.length>160)) invalid();
+      if (s.tolerance!==undefined && s.compare!=='eq') invalid('domain');
+      for (const branch of ['body','then','else','indeterminate']) if (s[branch]!==undefined) {
         const child = new Set(env);
         if (branch==='body') child.add('item');
         scan(s[branch]!,child,depth+1);
@@ -131,29 +112,43 @@ export function parseFlow(text: string): AutomationFlow {
   if (doc.outputs.some(k=>!isName(k) || !available.has(k))) invalid('invalid_reference');
   return doc as unknown as AutomationFlow;
 }
-function resolve(v: Json, env: Map<string,Json>): Json {
-  if (Array.isArray(v)) return v.map(item=>resolve(item,env));
-  if (!obj(v)) return v;
+function resolve(v: Json, env: Map<string,Json>, source:string, reserve:(bytes:number)=>void): Json {
+  if (Array.isArray(v)) {
+    reserve(16+8*v.length);
+    return v.map((item,i)=>resolve(item,env,source+'.'+i,reserve));
+  }
+  if (!obj(v)) {
+    const value=literal(v,source);if(leaf(value))reserve(size(value));return value;
+  }
+  if (v.type==='decimal'){
+    const value=literal(inputValue(v),source,{kind:'localized-literal',source,locale:v.locale!,text:v.text!});reserve(size(value));return value;
+  }
   if (typeof v.ref === 'string') {
     const [first,...rest]=referenceParts(v.ref);
     let value=env.get(first!);
     for (const key of rest) {
-      if (!value || typeof value!=='object' || !Object.hasOwn(value,key)) invalid('invalid_reference');
+      if (!value || typeof value!=='object' || leaf(value) || !Object.hasOwn(value,key)) invalid('invalid_reference');
       value=(value as ObjectValue)[key];
     }
     return value===undefined ? invalid('invalid_reference') : value;
   }
-  return Object.fromEntries(Object.entries(v).map(([k,t])=>[k,resolve(t,env)]));
+  reserve(16+16*Object.keys(v).length);
+  const resolved=Object.fromEntries(Object.entries(v).map(([k,t])=>[k,resolve(t,env,source+'.'+k,reserve)]));
+  if (Object.keys(resolved).length===2 && typeof resolved.unit==='string' && Object.hasOwn(resolved,'value')) {
+    const transfer=quantity(resolved,source);
+    return {value:protect(transfer.canonical,{transfer}),unit:transfer.unit};
+  }
+  return resolved;
 }
-type Trace = { step: string; op: string; branch?: string; iteration?: number; proof?: CalculationProof; formula?: unknown };
-function quantity(value: Json) {
-  if (!obj(value)) return {value:safeValue(value),unit:'1'};
-  keys(value,['value','unit']);
-  if (typeof value.unit!=='string') invalid('unit');
-  return {value:safeValue(value.value),unit:value.unit};
-}
+type Relation = 'eq'|'lt'|'gt';
+type Operator = '+'|'-'|'*'|'/'|'^';
+type Trace = {
+  step:string; op:string; branch?:string; iteration?:number; proof?:CalculationProof; formula?:unknown;
+  value?:TransferValue; operands?:TransferValue[]; outcome?:'true'|'false'|'indeterminate'; relation?:Relation;
+  tolerance?:string; scalarPurpose?:string; dataInputs?:NonNullable<FlowAnnotation['origin']>[];
+};
 export const maxFlowFileBytes = 4 * 1024 * 1024;
-type Historic = Pick<FlowReceipt,'trace'|'outputs'|'sourceHashes'>;
+type Historic = Pick<FlowReceipt,'trace'|'outputs'|'sourceHashes'> & {version:1|2; values?:FlowReceipt['values']};
 // Keep the original number tokens for validation before JSON can round them.
 function flowSource(text:string):string {
   let depth=0,start=-1,pending=false;
@@ -171,28 +166,32 @@ export function openFlowFile(text: string): {flow:AutomationFlow; historic?:Hist
   if (text.length>maxFlowFileBytes || new TextEncoder().encode(text).length>maxFlowFileBytes || !hasUniqueKeys(text,48)) invalid('limit');
   const v: unknown=JSON.parse(text);
   if (!obj(v) || v.format!=='dars-flow-proof') return {flow:parseFlow(text)};
-  keys(v,['format','version','flow','status','trace','outputs','sourceHashes','elapsedMs','includesApproximation','limits','used','error']);
-  if(v.version!==1 || !obj(v.flow) || !Array.isArray(v.trace) || v.trace.length>241 || !obj(v.outputs) || !Array.isArray(v.sourceHashes) ||
+  keys(v,['format','version','flow','status','trace','outputs','sourceHashes','elapsedMs','includesApproximation','limits','used','error','values','omittedTraceEntries']);
+  if((v.version!==1 && v.version!==2) || (v.version===2 && !obj(v.values)) || !obj(v.flow) || !Array.isArray(v.trace) || v.trace.length>241 || !obj(v.outputs) || !Array.isArray(v.sourceHashes) ||
     v.sourceHashes.length>240 || v.sourceHashes.some(h=>typeof h!=='string' || !/^[0-9a-f]{64}$/.test(h))) invalid();
-  return {flow:parseFlow(flowSource(text)), historic:{trace:v.trace as unknown as Trace[], outputs:v.outputs, sourceHashes:v.sourceHashes as string[]}};
+  return {flow:parseFlow(flowSource(text)), historic:{version:v.version,values:v.values as unknown as FlowReceipt['values'], trace:v.trace as unknown as Trace[], outputs:v.outputs, sourceHashes:v.sourceHashes as string[]}};
 }
 export function matchesHistoric(current: FlowReceipt, historic: Historic) {
-  return current.status==='verified' && JSON.stringify([current.trace,current.outputs,current.sourceHashes])===
-    JSON.stringify([historic.trace,historic.outputs,historic.sourceHashes]);
+  return historic.version===2 && current.status==='verified' &&
+    JSON.stringify([current.trace,current.outputs,current.sourceHashes,current.values])===
+    JSON.stringify([historic.trace,historic.outputs,historic.sourceHashes,historic.values]);
 }
 export interface FlowReceipt {
-  format: 'dars-flow-proof'; version: 1; flow: AutomationFlow;
+  format: 'dars-flow-proof'; version: 2; flow: AutomationFlow;
+  values:Record<string,FlowAnnotation>;
   status:'verified'|'failed'|'cancelled'; trace:Trace[]; outputs:ObjectValue; error?:string;
-  sourceHashes:string[]; elapsedMs:number;
+  sourceHashes:string[]; elapsedMs:number; omittedTraceEntries?:number;
   includesApproximation:boolean;
   limits:{iterations:number;operations:number;bytes:number;rows:number;deadlineMs:number}; used:{operations:number;chargedBytes:number;rows:number};
 }
 export async function runFlow(flow:AutomationFlow,session:CapabilitySession,file:Blob | undefined,signal:AbortSignal,
-  onProgress:(steps:number,id:string)=>void = ()=>{}):Promise<FlowReceipt> {
+  onProgress:(steps:number,id:string)=>void = ()=>{},migration?:'apply-v2-semantics'):Promise<FlowReceipt> {
+  if(size(flow)>maxDocument) invalid('limit');
   const doc=parseFlow(JSON.stringify(flow));
+  if(doc.version===1 && migration!=='apply-v2-semantics')invalid('migration_required');
   const start=performance.now();
   const limits={iterations:64,operations:240,bytes:session.getBudget(),rows:200000,deadlineMs:60000};
-  const receipt:FlowReceipt={format:'dars-flow-proof',version:1,flow:doc,status:'failed',trace:[],outputs:{},sourceHashes:[],elapsedMs:0,
+  const receipt:FlowReceipt={format:'dars-flow-proof',version:2,values:{},flow:doc,status:'failed',trace:[],outputs:{},sourceHashes:[],elapsedMs:0,
     includesApproximation:false,limits,used:{operations:0,chargedBytes:0,rows:0}};
   const deadline=new AbortController();
   const cancel=()=>deadline.abort();
@@ -203,8 +202,11 @@ export async function runFlow(flow:AutomationFlow,session:CapabilitySession,file
     if(signal.aborted) invalid('cancelled');
     if(deadline.signal.aborted || performance.now()-start>=limits.deadlineMs) invalid('timed_out');
   }
+  function ensure(bytes:number) {
+    if (!Number.isSafeInteger(bytes) || bytes<0 || bytes+receipt.used.chargedBytes>Math.min(limits.bytes,session.getBudget())) invalid('resource_budget');
+  }
   function charge(bytes:number) {
-    if (bytes+receipt.used.chargedBytes>Math.min(limits.bytes,session.getBudget())) invalid('resource_budget');
+    ensure(bytes);
     receipt.used.chargedBytes+=bytes;
   }
   async function execute(steps:Statement[],env:Map<string,Json>,prefix:string):Promise<void> {
@@ -213,21 +215,77 @@ export async function runFlow(flow:AutomationFlow,session:CapabilitySession,file
       if(++receipt.used.operations>limits.operations) invalid('limit');
       const trace:Trace={step:prefix+step.id,op:step.op};
       receipt.trace.push(trace); onProgress(receipt.used.operations,trace.step);
-      const arg=(k:string)=>resolve(step[k]!,env);
+      const arg=(k:string)=>resolve(step[k]!,env,trace.step+'.'+k,charge);
+      const dependencies:TransferValue[]=[];
       const run=async(module:ToolRequest['module'],operation:string,input:string,options:ToolRequest['options']={})=>{
         const proof=await session.run({schema:1,module,operation,input,options},deadline.signal);
         charge(4*size(proof)); trace.proof=proof;
         if(proof.exactness==='approximate')receipt.includesApproximation=true;
-        return proof.result;
+        return proof;
+      };
+      const record=(value:TransferValue,raw:Json=value.canonical):Json=>{
+        trace.value=value;
+        if(value.exactness==='approximate')receipt.includesApproximation=true;
+        return protect(raw,{transfer:value});
+      };
+      const field=(key:string)=>{
+        const raw=arg(key);
+        if(typeof raw!=='string') invalid('invalid_input');
+        return raw;
       };
       let result:Json;
       switch(step.op) {
         case 'call': {
-          const input=arg('input');
-          const raw=await run(step.module as ToolRequest['module'],String(step.operation),typeof input==='string'?input:JSON.stringify(input),
-            step.options ? arg('options') as ToolRequest['options'] : {});
-          result=raw.startsWith('{') || raw.startsWith('[') ? structuredResult(raw) : raw;
-          if(obj(result) && trace.proof)sources.set(result,trace.proof);
+          const module=step.module as ToolRequest['module'], operation=String(step.operation);
+          const input=arg('input'), opts=step.options ? arg('options') : {};
+          // The upper bound includes annotations and repeated aliases. Check before
+          // constructing plain JSON or serializing the expanded request.
+          const cap=capabilities.find(c=>c.module===module && c.operation===operation)!;
+          const singleInput=leaf(input)?.raw??input;
+          const wireBytes=typeof singleInput==='string'?new TextEncoder().encode(singleInput).length:size(input,true);
+          if(wireBytes>cap.maximumInputBytes)invalid('resource_budget');
+          charge(2*(size(input)+size(opts)));
+          const options=expose(opts,(a)=>{
+            if(a.transfer?.kind!=='scalar' || a.transfer.exactness!=='exact' || Object.keys(a.transfer.context).length) invalid('semantic_mismatch');
+          }) as ToolRequest['options'];
+          const measures=new Set<string>();
+          const clean=expose(input,(annotation,path)=>{
+            const v=annotation.transfer;
+            if(!v){
+              const origin=annotation.origin;
+              const acceptsDate=module==='date-time' && operation==='calendar' && !path.length ||
+                path.length===1 && cap.parameters.some(p=>p.kind==='date' && p.key===path[0]);
+              if(origin?.kind!=='data-lab-cell' || origin.type!=='date' || origin.validity!=='valid' || !acceptsDate)invalid('semantic_mismatch');
+              (trace.dataInputs??=[]).push(origin);
+              return;
+            }
+            if(v.kind==='opaque')invalid('semantic_mismatch');
+            // Aggregating a sample from a simulation is supported. A currency,
+            // rate, temperature, or dimensioned value needs an explicit operation.
+            const sample=module==='statistics' && operation==='descriptive' && path[0]==='values' && path.length===2;
+            if(v.kind!=='scalar' && !(v.kind==='statistic' && sample)) invalid('semantic_mismatch');
+            if(v.kind==='scalar' && (v.unit!=='1' || Object.keys(v.context).length)) invalid('semantic_mismatch');
+            if(v.exactness==='approximate' && !sample && module!=='standard') invalid('semantic_mismatch');
+            if(sample){
+              const measure=v.context.measure || '';
+              const family=/^quantiles\.p\d+$/.test(measure)?'quantiles':measure;
+              const suffix='.'+measure;
+              const origin=v.kind==='statistic' && v.provenance.source.endsWith(suffix)
+                ? v.provenance.source.slice(0,-suffix.length) : undefined;
+              measures.add(JSON.stringify([v.kind,v.unit,v.context.statistical_nature,family,origin]));
+              if(measures.size>1)invalid('semantic_mismatch');
+            }
+            dependencies.push(v);
+          });
+          const serialized=typeof clean==='string'?clean:JSON.stringify(clean);
+          charge(2*size(serialized));
+          const proof=await run(module,operation,serialized,options);
+          const raw=proof.result.startsWith('{') || proof.result.startsWith('[') ? structuredResult(proof.result) : proof.result;
+          result=fromProof(raw,proof,trace.step,dependencies,charge);
+          if(obj(result) && !leaf(result))sources.set(result,proof);
+          const transfer=leaf(result)?.annotation.transfer;
+          if(transfer)trace.value=transfer;
+          if(dependencies.some(v=>v.exactness==='approximate'))receipt.includesApproximation=true;
           break;
         }
         case 'comparison': {
@@ -235,36 +293,57 @@ export async function runFlow(flow:AutomationFlow,session:CapabilitySession,file
           const a=obj(reference)?sources.get(reference):undefined,b=obj(alternative)?sources.get(alternative):undefined;
           if (!a || !b || a.module!==b.module || typeof step.metric!=='string') invalid('domain');
           const recipe=(p:CalculationProof)=>({operation:p.operation,input:p.normalized,options:p.options});
-          const input=JSON.stringify({reference:recipe(a),alternative:recipe(b),metric:step.metric});
-          result=structuredResult(await run(a.module,'scenario_compare',input));
+          const request={reference:recipe(a),alternative:recipe(b),metric:step.metric};
+          charge(4*size(request));
+          const proof=await run(a.module,'scenario_compare',JSON.stringify(request));
+          result=fromProof(structuredResult(proof.result),proof,trace.step,[],charge);
           break;
         }
         case 'arithmetic': {
-          const left=arg('left'),right=arg('right');
-          if (obj(left) || obj(right) || step.unit!==undefined) {
-            if (typeof step.unit!=='string') invalid('unit');
-            const operands=new Map([['left',quantity(left)],['right',quantity(right)]]);
-            const expression=compileFormula('left'+step.operator+'right',operands,step.unit);
-            result={value:await run('standard','evaluate',expression),unit:step.unit};
-          } else result=await run('standard','evaluate','('+safeValue(left)+')'+step.operator+'('+safeValue(right)+')');
+          const left=quantity(arg('left'),trace.step+'.left'), right=quantity(arg('right'),trace.step+'.right');
+          const operator=step.operator as Operator, unit=step.unit as string|undefined;
+          const plan=arithmeticPlan(left,operator,right,unit);
+          const proof=await run('standard','evaluate',plan.expression);
+          trace.operands=[left,right];
+          const value=record(arithmeticValue(left,operator,right,proof,trace.step,unit));
+          result=unit===undefined?value:{value,unit:plan.unit};
           break;
+        }
+        case 'convert_currency': {
+          const value=quantity(arg('value'),trace.step+'.value');
+          const rateValue=quantity(arg('rate'),trace.step+'.rate');
+          if(rateValue.kind!=='scalar' || rateValue.exactness!=='exact' || Object.keys(rateValue.context).length) invalid('semantic_mismatch');
+          const to=field('to'),date=field('reference_date'),rateSource=field('rate_source');
+          const rate=rateValue.canonical, plan=currencyConversionPlan(value,to,rate,date,rateSource);
+          const proof=await run('standard','evaluate',plan.expression);
+          trace.operands=[value,rateValue];
+          result=record(convertedCurrency(value,to,rate,date,rateSource,proof,trace.step));break;
+        }
+        case 'extract_scalar': {
+          const source=quantity(arg('value'),trace.step+'.value');
+          if(!numericToken(source.display)) invalid('domain');
+          trace.operands=[source];trace.scalarPurpose=String(step.purpose);
+          const scalar=literalValue(source.display,'1',trace.step);
+          scalar.provenance.kind='displayed_scalar';scalar.provenance.parents=[source.provenance.source];
+          result=record(scalar);break;
         }
         case 'formula': {
           const inputs=arg('arguments');
-          if (!obj(inputs)) invalid();
-          const args=Object.fromEntries(Object.entries(inputs).map(([k,v])=>{
-            if(!obj(v)||typeof v.value!=='string'||typeof v.unit!=='string') invalid();
-            return [k,{value:v.value,unit:v.unit}];
-          }));
+          if (!obj(inputs) || leaf(inputs)) invalid();
+          const args:Record<string,{value:string;unit:string}>={}, transfers:Record<string,TransferValue>={};
+          for(const [name,input] of Object.entries(inputs)){
+            const value=quantity(input,trace.step+'.'+name);
+            args[name]={value:value.canonical,unit:value.unit};
+            transfers[name]=value;
+          }
           const value=await executeFormula(String(step.formula),String(step.version),args,async(expression,s)=>{
             check();
             if(++receipt.used.operations>limits.operations) invalid('limit');
             const p=await session.run({schema:1,module:'standard',operation:'evaluate',input:expression,options:{}},s);
             charge(4*size(p));return p;
-          },deadline.signal);
+          },deadline.signal,transfers);
           trace.proof=value.proof;trace.formula=value.receipt;charge(4*size(value));
-          if(value.proof.exactness==='approximate')receipt.includesApproximation=true;
-          result={value:value.value,unit:value.unit};break;
+          result={value:record(value.transfer),unit:value.unit};break;
         }
         case 'dataset': {
           if(!file) invalid('file_required');
@@ -272,26 +351,63 @@ export async function runFlow(flow:AutomationFlow,session:CapabilitySession,file
           if(!obj(config)) invalid();
           const bytesLeft=Math.min(limits.bytes,session.getBudget())-receipt.used.chargedBytes;
           if(bytesLeft<65536) invalid('resource_budget');
-          const out=await session.dataset(file,config,bytesLeft,deadline.signal);
+          charge(2*size(config));
+          const settings=expose(config,a=>{if(a.transfer?.provenance.kind!=='literal' || a.transfer.kind!=='scalar')invalid('semantic_mismatch');}) as ObjectValue;
+          const available=Math.min(limits.bytes,session.getBudget())-receipt.used.chargedBytes;
+          if(available<65536) invalid('resource_budget');
+          const out=await session.dataset(file,settings,available,deadline.signal);
           if (!Number.isSafeInteger(out.profile.source_rows) || out.profile.source_rows<0) invalid('invalid_response');
           receipt.used.rows+=out.profile.source_rows;
           if(receipt.used.rows>limits.rows) invalid('row_limit');
           trace.proof=out.proof; receipt.sourceHashes.push(out.profile.sha256);
           charge(out.estimatedPeak);
-          // An aggregate can cover the entire table. A row loop receives rows only when complete.
-          const rows=out.page.total===out.page.rows.length ? out.page.rows.map(row=>Object.fromEntries(row.map((cell,i)=>[out.page.columns[i]!.name,cell.canonical]))) : null;
-          result={rows,total:out.profile.rows,profile:out.profile as unknown as Json,
-            cellPage:out.page as unknown as Json,sourceHash:out.profile.sha256};
+          const hash=out.profile.sha256;
+          const tagCell=(cell:typeof out.page.rows[number][number],row:number,column:string)=>{
+            const source=trace.step+'.rows.'+row+'.'+column;
+            const origin={kind:'data-lab-cell',source,hash,row,column,type:cell.requested_type,notation:cell.notation,
+              validity:cell.validity,source_type:cell.source_type,workbook:cell.workbook as unknown as Json ?? null,derivation:cell.derivation as unknown as Json ?? null};
+            const value=cell.validity==='valid' && ['integer','decimal'].includes(cell.requested_type) && numericToken(cell.canonical)
+              ? literal(cell.canonical,source,origin) : protect(cell.canonical,{origin});
+            charge(size(value));return value;
+          };
+          const rows=out.page.total===out.page.rows.length ? out.page.rows.map((row,r)=>Object.fromEntries(row.map((cell,i)=>{
+            const col=out.page.columns[i]!.name;return [col,tagCell(cell,r,col)];
+          }))) : null;
+          const profile=mapTree(out.profile as unknown as Json,(raw,path)=>{
+            const field=path.join('.');
+            const origin={kind:'data-lab-profile',source:trace.step+'.profile.'+field,hash};
+            const measured=/^profile\.\d+\.statistics\.(sum|mean|min|max|n)$/.test(field) || /^analysis\.histogram\.\d+$/.test(field);
+            const value=measured && numericToken(raw)?literal(raw,origin.source,origin):protect(raw,{origin});
+            charge(size(value));return value;
+          });
+          // The complete original page is retained as metadata. Its displayed
+          // values and spreadsheet serials cannot become alternate numeric inputs.
+          const page=protect(out.page as unknown as Json,{origin:{kind:'data-lab-page',source:trace.step,hash}});
+          result={rows,total:literal(out.profile.rows,trace.step+'.total'),profile,cellPage:page,sourceHash:out.profile.sha256};
           break;
         }
         case 'choose': {
-          const left=quantity(arg('left')),right=quantity(arg('right'));
-          if(!compatibleUnits(left.unit,right.unit)) invalid('unit');
-          const delta=await run('standard','evaluate','('+left.value+')-('+right.value+')');
-          const yes=step.compare==='eq'?delta==='0':step.compare==='lt'?delta.startsWith('-'):delta!=='0'&&!delta.startsWith('-');
-          const branch=yes?'then':'else';trace.branch=branch;
+          const left=quantity(arg('left'),trace.step+'.left'), right=quantity(arg('right'),trace.step+'.right');
+          const relation=step.compare as Relation;
+          let tolerance:string|undefined;
+          if(step.tolerance!==undefined){
+            const allowed=quantity(arg('tolerance'),trace.step+'.tolerance');
+            if(allowed.exactness!=='exact' || !(allowed.unit==='1'||allowed.unit===left.unit))invalid('unit');
+            tolerance=allowed.canonical;
+          }
+          const outcome=compareValues(left,relation,right,tolerance);
+          trace.operands=[left,right];trace.outcome=outcome;trace.relation=relation;trace.tolerance=tolerance;
+          if(left.exactness==='exact' && right.exactness==='exact' && tolerance===undefined) {
+            const witness=await run('standard','evaluate','('+left.canonical+')-('+right.canonical+')');
+            if(witness.exactness!=='exact')invalid('invalid_response');
+            const expected=relation==='eq'?witness.result==='0':relation==='lt'?witness.result.startsWith('-'):
+              witness.result!=='0'&&!witness.result.startsWith('-');
+            if(outcome!==(expected?'true':'false'))invalid('invalid_response');
+          }
+          const branch=outcome==='true'?'then':outcome==='false'?'else':'indeterminate';trace.branch=branch;
+          if(branch==='indeterminate' && !step.indeterminate)invalid('indeterminate');
           const child=new Map(env);await execute(step[branch] as Statement[],child,trace.step+'.'+branch+'.');
-          result=child.get(String(step.result))!; break;
+          result=child.get(String(step.result))!;break;
         }
         case 'each': {
           const items=arg('items'); if(!Array.isArray(items)||items.length>limits.iterations) invalid('limit');
@@ -303,26 +419,46 @@ export async function runFlow(flow:AutomationFlow,session:CapabilitySession,file
         case 'collect': {
           const items=arg('items'), field=step.field;
           if(!Array.isArray(items)||!isName(field)||items.length>limits.iterations) invalid();
-          result=items.map(v=>obj(v)&&Object.hasOwn(v,field)?v[field]!:invalid('invalid_reference'));break;
+          result=items.map(v=>obj(v)&&!leaf(v)&&Object.hasOwn(v,field)?v[field]!:invalid('invalid_reference'));break;
         }
-        case 'chart': { const values=arg('values');if(!Array.isArray(values)||values.length>256) invalid('limit');result={series:values.map(safeValue)};break; }
+        case 'chart': { const values=arg('values');if(!Array.isArray(values)||values.length>256) invalid('limit');const first=values.length?quantity(values[0]!,trace.step):undefined;
+          for(const v of values){const next=quantity(v,trace.step);if(first)compareValues(first,'eq',next);}
+          result={series:values};break; }
         case 'export': case 'let': result=arg('value');break;
         default: invalid('unsupported');
       }
-      check(); charge(4*size(result));env.set(step.id,result);
-      if(trace.proof && size(receipt.trace)>maxFlowFileBytes-1024) {
-        receipt.trace.pop();invalid('resource_budget');
-      }
+      check();charge(size(trace));charge(4*size(result));env.set(step.id,result);
+      if(size(receipt.trace)+size(doc)>maxFlowFileBytes-1024)invalid('resource_budget');
     }
   }
   try {
-    charge(4*size(doc)); const env=new Map(Object.entries(doc.inputs).map(([k,v])=>[k,inputValue(v)]));
+    charge(4*size(doc)); const env=new Map<string,Json>();
+    for(const [name,value] of Object.entries(doc.inputs)){
+      const resolved=resolve(value,env,'inputs.'+name,charge);charge(size(resolved));env.set(name,resolved);
+    }
     await execute(doc.steps,env,'');
-    receipt.outputs=Object.fromEntries(doc.outputs.map(k=>[k,env.get(k)!]));
+    const selected=Object.fromEntries(doc.outputs.map(k=>[k,env.get(k)!]));
+    const expanded=size(selected);
+    if(expanded>maxFlowFileBytes)invalid('resource_budget');
+    charge(2*expanded);
+    receipt.outputs=expose(selected,(annotation,path)=>{
+      const pointer='/'+path.map(s=>s.replaceAll('~','~0').replaceAll('/','~1')).join('/');
+      charge(2*size(pointer));
+      receipt.values[pointer]=annotation;
+    }) as ObjectValue;
     if(size(receipt)>maxFlowFileBytes-1024) invalid('resource_budget');
     receipt.status='verified';
-  } catch(e) {receipt.outputs={};receipt.error=signal.aborted?'cancelled':deadline.signal.aborted?'timed_out':e instanceof Error?e.message:'failed';
+  } catch(e) {receipt.outputs={};receipt.values={};receipt.error=signal.aborted?'cancelled':deadline.signal.aborted?'timed_out':e instanceof Error?e.message:'failed';
     receipt.status=receipt.error==='cancelled'?'cancelled':'failed';
+    // A rejected operation can already have attached a proof. Keep an exportable
+    // prefix of the failed trace and disclose its exact number of omitted entries.
+    let remaining=maxFlowFileBytes-1024-size({...receipt,trace:[]});
+    for(let i=0;i<receipt.trace.length;i++){
+      remaining-=size(receipt.trace[i])+1;
+      if(remaining<0){
+        receipt.omittedTraceEntries=receipt.trace.length-i;receipt.trace.length=i;break;
+      }
+    }
   } finally {clearTimeout(timer);signal.removeEventListener('abort',cancel);receipt.elapsedMs=performance.now()-start;}
   return receipt;
 }

@@ -25,17 +25,39 @@ function same(left: Dimensions, right: Dimensions) {
 }
 function unitDimensions(unit: string): Dimensions {
   if (unit === '1') return new Map();
-  if (typeof unit !== 'string' || unit.length > 64 || !/^(?:1|[A-Za-z][A-Za-z0-9]{0,11})(?:\^-?\d{1,2})?(?:[*/][A-Za-z][A-Za-z0-9]{0,11}(?:\^-?\d{1,2})?)*$/u.test(unit)) fail('unit');
+  if (typeof unit !== 'string' || unit.length > 64 || !/^(?:1|[A-Za-z][A-Za-z0-9_]{0,15})(?:\^-?\d{1,2})?(?:[*/][A-Za-z][A-Za-z0-9_]{0,15}(?:\^-?\d{1,2})?)*$/u.test(unit)) fail('unit');
   let value: Dimensions = new Map();
-  for (const m of unit.matchAll(/([*/]?)([A-Za-z][A-Za-z0-9]*|1)(?:\^(-?\d+))?/gu)) {
+  for (const m of unit.matchAll(/([*/]?)([A-Za-z][A-Za-z0-9_]*|1)(?:\^(-?\d+))?/gu)) {
     const name = m[2]!;
     if (name !== '1') value = merge(value, new Map([[name, Number(m[3] ?? 1)]]), m[1] === '/' ? -1 : 1);
   }
   return value;
 }
 export function compatibleUnits(left: string, right: string) { return same(unitDimensions(left), unitDimensions(right)); }
+const temperatureUnits: Record<string,string> = { K:'delta_K',degC:'delta_degC',degF:'delta_degF',degR:'delta_degR' };
+function absoluteTemperature(units:Dimensions) {
+  if (units.size===1) for (const [name,power] of units) {
+    if (power===1 && Object.hasOwn(temperatureUnits,name)) return name;
+  }
+  return undefined;
+}
+function additiveUnit(left:Dimensions,right:Dimensions,op:string):Dimensions {
+  const a=absoluteTemperature(left), b=absoluteTemperature(right);
+  if (a&&b) {
+    if (op!=='-' || a!==b) fail('unit');
+    return unitDimensions(temperatureUnits[a]!);
+  }
+  if (a || b) {
+    const absolute=a??b!;
+    const difference=a?right:left;
+    if ((!a && op==='-') || !same(difference,unitDimensions(temperatureUnits[absolute]!))) fail('unit');
+    return a?left:right;
+  }
+  if (!same(left,right)) fail('unit');
+  return left;
+}
 type Node = { code: string; units: Dimensions; literal?: number };
-type Binding = { value: string; unit: string };
+type Binding = { value: string; unit: string; verifiedExpression?: string };
 
 export function compileFormula(expression: string, bindings: ReadonlyMap<string, Binding>, outputUnit: string) {
   if (typeof expression !== 'string' || expression.length > 768 || !expression.trim()) fail('expression');
@@ -54,6 +76,7 @@ export function compileFormula(expression: string, bindings: ReadonlyMap<string,
     const token = tokens[position++];
     if (token === '+' || token === '-') {
       const part = binary(3, depth + 1);
+      if(token==='-' && absoluteTemperature(part.units)) fail('unit');
       return { code: '(' + token + part.code + ')', units: part.units,
         literal: part.literal === undefined ? undefined : (token === '-' ? -part.literal : part.literal) };
     }
@@ -62,6 +85,7 @@ export function compileFormula(expression: string, bindings: ReadonlyMap<string,
       const nested = binary(0, depth + 1);
       if (tokens[position++] !== ')') fail('expression');
       if (token === '(') return nested;
+      if (absoluteTemperature(nested.units)) fail('unit');
       return { code: token + '(' + nested.code + ')', units: powerUnit(nested.units, 1 / (token === 'sqrt' ? 2 : 3)) };
     }
     if (!token) fail('expression');
@@ -73,7 +97,9 @@ export function compileFormula(expression: string, bindings: ReadonlyMap<string,
     const bound = bindings.get(token);
     if (!bound) fail('reference');
     if (!scalar(bound.value)) fail('input');
-    return { code: '(' + bound.value + ')', units: unitDimensions(bound.unit) };
+    // Only FormulaLibrary supplies this expansion, from a freshly validated child proof.
+    // Rust can then evaluate an irrational dependency without substituting its display.
+    return { code: '(' + (bound.verifiedExpression ?? bound.value) + ')', units: unitDimensions(bound.unit) };
   }
   const precedences: Record<string, number> = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 4 };
   function binary(min: number, depth: number): Node {
@@ -87,12 +113,14 @@ export function compileFormula(expression: string, bindings: ReadonlyMap<string,
       const right = binary(priority + (op === '^' ? 0 : 1), depth + 1);
       let units: Dimensions;
       if (op === '+' || op === '-') {
-        if (!same(left.units, right.units)) fail('unit');
-        units = left.units;
+        units=additiveUnit(left.units,right.units,op);
       } else if (op === '^') {
-        if (right.units.size || (left.units.size && right.literal === undefined)) fail('unit');
+        if (absoluteTemperature(left.units) || right.units.size || (left.units.size && right.literal === undefined)) fail('unit');
         units = left.units.size ? powerUnit(left.units, right.literal!) : new Map();
-      } else units = merge(left.units, right.units, op === '*' ? 1 : -1);
+      } else {
+        if (absoluteTemperature(left.units) || absoluteTemperature(right.units)) fail('unit');
+        units = merge(left.units, right.units, op === '*' ? 1 : -1);
+      }
       const code = '(' + left.code + op + right.code + ')';
       if (code.length > 2048) fail('complexity');
       left = { code, units };
@@ -101,6 +129,7 @@ export function compileFormula(expression: string, bindings: ReadonlyMap<string,
   }
   const compiled = binary(0, 0);
   if (position !== tokens.length) fail('expression');
+  if (compiled.code.length>2048) fail('complexity');
   if (!same(compiled.units, unitDimensions(outputUnit))) fail('unit');
   return compiled.code;
 }

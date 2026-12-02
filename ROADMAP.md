@@ -36,3 +36,5 @@ On 2026-11-26 the owner formally approved Objective 05 at 95/100 and authorized 
 ## Objective 06 review
 
 The audited code passed technical verification for 25 workspaces and the optional gateway. READY_FOR_REVIEW takes effect after four successful jobs on the evidence commit. The owner’s Objective 06 decision is pending. [0.6.0](evidence/objective-06/REPORT.md)
+
+The independent review of 0.6.0 scored 88/100 and requested corrections to cross-engine value semantics and verification of local inference availability. Owner approval of Objective 06 is pending.

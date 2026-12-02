@@ -28,9 +28,9 @@ function chartNumber(raw:string) {
   const [n,d]=raw.split('/');
   return Number(n)/(d===undefined?1:Number(d));
 }
-function DataTable({rows,header=false}:{rows:string[][];header?:boolean}) {
+function DataTable({rows,header=false,annotation}:{rows:string[][];header?:boolean;annotation?:(row:number,col:number)=>string}) {
   return <div className="notebook-table-scroll"><table><tbody>{rows.map((r,i)=><tr key={i}>{r.map((v,j)=>header&&i===0?
-    <th key={j} scope="col"><bdi>{v}</bdi></th>:<td key={j}><bdi>{v}</bdi></td>)}</tr>)}</tbody></table></div>;
+    <th key={j} scope="col"><bdi>{v}</bdi></th>:<td key={j}><bdi>{v}</bdi> {annotation?.(i,j)}</td>)}</tr>)}</tbody></table></div>;
 }
 function Plot({rows,label}:{rows:string[][];label:string}) {
   // Numeric projection is display-only. The adjacent table uses the original exact Rust strings.
@@ -49,12 +49,21 @@ function Formatted({source}:{source:string}) {
     v.startsWith('`')&&v.endsWith('`')?<code key={j}>{v.slice(1,-1)}</code>:
     v.startsWith('*')&&v.endsWith('*')?<em key={j}>{v.slice(1,-1)}</em>:v)}</p>)}</>;
 }
-function CellValue({cell,out,locale,labels}:{cell:NotebookCell;out:NotebookOutput;locale:ModuleWorkspaceProps['locale'];labels:typeof notebookLabels.en}) {
+function CellValue({cell,out,locale,labels,records}:{cell:NotebookCell;out:NotebookOutput;locale:ModuleWorkspaceProps['locale'];labels:typeof notebookLabels.en;records:Records}) {
   if(cell.kind==='heading') return <h3>{cell.source}</h3>;
   if(cell.kind==='text') return <Formatted source={cell.source}/>;
-  if(cell.kind==='table' && out.table) return <DataTable rows={out.table} header/>;
+  if(cell.kind==='table' && out.table) return <DataTable rows={out.table} header annotation={(i,j)=>{
+    const ref=out.tableSources?.[i+','+j];
+    if(!ref) return '';
+    const [key,field]=ref.slice(1).split('.');
+    const source=key?records[key]?.output:undefined;
+    const v=field?source?.fieldValues?.[field]:source?.transfer;
+    return v?[v.unit==='1'?'':v.unit,v.exactness==='approximate'?proofLabels[locale].exactness.approximate:''].filter(Boolean).join(' · '):'';
+  }}/>;
   if(cell.kind==='chart' && out.series) return <Plot rows={out.series} label={cell.title||labels.kinds.chart}/>;
-  if(cell.kind==='proof' && out.proofs?.length) return <CalculationProofPanel proof={out.proofs.at(-1)} locale={locale}/>;
+  if(cell.kind==='proof' && out.proofs?.length) return <>
+    {out.transfer?.exactness==='approximate' && <p>{proofLabels[locale].exactness.approximate}</p>}
+    <CalculationProofPanel proof={out.proofs.at(-1)} locale={locale}/></>;
   const format=numberPresentation(LOCALES[locale].format).format;
   return <div className="notebook-answer"><output data-canonical={out.value} data-testid={'notebook-result-'+cell.id}><bdi>{format(out.display??out.value)}</bdi></output>
     {out.unit!=='1'&&<small><bdi>{out.unit}</bdi></small>}
@@ -108,9 +117,9 @@ export function activate(scope:ModuleActivation<NotebookState>):PrimaryModule<No
       const timer=setTimeout(()=>{expired=true;controller.abort();},45_000);
       try {
         let library:import('./formula-library').FormulaLibrary|undefined;
-        const formula:FormulaRunner=async(name,version,values,evaluate,signal)=>{
+        const formula:FormulaRunner=async(name,version,values,evaluate,signal,transfers)=>{
           const api=await import('./formula-library');
-          if(!document.formulaDefinitions?.length) return api.executeFormula(name,version,values,evaluate,signal);
+          if(!document.formulaDefinitions?.length) return api.executeFormula(name,version,values,evaluate,signal,transfers);
           if(!library) {
             library=new api.FormulaLibrary();
             for(const definition of document.formulaDefinitions) {
@@ -118,7 +127,7 @@ export function activate(scope:ModuleActivation<NotebookState>):PrimaryModule<No
               await library.verifyAndAdd(definition,evaluate,controller.signal);
             }
           }
-          return library.execute(name,version,values,evaluate,signal);
+          return library.execute(name,version,values,evaluate,signal,transfers);
         };
         const fresh=await runNotebook(document,prior,edited,{run:session.run,formula},controller.signal,limit,
           (n,total)=>{if(token===revision.current) setProgress([n,total]);});
@@ -252,7 +261,7 @@ export function activate(scope:ModuleActivation<NotebookState>):PrimaryModule<No
                 <strong>{c.title||l.kinds[c.kind]}</strong><small><bdi>@{c.id}</bdi> · {l.kinds[c.kind]}</small></button>
                 <span className="notebook-status" data-state={ledger.errors[c.id]?'error':stale.has(c.id)?'stale':historical?'historical':ledger.records[c.id]?'current':'pending'}>{status}</span></header>
               {ledger.errors[c.id]?<p role="alert">{errorText(ledger.errors[c.id]!)}</p>:record?
-                <CellValue cell={c} out={record.output} locale={locale} labels={l}/>:c.kind==='text'?<Formatted source={c.source}/>:
+                <CellValue cell={c} out={record.output} locale={locale} labels={l} records={historical?history:ledger.records}/>:c.kind==='text'?<Formatted source={c.source}/>:
                 c.kind==='heading'?<h3>{c.source}</h3>:<code dir="auto">{c.source}</code>}
               {record&&<RecordDetails record={record} labels={l}/>}
             </article>;

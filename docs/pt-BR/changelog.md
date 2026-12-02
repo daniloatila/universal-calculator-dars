@@ -2,6 +2,14 @@
 
 [English](../../CHANGELOG.md)
 
+## 0.6.1 · Revisão corretiva do Objetivo 06
+
+A auditoria independente da 0.6.0 atribuiu 88/100 e solicitou correção da semântica de valores entre motores e verificação das condições de inferência local. A aprovação do Objetivo 06 está pendente.
+
+- Valores transportados conservam a origem, a moeda, a unidade e a incerteza. O fluxo exige uma taxa de câmbio explícita e admite decisões indeterminadas.
+- O Formula Studio reavalia dependências irracionais pelo Rust. O Notebook mantém o tipo de valores referenciados em tabelas e no histórico exportado.
+- O painel de IA aceita cinco rotas matemáticas registradas, com autorização por chamada.
+
 ## 0.6.0 · Produtividade, automação e IA opcional
 
 - Adicionados Math Notebook, Formula Studio e Automation Studio, com documentos locais versionados, limites de execução e provas reproduzíveis no Rust.

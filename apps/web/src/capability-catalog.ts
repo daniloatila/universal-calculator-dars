@@ -73,6 +73,9 @@ for (const [module, entries] of Object.entries(scienceOperations))
   for (const entry of entries) register(module as Module, [entry.id], 'object', entry.fields);
 register('data-lab', ['dataset'], 'file');
 export const capabilities: readonly Capability[] = catalog;
+export function usesFinancialMetrics(module: string, operation: string) {
+  return operation !== 'scenario_compare' && Object.hasOwn(finance,module);
+}
 const index = new Map(catalog.map(c => [c.module + '/' + c.operation, c]));
 const encoder = new TextEncoder();
 export function validateCapability(request: ToolRequest): Capability {

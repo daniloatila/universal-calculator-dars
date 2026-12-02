@@ -17,6 +17,8 @@ const MAX_CONTENT: usize = 8192;
 const MAX_REPLY: usize = 64 * 1024;
 const WINDOW: Duration = Duration::from_secs(60);
 const GUIDE: &str = include_str!("intelligence-contract.txt");
+const DISCOVERY_SECONDS: u64 = 10;
+const LOCAL_CONNECTION_SECONDS: u64 = 4;
 
 #[derive(Clone, Copy, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "snake_case")]
@@ -95,6 +97,17 @@ enum Purpose {
     Propose,
     Explain,
     Inventory,
+}
+
+impl Query {
+    fn valid_deadline(&self) -> bool {
+        let ceiling = match (self.purpose, self.provider.local()) {
+            (Purpose::Inventory, _) => DISCOVERY_SECONDS,
+            (_, true) => 120,
+            (_, false) => 30,
+        };
+        (1..=ceiling).contains(&self.timeout_seconds)
+    }
 }
 
 struct Prepared {
@@ -230,7 +243,7 @@ fn wire(q: &Query) -> GatewayResult<String> {
         || q.content.len() > MAX_CONTENT
         || !(128..=4096).contains(&q.context_tokens)
         || !(32..=1024).contains(&q.max_tokens)
-        || !(1..=30).contains(&q.timeout_seconds)
+        || !q.valid_deadline()
     {
         return Err("limit");
     }
@@ -283,7 +296,7 @@ impl State {
         }
         self.pending = None;
         let url = destination(&query)?;
-        if !(1..=30).contains(&query.timeout_seconds) {
+        if !query.valid_deadline() {
             return Err("limit");
         }
         let inventory = query.purpose == Purpose::Inventory;
@@ -294,7 +307,7 @@ impl State {
         };
         self.next = self.next.checked_add(1).ok_or("limit")?;
         let view = json!({"ticket": self.next,"provider":query.provider,"model":query.model,"destination":url.as_str(),
-            "purpose":query.purpose,"preflight":if inventory {None} else {manifest_url(query.provider,&url).map(|u|u.to_string())},"body":body,"bytes":body.len(),"maxTokens":query.max_tokens,"contextTokens":query.context_tokens});
+            "purpose":query.purpose,"preflight":if inventory {None} else {manifest_url(query.provider,&url).map(|u|u.to_string())},"body":body,"bytes":body.len(),"maxTokens":query.max_tokens,"contextTokens":query.context_tokens,"timeoutSeconds":query.timeout_seconds});
         self.pending = Some(Prepared {
             id: self.next,
             created: Instant::now(),
@@ -369,7 +382,9 @@ async fn transfer(plan: &Prepared, key: Option<Zeroizing<String>>) -> GatewayRes
         .timeout(Duration::from_secs(q.timeout_seconds));
     if q.provider.local() {
         // Only an exact numeric loopback target may skip application proxies.
-        builder = builder.no_proxy();
+        builder = builder.no_proxy().connect_timeout(Duration::from_secs(
+            LOCAL_CONNECTION_SECONDS.min(q.timeout_seconds),
+        ));
     } else {
         let host = plan.url.host_str().ok_or("destination_denied")?;
         // Bind TLS with its original host name to approved public IPv4 resolutions.
@@ -395,7 +410,9 @@ async fn transfer(plan: &Prepared, key: Option<Zeroizing<String>>) -> GatewayRes
         return serde_json::to_string(&models).map_err(|_| "invalid_response");
     }
     if let Some(endpoint) = manifest_url(q.provider, &plan.url) {
-        let mut inspect = client.get(endpoint);
+        let mut inspect = client.get(endpoint).timeout(Duration::from_secs(
+            DISCOVERY_SECONDS.min(q.timeout_seconds),
+        ));
         if let Some(token) = key.as_ref() {
             inspect = inspect.bearer_auth(token.as_str());
         }
@@ -542,7 +559,7 @@ async fn bounded_reply(req: reqwest::RequestBuilder) -> GatewayResult<Vec<u8>> {
         return Err("limit");
     }
     let mut bytes = Vec::new();
-    while let Some(chunk) = response.chunk().await.map_err(|_| "network_error")? {
+    while let Some(chunk) = response.chunk().await.map_err(network_error)? {
         if bytes.len() + chunk.len() > MAX_REPLY {
             return Err("limit");
         }

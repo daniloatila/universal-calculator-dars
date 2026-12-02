@@ -124,3 +124,38 @@ test('Installed voice availability is observed without capturing or playing audi
   await expect(page.getByTestId('intelligence-recognized')).toHaveValue('');
   await expect(page.getByTestId('intelligence-run')).toHaveCount(0);
 });
+
+test('Five allowlisted calculations replay through local Rust and export their mathematical context',async({page},info)=>{
+  await open(page);
+  const records=[];
+  const cases=[
+    {proposal:{schema:1,kind:'calculate',tool:'expression',expression:'pi'},result:'π',projection:'symbolic_proof',units:[]},
+    {proposal:investment,result:'11268.25',projection:'numeric',units:['BRL','BRL']},
+    {proposal:{schema:2,kind:'calculate',module:'converter',operation:'convert',parameters:{value:'1.25',from:'m',to:'cm'}},
+      result:'125',projection:'numeric',units:['cm']},
+    {proposal:{schema:2,kind:'calculate',module:'statistics',operation:'descriptive',parameters:{values:['1','2','3'],population:true}},
+      result:'"mean":"2"',projection:'numeric',units:['1','1','1','1']},
+    {proposal:{schema:2,kind:'calculate',module:'physics-engineering',operation:'ohm',parameters:{voltage:'12000',voltageUnit:'mV',resistance:'0.006',resistanceUnit:'kohm'}},
+      result:'"value":"2"',projection:'numeric',units:['A','W']},
+  ];
+  for(const c of cases){
+    await load(page,c.proposal);
+    await expect(page.getByTestId('intelligence-run')).toBeDisabled();
+    await calculate(page);
+    await expect(page.getByTestId('intelligence-result')).toContainText(c.result);
+    const downloading=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Export replayable proof'}).click();
+    const stream=await(await downloading).createReadStream();
+    const chunks:Buffer[]=[];for await(const chunk of stream)chunks.push(Buffer.from(chunk));
+    const record=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    expect(record.contract).toBe('dars-intelligence/2');
+    expect(record.interpretation).toEqual(c.proposal);expect(record.projection).toBe(c.projection);
+    expect(record.values.map((v:{unit:string})=>v.unit)).toEqual(c.units);
+    for(const v of record.values)expect(v.provenance.algorithm).toBe(record.proof.algorithm_version);
+    if(record.proof.module==='financial')expect(record.values.every((v:{context:{periodicity:string}})=>v.context.periodicity==='month')).toBe(true);
+    if(record.proof.module==='statistics')expect(record.values.map((v:{canonical:string})=>v.canonical)).toEqual(['2','2','1','3']);
+    if(record.proof.module==='physics-engineering')expect(record.values.map((v:{canonical:string})=>v.canonical)).toEqual(['2','24']);
+    records.push(record);
+  }
+  await info.attach('registered-calculations',{body:JSON.stringify(records),contentType:'application/json'});
+});

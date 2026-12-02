@@ -39,7 +39,9 @@ try{
           historical_replay:matchesHistoric(again,restored.historic),
           proofs:r.trace.filter(t=>t.proof).length,replay:JSON.stringify([r.trace,r.outputs,r.sourceHashes])===JSON.stringify([again.trace,again.outputs,again.sourceHashes])};
       }
-      const minimal={format:'dars-flow',version:1,id:'fixture',inputs:{},outputs:['x'],steps:[{op:'let',id:'x',value:'1'}]};
+      const minimal={format:'dars-flow',version:2,id:'fixture',inputs:{},outputs:['x'],steps:[{op:'let',id:'x',value:'1'}]};
+      try{await prepare({...minimal,version:1});checks.legacy_requires_migration=false;}
+      catch(e){checks.legacy_requires_migration=e.message==='migration_required';}
       for(const [name,steps] of Object.entries({
         unregistered:[{id:'x',op:'call',module:'os',operation:'unknown',input:'1'}],
         reference:[{id:'x',op:'let',value:{ref:'missing'}}],
@@ -66,6 +68,34 @@ try{
       counted.dataset=async(...args)=>{const reply=await session.dataset(...args);return {...reply,profile:{...reply.profile,source_rows:100001}};};
       const tab={op:'dataset',config:{format:'csv'}};
       checks.cumulative_rows=(await runFlow({...minimal,steps:[{...tab,id:'a'},{...tab,id:'x'}]},counted,new Blob(['x\n1\n']),lifetime.signal)).error;
+      const small=Object.create(session);
+      small.getBudget=()=>24576;
+      let calls=0;
+      small.run=(...args)=>{calls++;return session.run(...args);};
+      const many=Array.from({length:60},()=>({ref:'seed'}));
+      const expansive={...minimal,inputs:{seed:'z'.repeat(600)},steps:[{
+        op:'call',id:'x',module:'statistics',operation:'descriptive',input:{values:many}
+      }]};
+      const rejected=await runFlow(expansive,small,undefined,lifetime.signal);
+      checks.request_expansion={error:rejected.error,worker_requests:calls,configured_bytes:small.getBudget(),
+        recovery:(await runFlow(minimal,small,undefined,lifetime.signal)).status};
+      const retained=await runFlow({...expansive,inputs:{seed:'12345'}},small,undefined,lifetime.signal);
+      checks.annotated_expansion={error:retained.error,worker_requests:calls,configured_bytes:small.getBudget()};
+      const dated={...minimal,steps:[
+        {id:'table',op:'dataset',config:{format:'csv',types:{date:'date',value:'decimal'}}},
+        {id:'calendar',op:'call',module:'date-time',operation:'calendar',input:{ref:'table.rows.0.date'}},
+        {id:'x',op:'let',value:{date:{ref:'table.rows.0.date'},value:{ref:'table.rows.0.value'}}}
+      ]};
+      const observed=await runFlow(dated,session,new Blob(['date,value\n2026-12-02,1.25\n']),lifetime.signal);
+      checks.cell_transfer={status:observed.status,out:observed.outputs.x,values:observed.values,
+        calendar:observed.trace.find(t=>t.step==='calendar')?.proof?.variables.date};
+      checks.simulation_transfer={
+        status:checks.science.status,
+        approximate:(await prepare(docs.science)).values['/summary/exact/mean']?.transfer?.exactness
+      };
+      const incompatible=structuredClone(docs.science);
+      incompatible.steps[1].value[1]={ref:'simulation.variance'};
+      checks.mixed_statistical_measures=(await prepare(incompatible)).error;
       return checks;
     } finally{lifetime.abort();session.dispose();}
   },docs);
@@ -78,9 +108,19 @@ try{
   for(const name of ['unregistered','reference','cycle','unrestricted']) assert.equal(runs[name],true,name);
   assert.equal(runs.cancel,'cancelled'); assert.equal(runs.iterations,'limit');assert.equal(runs.cumulative,'resource_budget');
   assert.equal(runs.recovery,'verified');assert.deepEqual(external,[]);
+  assert.equal(runs.legacy_requires_migration,true);
   assert.deepEqual(runs.formula.output,{value:'1200',unit:'BRL'});assert.equal(runs.formula.version,'1.0.0');assert.equal(runs.formula.tests,3);
   assert.deepEqual(runs.typed,{value:'5',unit:'m'});assert.equal(runs.bad_units,'unit');
   assert.equal(runs.modified_history,false);assert.equal(runs.cumulative_rows,'row_limit');
+  assert.deepEqual(runs.request_expansion,{error:'resource_budget',worker_requests:0,configured_bytes:24576,recovery:'verified'});
+  assert.deepEqual(runs.annotated_expansion,{error:'resource_budget',worker_requests:0,configured_bytes:24576});
+  assert.equal(runs.cell_transfer.status,'verified');
+  assert.equal(runs.cell_transfer.out.date,'2026-12-02');
+  assert.equal(runs.cell_transfer.values['/x/date'].origin.type,'date');
+  assert.equal(runs.cell_transfer.values['/x/value'].transfer.canonical,'5/4');
+  assert.equal(runs.cell_transfer.calendar,'2026-12-02');
+  assert.equal(runs.simulation_transfer.approximate,'approximate');
+  assert.equal(runs.mixed_statistical_measures,'semantic_mismatch');
   const summary={browser:browser.version(),external_requests:external.length,runs};
   if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(summary,null,2)+'\n');
   console.log('Four flows reproduced with engine proofs. Formula version, units, cumulative budgets, replay, cancellation and recovery passed.');
