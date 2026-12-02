@@ -46,11 +46,11 @@ def rectangles():
     return bars
 
 
-def elements():
+def webview_bounds():
     file = "/data/local/tmp/dars-review-layout.xml"
     adb("shell", "uiautomator", "dump", file)
     xml = ET.fromstring(adb("exec-out", "cat", file))
-    views, inputs = [], []
+    views = []
     classes = {}
     for node in xml.iter("node"):
         if node.get("package") != PACKAGE:
@@ -63,13 +63,10 @@ def elements():
         rect = list(map(int, match.groups()))
         if node.get("class") == "android.webkit.WebView":
             views.append(rect)
-        if node.get("class") == "android.widget.EditText" and node.get("text") == "6*7":
-            inputs.append(rect)
-    if not views or not inputs:
+    if not views:
         OBSERVED["accessibility_classes"] = classes
-        raise ValueError("Expected the DARS WebView and its current expression in the Android accessibility tree")
-    view = max(views, key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
-    return view, inputs[0]
+        raise ValueError("Expected the installed DARS WebView in the Android accessibility tree")
+    return max(views, key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
 
 
 def luminance(rgb):
@@ -113,8 +110,9 @@ def verify(output):
         if "ime" in rectangles():
             adb("shell", "input", "keyevent", "KEYCODE_BACK")
         bars = keyboard(False)
-        baseline, expression = elements()
-        OBSERVED.update(baseline=baseline, expression_bounds=expression, baseline_bars=bars)
+        baseline = webview_bounds()
+        field = json.loads((output / "android-webview.json").read_bytes())["viewport_css"]
+        OBSERVED.update(baseline=baseline, input_and_viewport_css=field, baseline_bars=bars)
         if baseline[1] < bars["statusBars"][3] or baseline[3] > bars["navigationBars"][1]:
             raise ValueError(f"WebView overlaps a system bar: webview={baseline}, bars={bars}")
         image_bytes = adb("exec-out", "screencap", "-p")
@@ -123,11 +121,17 @@ def verify(output):
         (output / "android-system-bars.png").write_bytes(image_bytes)
 
         OBSERVED["stage"] = "soft keyboard shown"
-        x = (expression[0] + expression[2]) // 2
-        y = (expression[1] + expression[3]) // 2
+        # UIAutomator exposes the native WebView's screen rectangle. Its actual DOM
+        # reports the input's bounds in CSS pixels. Cross-check the coordinate spaces.
+        scale = field["pixel_ratio"]
+        if abs((baseline[2] - baseline[0]) - field["width"] * scale) > scale or abs(
+                (baseline[3] - baseline[1]) - field["height"] * scale) > scale:
+            raise ValueError("System WebView bounds and the live document viewport disagree")
+        x = round(baseline[0] + field["tap_x_css"] * scale)
+        y = round(baseline[1] + field["tap_y_css"] * scale)
         adb("shell", "input", "tap", str(x), str(y))
         with_ime = keyboard(True)
-        narrowed, _ = elements()
+        narrowed = webview_bounds()
         OBSERVED.update(keyboard_bars=with_ime, keyboard_webview=narrowed)
         if not (narrowed[1] >= bars["statusBars"][3] and narrowed[3] <= with_ime["ime"][1] < baseline[3]):
             raise ValueError(f"WebView did not clear the IME: webview={narrowed}, ime={with_ime['ime']}")
@@ -135,7 +139,7 @@ def verify(output):
         OBSERVED["stage"] = "soft keyboard dismissed"
         adb("shell", "input", "keyevent", "KEYCODE_BACK")
         keyboard(False)
-        restored, _ = elements()
+        restored = webview_bounds()
         if restored != baseline:
             raise ValueError(f"WebView bounds did not recover after keyboard dismissal: {restored}, {baseline}")
         report = {"display_pixels": image.size, "system_bars": bars, "webview": baseline, "bar_pixels": metrics,

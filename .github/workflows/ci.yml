@@ -13,6 +13,10 @@ on:
         description: Use the Intel macOS runner for the iPhone and iPad simulators
         type: boolean
         default: true
+      ios_review_run:
+        description: Recheck iPhone and iPad with an existing simulator application and matching frontend
+        type: string
+        default: ''
       package_review_run:
         description: Exercise existing Linux and Android packages from this candidate run
         type: string
@@ -22,10 +26,35 @@ permissions:
   contents: read
 
 concurrency:
-  group: dars-ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.sha || '' }}-${{ inputs.package_review_run != '' && 'package-replay' || (inputs.distribution && 'distribution' || 'checks') }}
+  group: dars-ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.sha || '' }}-${{ inputs.ios_review_run != '' && 'ios-replay' || (inputs.package_review_run != '' && 'package-replay' || (inputs.distribution && 'distribution' || 'checks')) }}
   cancel-in-progress: true
 
 jobs:
+  ios-runtime:
+    if: github.event_name == 'workflow_dispatch' && inputs.ios_review_run != '' && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+    runs-on: ${{ inputs.ios_intel && 'macos-15-intel' || 'macos-latest' }}
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recheck the original simulator application on iPhone and iPad
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DARS_IOS_REVIEW_RUN: ${{ inputs.ios_review_run }}
+        run: bash scripts/distribution/replay-ios.sh "$DARS_IOS_REVIEW_RUN"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: rendered-ios-ipados
+          path: |
+            artifacts/ios-replay/*.json
+            artifacts/ios-replay/*.png
+          retention-days: 7
+          if-no-files-found: warn
   android-runtime:
     if: github.event_name == 'workflow_dispatch' && inputs.package_review_run != '' && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
     runs-on: ubuntu-24.04
@@ -106,7 +135,7 @@ jobs:
       id-token: write
       attestations: write
   verify:
-    if: github.event_name != 'workflow_dispatch' || inputs.package_review_run == ''
+    if: github.event_name != 'workflow_dispatch' || (inputs.package_review_run == '' && inputs.ios_review_run == '')
     strategy:
       fail-fast: false
       matrix:
@@ -300,7 +329,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   security:
-    if: github.event_name != 'workflow_dispatch' || inputs.package_review_run == ''
+    if: github.event_name != 'workflow_dispatch' || (inputs.package_review_run == '' && inputs.ios_review_run == '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

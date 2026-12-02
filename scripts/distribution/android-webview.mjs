@@ -21,8 +21,16 @@ try {
   await page.waitForFunction(() => /\b42\b/.test(document.querySelector('[data-testid=result]')?.textContent || ''));
   const version = await page.evaluate(() => navigator.userAgent.match(/Chrome\/([\d.]+)/)?.[1]);
   assert(version, 'The installed System WebView should report a Chromium version');
+  const geometry = await expression.evaluate(field => {
+    const rect = field.getBoundingClientRect();
+    return {width: innerWidth, height: innerHeight, pixel_ratio: devicePixelRatio,
+      tap_x_css: rect.left + rect.width / 2, tap_y_css: rect.top + rect.height / 2};
+  });
+  assert(geometry.tap_x_css > 0 && geometry.tap_x_css < geometry.width);
+  assert(geometry.tap_y_css > 0 && geometry.tap_y_css < geometry.height);
   await writeFile(output, JSON.stringify({engine:'Android System WebView',version,
-    origin:new URL(page.url()).origin,expression:'6*7',result:'42',execution:'installed APK in Android emulator'}, null, 2)+'\n');
+    origin:new URL(page.url()).origin,expression:'6*7',result:'42',viewport_css:geometry,
+    execution:'installed APK in Android emulator'}, null, 2)+'\n');
 } finally {
   await device.close();
 }

@@ -141,30 +141,59 @@ def ios(output, app):
     evidence = []
     result = {"devices": evidence, "host_architecture": text("uname", "-m"),
               "os": text("sw_vers", "-productVersion"), "xcode": text("xcodebuild", "-version")}
+    failures = []
+    ocr = Path(os.environ["RUNNER_TEMP"]) / "dars-ios-frame"
+    run("xcrun", "--sdk", "macosx", "swiftc", Path(__file__).with_name("ios-frame.swift"), "-o", ocr)
     for family in ("iPhone", "iPad"):
         found = [(runtime, dev) for runtime, devices in available["devices"].items()
                  if ".iOS-" in runtime for dev in devices if dev["name"].startswith(family)]
         if not found:
-            raise RuntimeError(f"No {family} simulator runtimes")
+            failures.append(f"No {family} simulator runtimes")
+            continue
         runtime, dev = found[-1]
         udid = dev["udid"]
-        if dev["state"] != "Booted":
-            run("xcrun", "simctl", "boot", udid)
+        record = {"device": dev["name"], "runtime": runtime, "kind": "simulator", "checks": []}
+        evidence.append(record)
         try:
+            if dev["state"] != "Booted":
+                run("xcrun", "simctl", "boot", udid)
             run("xcrun", "simctl", "bootstatus", udid, "-b")
             run("xcrun", "simctl", "install", udid, app)
+            record["checks"].append("install")
             run("xcrun", "simctl", "launch", udid, identifier)
-            time.sleep(7)
-            run("xcrun", "simctl", "io", udid, "screenshot", output / f"{family}-simulator.png")
+            record["checks"].append("launch")
+            screenshot = output / f"{family}-simulator.png"
+            deadline = time.monotonic() + 100
+            while True:
+                time.sleep(3)
+                run("xcrun", "simctl", "io", udid, "screenshot", screenshot)
+                labels = json.loads(text(ocr, screenshot))
+                if len(labels) >= 2 or time.monotonic() >= deadline:
+                    break
+            record["checks"].append("screenshot")
+            record["rendered_labels"] = labels
+            if len(labels) >= 2:
+                record["checks"].append("read-calculator-labels-in-simulator-frame")
+            else:
+                failures.append(f"{family}: calculator controls unconfirmed in simulator screenshot")
             run("xcrun", "simctl", "terminate", udid, identifier)
+            record["checks"].append("terminate")
             run("xcrun", "simctl", "uninstall", udid, identifier)
-            evidence.append({"device": dev["name"], "runtime": runtime, "kind": "simulator",
-                             "checks": ["install", "launch", "screenshot", "terminate", "uninstall"]})
-            (output / "smoke.json").write_text(json.dumps(result, indent=2) + "\n",
-                                                encoding="utf8")
-            run(sys.executable, Path(__file__).with_name("safari.py"), output, family, udid)
+            record["checks"].append("uninstall")
+        except (OSError, ValueError, subprocess.SubprocessError) as err:
+            record["failure"] = type(err).__name__
+            failures.append(f"{family}: native {record['failure']}")
         finally:
-            run("xcrun", "simctl", "shutdown", udid)
+            # Keep the two families independent, including Safari assertion failures.
+            probe = subprocess.run([sys.executable, str(Path(__file__).with_name("safari.py")),
+                                    str(output), family, udid], check=False)
+            if probe.returncode:
+                failures.append(f"{family}: Safari probe exit {probe.returncode}")
+            subprocess.run(["xcrun", "simctl", "shutdown", udid], check=False)
+            result["failures"] = failures
+            (output / "smoke.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
+    if failures:
+        raise RuntimeError(" | ".join(failures))
     return result
 
 

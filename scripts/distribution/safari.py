@@ -6,7 +6,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
-import re
 import socket
 import subprocess
 import sys
@@ -48,11 +47,11 @@ def check(output, family="macOS", udid=None):
         facts["kind"] = "simulator"
     try:
         subprocess.run(["sudo", "-n", "/usr/bin/safaridriver", "--enable"],
-                       check=True, capture_output=True, timeout=15)
+                       check=True, capture_output=True, timeout=60)
     except (subprocess.SubprocessError, OSError) as err:
-        facts.update(status="unavailable", reason=f"Apple driver enablement: {type(err).__name__}")
-        return facts
-    handler = functools.partial(SimpleHTTPRequestHandler, directory=ROOT / "apps/web/dist")
+        # An already-enabled driver can still create a session after this preliminary command times out.
+        facts["enablement_warning"] = type(err).__name__
+    handler = functools.partial(SimpleHTTPRequestHandler, directory=os.environ.get("DARS_SAFARI_DIST", ROOT / "apps/web/dist"))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as web:
         threading.Thread(target=web.serve_forever, daemon=True).start()
         with socket.socket() as port:
@@ -62,6 +61,7 @@ def check(output, family="macOS", udid=None):
         proc = subprocess.Popen(["/usr/bin/safaridriver", "-p", str(number)],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         session = None
+        stage = "create-session"
         try:
             caps = {"browserName": "safari", "platformName": "iOS" if udid else "macOS"}
             if udid:
@@ -81,16 +81,43 @@ def check(output, family="macOS", udid=None):
                 return facts
             path = api + "/session/" + session["sessionId"]
             facts["version"] = session["capabilities"].get("browserVersion")
+            stage = "open-local-production-app"
             request(path + "/url", "POST", {"url": f"http://127.0.0.1:{web.server_port}/"})
             find = lambda css: request(path + "/element", "POST", {"using": "css selector", "value": css})[ELEMENT]
-            field = eventual(lambda: find('input[name="expression"]'), 40)
-            request(f"{path}/element/{field}/clear", "POST", {})
-            request(f"{path}/element/{field}/value", "POST", {"text": "6*7\ue007"})
-            result = eventual(lambda: find('[data-testid="result"]'), 20)
-            eventual(lambda: re.search(r"\b42\b", request(f"{path}/element/{result}/text")), 20)
+            def read_value(css, prop):
+                return request(f"{path}/element/{find(css)}/{prop}")
+            expression = 'input[name="expression"]'
+            result = '[data-testid="result"]'
+            stage = "wait-for-expression"
+            eventual(lambda: find(expression), 45)
+            facts["input_method"] = "visible-calculator-keypad"
+            facts["keypad_readback"] = []
+            for label, expected in (("6", "6"), ("Multiply", "6*"), ("7", "6*7"), ("Calculate", None)):
+                stage = "click-" + label
+                css = f'.keypad button[aria-label="{label}"]' if expected else '.keypad button.key-equals:not(:disabled)'
+                button = eventual(lambda: find(css), 35)
+                request(f"{path}/element/{button}/click", "POST", {})
+                if expected:
+                    stage = "read-input-after-" + label
+                    eventual(lambda: read_value(expression, "property/value") == expected, 12)
+                    facts["keypad_readback"].append(expected)
+            stage = "read-rendered-and-canonical-result"
+            eventual(lambda: read_value(result, "text").strip() == "42"
+                     and read_value(result, "attribute/data-canonical") == "42", 35)
+            facts["rendered_result"] = facts["canonical_result"] = "42"
+            stage = "capture-screenshot"
             (output / f"safari-{family}.png").write_bytes(base64.b64decode(request(path + "/screenshot"), validate=True))
             facts.update(status="passed", checks=["open-local-production-app", "calculate-6-times-7",
                                                   "observe-result-42", "capture-screenshot"])
+            return facts
+        except (HTTPError, URLError, TimeoutError, ValueError) as err:
+            facts.update(status="failed", stage=stage, reason=type(err).__name__)
+            with contextlib.suppress(Exception):
+                facts["observed_input"] = read_value(expression, "property/value")[:40]
+                facts["observed_result"] = read_value(result, "text")[:40]
+                facts["observed_canonical"] = read_value(result, "attribute/data-canonical")
+            with contextlib.suppress(Exception):
+                (output / f"safari-{family}.png").write_bytes(base64.b64decode(request(path + "/screenshot"), validate=True))
             return facts
         finally:
             if session:
@@ -106,3 +133,5 @@ if __name__ == "__main__":
     label = sys.argv[2] if len(sys.argv) > 2 else "macOS"
     receipt = check(output, label, sys.argv[3] if len(sys.argv) > 3 else None)
     (output / f"safari-{label}.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf8")
+    if receipt["status"] == "failed":
+        sys.exit(1)
