@@ -157,9 +157,7 @@ fn replay_downgrade_rotation_and_revocation() {
     let mut f = Feed::new();
     let a = f.verify(f.envelope(SAMPLE, |_| {})).unwrap();
     let lower = f.verify(f.envelope(SAMPLE, |r| r.sequence = 3)).unwrap();
-    let equiv = f
-        .verify(f.envelope(SAMPLE, |r| r.minimum = Version::new(0, 8, 0)))
-        .unwrap();
+    let equiv = f.verify(f.envelope(SAMPLE, |r| r.expires -= 1)).unwrap();
     assert!(monotonic(&a, &a).is_ok());
     assert_eq!(monotonic(&lower, &a), Err("replay"));
     assert_eq!(monotonic(&equiv, &a), Err("replay"));
@@ -500,4 +498,128 @@ async fn concurrent_cancel_and_refused_connection() {
     let result = m.handle(&ctx, Action::Check, false).await.unwrap();
     assert!(!result.blocked);
     assert!(matches!(result.reason, Some("network" | "timeout")));
+}
+
+#[cfg(all(windows, feature = "nsis-review"))]
+fn review_root() -> std::path::PathBuf {
+    std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../artifacts/objective-07")
+        .canonicalize()
+        .unwrap()
+}
+#[cfg(all(windows, feature = "nsis-review"))]
+fn review_session() -> std::path::PathBuf {
+    let root = review_root()
+        .join("updater-rehearsal")
+        .canonicalize()
+        .unwrap();
+    let stage = std::path::PathBuf::from(
+        std::env::var_os("DARS_NSIS_REVIEW_STAGE").expect("Run updater-review-windows.py"),
+    );
+    let path = stage.canonicalize().unwrap();
+    assert_eq!(path.parent(), Some(root.as_path()));
+    assert!(
+        path.file_name()
+            .unwrap()
+            .to_str()
+            .unwrap()
+            .starts_with("run-")
+    );
+    path
+}
+#[cfg(all(windows, feature = "nsis-review"))]
+pub(super) fn configure_review_installer(
+    command: &mut std::process::Command,
+    asset: &Asset,
+) -> Result<()> {
+    use std::os::windows::process::CommandExt;
+    let stage = review_session();
+    let install = stage.join("DARS revisão 演算");
+    if !install.join("uninstall.exe").is_file() {
+        return Err("installFailed");
+    }
+    let input =
+        std::fs::read(review_root().join("nsis-upgrade-pair/dars-upgrade-review-0.9.0-setup.exe"))
+            .map_err(|_| "storageError")?;
+    if format!("{:x}", Sha256::digest(input)) != asset.sha256 {
+        return Err("hashMismatch");
+    }
+    let display = install.to_str().ok_or("storageError")?;
+    let display = display.strip_prefix(r"\\?\").unwrap_or(display);
+    if display.contains(['"', '\r', '\n']) {
+        return Err("storageError");
+    }
+    // NSIS requires /D to be the last raw argument even when the directory has spaces.
+    command.raw_arg(format!("/S /D={display}"));
+    Ok(())
+}
+#[cfg(all(windows, feature = "nsis-review"))]
+#[tokio::test]
+async fn physical_nsis_signed_upgrade() {
+    let dir = review_session();
+    let input =
+        std::fs::read(review_root().join("nsis-upgrade-pair/dars-upgrade-review-0.9.0-setup.exe"))
+            .unwrap();
+    let f = Feed::new();
+    let root = f.root.verifying_key();
+    let store = Store(dir.join("authenticated-state"));
+    let fixture = Fixture::new(wire(&f.envelope(&input, |_| {})), Reply::Bytes(input));
+    let ctx = Context {
+        root: &root,
+        target: &f.target,
+        store: &store,
+        local_fixture: Some(fixture.addr),
+    };
+    let manager = UpdateManager::default();
+    let result = manager.handle(&ctx, Action::Check, false).await.unwrap();
+    assert_eq!((result.state, result.blocked), ("mandatory", true));
+    let restart = UpdateManager::default();
+    let locked = restart.handle(&ctx, Action::Check, true).await.unwrap();
+    assert!(locked.blocked);
+    // Recreate the on-disk boundary after a process stops between journal commit and launch.
+    let mut journal = store.read().unwrap();
+    journal.installing = true;
+    store.save(&journal).unwrap();
+    let prepared = journal
+        .latest
+        .as_ref()
+        .unwrap()
+        .verify(&root, &f.target)
+        .unwrap();
+    std::fs::write(
+        store.path(&prepared.asset).unwrap(),
+        b"interrupted test staging file",
+    )
+    .unwrap();
+    let resumed = UpdateManager::default();
+    let recovery = resumed.handle(&ctx, Action::Status, true).await.unwrap();
+    assert_eq!(recovery.state, "recovery");
+    assert!(recovery.blocked);
+    assert_eq!(
+        resumed
+            .handle(&ctx, Action::Install, true)
+            .await
+            .unwrap()
+            .state,
+        "blocked"
+    );
+    assert_eq!(
+        resumed
+            .handle(&ctx, Action::Check, false)
+            .await
+            .unwrap()
+            .state,
+        "mandatory"
+    );
+    let sent = fixture.requests.lock().unwrap().len();
+    let actual = restart.handle(&ctx, Action::Install, true).await.unwrap();
+    assert_eq!(actual.state, "restarting", "{:?}", actual.reason);
+    assert_eq!(fixture.requests.lock().unwrap().len(), sent);
+    assert!(store.read().unwrap().installing);
+    std::fs::write(dir.join("verified-install.json"),serde_json::to_vec_pretty(&serde_json::json!({
+        "authenticated_manifest":true,"authenticated_installer":true,"authenticated_mandatory":result.blocked,
+        "persisted_offline_lock":locked.blocked,"offline_install":true,"installer_spawn":actual.state,
+        "local_only_http_gets":sent,"recovered_interrupted_staging":true,"production_pin_used":false,"installed_before":f.target.installed,
+        "target":actual.version
+    })).unwrap()).unwrap();
 }

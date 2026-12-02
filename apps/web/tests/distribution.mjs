@@ -53,15 +53,22 @@ try {
       if (!observed.has(key)) observed.set(key, bytes);
       res.setHeader('Cache-Control','no-store');
       res.setHeader('Content-Type', mime[extname(key)] || 'application/octet-stream');
-      res.end(broken && key==='index.html' ? Buffer.from('<html>partial deployment</html>') : bytes);
+      res.end(broken && key==='index.html' ? Buffer.from('<html>partial deployment</html>') :
+        broken && key==='dars-worker.js' ? Buffer.concat([bytes,Buffer.from('\n// incomplete rollout fixture')]) : bytes);
     } catch {res.writeHead(404).end();}
   });
   await new Promise(done=>server.listen(0,'127.0.0.1',done));
   const origin='http://127.0.0.1:'+server.address().port;
   const url=origin+base;
   browser=await types[name].launch(['chrome','msedge'].includes(name) ? {channel:name} : {});
-  const context=await browser.newContext({locale:'en-US'});
+  const context=types[name]===chromium
+    ? await chromium.launchPersistentContext(resolve(temporary,'isolated-profile'),{channel:['chrome','msedge'].includes(name)?name:undefined,locale:'en-US'})
+    : await browser.newContext({locale:'en-US'});
   const external=new Set();
+  if(process.env.DARS_DEBUG_PWA) await context.addInitScript(()=>{
+    window.testEvents=[];
+    navigator.serviceWorker.addEventListener('message',event=>window.testEvents.push([event.data?.type,event.source?.scriptURL]));
+  });
   context.on('request',request=>{if (/^https?:/.test(request.url()) && new URL(request.url()).origin!==origin) external.add(new URL(request.url()).origin);});
   const page=await context.newPage();
   async function calculate(view,expr,expected) {
@@ -144,10 +151,15 @@ try {
   });
   await test('Coherent generation waits for all tabs and permits proof export',async()=>{
     broken=false;assert.equal(await update(page),'installed');
+    if(process.env.DARS_DEBUG_PWA) console.log(await Promise.all([page,sibling].map(client=>client.evaluate(async()=>{
+      const r=await navigator.serviceWorker.ready;
+      return {controlled:navigator.serviceWorker.controller?.scriptURL,active:r.active?.state,waiting:r.waiting?.state,
+        events:window.testEvents,relevant:document.querySelector('[data-testid="update-panel"]')?.textContent};
+    }))));
     await expect(sibling.getByTestId('update-panel')).toContainText('Export open documents');
     await sibling.locator('details.standard-proof > summary').click();
     const dl=sibling.waitForEvent('download');
-    await sibling.locator('.standard-proof button').filter({hasText:/Export/}).click();
+    await sibling.getByRole('button',{name:'Download JSON'}).click();
     const proof=JSON.parse(await readFile(await (await dl).path(),'utf8'));
     assert.equal(proof.result,'7');
     await page.close();
@@ -171,7 +183,7 @@ try {
     const view=await mobile.newPage();await view.goto(url);
     await expect(view.locator('html')).toHaveAttribute('dir','rtl');
     // Use the physical keyboard-compatible input, then click a touch-sized Calculate button.
-    await view.locator('#expression').fill('8+4');
+    await view.locator('input[name="expression"]').fill('8+4');
     await view.locator('.key-equals').click();
     await expect(view.getByTestId('result')).toHaveAttribute('data-canonical','12');
     await view.reload();await expect(view.locator('html')).toHaveAttribute('dir','rtl');

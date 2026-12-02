@@ -10,6 +10,7 @@ import { createModuleManager } from './module-manager';
 import type { ModuleManagerOptions } from './module-manager';
 import ModuleNavigation from './module-navigation';
 import UpdatePanel from './update-panel';
+import { getUpdateStatus } from './update-policy';
 import { primaryModules } from './module-registry';
 import type { RegisteredModule } from './module-registry';
 import { getAssetMode, observeAssetMode, packagedAssets } from './offline';
@@ -53,7 +54,11 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
   const [language, setLanguage] = useState(initialLanguage);
   const [theme, setTheme] = useState(storedTheme);
   const [manager] = useState(() => createModuleManager(modules, moduleOptions));
-  const [selectedId, setSelectedId] = useState(() => modules[0]?.id ?? null);
+  const [selectedId, setSelectedId] = useState(() => {
+    // The hosted demonstration opens the bundled synthetic recipe for inspection. Running it is explicit.
+    const demo = new URLSearchParams(window.location.search).get('demo');
+    return demo === 'finance' && modules.some(item => item.id === 'automation-studio') ? 'automation-studio' : modules[0]?.id ?? null;
+  });
   const [pausedId, setPausedId] = useState<string | null>(null);
   const selectedModule = useRef(selectedId);
   const [adaptive, setAdaptive] = useState<AdaptiveSnapshot>();
@@ -246,6 +251,10 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
       </header>
 
       <main className="main-container" data-module-id={selectedId ?? undefined} data-module-phase={phase}
+        onSubmitCapture={event => {
+          // Workspace forms submit mathematical operations. Preserve the previous proof and editable inputs.
+          if (getUpdateStatus().blocked) { event.preventDefault(); event.stopPropagation(); }
+        }}
         data-workers={module.resources.worker} data-profile={adaptive?.profile}>
         <div className="intro">
           <h1>{description?.title ?? 'DARS'}</h1>

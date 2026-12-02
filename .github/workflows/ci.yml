@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      distribution:
+        description: Build and exercise the review packages on each native target
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,6 +18,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  distribution:
+    if: github.event_name == 'workflow_dispatch' && inputs.distribution && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+    uses: ./.github/workflows/distribution.yml
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
   verify:
     strategy:
       fail-fast: false

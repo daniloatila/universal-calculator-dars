@@ -179,7 +179,7 @@ pub(super) fn authenticate(
         || r.minimum.cmp_precedence(&r.version).is_gt()
         || !r.version.build.is_empty()
         || !r.minimum.build.is_empty()
-        || (r.channel == "stable" && (!r.version.pre.is_empty() || !r.minimum.pre.is_empty()))
+        || (r.channel == "stable" && (!r.version.pre.is_empty() || r.minimum != r.version))
         || r.issued < cert.issued
         || r.expires > cert.expires
     {

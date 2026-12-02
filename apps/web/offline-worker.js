@@ -73,6 +73,11 @@ self.addEventListener('install', event => {
     if (await offlineMode) throw new Error('Offline');
     try { await prepareGeneration(); }
     catch (error) { await caches.delete(cacheName); throw error; }
+    if (self.registration.active) {
+      for (const client of await self.clients.matchAll({type:'window', includeUncontrolled:true})) {
+        if (ownClient(client)) client.postMessage({type:'dars-update-prepared', revision});
+      }
+    }
     // The browser activates this worker only after the last existing client closes.
     // It must never take over a live calculation or discard an open document.
   })());

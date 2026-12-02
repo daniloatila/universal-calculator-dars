@@ -207,12 +207,19 @@ impl UpdateManager {
                 return Err("downgrade");
             }
             self.ensure_asset(ctx, &release, cancel, offline).await?;
+            authenticate(root, target, release.envelope.clone(), now()?)?;
             self.phase("installing");
             journal.installing = true;
             store.save(&journal)?;
             let outcome = launch_verified(store, &release.asset);
             match outcome {
-                Ok(_) => {
+                Ok(mut child) => {
+                    // Prevent another process from starting a second installer while this one runs.
+                    // An interrupted application releases its OS lock; the signed journal survives.
+                    std::thread::spawn(move || {
+                        let _guard = _lock;
+                        let _ = child.wait();
+                    });
                     let mut s = describe(target, root, &journal)?;
                     s.state = "restarting";
                     s.reason = None;
@@ -245,7 +252,9 @@ impl UpdateManager {
         if newer(&verified.release.minimum, &target.installed) {
             self.ensure_asset(ctx, &verified, cancel, offline).await?;
         }
-        remember(store, &mut journal, target, root, &verified, at)?;
+        let accepted = now()?;
+        authenticate(root, target, verified.envelope.clone(), accepted)?;
+        remember(store, &mut journal, target, root, &verified, accepted)?;
         let mut s = describe(target, root, &journal)?;
         if s.blocked {
             s.state = "mandatory";
@@ -298,6 +307,9 @@ impl UpdateManager {
             if let Action::Status = action {
                 if let Some(phase) = runtime.phase {
                     s.state = phase;
+                } else if journal.installing && ctx.store.transaction_active() {
+                    s.state = "installing";
+                    s.reason = None;
                 }
                 return Ok(s);
             }

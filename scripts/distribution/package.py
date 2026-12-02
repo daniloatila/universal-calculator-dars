@@ -91,7 +91,11 @@ def ledger(output, target):
     if not files:
         raise ValueError("No review artifacts were produced")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    record = {"schema": 1, "candidate": True, "source_commit": commit, "target": target,
+    worktree = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)
+    hosted = os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_SHA") == commit
+    record = {"schema": 1, "candidate": True, "checkout_commit": commit,
+              "source_commit": commit if hosted or not worktree else None,
+              "hosted_checkout": hosted, "working_tree_changed": bool(worktree), "target": target,
               "github_run": os.environ.get("GITHUB_RUN_ID"), "files": files}
     (output / "manifest.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 

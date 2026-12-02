@@ -8,7 +8,7 @@ import { localizedDecimal } from '../src/locale-format';
 import { formulaLabels } from '../src/formula-labels';
 import type { FormulaReceipt } from '../src/formula-library';
 import en from '../src/locales/en.json' with { type:'json' };
-import { version } from '../package.json';
+import packageInfo from '../package.json' with { type:'json' };
 
 const locales=Object.keys(LOCALES) as Locale[];
 const hash=(v:string)=>createHash('sha256').update(v).digest('hex');
@@ -35,7 +35,7 @@ test('0.6.1 formula receipts preserve the stored Rust proof and distinguish curr
     if(name==='rate'){
       const replay=await run(page,'en','5/2');
       expect(replay.result_value.unit).toBe('USD/s');
-      expect(replay.proof.engine_version).toBe(version);
+      expect(replay.proof.engine_version).toBe(packageInfo.version);
     }else{
       await expect(page.getByTestId('formula-historical')).toContainText('historical unit rules');
       await expect(page.getByTestId('formula-run')).toBeDisabled();

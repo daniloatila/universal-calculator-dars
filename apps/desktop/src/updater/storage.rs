@@ -44,6 +44,17 @@ fn regular(path: &Path) -> Result<()> {
     Ok(())
 }
 impl Store {
+    pub fn transaction_active(&self) -> bool {
+        let path = self.0.join("transaction.lock");
+        if regular(&path).is_err() {
+            return false;
+        }
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(path)
+            .is_ok_and(|f| matches!(f.try_lock(), Err(std::fs::TryLockError::WouldBlock)))
+    }
     pub fn init(&self) -> Result<()> {
         fs::create_dir_all(&self.0).map_err(|_| "storageError")?;
         let m = fs::symlink_metadata(&self.0).map_err(|_| "storageError")?;

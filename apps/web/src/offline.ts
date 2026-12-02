@@ -70,6 +70,14 @@ export function registerOffline(locale: string) {
         if (result.waiting && workers.controller) announce('available');
       }
       result.addEventListener('updatefound', track);
+      workers.addEventListener('message', event => {
+        if (event.data?.type === 'dars-update-prepared' && workers.controller &&
+            event.source instanceof ServiceWorker && event.source.scriptURL === result.active?.scriptURL) {
+          announce('available');
+        }
+      });
+      window.addEventListener('pageshow', track);
+      window.addEventListener('focus', track);
       track();
       return workers.ready;
     })

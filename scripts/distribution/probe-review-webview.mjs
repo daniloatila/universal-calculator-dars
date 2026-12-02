@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const require = createRequire(new URL('../../apps/web/package.json', import.meta.url));
+const { chromium } = require('@playwright/test');
+const [directory, mode] = process.argv.slice(2);
+assert(['before', 'after', 'reinstalled'].includes(mode));
+const profile = join(directory, 'isolated-webview');
+const deadline = Date.now() + 30_000;
+let browser;
+while (!browser && Date.now() < deadline) {
+  try {
+    const value = (await readFile(join(profile, 'EBWebView', 'DevToolsActivePort'), 'utf8')).split(/\r?\n/)[0];
+    if (/^\d{1,5}$/.test(value)) browser = await chromium.connectOverCDP('http://127.0.0.1:' + Number(value), {timeout: 900});
+  } catch {}
+  if (!browser) await delay(100);
+}
+assert(browser, 'The isolated packaged WebView did not start');
+try {
+  const [context] = browser.contexts();
+  const page = context.pages()[0] || await context.waitForEvent('page');
+  await page.waitForURL(url => url.hostname === 'tauri.localhost' || url.protocol === 'tauri:');
+  await page.locator('details.settings > summary').waitFor();
+  const origin = new URL(page.url()).origin;
+  const remote = [];
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (['http:', 'https:'].includes(url.protocol) && url.origin !== origin && url.hostname !== 'ipc.localhost') {
+      remote.push(url.origin);
+      return route.abort();
+    }
+    return route.continue();
+  });
+  const appearance = page.locator('details.settings select').nth(1);
+  await page.locator('details.settings > summary').click();
+  if (mode === 'before') await appearance.selectOption('oled');
+  assert.equal(await appearance.inputValue(), 'oled');
+  await page.locator('details.settings > summary').click();
+  const expression = page.getByRole('textbox', {name:'Expression',exact:true});
+  await expression.fill('0.1+0.2');
+  await page.getByRole('button', {name:'Calculate',exact:true}).click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=result]')?.getAttribute('data-canonical') === '3/10'
+    || document.querySelector('[data-testid=result]')?.textContent?.trim() === '0.3');
+  assert.equal(await page.getByTestId('result').textContent(), '0.3');
+  assert.equal(remote.length, 0);
+  if(mode === 'after') await page.screenshot({path:join(directory, 'updated-dars.png')});
+  await writeFile(join(directory, 'webview-' + mode + '.json'), JSON.stringify({
+    webview:browser.version(), phase:mode, preference:'oled', offlineMath:'0.1+0.2 = 0.3',
+    externalRequestsDuringCalculation:remote.length
+  },null,2));
+} finally {
+  await browser.close();
+}
