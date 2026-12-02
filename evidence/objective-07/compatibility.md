@@ -1,0 +1,9 @@
+# Opening existing work in 0.9.0
+
+[Português brasileiro](compatibility.pt-BR.md) · [Physical Windows rehearsal](updater/physical-upgrade.json) · [Historical proof rules](../objective-06/revision-02/compatibility.md)
+
+The installer replaces the application files. It does not migrate user documents. The isolated Windows rehearsal keeps originals outside the application directory and compares their SHA-256 values before the upgrade, after it, and after uninstall/reinstall. Fixtures cover Math Notebook, Formula Studio, an automation definition, a Data Lab pipeline, a Calculation Proof and an exported automation proof from before the dimensional correction. The WebView preference is read back through the application. A disposable secret is written to Windows Credential Manager, read after the upgrade and then removed. The evidence contains no credential value.
+
+Opening an older proof preserves the original result and version. Replaying an eligible calculation creates a separate current result. An unsupported historical proof stays available for inspection. The CLI returns the structured error `historical_record` when someone requests a replay under an incompatible engine contract. The browser preserves the previous worker and its assets while a new PWA generation is incomplete. An open tab can export its current proof before it accepts activation. [CLI and SDK](../../docs/cli-sdk.md) · [PWA upgrade tests](web-pwa/)
+
+Credentials remain scoped to the operating system and application identity. The Windows rehearsal used the same isolated identity across its two versions. It establishes no result for migration between Windows accounts, Android Keystore, Apple Keychain or browser profiles. Clearing site data or removing a package with a system option that erases its data can remove local preferences. Export important documents to a user-controlled location before using those OS operations.

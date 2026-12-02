@@ -2,8 +2,11 @@
 name = "dars-universal"
 version = "0.9.0"
 edition = "2024"
+repository = "https://github.com/daniloatila/universal-calculator-dars"
 license = "Apache-2.0"
 publish = false
+
+description = "Local mathematical modules and reproducible calculation proofs for DARS."
 
 [features]
 default = ["scientific", "algebra", "calculus", "linear_algebra", "geometry", "discrete-mathematics", "programmer", "converter", "date-time", "financial", "investment", "loans", "tax", "business", "statistics", "probability", "simulation", "optimization", "physics-engineering", "graph-lab", "data-lab"]

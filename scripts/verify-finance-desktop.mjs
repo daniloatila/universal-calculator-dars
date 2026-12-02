@@ -188,7 +188,7 @@ async function audit(context, version, candidate) {
 }
 
 const run = (executable, version, candidate) => runWindowsToolBenchmark({
-  artifactObjective: version.startsWith('0.6.') ? 'objective-06' : version.startsWith('0.5.') ? 'objective-05' : 'objective-04',
+  artifactObjective: version === '0.9.0' ? 'objective-07' : version.startsWith('0.6.') ? 'objective-06' : version.startsWith('0.5.') ? 'objective-05' : 'objective-04',
   module: version.startsWith('0.4.') ? 'desktop' : 'desktop-finance',
   label: `review-${version}`, audit: (context) => audit(context, version, candidate),
 }, executable);

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "158.0.8127.108",
+  "transport": "simulated Tauri response on the packaged origin; browser and Rust WASM calculation real",
+  "state_source": "isolated test fixture",
+  "proof": "42",
+  "assertions": [
+    "startup status only",
+    "explicit offline disables remote check",
+    "user check requests no mathematical data",
+    "prior result export while locked",
+    "install requires saved-work confirmation",
+    "offline reopening honors native status",
+    "Standard and workspace forms refuse new calculations",
+    "new Automation Studio flow refused",
+    "seven translations and RTL"
+  ],
+  "locales": {
+    "en": "Verified update required",
+    "pt-BR": "Atualização verificada obrigatória",
+    "es": "Actualización verificada obligatoria",
+    "fr": "Mise à jour vérifiée obligatoire",
+    "zh-CN": "必须安装已验证的更新",
+    "hi": "सत्यापित अपडेट आवश्यक है",
+    "ar": "يلزم تثبيت تحديث موثّق"
+  },
+  "external_origins": []
+}

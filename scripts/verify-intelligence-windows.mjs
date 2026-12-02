@@ -90,7 +90,7 @@ export async function verifyIntelligenceLocal(page,expect,out){
 }
 
 /** Additional 0.6.1 checks in a separate application process with a fresh six-call budget. */
-export async function verifyIntelligenceRevision(page,expect,out) {
+export async function verifyIntelligenceRevision(page,expect,out,identity) {
   const id=name=>page.getByTestId('intelligence-'+name);
   const calls=[];
   let connectionClosed=false,verifiedAmount;
@@ -170,6 +170,7 @@ export async function verifyIntelligenceRevision(page,expect,out) {
     assert.equal(calls.length,5);
     assert(calls.every(call=>call.path==='/v1/chat/completions'));
     await writeFile(join(out,'intelligence-revision.json'),JSON.stringify({
+      ...identity,
       provider:'synthetic compatible HTTP server on numeric loopback; real packaged WebView2 and native IPC',
       reviewEditsRevoked:['port','address','provider','body'],requestsBeforeFirstGrant:0,
       simpleExpression:'5',compoundInterestExact:amount,explanationReceivedVerifiedAmount:true,

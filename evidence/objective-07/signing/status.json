@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "environment": "local Windows, read-only inspection",
+  "smart_app_control": {
+    "registry_value": "VerifiedAndReputablePolicyState",
+    "observed": 0,
+    "setting_changed": false,
+    "active_policy_test": "BLOCKED_EXTERNAL_DEPENDENCY"
+  },
+  "candidate_authenticode": {
+    "artifact": "dars-upgrade-review-0.9.0-setup.exe",
+    "sha256": "3ec8fd2b38234919e9e8d28a6631df6a1ceeb78ff401047f81e82268e6c532ac",
+    "command": "Get-AuthenticodeSignature -LiteralPath <review installer>",
+    "status": "NotSigned",
+    "signature_type": "None"
+  },
+  "official_root": {
+    "stable": null,
+    "experimental": null,
+    "production_signing": "BLOCKED_EXTERNAL_DEPENDENCY"
+  },
+  "updater_crypto": {
+    "root": "Ephemeral Ed25519 root in the isolated test process.",
+    "release": "Independent ephemeral Ed25519 delegated signer.",
+    "private_material_persisted": false,
+    "algorithm_implementation": "ed25519-dalek 3.0.0 / curve25519-dalek 5.1.0; strict verification",
+    "outcome": "test-only authentication passed"
+  },
+  "macos": {
+    "developer_id": "BLOCKED_EXTERNAL_DEPENDENCY",
+    "notarization": "BLOCKED_EXTERNAL_DEPENDENCY"
+  },
+  "limitations": [
+    "No personal certificate was used and no OS policy was changed.",
+    "GitHub build provenance and SHA-256 do not establish publisher trust on Windows or Apple platforms."
+  ]
+}

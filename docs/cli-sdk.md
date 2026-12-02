@@ -28,3 +28,5 @@ Use the workspace crates as path dependencies. `dars_core::evaluate` returns `Ev
 ## Python
 
 The standard library can invoke the CLI and parse UTF-8 JSON via `subprocess.run` and `json.loads`. Preserve exact result strings or use `fractions.Fraction`. Native Python bindings would add interpreter and platform ABI packaging for the same Rust operations. The candidate uses the subprocess interface. Python is optional. No package registry publication is part of this candidate.
+
+Run the Rust example with `cargo run --locked -p dars-core --example exact-proof`. The browser package contains an interactive `example.html` and a typed `example.ts`.

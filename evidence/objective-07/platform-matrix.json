@@ -1,0 +1,655 @@
+{
+  "schema": 1,
+  "version": "0.9.0",
+  "meaning": {
+    "false": "No verified claim at this scope from the cited receipts.",
+    "deployment_floor": "Configured packaging/compiler floor, not an independently validated oldest supported version.",
+    "distributed": "Public distribution to end users on this particular platform/channel. Temporary CI retention is listed separately.",
+    "external_dependencies": "Individual activities requiring external prerequisites; other recorded capabilities remain independently measured.",
+    "update_verified": "Observed version/cache transition in the identified source channel and environment.",
+    "officially_supported": "Formal support declared for the target. All builds in this milestone are review candidates."
+  },
+  "targets": [
+    {
+      "target": "Windows x64",
+      "architecture": "x64",
+      "deployment_floor": "Windows 10 (Rust target)",
+      "runtime": "Evergreen WebView2",
+      "package_types": [
+        "NSIS",
+        "MSI",
+        "portable ZIP"
+      ],
+      "update_owner": "authenticated updater for current-user NSIS; deployment owner for MSI/portable",
+      "environment": "physical Windows and hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Authenticode trust",
+        "active Smart App Control test environment"
+      ],
+      "evidence": [
+        "windows/x86_64-pc-windows-msvc.json",
+        "updater/physical-upgrade.json"
+      ],
+      "limits": [
+        "Portable ZIP runtime and MSI lifecycle have separate evidence.",
+        "Authenticated upgrade used an isolated test identity, two real DARS versions and a temporary review key."
+      ],
+      "candidate_artifact_id": 15640304374,
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Windows ARM64",
+      "architecture": "ARM64",
+      "deployment_floor": "Windows 10 (Rust target)",
+      "runtime": "Evergreen WebView2",
+      "package_types": [
+        "NSIS",
+        "MSI",
+        "portable ZIP"
+      ],
+      "update_owner": "authenticated updater for current-user NSIS; deployment owner for MSI/portable",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Authenticode trust",
+        "active Smart App Control test environment"
+      ],
+      "evidence": [
+        "windows/aarch64-pc-windows-msvc.json"
+      ],
+      "limits": [
+        "Portable ZIP runtime and MSI lifecycle have separate evidence."
+      ],
+      "candidate_artifact_id": 15641995210,
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Linux x64",
+      "architecture": "x64",
+      "deployment_floor": "Ubuntu 24.04 build baseline",
+      "runtime": "GTK 3, WebKitGTK 4.1, compatible glibc",
+      "package_types": [
+        "DEB",
+        "RPM",
+        "AppImage"
+      ],
+      "update_owner": "native package manager or manual AppImage replacement",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "linux/x86_64-unknown-linux-gnu.json"
+      ],
+      "limits": [
+        "AppImage extraction and DEB native window were tested separately. RPM installation requires a Fedora receipt."
+      ],
+      "candidate_artifact_id": 15640577884,
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Linux ARM64",
+      "architecture": "ARM64",
+      "deployment_floor": "Ubuntu 24.04 build baseline",
+      "runtime": "GTK 3, WebKitGTK 4.1, compatible glibc",
+      "package_types": [
+        "DEB",
+        "RPM",
+        "AppImage"
+      ],
+      "update_owner": "native package manager or manual AppImage replacement",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "linux/aarch64-unknown-linux-gnu.json"
+      ],
+      "limits": [
+        "AppImage extraction and DEB native window were tested separately. RPM installation requires a Fedora receipt."
+      ],
+      "candidate_artifact_id": 15640363917,
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "macOS Intel x64",
+      "architecture": "Intel x64",
+      "deployment_floor": "macOS 13.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "DMG",
+        "application bundle"
+      ],
+      "update_owner": "verified manual replacement; no native update channel active",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Developer ID and notarization",
+        "physical device Gatekeeper verification"
+      ],
+      "evidence": [
+        "macos/x86_64-apple-darwin.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 15640493962,
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "macOS Apple Silicon ARM64",
+      "architecture": "Apple Silicon ARM64",
+      "deployment_floor": "macOS 13.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "DMG",
+        "application bundle"
+      ],
+      "update_owner": "verified manual replacement; no native update channel active",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Developer ID and notarization",
+        "physical device Gatekeeper verification"
+      ],
+      "evidence": [
+        "macos/aarch64-apple-darwin.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 15641286552,
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Android emulator",
+      "architecture": "x86_64",
+      "deployment_floor": "API 26 (configured)",
+      "runtime": "Android System WebView",
+      "package_types": [
+        "debug APK",
+        "debug AAB"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "emulator",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Android phone/tablet",
+      "architecture": "ARM64",
+      "deployment_floor": "API 26 (configured)",
+      "runtime": "Android System WebView",
+      "package_types": [
+        "debug APK",
+        "debug AAB"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "physical device",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "authorized physical device",
+        "production signing identity and distribution account"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "iOS simulator",
+      "architecture": "ARM64 simulator",
+      "deployment_floor": "iOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "simulator .app"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "simulator",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "iOS device",
+      "architecture": "ARM64 device",
+      "deployment_floor": "iOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "unsigned device IPA"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "physical device",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "authorized physical device",
+        "production signing identity and distribution account"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "iPadOS simulator",
+      "architecture": "ARM64 simulator",
+      "deployment_floor": "iPadOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "simulator .app"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "simulator",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "iPadOS device",
+      "architecture": "ARM64 device",
+      "deployment_floor": "iPadOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "unsigned device IPA"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "physical device",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "authorized physical device",
+        "production signing identity and distribution account"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Chrome",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "web-pwa/chrome.json"
+      ],
+      "limits": [],
+      "browser_version": "158.0.8127.108",
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Edge",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "web-pwa/msedge.json"
+      ],
+      "limits": [],
+      "browser_version": "158.0.4370.45",
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Playwright Firefox",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "web-pwa/firefox.json"
+      ],
+      "limits": [],
+      "browser_version": "159.0",
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Playwright WebKit",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "web-pwa/webkit.json"
+      ],
+      "limits": [],
+      "browser_version": "27.2",
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Safari macOS",
+      "architecture": "ARM64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "hosted Apple Safari",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Safari iPhone",
+      "architecture": "ARM64 simulator",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "Apple simulator browser",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Safari iPad",
+      "architecture": "ARM64 simulator",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "Apple simulator browser",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "PWA",
+      "architecture": "web",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser PWA lifecycle",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "web-pwa/chrome.json"
+      ],
+      "limits": [
+        "Physical Windows, isolated Chrome profile; other browsers have separate installation controls."
+      ],
+      "browser_version": "158.0.8127.108",
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "Mobile/tablet viewport",
+      "architecture": "emulated on Windows",
+      "deployment_floor": null,
+      "runtime": "desktop browser with touch emulation",
+      "package_types": [
+        "web"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "viewport and touch emulation",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "web-pwa/chrome.json"
+      ],
+      "limits": [],
+      "blocked_by_external_dependency": false
+    },
+    {
+      "target": "ChromeOS",
+      "architecture": "device-dependent",
+      "deployment_floor": null,
+      "runtime": "compatible browser/WASM/service worker",
+      "package_types": [
+        "web",
+        "PWA where eligible"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "physical Chromebook",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "matching authorized test device"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Android mobile browser",
+      "architecture": "device-dependent",
+      "deployment_floor": null,
+      "runtime": "compatible browser/WASM/service worker",
+      "package_types": [
+        "web",
+        "PWA where eligible"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "physical mobile browser",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "matching authorized test device"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Hybrid / tablet browser",
+      "architecture": "device-dependent",
+      "deployment_floor": null,
+      "runtime": "compatible browser/WASM/service worker",
+      "package_types": [
+        "web",
+        "PWA where eligible"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "physical hybrid or tablet",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "matching authorized test device"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    }
+  ]
+}

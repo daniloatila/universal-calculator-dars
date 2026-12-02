@@ -46,10 +46,23 @@ try {
     || document.querySelector('[data-testid=result]')?.textContent?.trim() === '0.3');
   assert.equal(await page.getByTestId('result').textContent(), '0.3');
   assert.equal(remote.length, 0);
+  const statusProbe = await page.evaluate(async () => {
+    const ms = [];
+    let state;
+    for (let i = 0; i < 11; i++) {
+      const start = performance.now();
+      state = await window.__TAURI_INTERNALS__.invoke('dars_update', {action:'status', offline:true});
+      ms.push(performance.now() - start);
+    }
+    return {medianMs:[...ms].sort((a,b) => a-b)[5], samplesMs:ms, state};
+  });
+  assert.equal(statusProbe.state.reason, 'trustUnavailable');
+  assert.equal(statusProbe.state.package, 'nsis');
+  assert.equal(statusProbe.state.installed, mode === 'before' ? '0.8.99' : '0.9.0');
   if(mode === 'after') await page.screenshot({path:join(directory, 'updated-dars.png')});
   await writeFile(join(directory, 'webview-' + mode + '.json'), JSON.stringify({
     webview:browser.version(), phase:mode, preference:'oled', offlineMath:'0.1+0.2 = 0.3',
-    externalRequestsDuringCalculation:remote.length
+    externalRequestsDuringCalculation:remote.length, statusProbe
   },null,2));
 } finally {
   await browser.close();

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "approved_objective": "06",
+  "score": 95,
+  "version": "0.6.2",
+  "approved_source": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "approved_delivery": "c0bc10c094727cc54c03a0be0873bff7ea1aaf4e",
+  "previous_main": "281da8ef144577fde382683f1ec6439c1e0260c2",
+  "integration_main": "add9525c77ffd41af72f1217616bfa6441e9e840",
+  "mechanism": "Fast-forward of the approved history followed by the owner approval record. No branch protection or ruleset required a PR at integration.",
+  "source_ci": 46920654580,
+  "source_jobs_passed": 4,
+  "delivery_ci": 46924906649,
+  "delivery_jobs_passed": 4,
+  "approval_record_rerun": {
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46940704761",
+    "windows": "success",
+    "macos": "success",
+    "linux": "success",
+    "security": "failure",
+    "reason": "The registry had yanked inherited pin-project-lite 0.2.18. Objective 07 upgrades the dependency to 0.2.19 and retains the denied-yanked gate."
+  },
+  "development_branch": "codex/objective-07-distribution-updates",
+  "next_objective": "08",
+  "next_status": "NOT_STARTED",
+  "main_maintenance": {
+    "authorization": "Owner authorized only the lockfile change on main.",
+    "commit": "e467101260980beeb3f5f5840e4ba5529a8ca7d1",
+    "parent": "add9525c77ffd41af72f1217616bfa6441e9e840",
+    "changed_paths": [
+      "Cargo.lock"
+    ],
+    "package": "pin-project-lite",
+    "previous": "0.2.18",
+    "current": "0.2.19",
+    "local_rust_core_and_cli_tests_passed": 21,
+    "cargo_audit_deny_yanked_exit": 0,
+    "retained_warnings": [
+      "chrono (unmaintained)",
+      "proc-macro-error (unmaintained)",
+      "glib (unsound)"
+    ],
+    "ci_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948030413"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "authenticated_installer": true,
+  "authenticated_mandatory": true,
+  "authenticated_manifest": true,
+  "installed_before": "0.8.99",
+  "installer_spawn": "restarting",
+  "local_only_http_gets": 4,
+  "offline_install": true,
+  "persisted_offline_lock": true,
+  "production_pin_used": false,
+  "recovered_interrupted_staging": true,
+  "synthetic_credential_cleaned": true,
+  "synthetic_credential_preserved": true,
+  "target": "0.9.0",
+  "schema": 1,
+  "environment": "physical Windows, current user, isolated test product",
+  "previous_pe_version": "0.8.99",
+  "updated_pe_version": "0.9.0",
+  "previous_binary_sha256": "8e86a24d39a788a0ea5fe89c67753e1d99bd343b9668bd06089d8e98a67caf0d",
+  "updated_binary_sha256": "f8238ced1280832569fdd891e5534cf2b911f617b4b742f2ef49872fc5b9c0b0",
+  "previous_setup_sha256": "fdc0de4783956bf15294d2e753be13db76df435e9815ad5976ff79a5651f37cc",
+  "updated_setup_sha256": "3ec8fd2b38234919e9e8d28a6631df6a1ceeb78ff401047f81e82268e6c532ac",
+  "preserved_math_notebook_sha256": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+  "preserved_document_hashes": {
+    "automation.json": "42bd940cd96c32592881b6d2b3dd793648a031e7b839f15dd07abec99fca483e",
+    "calculation-proof.json": "5cb3be169c858cc2021f24cf47b24c73d8944d39e931aec28fb6205a72d4160d",
+    "c\u00e1lculos \u6f14\u7b97.darsnb": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+    "formula.json": "42a5aa7cd207e38989e8f331b4dc1c21b16ea8a4d9c5fd50f1485e9b2d6c4a0c",
+    "historical-automation-proof-v2.json": "ebb5d925a82715f74bc045f5df1940d21c0851953e7f8675feabf4346317275c",
+    "pipeline.json": "9c3ebaa9ff8e320e70bb9358172f9d7a451f291b66eba46ba4b49964dcd83728"
+  },
+  "unicode_install_path": true,
+  "uninstall": true,
+  "reinstallation": true,
+  "test_registry_absent": true,
+  "launches": [
+    {
+      "webview": "158.0.4370.45",
+      "phase": "before",
+      "preference": "oled",
+      "offlineMath": "0.1+0.2 = 0.3",
+      "externalRequestsDuringCalculation": 0,
+      "statusProbe": {
+        "medianMs": 0.30000001192092896,
+        "samplesMs": [
+          0.7000000178813934,
+          0.699999988079071,
+          0.5999999940395355,
+          0.30000001192092896,
+          0.19999998807907104,
+          0.4000000059604645,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.29999998211860657,
+          0.20000001788139343,
+          0.3999999761581421
+        ],
+        "state": {
+          "state": "incompatible",
+          "blocked": false,
+          "installed": "0.8.99",
+          "version": null,
+          "channel": "experimental",
+          "platform": "windows",
+          "architecture": "x64",
+          "package": "nsis",
+          "reason": "trustUnavailable"
+        }
+      }
+    },
+    {
+      "webview": "158.0.4370.45",
+      "phase": "after",
+      "preference": "oled",
+      "offlineMath": "0.1+0.2 = 0.3",
+      "externalRequestsDuringCalculation": 0,
+      "statusProbe": {
+        "medianMs": 0.29999998211860657,
+        "samplesMs": [
+          0.5999999940395355,
+          0.30000001192092896,
+          0.29999998211860657,
+          0.20000001788139343,
+          0.29999998211860657,
+          0.30000001192092896,
+          0.29999998211860657,
+          0.20000001788139343,
+          0.5,
+          0.29999998211860657,
+          0.20000001788139343
+        ],
+        "state": {
+          "state": "incompatible",
+          "blocked": false,
+          "installed": "0.9.0",
+          "version": null,
+          "channel": "experimental",
+          "platform": "windows",
+          "architecture": "x64",
+          "package": "nsis",
+          "reason": "trustUnavailable"
+        }
+      }
+    },
+    {
+      "webview": "158.0.4370.45",
+      "phase": "reinstalled",
+      "preference": "oled",
+      "offlineMath": "0.1+0.2 = 0.3",
+      "externalRequestsDuringCalculation": 0,
+      "statusProbe": {
+        "medianMs": 0.4000000059604645,
+        "samplesMs": [
+          0.800000011920929,
+          0.5,
+          0.5,
+          0.4000000059604645,
+          0.29999998211860657,
+          0.4000000059604645,
+          0.5,
+          0.4000000059604645,
+          0.4000000059604645,
+          0.19999998807907104,
+          0.30000001192092896
+        ],
+        "state": {
+          "state": "incompatible",
+          "blocked": false,
+          "installed": "0.9.0",
+          "version": null,
+          "channel": "experimental",
+          "platform": "windows",
+          "architecture": "x64",
+          "package": "nsis",
+          "reason": "trustUnavailable"
+        }
+      }
+    }
+  ],
+  "processes": [
+    {
+      "phase": "before",
+      "exited": true,
+      "observed_tree_processes": 7,
+      "surviving_observed_processes": 0
+    },
+    {
+      "phase": "after",
+      "exited": true,
+      "observed_tree_processes": 7,
+      "surviving_observed_processes": 0
+    },
+    {
+      "phase": "reinstalled",
+      "exited": true,
+      "observed_tree_processes": 7,
+      "surviving_observed_processes": 0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "candidate": true,
+  "checkout_commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
+  "source_commit": null,
+  "hosted_checkout": false,
+  "working_tree_changed": true,
+  "target": "x86_64-pc-windows-msvc",
+  "github_run": null,
+  "files": [
+    {
+      "name": "dars-upgrade-review-0.8.99-setup.exe",
+      "bytes": 4300735,
+      "sha256": "fdc0de4783956bf15294d2e753be13db76df435e9815ad5976ff79a5651f37cc"
+    },
+    {
+      "name": "dars-upgrade-review-0.9.0-setup.exe",
+      "bytes": 4302205,
+      "sha256": "3ec8fd2b38234919e9e8d28a6631df6a1ceeb78ff401047f81e82268e6c532ac"
+    }
+  ],
+  "note": "The physical packages use the review-only product ID and test versions. The input blob map and compiled web resources were recorded at the end of the rehearsal. Source identity for this local pair is qualified by the checkout and working-tree fields.",
+  "input_git_blobs": {
+    "Cargo.lock": "8686d7b63f6e953d925d487885f072cb62eb150a",
+    "apps/desktop/Cargo.toml": "e43674cbf72ba33995253bc750fff573f3037f88",
+    "apps/desktop/build.rs": "e9e0f5fca1f5b5565472fe655a7a187415d36f28",
+    "apps/desktop/src/main.rs": "d18af2e276d3fa7f8324da62e3a71b7a90f7c572",
+    "apps/desktop/src/lib.rs": "4ae48b868bea22e3b0569651fbc3f2c7cdb61a1f",
+    "apps/desktop/src/updater.rs": "6f5bc0fb95de34f803b34c13315d76aadbad4064",
+    "apps/desktop/tauri.conf.json": "997b253e9101757d4238f98b3f58509421ec0684",
+    "apps/desktop/capabilities/updates.json": "c87a16dcc3034738d7ad752c41a2df1e3acaae5e",
+    "scripts/distribution/package.py": "12b4669afbe72ed51fad8f50b95cef77f9537de8",
+    "scripts/distribution/probe-review-webview.mjs": "75825222bc4d49894a6bec249de6d75e5b514d85",
+    "scripts/distribution/updater-review-windows.py": "c07c4f4a7dfcf05ec6c9c7e8f8cbac158864c7be",
+    "apps/desktop/src/updater/policy.rs": "5a533fb1b4c6e3bbaa496835ee0988dadbf7d2ba",
+    "apps/desktop/src/updater/storage.rs": "8947c25bcc92746c8c5657c1ede11cd124b528ea",
+    "apps/desktop/src/updater/tests.rs": "aeb45744cb0eec3c74a34e893aee772a3c24636d",
+    "apps/desktop/src/updater/transport.rs": "4556cb9ff282546bc307564540c0f026732352c2",
+    "apps/desktop/src/updater/trust.json": "babc8fc83926396943095b734b7bfdc34d963a23"
+  },
+  "web_dist_readback": {
+    "files": 114,
+    "digest_method": "sha256 of UTF-8, sorted relative path, tab, sha256, LF for each file",
+    "sha256": "b01b176201577a41336f61220e7c2f071844b2cfd20c9267161bd5f62e6fcebe"
+  }
+}

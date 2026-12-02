@@ -1,0 +1,52 @@
+{
+  "cargo_audit": "0.23.0",
+  "database": {
+    "advisory-count": 1596,
+    "last-commit": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+    "last-updated": "2026-12-02T10:17:49+01:00"
+  },
+  "corrected_vulnerabilities": 0,
+  "yanked": 0,
+  "retained_warnings": [
+    {
+      "kind": "unmaintained",
+      "id": "RUSTSEC-2026-0543",
+      "package": "chrono",
+      "version": "0.4.45"
+    },
+    {
+      "kind": "unmaintained",
+      "id": "RUSTSEC-2024-0370",
+      "package": "proc-macro-error",
+      "version": "1.0.4"
+    },
+    {
+      "kind": "unsound",
+      "id": "RUSTSEC-2024-0429",
+      "package": "glib",
+      "version": "0.18.5"
+    }
+  ],
+  "initial_findings": [
+    "RUSTSEC-2026-0620"
+  ],
+  "initial_yanked": [
+    "pin-project-lite 0.2.18"
+  ],
+  "npm_web": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "npm_packaging": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  }
+}

@@ -24,7 +24,7 @@ export default function offlinePrecache() {
           const bytes = await readFile(join(destination, path));
           const locale = /^assets\/(pt-BR|zh-CN|hi|es|ar|fr)-[\w-]+\.js$/.exec(path)?.[1];
           if (locale) locales[locale] = path;
-          const deferred = Boolean(locale) || /^assets\/(?:tool-|science-|data-lab-|module-frames-|dars_tool_wasm|automation-|formula-|math-notebook|notebook-|capability-|intelligence-|voice-vision-)/.test(path);
+          const deferred = Boolean(locale) || /^assets\/(?:tool-|science-|data-lab-|module-frames-|dars_tool_wasm|automation-|formula-|math-notebook|notebook-|capability-|intelligence-|voice-vision-|transfer-value-)/.test(path);
           const chunk = bundle[path];
           const dependencies = chunk?.type === 'chunk' ? [...chunk.imports, ...(chunk.viteMetadata?.importedCss ?? [])] : [];
           // Each tool WASM has the same basename. Its bundled worker identifies the engine across builds.

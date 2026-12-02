@@ -508,6 +508,24 @@ fn review_root() -> std::path::PathBuf {
         .unwrap()
 }
 #[cfg(all(windows, feature = "nsis-review"))]
+fn review_setup() -> std::path::PathBuf {
+    let root = review_root();
+    let pair = std::env::var_os("DARS_NSIS_REVIEW_PAIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| root.join("nsis-upgrade-pair"))
+        .canonicalize()
+        .unwrap();
+    assert_eq!(pair.parent(), Some(root.as_path()));
+    assert!(
+        pair.file_name()
+            .unwrap()
+            .to_str()
+            .unwrap()
+            .starts_with("nsis-upgrade-pair")
+    );
+    pair.join("dars-upgrade-review-0.9.0-setup.exe")
+}
+#[cfg(all(windows, feature = "nsis-review"))]
 fn review_session() -> std::path::PathBuf {
     let root = review_root()
         .join("updater-rehearsal")
@@ -538,9 +556,7 @@ pub(super) fn configure_review_installer(
     if !install.join("uninstall.exe").is_file() {
         return Err("installFailed");
     }
-    let input =
-        std::fs::read(review_root().join("nsis-upgrade-pair/dars-upgrade-review-0.9.0-setup.exe"))
-            .map_err(|_| "storageError")?;
+    let input = std::fs::read(review_setup()).map_err(|_| "storageError")?;
     if format!("{:x}", Sha256::digest(input)) != asset.sha256 {
         return Err("hashMismatch");
     }
@@ -557,9 +573,24 @@ pub(super) fn configure_review_installer(
 #[tokio::test]
 async fn physical_nsis_signed_upgrade() {
     let dir = review_session();
-    let input =
-        std::fs::read(review_root().join("nsis-upgrade-pair/dars-upgrade-review-0.9.0-setup.exe"))
-            .unwrap();
+    use crate::credentials::{CredentialId, delete, read, save};
+    struct CleanCredential(CredentialId);
+    impl Drop for CleanCredential {
+        fn drop(&mut self) {
+            let _ = delete(&self.0);
+        }
+    }
+    let id = CredentialId::new(&format!(
+        "update-review-{}",
+        dir.file_name().unwrap().to_str().unwrap()
+    ))
+    .unwrap();
+    assert!(read(&id).unwrap().is_none());
+    let clean = CleanCredential(id);
+    let mut secret = zeroize::Zeroizing::new([0u8; 32]);
+    getrandom::fill(secret.as_mut_slice()).unwrap();
+    save(&clean.0, secret.as_slice()).unwrap();
+    let input = std::fs::read(review_setup()).unwrap();
     let f = Feed::new();
     let root = f.root.verifying_key();
     let store = Store(dir.join("authenticated-state"));
@@ -571,7 +602,9 @@ async fn physical_nsis_signed_upgrade() {
         local_fixture: Some(fixture.addr),
     };
     let manager = UpdateManager::default();
+    let started = Instant::now();
     let result = manager.handle(&ctx, Action::Check, false).await.unwrap();
+    let authenticated_check_ms = started.elapsed().as_secs_f64() * 1_000.0;
     assert_eq!((result.state, result.blocked), ("mandatory", true));
     let restart = UpdateManager::default();
     let locked = restart.handle(&ctx, Action::Check, true).await.unwrap();
@@ -616,10 +649,227 @@ async fn physical_nsis_signed_upgrade() {
     assert_eq!(actual.state, "restarting", "{:?}", actual.reason);
     assert_eq!(fixture.requests.lock().unwrap().len(), sent);
     assert!(store.read().unwrap().installing);
+    let deadline = Instant::now() + Duration::from_secs(80);
+    while store.transaction_active() {
+        assert!(Instant::now() < deadline, "Review installer did not finish");
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    let found = zeroize::Zeroizing::new(read(&clean.0).unwrap().unwrap());
+    assert!(found.as_slice() == secret.as_slice());
+    delete(&clean.0).unwrap();
+    assert!(read(&clean.0).unwrap().is_none());
     std::fs::write(dir.join("verified-install.json"),serde_json::to_vec_pretty(&serde_json::json!({
         "authenticated_manifest":true,"authenticated_installer":true,"authenticated_mandatory":result.blocked,
         "persisted_offline_lock":locked.blocked,"offline_install":true,"installer_spawn":actual.state,
         "local_only_http_gets":sent,"recovered_interrupted_staging":true,"production_pin_used":false,"installed_before":f.target.installed,
-        "target":actual.version
+        "target":actual.version,"synthetic_credential_preserved":true,"synthetic_credential_cleaned":true,
+        "loopback_signed_check_ms":authenticated_check_ms,"loopback_benchmark_profile":"unoptimized Rust test; one check, including full installer verification and durable lock"
     })).unwrap()).unwrap();
+}
+
+#[tokio::test]
+async fn current_optional_and_persisted_key_recovery() {
+    let mut f = Feed::new();
+    f.target.channel = "experimental".into();
+    let root = f.root.verifying_key();
+    let dir = TempDir::new().unwrap();
+    let store = Store(dir.path().join("state"));
+    let manager = UpdateManager::default();
+    let optional = f.envelope(SAMPLE, |r| r.minimum = Version::new(0, 8, 0));
+    let fixture = Fixture::new(wire(&optional), Reply::Missing);
+    let ctx = Context {
+        root: &root,
+        target: &f.target,
+        store: &store,
+        local_fixture: Some(fixture.addr),
+    };
+    let first = manager.handle(&ctx, Action::Check, false).await.unwrap();
+    assert_eq!((first.state, first.blocked), ("available", false));
+    assert_eq!(fixture.requests.lock().unwrap().len(), 1);
+    let same = Target {
+        installed: Version::new(0, 9, 0),
+        ..f.target.clone()
+    };
+    let same_ctx = Context {
+        target: &same,
+        ..ctx
+    };
+    let already_newer = Target {
+        installed: Version::new(0, 9, 1),
+        ..f.target.clone()
+    };
+    let downgrade_ctx = Context {
+        target: &already_newer,
+        ..ctx
+    };
+    let denied = manager
+        .handle(&downgrade_ctx, Action::Check, false)
+        .await
+        .unwrap();
+    assert_eq!(denied.reason, Some("downgrade"));
+    assert!(!denied.blocked);
+    assert_eq!(
+        manager
+            .handle(&same_ctx, Action::Check, false)
+            .await
+            .unwrap()
+            .state,
+        "current"
+    );
+    let required = f.envelope(SAMPLE, |r| r.sequence = 5);
+    let site = Fixture::new(wire(&required), Reply::Bytes(SAMPLE.to_vec()));
+    let required_ctx = Context {
+        local_fixture: Some(site.addr),
+        ..ctx
+    };
+    assert!(
+        manager
+            .handle(&required_ctx, Action::Check, false)
+            .await
+            .unwrap()
+            .blocked
+    );
+    f.leaf = signing_key();
+    let recovery = f.envelope(SAMPLE, |r| {
+        r.epoch = 2;
+        r.sequence = 1;
+        r.minimum = Version::new(0, 8, 0);
+    });
+    let site = Fixture::new(wire(&recovery), Reply::Missing);
+    let recovered_ctx = Context {
+        local_fixture: Some(site.addr),
+        ..ctx
+    };
+    assert!(
+        !manager
+            .handle(&recovered_ctx, Action::Check, false)
+            .await
+            .unwrap()
+            .blocked
+    );
+    let site = Fixture::new(wire(&required), Reply::Missing);
+    let replay_ctx = Context {
+        local_fixture: Some(site.addr),
+        ..ctx
+    };
+    assert_eq!(
+        manager
+            .handle(&replay_ctx, Action::Check, false)
+            .await
+            .unwrap()
+            .reason,
+        Some("replay")
+    );
+}
+#[tokio::test]
+async fn unavailable_space_and_name_resolution() {
+    struct Full;
+    impl Write for Full {
+        fn write(&mut self, _: &[u8]) -> std::io::Result<usize> {
+            Err(std::io::ErrorKind::StorageFull.into())
+        }
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+    let site = Fixture::new(Reply::Missing, Reply::Bytes(SAMPLE.to_vec()));
+    let (_send, recv) = watch::channel(false);
+    let client = reqwest::Client::new();
+    let actual = transport::copy(
+        &client,
+        &format!("http://{}/asset", site.addr),
+        "stable",
+        false,
+        SAMPLE.len() as u64,
+        &mut Full,
+        recv.clone(),
+    )
+    .await;
+    assert_eq!(actual, Err("storageError"));
+    struct Unavailable;
+    impl reqwest::dns::Resolve for Unavailable {
+        fn resolve(&self, _: reqwest::dns::Name) -> reqwest::dns::Resolving {
+            Box::pin(async { Err(std::io::Error::other("synthetic DNS unavailable").into()) })
+        }
+    }
+    // Resolve a synthetic proxy through the failing resolver so host proxy settings cannot send this fixture externally.
+    let client = reqwest::Client::builder()
+        .proxy(reqwest::Proxy::all("http://dns-review-fixture.invalid").unwrap())
+        .dns_resolver(Arc::new(Unavailable))
+        .timeout(Duration::from_secs(2))
+        .build()
+        .unwrap();
+    let mut sink = Vec::new();
+    let actual = transport::copy(
+        &client,
+        "https://127.dars-review.invalid/metadata",
+        "stable",
+        true,
+        1024,
+        &mut sink,
+        recv,
+    )
+    .await;
+    assert_eq!(actual, Err("network"));
+    assert!(sink.is_empty());
+}
+#[cfg(windows)]
+#[tokio::test]
+async fn failed_installer_keeps_data_and_lock() {
+    let f = Feed::new();
+    let root = f.root.verifying_key();
+    let dir = TempDir::new().unwrap();
+    let store = Store(dir.path().join("state"));
+    let fixture = Fixture::new(
+        wire(&f.envelope(SAMPLE, |_| {})),
+        Reply::Bytes(SAMPLE.to_vec()),
+    );
+    let ctx = Context {
+        root: &root,
+        target: &f.target,
+        store: &store,
+        local_fixture: Some(fixture.addr),
+    };
+    let manager = UpdateManager::default();
+    assert!(
+        manager
+            .handle(&ctx, Action::Check, false)
+            .await
+            .unwrap()
+            .blocked
+    );
+    #[cfg(not(feature = "nsis-review"))]
+    {
+        let failure = manager.handle(&ctx, Action::Install, true).await.unwrap();
+        assert!(failure.blocked);
+        assert_eq!(failure.reason, Some("installFailed"));
+        assert_eq!(
+            UpdateManager::default()
+                .handle(&ctx, Action::Status, true)
+                .await
+                .unwrap()
+                .state,
+            "recovery"
+        );
+    }
+}
+
+#[cfg(windows)]
+#[test]
+fn creation_guard_denies_replacement_of_verified_bytes() {
+    let f = Feed::new();
+    let verified = f.verify(f.envelope(SAMPLE, |_| {})).unwrap();
+    let dir = TempDir::new().unwrap();
+    let store = Store(dir.path().join("staging"));
+    write_asset(&store, &verified.asset, SAMPLE).unwrap();
+    let path = store.path(&verified.asset).unwrap();
+    let locked = store.locked_artifact(&verified.asset).unwrap();
+    assert!(std::fs::OpenOptions::new().write(true).open(&path).is_err());
+    assert!(std::fs::rename(&path, store.0.join("moved.tmp")).is_err());
+    drop(locked);
+    std::fs::write(&path, vec![0u8; SAMPLE.len()]).unwrap();
+    assert_eq!(
+        store.locked_artifact(&verified.asset).err(),
+        Some("hashMismatch")
+    );
 }

@@ -26,11 +26,13 @@ print(apps[0])
 PY
 )"
 ditto -c -k --keepParent "$app" "$out/dars-simulator-app.zip"
-python3 scripts/distribution/smoke.py ios "$out" "$app"
+simulator_app="$RUNNER_TEMP/dars-simulator-test.app"
+ditto "$app" "$simulator_app"
 (
   cd apps/desktop
   node "$cli" ios build --ci --target aarch64 --no-sign
-)
+) || device_build=$?
+if [[ ${device_build:-0} -eq 0 ]]; then
 python3 - "$out" <<'PY'
 from pathlib import Path
 from shutil import copyfile
@@ -39,4 +41,7 @@ files=list(Path('apps/desktop/gen/apple/build').glob('**/*.ipa'))
 if len(files)!=1: raise RuntimeError(f"Expected one unsigned device IPA: {files}")
 copyfile(files[0],Path(argv[1])/'dars-device-unsigned.ipa')
 PY
+fi
+python3 scripts/distribution/smoke.py ios "$out" "$simulator_app"
+if [[ ${device_build:-0} -ne 0 ]]; then exit "$device_build"; fi
 python3 scripts/distribution/package.py manifest ios-arm64-simulator-and-device "$out"

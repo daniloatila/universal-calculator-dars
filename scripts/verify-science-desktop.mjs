@@ -116,6 +116,21 @@ for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
       data.standardTimesMs=[];
       for(let i=0;i<12;i++){data.standardTimesMs.push(await calculateStandard({expression:(7+i)+'*3',expected:String((7+i)*3)}));}
       await sample('standard_idle','visible',6);
+      if(label==='candidate' && receipt.exe_version==='0.9.0'){
+        data.updateInspection=await page.evaluate(async()=>{
+          const samples=[];
+          let last;
+          for(let i=0;i<11;i++){
+            const start=performance.now();
+            last=await window.__TAURI_INTERNALS__.invoke('dars_update',{action:'status',offline:true});
+            samples.push(performance.now()-start);
+          }
+          return {status:last,samplesMs:samples};
+        });
+        assert.equal(data.updateInspection.status.installed,'0.9.0');
+        assert.equal(data.updateInspection.status.blocked,false);
+        assert.equal(data.updateInspection.status.channel,'experimental');
+      }
       if(['0.6.1','0.6.2','0.9.0'].includes(receipt.exe_version)) {
         const {verifyProductivity}=await import('./verify-productivity-windows.mjs');
         const workspaceOut=join(out,label+'-productivity');

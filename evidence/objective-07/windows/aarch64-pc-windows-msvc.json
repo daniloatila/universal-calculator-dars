@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "target": "aarch64-pc-windows-msvc",
+  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616883",
+  "conclusion": "success",
+  "artifact_id": 15641995210,
+  "archive_digest_github": "sha256:dc392172d2910b32eb98cd7a4b0caa9a6f07172bb19a91596455a5871fa8fb2e",
+  "artifact_manifest_sha256": "11fdec5f1c91bcc31c3cc3e9bde8e4f6c70dedaed70968150bfc8422516d55e6",
+  "files": [
+    {
+      "name": "dars-portable-aarch64-pc-windows-msvc.zip",
+      "bytes": 8219635,
+      "sha256": "7afc128ad5f6df63138c82f40b075f34fe6b9f433e4df071a93491c331c60000"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 375,
+      "sha256": "35a1f0a16062ebfec8ef495aaced2c38fcbd37fc9a537c64f175d0a405c1346f"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_arm64-setup.exe",
+      "bytes": 4008112,
+      "sha256": "455ec39af73adb842963e7e46755795ce680e6edcd17dc34bf1f61409669fd6e"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_arm64_en-US.msi",
+      "bytes": 8523776,
+      "sha256": "5baabdb7d37092790fe69956132c9818b2aebe81da9aee2c7827bcb58bd67fc0"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "schema": 1,
+      "environment": "hosted Windows",
+      "architecture": "ARM64",
+      "nsis": [
+        "current-user-install",
+        "unicode-path",
+        "payload-version",
+        "launch-process",
+        "uninstall"
+      ],
+      "installed_sha256": "4f278e73bd63c351d4b211953beaa7918e55d5ccdd2347f427564b2cbfa26665",
+      "msi": [
+        "install",
+        "repair",
+        "uninstall"
+      ]
+    }
+  },
+  "inspected_binary_headers": {
+    "portable_pe": {
+      "architecture": "aarch64",
+      "contains_license": true
+    }
+  }
+}

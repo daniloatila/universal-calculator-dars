@@ -20,6 +20,10 @@ export interface CalculationProof {
 export interface Capability {
   module: ModuleId; operation: string; description: string; maximumInputBytes: number; maximumTimeMs: number;
   permission: 'local-math' | 'selected-file'; input: 'expression' | 'engine-text' | 'object' | 'file'; algorithm: string;
+  parameters: readonly { key: string; kind: string; optional?: boolean }[];
+  output: 'CalculationProof'; exactness: 'recorded-by-engine'; units: 'proof.units';
+  domain: string; dependencies: readonly string[]; taskClass: 'interactive' | 'scientific' | 'import';
+  cancellation: 'terminate-worker';
 }
 export class DarsError extends Error { readonly code: string; constructor(code: string); }
 export function listCapabilities(): Capability[];

@@ -1,10 +1,11 @@
 import { spawn, execFileSync } from "node:child_process";
 import { strict as assert } from "node:assert";
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { performance } from "node:perf_hooks";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, resolve, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 
 const bridge = createRequire(new URL("../apps/web/package.json", import.meta.url));
@@ -25,7 +26,10 @@ const recoveryRevision = process.argv.includes("--objective-02-revision-02");
 const operationalRevision = recoveryRevision || process.argv.includes("--objective-02-revision");
 const operational = universalReview || operationalRevision || process.argv.includes("--objective-02");
 const revised = operational || process.argv.includes("--revision-01");
-const evidenceRoot = new URL(
+const outputFlag = process.argv.indexOf("--evidence-dir");
+const evidenceRoot = distributionReview && outputFlag !== -1
+  ? pathToFileURL(resolve(process.argv[outputFlag + 1]) + sep)
+  : new URL(
   distributionReview ? "../artifacts/objective-07/desktop-regression/" : productivityReview ? "../artifacts/objective-06/desktop-regression/"
     : scienceRevision ? "../artifacts/objective-05/revision-01/desktop-regression/"
     : scienceReview ? "../artifacts/objective-05/desktop-regression/"
@@ -41,6 +45,14 @@ const evidenceRoot = new URL(
 );
 const artifactRoot = fileURLToPath(evidenceRoot);
 await mkdir(artifactRoot, { recursive: true });
+const fileDigest = async () => createHash("sha256").update(await readFile(executable)).digest("hex");
+const identity = distributionReview ? {
+  executableSha256: await fileDigest(),
+  executableVersion: execFileSync("pwsh.exe", ["-NoProfile","-NonInteractive","-Command",
+    "(Get-Item -LiteralPath $env:DARS_PHYSICAL_AUDIT_BINARY).VersionInfo.ProductVersion"],
+    { encoding:"utf8", windowsHide:true, env:{...process.env,DARS_PHYSICAL_AUDIT_BINARY:executable} }).trim(),
+} : undefined;
+if (identity) assert.equal(identity.executableVersion, "0.9.0");
 
 async function debuggerEndpoint(profile, process) {
   const deadline = performance.now() + 15_000;
@@ -173,7 +185,7 @@ async function checkDesktop(record) {
     const memory = final.reduce((sum, row) => sum + row.rss, 0);
     if (process.argv.includes("--intelligence-revision")) {
       const { verifyIntelligenceRevision } = await import("./verify-intelligence-windows.mjs");
-      await verifyIntelligenceRevision(page, expect, artifactRoot);
+      await verifyIntelligenceRevision(page, expect, artifactRoot, identity);
       assert.deepEqual([...external], []);
     }
     return {
@@ -198,7 +210,9 @@ async function checkDesktop(record) {
 
 const initial = await checkDesktop(true);
 const repeated = [await checkDesktop(false), await checkDesktop(false)];
+if (identity) assert.equal(await fileDigest(), identity.executableSha256);
 const results = {
+  ...identity,
   suite: "windows-x64-tauri-webview2",
   method: "Independent WebView2 profiles. Launch-to-first-result measured through the UI using a test-only CDP session. Sum of working sets can include shared pages. CDP offline mode was applied after startup.",
   ...initial,

@@ -19,7 +19,7 @@ const artifacts = resolve(root, '../../artifacts/objective-07/web-tests');
 await mkdir(artifacts, {recursive:true});
 const temporary = await mkdtemp(resolve(artifacts, 'pwa-'));
 const prior = resolve(temporary, 'previous');
-const current = resolve(root, 'dist');
+const current = resolve(root, process.env.DARS_WEB_DIST || 'dist');
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.wasm':'application/wasm','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png'};
 const hash = data => createHash('sha256').update(data).digest('hex');
 const observed = new Map();
@@ -27,6 +27,7 @@ const results = [];
 let use = prior;
 let broken = false;
 let browser;
+let persistent;
 let server;
 async function test(label, fn) {
   const start = performance.now();
@@ -61,14 +62,10 @@ try {
   const origin='http://127.0.0.1:'+server.address().port;
   const url=origin+base;
   browser=await types[name].launch(['chrome','msedge'].includes(name) ? {channel:name} : {});
-  const context=types[name]===chromium
-    ? await chromium.launchPersistentContext(resolve(temporary,'isolated-profile'),{channel:['chrome','msedge'].includes(name)?name:undefined,locale:'en-US'})
+  const context=['chrome','msedge'].includes(name)
+    ? persistent = await chromium.launchPersistentContext(resolve(temporary,'isolated-profile'),{channel:name,locale:'en-US'})
     : await browser.newContext({locale:'en-US'});
   const external=new Set();
-  if(process.env.DARS_DEBUG_PWA) await context.addInitScript(()=>{
-    window.testEvents=[];
-    navigator.serviceWorker.addEventListener('message',event=>window.testEvents.push([event.data?.type,event.source?.scriptURL]));
-  });
   context.on('request',request=>{if (/^https?:/.test(request.url()) && new URL(request.url()).origin!==origin) external.add(new URL(request.url()).origin);});
   const page=await context.newPage();
   async function calculate(view,expr,expected) {
@@ -86,6 +83,7 @@ try {
     await expect(view.getByTestId('finance-result')).toContainText('0.1');
   }
   let initial;
+  let currentCold;
   let installability;
   await test('Repository subpath, manifest, both PNG icons, offline shell and one initial Rust engine',async()=>{
     await page.goto(url);
@@ -94,6 +92,7 @@ try {
     assert.equal(await page.locator('meta[name="dars-test-previous"]').count(),1);
     const coldPaths=[...observed].filter(([path])=>path.endsWith('.wasm'));
     assert.equal(coldPaths.length,1);
+    assert.equal([...observed.keys()].filter(path=>/^assets\/(?:tool-|science-|data-lab-|dars_tool_wasm|transfer-value)/.test(path)).length,0);
     initial={requests:[...observed.keys()].length,wasm:coldPaths.length,gzip_bytes_per_unique_resource:[...observed.values()].reduce((n,bytes)=>n+gzipSync(bytes).length,0)};
     const paths=await page.evaluate(async()=>{
       const manifestUrl=document.querySelector('link[rel=manifest]').href;
@@ -101,10 +100,11 @@ try {
       const icons=await Promise.all(m.icons.map(async icon=>{
         const img=new Image();img.src=new URL(icon.src,manifestUrl);await img.decode();return [img.naturalWidth,img.naturalHeight];
       }));
-      return {id:new URL(m.id,manifestUrl).pathname,scope:new URL(m.scope,manifestUrl).pathname,start:new URL(m.start_url,manifestUrl).pathname,icons,display:m.display};
+      const start=new URL(m.start_url,manifestUrl);
+      return {id:(m.id?new URL(m.id,start.origin):start).pathname,scope:new URL(m.scope,manifestUrl).pathname,start:start.pathname,icons,display:m.display};
     });
     assert.deepEqual(paths,{id:base,scope:base,start:base,icons:[[192,192],[512,512]],display:'standalone'});
-    if (types[name]===chromium) {
+    if (name==='chrome' || name==='msedge') {
       const cdp=await context.newCDPSession(page);
       const {installabilityErrors}=await cdp.send('Page.getInstallabilityErrors');
       assert.deepEqual(installabilityErrors,[]);
@@ -151,11 +151,6 @@ try {
   });
   await test('Coherent generation waits for all tabs and permits proof export',async()=>{
     broken=false;assert.equal(await update(page),'installed');
-    if(process.env.DARS_DEBUG_PWA) console.log(await Promise.all([page,sibling].map(client=>client.evaluate(async()=>{
-      const r=await navigator.serviceWorker.ready;
-      return {controlled:navigator.serviceWorker.controller?.scriptURL,active:r.active?.state,waiting:r.waiting?.state,
-        events:window.testEvents,relevant:document.querySelector('[data-testid="update-panel"]')?.textContent};
-    }))));
     await expect(sibling.getByTestId('update-panel')).toContainText('Export open documents');
     await sibling.locator('details.standard-proof > summary').click();
     const dl=sibling.waitForEvent('download');
@@ -177,25 +172,97 @@ try {
     if(output) await next.screenshot({path:resolve(artifacts,name+'-offline.png')});
     await next.close(); await context.setOffline(false);
   });
+  await test('Synthetic financial demo opens for review and runs locally',async()=>{
+    const demo=await context.newPage();
+    await demo.goto(url+'?demo=finance');
+    await expect(demo.getByTestId('automation-studio')).toBeVisible();
+    await expect(demo.getByTestId('flow-results')).toHaveCount(0);
+    await demo.getByTestId('flow-run').click();
+    await expect(demo.getByTestId('flow-status')).toContainText('Flow completed');
+    if(output){
+      await demo.getByTestId('flow-results').evaluate(element=>element.scrollIntoView({block:'center'}));
+      await demo.screenshot({path:resolve(artifacts,name+'-demo.png')});
+    }
+    await demo.close();
+  });
+  if (name==='chrome') await test('Install, launch and remove the PWA in the isolated Chrome profile',async()=>{
+    const view=await context.newPage();await view.goto(url);
+    const cdp=await context.browser().newBrowserCDPSession();
+    await cdp.send('PWA.install',{manifestId:url,installUrlOrBundleUrl:url});
+    try {
+      await cdp.send('PWA.changeAppUserSettings',{manifestId:url,displayMode:'standalone'});
+      await cdp.send('PWA.getOsAppState',{manifestId:url});
+      const before=new Set(context.pages());
+      const {targetId}=await cdp.send('PWA.launch',{manifestId:url});
+      assert(targetId);
+      const {windowId}=await cdp.send('Browser.getWindowForTarget',{targetId});
+      let app;
+      await expect.poll(async()=>{
+        for(const candidate of context.pages()){
+          if(before.has(candidate))continue;
+          const session=await context.newCDPSession(candidate);
+          try{
+            const {targetInfo}=await session.send('Target.getTargetInfo');
+            const window=await cdp.send('Browser.getWindowForTarget',{targetId:targetInfo.targetId});
+            if(window.windowId===windowId){app=candidate;return true;}
+          }finally{await session.detach();}
+        }
+        return false;
+      }).toBe(true);
+      await calculate(app,'10/2','5');
+      installability={...installability,installed:true,launched_installed_target:true,
+        reported_standalone_media:await app.evaluate(()=>matchMedia('(display-mode: standalone)').matches),calculation:'5'};
+    }finally{await cdp.send('PWA.uninstall',{manifestId:url});}
+    installability.uninstalled=true;
+    await view.close();
+  });
   await context.close();
+  persistent=undefined;
+  await test('Current production shell uses only its Standard engine on a cold English visit',async()=>{
+    const fresh=await browser.newContext({locale:'en-US'});
+    observed.clear();
+    try{
+      const view=await fresh.newPage();
+      const start=performance.now();
+      await view.goto(url);
+      await view.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+      const controlled=performance.now();
+      await calculate(view,'0.1+0.2','0.3');
+      const keys=[...observed.keys()];
+      assert.equal(keys.filter(path=>path.endsWith('.wasm')).length,1);
+      assert.equal(keys.filter(path=>/^assets\/(?:tool-|science-|data-lab-|dars_tool_wasm|transfer-value)/.test(path)).length,0);
+      currentCold={requests:keys.length,wasm:1,gzip_bytes_per_unique_resource:[...observed.values()].reduce((n,bytes)=>n+gzipSync(bytes).length,0),
+        navigation_to_control_ms:Math.round(controlled-start),control_to_tested_result_ms:Math.round(performance.now()-controlled)};
+    }finally{await fresh.close();}
+  });
   const mobile=await browser.newContext({...devices[types[name]===webkit?'iPad (gen 7)':'Pixel 7'],isMobile:types[name]!==firefox,hasTouch:true,locale:'ar'});
-  await test('Touch-sized viewport, Arabic RTL, synthetic calculation and resume',async()=>{
+  await test('Touch input and Arabic RTL on a simulated mobile/tablet viewport',async()=>{
     const view=await mobile.newPage();await view.goto(url);
     await expect(view.locator('html')).toHaveAttribute('dir','rtl');
     // Use the physical keyboard-compatible input, then click a touch-sized Calculate button.
     await view.locator('input[name="expression"]').fill('8+4');
-    await view.locator('.key-equals').click();
+    await view.locator('.key-equals').tap();
     await expect(view.getByTestId('result')).toHaveAttribute('data-canonical','12');
+    if(types[name]===chromium) {
+      const cdp=await mobile.newCDPSession(view);
+      await cdp.send('Page.setWebLifecycleState',{state:'frozen'});
+      await cdp.send('Page.setWebLifecycleState',{state:'active'});
+      await expect(view.getByTestId('result')).toHaveAttribute('data-canonical','12');
+    }
+    if(output) {
+      await view.evaluate(()=>window.scrollTo(0,0));
+      await view.screenshot({path:resolve(artifacts,name+'-rtl.png')});
+    }
     await view.reload();await expect(view.locator('html')).toHaveAttribute('dir','rtl');
-    if(output) await view.screenshot({path:resolve(artifacts,name+'-rtl.png')});
   });
   await mobile.close();
   const receipt={schema:1,browser:name,version:browser.version(),platform:process.platform,prior_worker_sha256:hash(await readFile(resolve(prior,'dars-worker.js'))),
-    worker_sha256:hash(await readFile(resolve(current,'dars-worker.js'))),synthetic_prior:true,initial,installability,external_origins:[...external],results};
+    worker_sha256:hash(await readFile(resolve(current,'dars-worker.js'))),synthetic_prior:true,prior_cold:initial,current_cold:currentCold,installability,external_origins:[...external],results};
   if(output){await mkdir(resolve(output,'..'),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+'\n');}
   console.log(JSON.stringify(receipt));
 }finally{
+  await persistent?.close();
   await browser?.close();
   if(server)await new Promise(done=>server.close(done));
-  if(relative(artifacts,temporary).startsWith('pwa-')&&!relative(artifacts,temporary).includes(sep))await rm(temporary,{recursive:true,force:true});
+  if(relative(artifacts,temporary).startsWith('pwa-')&&!relative(artifacts,temporary).includes(sep))await rm(temporary,{recursive:true,force:true,maxRetries:5,retryDelay:200});
 }

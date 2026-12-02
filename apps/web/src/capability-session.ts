@@ -1,4 +1,5 @@
 import { createModuleWork } from './module-work';
+import type { WorkAdmission } from './module-work';
 import type { ModuleActivation } from './module-manager';
 import type { AdaptivePolicy } from './adaptive';
 import { usesFinancialMetrics, validateCapability } from './capability-catalog';
@@ -32,8 +33,8 @@ const workers: Readonly<Record<string, () => Worker>> = {
 };
 // Shared across primary productivity workspaces and the auxiliary Intelligence panel.
 let active = false;
-function createSession(signal: AbortSignal, own?: (worker: Worker) => void) {
-  const work = createModuleWork(signal, { pendingJobs: 1 });
+function createSession(signal: AbortSignal, own?: (worker: Worker) => void, admission?: WorkAdmission) {
+  const work = createModuleWork(signal, { pendingJobs: 1 }, admission);
   let ceiling = 32 * 1024 * 1024;
   let pending: AbortController | undefined;
   async function single<T>(requestSignal: AbortSignal | undefined, submit: (s: AbortSignal) => Promise<T>): Promise<T> {
@@ -116,4 +117,6 @@ export function createCapabilitySession<T>(scope: ModuleActivation<T>) {
     worker.terminate = scope.resources.own('worker', worker.terminate.bind(worker));
   });
 }
-export function createDetachedCapabilitySession(signal: AbortSignal) { return createSession(signal); }
+export function createDetachedCapabilitySession(signal: AbortSignal, admission?: WorkAdmission) {
+  return createSession(signal, undefined, admission);
+}

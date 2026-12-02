@@ -5,7 +5,7 @@ function announce(state: typeof webState) {
   webState = state;
   for (const fn of listeners) fn();
 }
-export const readWebUpdate = () => webState;
+export const readWebUpdate = () => registration?.waiting && navigator.serviceWorker.controller ? 'available' : webState;
 export const subscribeWebUpdate = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export async function checkWebUpdate() {
   if (!registration || await getAssetMode() !== 'online') return;
@@ -25,6 +25,13 @@ export function registerOffline(locale: string) {
   if (!/^https?:$/.test(window.location.protocol) || window.location.hostname === "tauri.localhost") return;
 
   const workers = navigator.serviceWorker;
+  const workerUrl = new URL('./dars-worker.js', window.location.href);
+  workers.addEventListener('message', event => {
+    const source = event.source as ServiceWorker | null;
+    if (event.data?.type === 'dars-update-prepared' && workers.controller && source?.scriptURL === workerUrl.href) {
+      announce('available');
+    }
+  });
   // A cold page can finish loading a lazy workspace before its first worker claims the page.
   // Those requests used the browser cache, so the worker never saw them in a fetch event.
   const rememberFirstVisit = () => {
@@ -57,8 +64,9 @@ export function registerOffline(locale: string) {
   if (!workers.controller) workers.addEventListener('controllerchange', rememberFirstVisit, { once: true });
 
   // Registration failures (for example, disabled site storage) do not affect calculations.
-  void workers
-    .register(new URL("./dars-worker.js", window.location.href), { updateViaCache: "none" })
+  void workers.getRegistration(new URL('./', window.location.href))
+    .then(existing => existing?.scope === new URL('./', window.location.href).href
+      ? existing : workers.register(workerUrl, { updateViaCache: 'none' }))
     .then((result) => {
       registration = result;
       function track() {
@@ -70,12 +78,6 @@ export function registerOffline(locale: string) {
         if (result.waiting && workers.controller) announce('available');
       }
       result.addEventListener('updatefound', track);
-      workers.addEventListener('message', event => {
-        if (event.data?.type === 'dars-update-prepared' && workers.controller &&
-            event.source instanceof ServiceWorker && event.source.scriptURL === result.active?.scriptURL) {
-          announce('available');
-        }
-      });
       window.addEventListener('pageshow', track);
       window.addEventListener('focus', track);
       track();

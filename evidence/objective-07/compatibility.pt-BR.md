@@ -1,0 +1,9 @@
+# Abertura de trabalhos existentes na 0.9.0
+
+[English](compatibility.md) · [Ensaio em Windows físico](updater/physical-upgrade.json) · [Regras das provas históricas](../objective-06/revision-02/compatibility.pt-BR.md)
+
+O instalador substitui os arquivos da aplicação. Os documentos do usuário dispensam migração nesta versão. No ensaio isolado em Windows, os originais ficaram fora da pasta de instalação. O teste comparou os hashes SHA-256 de seis arquivos antes e depois da atualização e da reinstalação. A amostra inclui um Math Notebook, uma fórmula, uma automação, um pipeline do Data Lab, uma Calculation Proof e uma prova de automação anterior à correção dimensional. A aplicação releu a preferência visual pelo WebView. O teste gravou uma credencial descartável no Gerenciador de Credenciais do Windows, leu-a depois da atualização e a removeu. A evidência registra apenas o resultado.
+
+Ao abrir uma prova antiga, o DARS preserva a versão e o resultado originais. Uma reprodução elegível gera um resultado atual separado. A prova histórica continua disponível para consulta quando seu contrato impede a reprodução. Nesse caso, o CLI devolve o erro estruturado `historical_record`. A PWA conserva a geração anterior enquanto faltarem recursos da nova versão e permite exportar a prova antes da ativação. [CLI e SDK](../../docs/pt-BR/cli-sdk.md) · [Testes da PWA](web-pwa/)
+
+A credencial pertence à identidade da aplicação e à conta do sistema operacional. O ensaio Windows manteve a mesma identidade isolada nas duas versões. A transferência entre contas, o Android Keystore, o Apple Keychain e a troca de perfil do navegador exigem verificações próprias. Ao apagar os dados do site ou usar uma opção do sistema que remove os dados do aplicativo, as preferências locais podem ser excluídas. Exporte os documentos importantes para uma pasta sob seu controle antes dessas operações.

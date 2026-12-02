@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "target": "x86_64-apple-darwin",
+  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616810",
+  "conclusion": "failure",
+  "artifact_id": 15640493962,
+  "archive_digest_github": "sha256:1e146c5a7657bd43e79664d5064fa3fb58b296390d152418a0f142ec6dfbf77e",
+  "artifact_manifest_sha256": "a67512b00d5646e7a968df08cb5fdb4dbe908188d2f10ccf6d91d9f18acf22b4",
+  "files": [
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_x64.dmg",
+      "bytes": 8466290,
+      "sha256": "0a3564cdc47fafd87daf7d741bfa3f7a38a99b997e124fb285432c3c48404bf2"
+    },
+    {
+      "name": "dars-app-x86_64-apple-darwin.zip",
+      "bytes": 8421899,
+      "sha256": "0b8f2b4c06f2796bd8d9d6313051f03ee27d777904bfdc1cd1efa81fea04dccc"
+    }
+  ],
+  "smoke": {},
+  "inspected_binary_headers": {
+    "app_bundle": {
+      "architecture": "x86_64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": null,
+      "deployment_floor": "13.0"
+    }
+  },
+  "failed_steps": [
+    "Run python3 scripts/distribution/smoke.py macos artifacts/native"
+  ]
+}

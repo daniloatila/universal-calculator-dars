@@ -24,6 +24,7 @@ const listeners = new Set<() => void>();
 const activeGroups = new WeakSet<AbortSignal>();
 let operations = 0;
 let installing = false;
+let awaitingInstaller = false;
 let serial = 0;
 export const getUpdateStatus = () => current;
 export const subscribeUpdates = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
@@ -47,6 +48,8 @@ export async function updateAction(action: UpdateAction, offline: boolean) {
     if (!isReply(reply)) throw new Error('Invalid updater response');
     if (ticket === serial) {
       current = { ...reply };
+      if (reply.state === 'installing' || reply.state === 'restarting') awaitingInstaller = true;
+      if (reply.state === 'current' || reply.state === 'recovery') awaitingInstaller = false;
       if (action !== 'status') serial++;
     }
   } catch {
@@ -59,7 +62,7 @@ export async function updateAction(action: UpdateAction, offline: boolean) {
 
 export function enterCalculation(signal?: AbortSignal, group = false): (() => void) | undefined {
   if (!hasNativeUpdater()) return () => {};
-  if ((!signal || !activeGroups.has(signal)) && (current.blocked || current.state === 'initializing' || installing)) return;
+  if ((!signal || !activeGroups.has(signal)) && (current.blocked || current.state === 'initializing' || installing || awaitingInstaller)) return;
   operations++;
   if (group && signal) activeGroups.add(signal);
   if (operations === 1) notify();

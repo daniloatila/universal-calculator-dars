@@ -26,7 +26,8 @@ async function result<T>(value: Promise<T>): Promise<T> {
 /** Local, lazy worker session. Release it when the host view closes. */
 export function openSession() {
   const controller = new AbortController();
-  const session = createDetachedCapabilitySession(controller.signal);
+  // This library does not own its host application's installation or update policy.
+  const session = createDetachedCapabilitySession(controller.signal, () => () => {});
   return {
     evaluate(expression: string, signal?: AbortSignal) {
       return result(session.run({schema:1, module:'standard', operation:'evaluate', input:expression, options:{}}, signal));

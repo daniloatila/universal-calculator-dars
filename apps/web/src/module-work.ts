@@ -50,7 +50,8 @@ function backgroundCapacity(policy: WorkPolicy): number {
 }
 
 /** Each admitted job owns a dedicated worker until the scheduler terminates it. */
-export function createModuleWork(signal: AbortSignal, initialPolicy: WorkPolicy) {
+export type WorkAdmission = (signal?: AbortSignal) => (() => void) | undefined;
+export function createModuleWork(signal: AbortSignal, initialPolicy: WorkPolicy, admitWork: WorkAdmission = enterCalculation) {
   const waiting: Job[] = [];
   const background = new Set<Job>();
   let foreground: Job | undefined;
@@ -117,7 +118,7 @@ export function createModuleWork(signal: AbortSignal, initialPolicy: WorkPolicy)
       const maxWait = options.timeoutMs !== undefined && Number.isFinite(options.timeoutMs)
         ? Math.min(rule.limitMs, Math.max(1, options.timeoutMs)) : rule.deadlineMs;
 
-      const releaseOperation = enterCalculation(options.groupSignal ?? options.signal);
+      const releaseOperation = admitWork(options.groupSignal ?? options.signal);
       if (!releaseOperation) return Promise.resolve({ status: 'deferred' });
       return new Promise((resolve) => {
         let finished = false;

@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "source": "apps/desktop/src/updater.rs and apps/desktop/src/updater/{policy,storage,transport,tests}.rs",
+  "command": "cargo test --locked -p dars-desktop --lib updater::",
+  "environment": "Windows x64",
+  "rust_suites_passed": 11,
+  "repeat": "python scripts/distribution/updater-review-windows.py (requires the isolated NSIS pair)",
+  "physical_receipt": "physical-upgrade.json",
+  "source_identity": "physical-provenance.json",
+  "additional_cases": [
+    "Strict handles rejected write/rename during final verification; subsequent corruption was rejected.",
+    "Expired metadata could not install a new package; an existing authenticated floor remained available offline.",
+    "Metadata role, equal-sequence equivocation, channel boundaries, response sizes, malformed URL and redirect boundaries checked."
+  ],
+  "scenarios": [
+    {
+      "id": 1,
+      "scenario": "Clean installation",
+      "method": "physical",
+      "evidence": "physical-upgrade.json",
+      "result": "Fresh separate per-user identity with two verified NSIS files and Unicode installation path."
+    },
+    {
+      "id": 2,
+      "scenario": "Real update between versions",
+      "method": "physical",
+      "evidence": "physical-upgrade.json",
+      "result": "Read the installed PE and native Tauri versions before and after authenticated installer launch."
+    },
+    {
+      "id": 3,
+      "scenario": "Authenticated mandatory update",
+      "method": "physical + native loopback",
+      "evidence": "physical-upgrade.json",
+      "result": "The isolated native manager authenticated the complete manifest, fetched and verified target bytes, and persisted a mandatory restriction."
+    },
+    {
+      "id": 4,
+      "scenario": "Document preservation",
+      "method": "physical",
+      "evidence": "physical-upgrade.json",
+      "result": "Six local document fixtures retained identical hashes through update, uninstall and reinstall: Math Notebook, custom formula, Automation Studio flow, Data Lab pipeline, Calculation Proof and historical v2 automation proof."
+    },
+    {
+      "id": 5,
+      "scenario": "Preference preservation",
+      "method": "physical",
+      "evidence": "physical-upgrade.json",
+      "result": "The actual OLED preference survived all three launches. A unique synthetic Windows Credential Manager entry was verified after update and removed."
+    },
+    {
+      "id": 6,
+      "scenario": "No newer update",
+      "method": "native loopback",
+      "evidence": "current_optional_and_persisted_key_recovery",
+      "result": "Signed version equal to the running version produced current."
+    },
+    {
+      "id": 7,
+      "scenario": "Tampered artifact",
+      "method": "native loopback and file",
+      "evidence": "unsuccessful_transfers_never_create_a_block",
+      "result": "Wrong size, digest or truncated body failed before a lock was written."
+    },
+    {
+      "id": 8,
+      "scenario": "Tampered metadata",
+      "method": "native crypto",
+      "evidence": "distinct_signatures_and_target_identity",
+      "result": "A changed payload invalidated the release signature."
+    },
+    {
+      "id": 9,
+      "scenario": "Invalid artifact signature",
+      "method": "native crypto",
+      "evidence": "distinct_signatures_and_target_identity",
+      "result": "A separately signed release containing an invalid artifact signature failed."
+    },
+    {
+      "id": 10,
+      "scenario": "Untrusted signing key",
+      "method": "native crypto",
+      "evidence": "distinct_signatures_and_target_identity",
+      "result": "An independently signed delegation failed pinned-root verification."
+    },
+    {
+      "id": 11,
+      "scenario": "Metadata replay",
+      "method": "native crypto / network",
+      "evidence": "replay_downgrade_rotation_and_revocation",
+      "result": "Rejected older sequence, same-sequence equivocation and previous epoch after rotation."
+    },
+    {
+      "id": 12,
+      "scenario": "Downgrade",
+      "method": "native loopback",
+      "evidence": "current_optional_and_persisted_key_recovery",
+      "result": "A genuine signed version lower than the installed version produced downgrade; no new lock."
+    },
+    {
+      "id": 13,
+      "scenario": "Incompatible version or package",
+      "method": "native crypto",
+      "evidence": "distinct_signatures_and_target_identity",
+      "result": "Stable prerelease, unsupported package and mismatched product/channel schema are rejected by policy; tested prerelease and package."
+    },
+    {
+      "id": 14,
+      "scenario": "Incompatible architecture",
+      "method": "native crypto",
+      "evidence": "distinct_signatures_and_target_identity",
+      "result": "Wrong target selection or invalid architecture failed."
+    },
+    {
+      "id": 15,
+      "scenario": "Experimental channel",
+      "method": "native loopback",
+      "evidence": "current_optional_and_persisted_key_recovery",
+      "result": "Independent experimental policy supported an optional offer; stable/experimental mixing failed."
+    },
+    {
+      "id": 16,
+      "scenario": "Incomplete release",
+      "method": "native crypto / network",
+      "evidence": "unsuccessful_transfers_never_create_a_block",
+      "result": "Missing asset, incomplete policy or invalid body cannot create a lock."
+    },
+    {
+      "id": 17,
+      "scenario": "DNS failure",
+      "method": "injected resolver, actual HTTP client",
+      "evidence": "unavailable_space_and_name_resolution",
+      "result": "The local resolver failed before transmission; Windows DNS settings were not changed."
+    },
+    {
+      "id": 18,
+      "scenario": "Refused connection",
+      "method": "native loopback",
+      "evidence": "concurrent_cancel_and_refused_connection",
+      "result": "The actual request encountered an unused loopback port; no new lock."
+    },
+    {
+      "id": 19,
+      "scenario": "Timeout",
+      "method": "native loopback",
+      "evidence": "unsuccessful_transfers_never_create_a_block",
+      "result": "A local server withheld the response; bounded request failed, then the backoff applied."
+    },
+    {
+      "id": 20,
+      "scenario": "Interrupted download",
+      "method": "native loopback",
+      "evidence": "unsuccessful_transfers_never_create_a_block",
+      "result": "Truncated body with declared full Content-Length was rejected."
+    },
+    {
+      "id": 21,
+      "scenario": "Cancellation",
+      "method": "native loopback",
+      "evidence": "concurrent_cancel_and_refused_connection",
+      "result": "Cancelled the pending HTTP future before timeout. Duplicate simultaneous request returned busy."
+    },
+    {
+      "id": 22,
+      "scenario": "Insufficient space",
+      "method": "injected full-disk writer / real stream",
+      "evidence": "unavailable_space_and_name_resolution",
+      "result": "The bounded streaming path handled StorageFull without exhausting the user's actual volume."
+    },
+    {
+      "id": 23,
+      "scenario": "Failed installation",
+      "method": "physical Windows API, inert fixture",
+      "evidence": "failed_installer_keeps_data_and_lock",
+      "result": "CreateProcess refused an inert authenticated fixture; signed restriction and recovery record survived."
+    },
+    {
+      "id": 24,
+      "scenario": "Restart during update",
+      "method": "persisted journal cutpoint / new manager instance",
+      "evidence": "physical-upgrade.json",
+      "result": "Reopened a journal representing interruption after durable install intent; staged bytes were damaged only in the test directory. No OS reboot or power cut during NSIS."
+    },
+    {
+      "id": 25,
+      "scenario": "Safe recovery",
+      "method": "physical",
+      "evidence": "physical-upgrade.json",
+      "result": "Refused the damaged cached package while offline, recovered genuine bytes online and installed from cache offline."
+    },
+    {
+      "id": 26,
+      "scenario": "Offline without authenticated block",
+      "method": "native loopback",
+      "evidence": "signed_check_restart_offline_and_version_confirmation",
+      "result": "No HTTP request was issued and blocked was false."
+    },
+    {
+      "id": 27,
+      "scenario": "Offline with authenticated block",
+      "method": "physical + new manager instance",
+      "evidence": "physical-upgrade.json",
+      "result": "Mandatory state survived reopening; offline installation reused verified bytes."
+    },
+    {
+      "id": 28,
+      "scenario": "Export under blocked policy",
+      "method": "real browser, simulated native reply",
+      "evidence": "../web-pwa/native-ui.json",
+      "result": "The blocked UI exported an actual prior Rust result."
+    },
+    {
+      "id": 29,
+      "scenario": "Signing-key rotation",
+      "method": "native crypto / network",
+      "evidence": "current_optional_and_persisted_key_recovery",
+      "result": "A newly root-authorized epoch delegated a different key, superseding the previous signer."
+    },
+    {
+      "id": 30,
+      "scenario": "Revocation and trusted recovery",
+      "method": "native crypto / network",
+      "evidence": "current_optional_and_persisted_key_recovery",
+      "result": "A higher root-authorized epoch withdrew an obsolete restriction; replay of the old signed release failed."
+    },
+    {
+      "id": 31,
+      "scenario": "PWA update",
+      "method": "installed Chrome, real service workers",
+      "evidence": "../web-pwa/chrome.json",
+      "result": "Opened a coherent newer web generation offline after an older synthetic generation."
+    },
+    {
+      "id": 32,
+      "scenario": "Version/cache consistency",
+      "method": "installed Chrome, real service workers",
+      "evidence": "../web-pwa/chrome.json",
+      "result": "Incomplete release preserved the active generation across two tabs and the visited workspace."
+    },
+    {
+      "id": 33,
+      "scenario": "No mathematical transmission",
+      "method": "physical WebView and loopback requests",
+      "evidence": "physical-upgrade.json",
+      "result": "Observed zero external requests during the three offline math checks; local updater requests contained no expressions, credentials or cookies."
+    },
+    {
+      "id": 34,
+      "scenario": "Network and security policies",
+      "method": "native implementation and read-only check",
+      "evidence": "../signing/status.json",
+      "result": "Only fixed first-party origin and bounded redirects; native TLS and system proxy settings; no host security or network changes. Active Smart App Control unavailable."
+    }
+  ],
+  "limits": [
+    "Loopback uses a test-only address and ephemeral signing root. Neither appears in the packaged application.",
+    "Actual power failure inside NSIS, physical ARM64 install, production signer and trusted OS policy acceptance remain unverified.",
+    "Current user / administrator control of the entire application, trust store or all local state is outside the threat model."
+  ]
+}

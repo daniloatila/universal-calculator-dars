@@ -25,3 +25,5 @@ Os resultados e erros matemáticos saem como JSON em stdout. Erros de uso vão p
 Use os crates locais como dependências por caminho. `dars_core::evaluate` retorna `Evaluation` com textos exatos, aproximação certificada ou erro tipado. `evaluate_value_record_json` recebe expressão e vínculos. `dars_universal::evaluate_tool_json` recebe um pedido JSON no esquema 1 e gera prova ou erro estável. Consulte exatidão, precisão, tolerância e arredondamento na prova. Gere a documentação da API com `cargo doc --locked -p dars-core -p dars-universal --no-deps`.
 
 Em Python, `subprocess.run` e `json.loads` permitem usar o CLI sem instalar um módulo nativo. Preserve os valores exatos como texto ou use `fractions.Fraction`. Bindings nativos aumentariam a matriz de plataformas e versões do interpretador. Nesta candidata, Python é opcional e o contrato é o subprocesso.
+
+Execute o exemplo Rust com `cargo run --locked -p dars-core --example exact-proof`. O pacote do navegador inclui um exemplo interativo em `example.html` e um exemplo tipado em `example.ts`.

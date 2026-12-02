@@ -129,6 +129,13 @@ def android(output):
         pid = text("adb", "shell", "pidof", IDENTIFIER)
         if not pid.isdigit():
             raise RuntimeError("No live Android process")
+        port = text("adb", "forward", "tcp:0", "localabstract:webview_devtools_remote_" + pid)
+        if not port.isdigit():
+            raise RuntimeError("Android debug WebView forwarding unavailable")
+        try:
+            run("node", Path(__file__).with_name("android-webview.mjs"), port, output / "android-webview.json")
+        finally:
+            run("adb", "forward", "--remove", "tcp:" + port)
         with (output / "android-emulator.png").open("wb") as screenshot:
             run("adb", "exec-out", "screencap", "-p", stdout=screenshot)
         run("adb", "shell", "input", "keyevent", "KEYCODE_HOME")
@@ -139,7 +146,7 @@ def android(output):
         api = text("adb", "shell", "getprop", "ro.build.version.sdk")
     finally:
         run("adb", "uninstall", IDENTIFIER)
-    return {"apk": ["install", "launch", "home", "resume", "uninstall"], "device": "emulator",
+    return {"apk": ["install", "launch", "calculate-6-times-7", "home", "resume", "uninstall"], "device": "emulator",
             "api": api, "abi": abi, "aab": ["packaged"]}
 
 
@@ -167,10 +174,13 @@ def ios(output, app):
             run("xcrun", "simctl", "io", udid, "screenshot", output / f"{family}-simulator.png")
             run("xcrun", "simctl", "terminate", udid, identifier)
             run("xcrun", "simctl", "uninstall", udid, identifier)
+            evidence.append({"device": dev["name"], "runtime": runtime, "kind": "simulator",
+                             "checks": ["install", "launch", "screenshot", "terminate", "uninstall"]})
+            (output / "smoke.json").write_text(json.dumps({"devices": evidence}, indent=2) + "\n",
+                                                encoding="utf8")
+            run(sys.executable, Path(__file__).with_name("safari.py"), output, family, udid)
         finally:
             run("xcrun", "simctl", "shutdown", udid)
-        evidence.append({"device": dev["name"], "runtime": runtime, "kind": "simulator",
-                         "checks": ["install", "launch", "screenshot", "terminate", "uninstall"]})
     return {"devices": evidence}
 
 

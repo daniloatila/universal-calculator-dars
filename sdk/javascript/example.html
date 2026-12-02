@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DARS browser SDK example</title>
+<h1>Exact local arithmetic</h1>
+<form><label>Expression <input name="expression" value="9007199254740993+1/3" maxlength="4096" required></label>
+<button>Calculate</button></form>
+<output aria-live="polite"></output>
+<script type="module">
+  import { openSession } from './index.js';
+  const session = openSession();
+  const form = document.querySelector('form'), output = document.querySelector('output');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    try { output.value = (await session.evaluate(form.elements.expression.value)).result; }
+    catch (error) { output.value = error.code; }
+  });
+  window.addEventListener('pagehide', event => { if (!event.persisted) session.close(); });
+</script>
+</html>

@@ -1,4 +1,5 @@
-import { copyFile, mkdir } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -17,6 +18,12 @@ await build({
       preserveEntrySignatures:'strict', output:{entryFileNames:'index.js', format:'es'} }
   }
 });
-for (const file of ['package.json','index.d.ts','README.md','README.pt-BR.md'])
+const files = [];
+for (const path of ['index.js', ...(await readdir(new URL('assets/',out))).sort().map(name=>'assets/'+name)]) {
+  const bytes = await readFile(new URL(path,out));
+  files.push({path,size:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+}
+await writeFile(new URL('runtime-assets.json',out), JSON.stringify({schema:1,version:'0.9.0',files},null,2)+'\n');
+for (const file of ['package.json','index.d.ts','vite.mjs','vite.d.mts','README.md','README.pt-BR.md','example.html','example.ts'])
   await copyFile(new URL(file,src),new URL(file,out));
 await copyFile(new URL('../LICENSE',import.meta.url),new URL('LICENSE',out));

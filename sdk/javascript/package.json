@@ -5,6 +5,9 @@
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "exports": { ".": { "types": "./index.d.ts", "import": "./index.js" } },
-  "files": ["index.js", "index.d.ts", "assets", "LICENSE", "README.md", "README.pt-BR.md"]
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./index.js" },
+    "./vite": { "types": "./vite.d.mts", "import": "./vite.mjs" }
+  },
+  "files": ["index.js", "index.d.ts", "vite.mjs", "vite.d.mts", "runtime-assets.json", "assets", "LICENSE", "README.md", "README.pt-BR.md", "example.html", "example.ts"]
 }

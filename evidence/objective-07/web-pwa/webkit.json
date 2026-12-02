@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "browser": "webkit",
+  "version": "27.2",
+  "platform": "win32",
+  "prior_worker_sha256": "d6b7cef16087115e7ff425183770a80a970ce7df7edf3db40f6c6d50e011cea8",
+  "worker_sha256": "533708112f281e6e3493f52f624bdb785578f6a283667df239e3434dbee6507e",
+  "synthetic_prior": true,
+  "prior_cold": {
+    "requests": 22,
+    "wasm": 1,
+    "gzip_bytes_per_unique_resource": 278421
+  },
+  "current_cold": {
+    "requests": 22,
+    "wasm": 1,
+    "gzip_bytes_per_unique_resource": 278403,
+    "navigation_to_control_ms": 144,
+    "control_to_tested_result_ms": 158
+  },
+  "external_origins": [],
+  "results": [
+    {
+      "name": "Repository subpath, manifest, both PNG icons, offline shell and one initial Rust engine",
+      "passed": true,
+      "elapsed_ms": 542
+    },
+    {
+      "name": "Visited financial engine prepared for offline reuse",
+      "passed": true,
+      "elapsed_ms": 930
+    },
+    {
+      "name": "Incomplete release rejected; open document and both tabs stay on previous release",
+      "passed": true,
+      "elapsed_ms": 79
+    },
+    {
+      "name": "Coherent generation waits for all tabs and permits proof export",
+      "passed": true,
+      "elapsed_ms": 263
+    },
+    {
+      "name": "New generation opens offline and reuses visited financial workspace",
+      "passed": true,
+      "elapsed_ms": 2657
+    },
+    {
+      "name": "Synthetic financial demo opens for review and runs locally",
+      "passed": true,
+      "elapsed_ms": 927
+    },
+    {
+      "name": "Current production shell uses only its Standard engine on a cold English visit",
+      "passed": true,
+      "elapsed_ms": 419
+    },
+    {
+      "name": "Touch input and Arabic RTL on a simulated mobile/tablet viewport",
+      "passed": true,
+      "elapsed_ms": 822
+    }
+  ]
+}

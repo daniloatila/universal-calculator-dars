@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { runWindowsToolBenchmark } from '../benchmarks/windows-tool.mjs';
 
 const [executable, expectedSha, output, version = '0.4.1'] = process.argv.slice(2);
-assert(executable && /^[0-9a-f]{64}$/u.test(expectedSha ?? '') && output && ['0.4.1','0.5.0','0.5.1','0.6.0','0.6.1','0.6.2'].includes(version),
+assert(executable && /^[0-9a-f]{64}$/u.test(expectedSha ?? '') && output && ['0.4.1','0.5.0','0.5.1','0.6.0','0.6.1','0.6.2','0.9.0'].includes(version),
   'Pass the Windows executable, its verified SHA-256, an output directory and supported review version.');
 const digest = createHash('sha256').update(await readFile(executable)).digest('hex');
 assert.equal(digest, expectedSha);
@@ -37,7 +37,7 @@ function checkProof(proof) {
 }
 
 const observed = await runWindowsToolBenchmark({
-  artifactObjective: version.startsWith('0.6.') ? 'objective-06' : version.startsWith('0.5.') ? 'objective-05' : 'objective-04',
+  artifactObjective: version === '0.9.0' ? 'objective-07' : version.startsWith('0.6.') ? 'objective-06' : version.startsWith('0.5.') ? 'objective-05' : 'objective-04',
   module: version.startsWith('0.4.') ? 'revision-01' : 'finance-comparison', label: `comparison-${version}`,
   async audit({ page, expect, data, sample }) {
     const main = page.locator('main');

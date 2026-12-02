@@ -1,7 +1,5 @@
 name: DARS distribution candidate
 on:
-  push:
-    branches: [codex/objective-07-distribution-updates]
   workflow_dispatch:
   workflow_call:
 
@@ -9,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dars-candidate-${{ github.ref }}
+  group: dars-review-packages-${{ github.event_name }}-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -75,10 +73,29 @@ jobs:
         run: dbus-run-session -- xvfb-run -a python scripts/distribution/smoke.py linux artifacts/native
         env:
           GDK_BACKEND: x11
+      - if: runner.os == 'Linux'
+        name: Install and remove the RPM in a pinned Fedora userspace
+        run: bash scripts/distribution/fedora.sh
       - if: runner.os == 'macOS'
         run: python3 scripts/distribution/smoke.py macos artifacts/native
+      - if: matrix.target == 'aarch64-apple-darwin'
+        name: Check native Safari using the Apple WebDriver
+        run: python3 scripts/distribution/safari.py artifacts/native
       - if: runner.os == 'Windows'
         run: ./scripts/distribution/smoke-windows.ps1 artifacts/native
+      - name: Exercise an authenticated upgrade between two isolated real Windows packages
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        shell: pwsh
+        run: |
+          npm ci --prefix apps/web --ignore-scripts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/distribution/package.py windows-test x86_64-pc-windows-msvc artifacts/objective-07/nsis-upgrade-pair
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/distribution/updater-review-windows.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $receipt = @(Get-ChildItem -File -Path 'artifacts/objective-07/updater-rehearsal/run-*/physical-upgrade.json')
+          if ($receipt.Count -ne 1) { throw 'Expected one verified Windows upgrade receipt' }
+          Copy-Item -LiteralPath $receipt[0].FullName -Destination artifacts/native/hosted-upgrade.json
       - if: ${{ !cancelled() && hashFiles('artifacts/native/*') != '' }}
         run: python scripts/distribution/package.py manifest ${{ matrix.target }} artifacts/native
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -132,7 +149,8 @@ jobs:
           if-no-files-found: error
 
   attest:
-    needs: [desktop, android, ios]
+    needs: [frontend, desktop, android, ios]
+    if: ${{ !cancelled() && needs.frontend.result == 'success' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read

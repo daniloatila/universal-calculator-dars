@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
+  "source": "c701d60be62dcbf624f92be0d366ea9184fb761a",
+  "observations": [
+    {
+      "target": "Android",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616696",
+      "stage": "Build vendored OpenSSL with NDK 30.0.16248370",
+      "error": "aarch64-linux-android-ranlib: not found",
+      "correction": "Select the NDK llvm-ranlib explicitly for both Rust Android targets."
+    },
+    {
+      "target": "macOS Apple Silicon",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616833",
+      "stage": "Mount generated DMG",
+      "error": "hdiutil: attach canceled",
+      "correction": "Package the Apache-2.0 notice as a resource. Setting licenseFile had added a click-through license agreement to the disk image."
+    },
+    {
+      "target": "macOS Intel",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616810",
+      "stage": "Mount generated DMG",
+      "error": "hdiutil: attach canceled",
+      "correction": "Same license-resource change."
+    },
+    {
+      "target": "iOS / iPadOS",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616578",
+      "stage": "Simulator validation",
+      "result": "cancelled",
+      "observation": "The log records an iPhone simulator screenshot. The old delayed push cancelled this run before mobile evidence upload. No device IPA result is inferred.",
+      "correction": "The manual candidate matrix now has an event- and SHA-specific concurrency group. Successful simulator stages can retain review evidence independently of later checks."
+    }
+  ],
+  "service_observation": {
+    "observed_at_utc": "2026-12-02T18:41Z",
+    "source": "https://www.githubstatus.com/api/v2/components.json",
+    "values": {
+      "Actions": "major_outage",
+      "Webhooks": "degraded_performance"
+    },
+    "repository_observation": "The review branch commit was readable before any push run was listed. A manual dispatch through the default branch's registered verification workflow started the exact review revision."
+  }
+}

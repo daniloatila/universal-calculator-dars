@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "target": "x86_64-unknown-linux-gnu",
+  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616724",
+  "conclusion": "success",
+  "artifact_id": 15640577884,
+  "archive_digest_github": "sha256:f5cfa3f77e628065af80b05025a2787c99f3efcaa38ab2adcc3a9fd9b667cfb2",
+  "artifact_manifest_sha256": "3a90b3446b56187179da5681cab5c70a8dcf3e88838f7c90ea641ec19415f476",
+  "files": [
+    {
+      "name": "Universal Calculator (DARS)-0.9.0-1.x86_64.rpm",
+      "bytes": 8423628,
+      "sha256": "15499e631484cf5041104e94f490c050b1d337516aabc2c5470d2b141b7fcc90"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_amd64.AppImage",
+      "bytes": 86661624,
+      "sha256": "6e5fe0ffe8a95e25b6bad931593f4ef7b3937f086b3a9e54500f5c4d7864ca7c"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_amd64.deb",
+      "bytes": 8417352,
+      "sha256": "dae12cc6b87583ed267452595e8ed903ad463e5d3ff5a2d2bd02cd3c68ca33ea"
+    },
+    {
+      "name": "appimage-linux.png",
+      "bytes": 58248,
+      "sha256": "1591f9ea3efab0021896a6267bfc25a1ad778af5bfb78850c538ffe47aaed4f8"
+    },
+    {
+      "name": "installed-linux.png",
+      "bytes": 58245,
+      "sha256": "a9ddc6b9cc5fade1e98dd2db5aec796639736177cf16e6a8bf83f0bb9bc440c7"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 219,
+      "sha256": "c6b0f67629fad9527663148e12edb9ff21a72e4052ed73c6d68b45690b753ba3"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "deb": [
+        "install",
+        "native-window",
+        "desktop-entry",
+        "uninstall"
+      ],
+      "rpm": [
+        "metadata"
+      ],
+      "appimage": [
+        "extract",
+        "native-window"
+      ],
+      "distribution": "Ubuntu 24.04.5 LTS"
+    }
+  },
+  "inspected_binary_headers": {
+    "appimage_launcher": {
+      "architecture": "x86_64"
+    }
+  }
+}

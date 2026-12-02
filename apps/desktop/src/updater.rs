@@ -77,13 +77,10 @@ fn native_target(installed: Version) -> Target {
     };
     let nsis = cfg!(windows)
         && option_env!("DARS_UPDATE_PACKAGE") == Some("nsis")
-        && std::env::current_exe()
-            .ok()
-            .and_then(|p| {
-                p.parent()
-                    .map(|parent| parent.join("uninstall.exe").is_file())
-            })
-            .unwrap_or(false);
+        && matches!(
+            tauri::utils::platform::bundle_type(),
+            Some(tauri::utils::config::BundleType::Nsis)
+        );
     // Distribution candidates never access a stable release feed.
     let channel = option_env!("DARS_RELEASE_CHANNEL").unwrap_or("experimental");
     Target {
@@ -206,8 +203,12 @@ impl UpdateManager {
             {
                 return Err("downgrade");
             }
-            self.ensure_asset(ctx, &release, cancel, offline).await?;
+            self.ensure_asset(ctx, &release, cancel.clone(), offline)
+                .await?;
             authenticate(root, target, release.envelope.clone(), now()?)?;
+            if *cancel.borrow() {
+                return Err("cancelled");
+            }
             self.phase("installing");
             journal.installing = true;
             store.save(&journal)?;
@@ -250,10 +251,14 @@ impl UpdateManager {
             return Err("downgrade");
         }
         if newer(&verified.release.minimum, &target.installed) {
-            self.ensure_asset(ctx, &verified, cancel, offline).await?;
+            self.ensure_asset(ctx, &verified, cancel.clone(), offline)
+                .await?;
         }
         let accepted = now()?;
         authenticate(root, target, verified.envelope.clone(), accepted)?;
+        if *cancel.borrow() {
+            return Err("cancelled");
+        }
         remember(store, &mut journal, target, root, &verified, accepted)?;
         let mut s = describe(target, root, &journal)?;
         if s.blocked {
@@ -452,7 +457,9 @@ pub async fn dars_update(
         .path()
         .app_local_data_dir()
         .map_err(|_| "storageError")?
-        .join("updates-v1");
+        .join("updates-v1")
+        .join(&target.channel)
+        .join(&target.arch);
     manager
         .handle(
             &Context {

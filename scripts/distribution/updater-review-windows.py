@@ -12,7 +12,8 @@ import winreg
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / "artifacts/objective-07"
-PAIR = ARTIFACTS / "nsis-upgrade-pair"
+PAIR = Path(os.environ.get("DARS_NSIS_REVIEW_PAIR", ARTIFACTS / "nsis-upgrade-pair")).resolve()
+assert PAIR.parent == ARTIFACTS and PAIR.name.startswith("nsis-upgrade-pair")
 HOME = ARTIFACTS / "updater-rehearsal"
 REGISTRY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\DARS Upgrade Review"
 
@@ -60,6 +61,23 @@ def review(stage):
     document = docs / "cálculos 演算.darsnb"
     shutil.copyfile(ROOT / "evidence/objective-06/math-notebook/financial-plan.darsnb", document)
     document_hash = digest(document)
+    def source(relative):
+        return json.loads((ROOT / relative).read_bytes())
+    formula = source("evidence/objective-06/formula-studio/formula-run.json")
+    old_proof = source("evidence/objective-06/revision-02/dimensions-before.json")["cases"]["incorrect_square"]["proof"]
+    data_proof = source("evidence/objective-05/revision-01/windows-mixed-json-proof.json")
+    fixtures = {
+        "formula.json": formula["definition"],
+        "automation.json": source("apps/web/src/automation-examples/finance.json"),
+        "pipeline.json": {"version":"data-lab/2","configuration":json.loads(data_proof["expression"])["configuration"]},
+        "calculation-proof.json": data_proof,
+        "historical-automation-proof-v2.json": old_proof,
+    }
+    for filename, value in fixtures.items():
+        (docs / filename).write_text(json.dumps(value, indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    def document_hashes():
+        return {p.name:digest(p) for p in sorted(docs.iterdir())}
+    expected_documents = document_hashes()
     profile = stage / "isolated-webview"
     profile.mkdir()
     previous = PAIR / "dars-upgrade-review-0.8.99-setup.exe"
@@ -77,14 +95,32 @@ def review(stage):
     processes = []
     def launch(mode):
         app = subprocess.Popen([str(binary)], env=env)
+        observed = []
         try:
+            # Query only the children of this disposable app. No command lines are emitted.
+            def observe_tree():
+                nonlocal observed
+                observed = json.loads(power(
+                    "$rows=@(Get-CimInstance Win32_Process -Filter \"Name='msedgewebview2.exe'\");"
+                    "$ids=@([uint32]$env:DARS_REVIEW_PID); do {$children=@($rows | Where-Object "
+                    "{ $_.ParentProcessId -in $ids -and $_.ProcessId -notin $ids } | ForEach-Object ProcessId);"
+                    "$ids+=$children} while ($children.Count); ConvertTo-Json -InputObject @($ids) -Compress",
+                    DARS_REVIEW_PID=str(app.pid)))
+                return len(observed) > 1
+            wait_for(observe_tree,20)
             subprocess.run(["node", str(ROOT / "scripts/distribution/probe-review-webview.mjs"), str(stage), mode], check=True, timeout=65)
         finally:
             if app.poll() is None:
                 power("$p=Get-Process -Id $env:DARS_REVIEW_PID -ErrorAction SilentlyContinue; if($p){$null=$p.CloseMainWindow()}", DARS_REVIEW_PID=str(app.pid))
                 app.wait(timeout=20)
             assert app.poll() is not None
-            processes.append({"phase":mode,"exited":True})
+            if observed:
+                def tree_exited():
+                    return power("$ids=$env:DARS_REVIEW_PIDS.Split(',') | ForEach-Object {[int]$_};"
+                                 "@(Get-Process -Id $ids -ErrorAction SilentlyContinue).Count",
+                                 DARS_REVIEW_PIDS=",".join(map(str,observed))) == "0"
+                wait_for(tree_exited,20)
+            processes.append({"phase":mode,"exited":True,"observed_tree_processes":len(observed),"surviving_observed_processes":0})
     try:
         nsis(previous, "/D=", install)
         assert product(binary) == {"ProductName":"DARS Upgrade Review", "ProductVersion":"0.8.99"}
@@ -104,7 +140,7 @@ def review(stage):
         next_hash = digest(binary)
         assert next_hash != old_hash
         launch("after")
-        assert digest(document) == document_hash
+        assert document_hashes() == expected_documents
         nsis(uninstall, "_?=", install)
         wait_for(lambda: not binary.exists())
         assert not registered()
@@ -113,12 +149,14 @@ def review(stage):
         launch("reinstalled")
         nsis(uninstall, "_?=", install)
         wait_for(lambda: not binary.exists())
-        assert not registered() and digest(document) == document_hash
+        assert not registered() and document_hashes() == expected_documents
         audit = json.loads((stage / "verified-install.json").read_text())
-        audit.update(schema=1, environment="physical Windows, current user, isolated test product",
+        environment = "hosted Windows" if os.environ.get("GITHUB_ACTIONS") == "true" else "physical Windows"
+        audit.update(schema=1, environment=environment + ", current user, isolated test product",
                      previous_pe_version="0.8.99", updated_pe_version="0.9.0", previous_binary_sha256=old_hash,
                      updated_binary_sha256=next_hash, previous_setup_sha256=digest(previous),
                      updated_setup_sha256=digest(next_setup), preserved_math_notebook_sha256=document_hash,
+                     preserved_document_hashes=expected_documents,
                      unicode_install_path=True, uninstall=True,reinstallation=True, test_registry_absent=True,
                      launches=[json.loads((stage / ("webview-"+mode+".json")).read_text()) for mode in ("before","after","reinstalled")],
                      processes=processes)

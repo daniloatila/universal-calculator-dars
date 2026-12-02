@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dars-ci-${{ github.workflow }}-${{ github.ref }}
+  group: dars-ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -147,6 +147,8 @@ jobs:
           node ../../scripts/verify-capability-session.mjs
           node ../../scripts/verify-automation-flows.mjs
           node ../../tests/verify-web-offline.mjs
+          node tests/distribution.mjs chromium
+          node tests/distribution-native.mjs
       - name: Verify distribution CLI, packaged SDK and locked component graph
         if: runner.os == 'Linux'
         env:
@@ -217,5 +219,6 @@ jobs:
         with:
           node-version: 24.19.0
       - run: npm audit --prefix apps/web --audit-level=high
+      - run: npm audit --prefix scripts/distribution --audit-level=high
       - run: cargo install cargo-audit --version 0.23.0 --locked
       - run: cargo audit --deny yanked
