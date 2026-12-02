@@ -30,6 +30,7 @@ export const getUpdateStatus = () => current;
 export const subscribeUpdates = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
 const notify = () => { for (const fn of listeners) fn(); };
 export const calculationsActive = () => operations !== 0;
+export const installerNeedsStatus = () => awaitingInstaller;
 
 function isReply(value: unknown): value is UpdateStatus {
   if (!value || typeof value !== 'object') return false;

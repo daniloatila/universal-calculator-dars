@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 : "${ANDROID_HOME:?Android SDK required}"
-export NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$(find "$ANDROID_HOME/ndk" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)}"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+export NDK_HOME="$ANDROID_HOME/ndk/30.0.16248370"
+if [[ ! -f "$NDK_HOME/source.properties" ]]; then sdkmanager 'ndk;30.0.16248370'; fi
 test -f "$NDK_HOME/source.properties"
 ndk_bin="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
 test -x "$ndk_bin/llvm-ranlib"
@@ -13,13 +15,18 @@ root="$(pwd)"
 cli="$root/scripts/distribution/node_modules/@tauri-apps/cli/tauri.js"
 out="$root/artifacts/native"
 mkdir -p "$out"
-export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 rustup target add aarch64-linux-android x86_64-linux-android
 npm ci --prefix apps/web --ignore-scripts
 sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator' 'platform-tools'
 (
   cd apps/desktop
   node "$cli" android init --ci --skip-targets-install
+  (
+    cd gen/android/gradle/wrapper
+    printf '%s  gradle-wrapper.jar\n' '497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7' | sha256sum -c -
+    grep -Fqx 'distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip' gradle-wrapper.properties
+    printf '\ndistributionSha256Sum=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b\n' >> gradle-wrapper.properties
+  )
   node "$cli" icon ../web/public/dars.svg --output icons
   node "$cli" android build --debug --ci --apk --aab --target aarch64 x86_64
 )

@@ -124,10 +124,11 @@ jobs:
           cargo llvm-cov report --release --json --summary-only --output-path "$RUNNER_TEMP/dars-science-coverage.json"
           python3 -B tests/summarize-science-coverage.py "$RUNNER_TEMP/dars-science-coverage.json"
       - name: Measure financial line coverage from tests and independent oracles
-        if: runner.os == 'Linux' && github.ref == 'refs/heads/codex/objective-04-finance-and-business'
+        if: runner.os == 'Linux' && (github.ref == 'refs/heads/codex/objective-04-finance-and-business' || github.ref == 'refs/heads/codex/objective-07-distribution-updates')
         run: |
           rustup component add llvm-tools-preview
           cargo install cargo-llvm-cov --version 0.9.2 --locked
+          cargo llvm-cov clean --workspace
           cargo llvm-cov --locked --release --no-report -p dars-universal
           cargo llvm-cov run --locked --release --no-report -p dars-cli -- -V
           export LLVM_PROFILE_FILE="$PWD/target/llvm-cov-target/finance-revision-%p-%m.profraw"

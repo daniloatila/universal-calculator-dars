@@ -24,11 +24,17 @@ try {
  await ctx.addInitScript(()=>{
    const previous=sessionStorage.getItem('fixture-required')==='1';
    let required=previous;
+   let launched=false;
    window.testCalls=[];
    window.__TAURI_INTERNALS__={
      async invoke(command,args) {
        if(command!=='dars_update')return null;
        window.testCalls.push({...args});
+       if(location.search==='?optional=1'){
+         if(args.action==='install')launched=true;
+         const state=launched?(args.action==='install'?'restarting':window.fixtureRecovered?'recovery':'installing'):'available';
+         return {state,blocked:false,installed:'0.9.0',version:'0.9.1',reason:null};
+       }
        if(args.action==='check'&&!args.offline){
          required=true;sessionStorage.setItem('fixture-required','1');
        }
@@ -36,6 +42,19 @@ try {
      },
    };
  });
+ const optional=await ctx.newPage();
+ await optional.goto(base+'/?optional=1');
+ await optional.locator('details.operations > summary').click();
+ const optionalPanel=optional.getByTestId('update-panel');
+ await optionalPanel.getByRole('checkbox').check();
+ await optionalPanel.getByRole('button',{name:'Install update'}).click();
+ const waiting=optional.getByRole('textbox',{name:'Expression',exact:true});
+ await waiting.fill('20+1');await waiting.press('Enter');
+ await expect(optional.locator('#feedback')).toContainText('Export any open documents');
+ await optional.evaluate(()=>{window.fixtureRecovered=true;});
+ await expect(optionalPanel.getByRole('button',{name:'Install update'})).toBeVisible({timeout:8000});
+ await waiting.press('Enter');await expect(optional.getByTestId('result')).toHaveText('21');
+ await optional.close();
  const page=await ctx.newPage();
  await page.goto(base);
  const panel=page.getByTestId('update-panel');
@@ -84,7 +103,7 @@ try {
  }
  assert.deepEqual(seen,[]);
  const receipt={schema:1,browser:b.version(),transport:'simulated Tauri response on the packaged origin; browser and Rust WASM calculation real',state_source:'isolated test fixture',proof:proof.result,
-   assertions:['startup status only','explicit offline disables remote check','user check requests no mathematical data','prior result export while locked','install requires saved-work confirmation','offline reopening honors native status','Standard and workspace forms refuse new calculations','new Automation Studio flow refused','seven translations and RTL'],locales:labels,external_origins:seen};
+   assertions:['startup status only','explicit offline disables remote check','user check requests no mathematical data','prior result export while locked','install requires saved-work confirmation','optional installer restart gates new math until local recovery status arrives','offline reopening honors native status','Standard and workspace forms refuse new calculations','new Automation Studio flow refused','seven translations and RTL'],locales:labels,external_origins:seen};
  if(output){await mkdir(resolve(output,'..'),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+'\n');}
  console.log(JSON.stringify(receipt));
 }finally{await b.close();}
