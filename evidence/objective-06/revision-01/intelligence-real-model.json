@@ -1,0 +1,67 @@
+{
+  "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+  "observedUtc": "2026-12-02T12:29:58.2037204+00:00",
+  "diagnostic": "local-services-diagnostic.json",
+  "provider": null,
+  "model": null,
+  "modelVersion": null,
+  "successfulInferenceEndpoint": null,
+  "contextTokens": null,
+  "responseTokens": null,
+  "coldLoadMs": null,
+  "inferenceMs": null,
+  "responseValidation": null,
+  "rustProofFromTrainedModel": null,
+  "inferenceCalls": 0,
+  "commercialApiCalls": 0,
+  "reason": "No available authorized local inference endpoint was identified in the inspected scope. The configured local Ollama model repository contained no manifests or blobs. The four loopback inventory GETs were refused and Windows reported no associated listener.",
+  "osScope": "The observation does not rule out unconfigured portable applications, other operating systems, storage outside the inspected roots or external hosts.",
+  "scenarios": [
+    {
+      "name": "arithmetic expression",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "compound interest",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "request missing financial assumptions",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "malformed proposal",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "unregistered capability",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "explanation of verified result",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "inference cancellation",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "offline or unavailable provider",
+      "trainedModelStatus": "not_exercised"
+    },
+    {
+      "name": "no cloud fallback",
+      "trainedModelStatus": "not_exercised"
+    }
+  ],
+  "transportAndExecution": "Separate tests use synthetic protocol replies, native loopback, locally imported proposals and Rust/WASM. They are not a trained-model inference result.",
+  "privacy": "The four diagnostic calls carried neither prompts nor credentials. No model service was started, installed or downloaded.",
+  "nextVerification": "With an already running, explicitly authorized local model, record a fresh reviewed inventory and synthetic proposal, the exact model/version, deadline, available provider timings, structural acceptance, separately authorized Rust proof and actual network observation.",
+  "audited_source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "gateway_evidence": [
+    "intelligence-browser.json",
+    "intelligence-browser-edge.json",
+    "windows-intelligence-native.json",
+    "windows-intelligence-revision.json"
+  ]
+}

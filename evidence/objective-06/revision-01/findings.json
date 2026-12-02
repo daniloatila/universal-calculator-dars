@@ -1,0 +1,69 @@
+{
+  "version": "0.6.1",
+  "assessment_of_0_6_0": 88,
+  "findings": [
+    {
+      "id": "A",
+      "finding": "Currency was lost by generic field projection",
+      "before": "In 0.6.0 the general flow treated 110 BRL and 110 USD as bare equal numbers. Sum 220, difference 0, equality true. The financial comparator correctly rejected currency_mismatch.",
+      "cause": "The generic reference selected amount_exact as a string and discarded the issuing proof and financial metric.",
+      "change": "Attach the Rust metric catalog to authorized financial transfers. Carry the quantity through projections, copies and branches. Compare required semantic axes, currency and time horizon.",
+      "after": "All five generic combinations refused the two currencies. The comparator still identifies the mismatch. Explicit synthetic exchange of 110 USD at 5 BRL/USD delivered 550 BRL, combined total 660 BRL.",
+      "limits": "The user-supplied rate, date and source are assumptions. No live market rate or exchange transaction is involved.",
+      "evidence": [
+        "baseline-flows.json",
+        "automation-after.json",
+        "financial-transfer-audit.json"
+      ],
+      "baseline_code": "9ca50cffaa31ab71867809c473968f3fcd46368d",
+      "corrected_code": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d"
+    },
+    {
+      "id": "B",
+      "finding": "An approximate operand became an exact decision about its source",
+      "before": "The 0.6.0 Standard root displayed 1.41421356237309504880169. Squaring its representative gave an exact rational above 2 and selected the greater-than branch.",
+      "cause": "A dependent step lost the source enclosure when serializing its operand. An exact operation on the finite representative was allowed to answer for the underlying root.",
+      "change": "Retain the original certified Standard interval and propagate it using bounded rational interval arithmetic. Register the comparison and its optional tolerance.",
+      "after": "The squared representative still has a rational value. The comparison to 2 is indeterminate, the interval-based tolerance is demonstrably satisfied, and the flow selects only the explicit uncertain branch. A flow without that branch ends indeterminate.",
+      "limits": "General functions without a proved enclosure remain approximate. Statistical estimates and solver tolerances cannot certify a deterministic interval.",
+      "evidence": [
+        "baseline-flows.json",
+        "automation-after.json",
+        "precision-propagation.md"
+      ],
+      "baseline_code": "9ca50cffaa31ab71867809c473968f3fcd46368d",
+      "corrected_code": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d"
+    },
+    {
+      "id": "C",
+      "finding": "Resource accounting during expansion",
+      "before": "The review requested measurement of repeated references, exported proof size and recovery under a low cap. It did not establish host memory exhaustion.",
+      "cause": "Repeated references can expand to many more wire bytes than the document that describes them. New value metadata also consumes the cumulative allowance.",
+      "change": "Measure expanded sizes before request serialization, bound growing receipts and validate notebook/formula history and graphs.",
+      "after": "Both repeated-reference and annotated expansion were rejected at 24576 bytes, before a worker request. A subsequent calculation verified successfully.",
+      "limits": "Resource budget counters and serialized bytes have different meanings from physical resident memory.",
+      "evidence": [
+        "automation-after.json",
+        "benchmarks.json"
+      ],
+      "baseline_code": "9ca50cffaa31ab71867809c473968f3fcd46368d",
+      "corrected_code": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d"
+    },
+    {
+      "id": "D",
+      "finding": "Trained local model unavailable",
+      "before": "The default local provider endpoints previously refused connections.",
+      "cause": "On this run there were no associated listeners, processes or Windows services. The configured Ollama repository held zero manifests and blobs. The cause of the previous refusal cannot be inferred.",
+      "change": "Use a read-only provider-specific inventory. Keep single-use consent, bounded discovery and a separate bounded deadline for local inference. Exercise adapter transport separately.",
+      "after": "Four empty-body GET requests were refused on both loopback families. Trained-model inference remains BLOCKED_EXTERNAL_DEPENDENCY.",
+      "limits": "The inspected scope excludes unconfigured portable installations, uninspected storage and remote hosts. No commercial credentials, models or network changes were used.",
+      "evidence": [
+        "local-services-diagnostic.json",
+        "intelligence-real-model.json",
+        "gateway.md"
+      ],
+      "baseline_code": "9ca50cffaa31ab71867809c473968f3fcd46368d",
+      "corrected_code": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d"
+    }
+  ]
+}

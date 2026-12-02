@@ -1,0 +1,248 @@
+{
+  "method": "Two isolated production origins and browser contexts on the same Windows computer. One warm-up and five measured runs per flow and version; execution order alternated each round. Reports use in-run elapsed time. Each exported proof was read and its outputs verified.",
+  "limits": "Five samples per case. Cumulative charged bytes are an application accounting counter; v2 also charges annotations and expanded references. These bytes do not measure physical memory.",
+  "output_comparison": "Raw SHA-256 hashes retain JSON type differences. The comparable hash renders integer histogram frequencies as decimal strings for the statistics example. All other fields are compared as exported.",
+  "browser": "158.0.4370.45",
+  "browser_channel": "msedge",
+  "external_requests": 0,
+  "versions": {
+    "0.6.0": {
+      "files": 110,
+      "asset_set_sha256": "1c8665bfef22e0353041d533f2877c33c7d8edfbc617406034e1d5856ba76474",
+      "source_commit": "9ca50cffaa31ab71867809c473968f3fcd46368d",
+      "flows": {
+        "finance": {
+          "samples_ms": [
+            87.7999999821186,
+            78,
+            80.40000000596046,
+            74.80000001192093,
+            74.7999999821186
+          ],
+          "charged_bytes": [
+            53560,
+            53560,
+            53560,
+            53560,
+            53560
+          ],
+          "proof_bytes": [
+            14050,
+            14036,
+            14051,
+            14051,
+            14050
+          ],
+          "output_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+          "comparable_output_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+          "median_ms": 78,
+          "median_charged_bytes": 53560,
+          "median_proof_bytes": 14050
+        },
+        "business": {
+          "samples_ms": [
+            135.59999999403954,
+            110.40000000596046,
+            125.59999999403954,
+            113.40000000596046,
+            112.19999998807907
+          ],
+          "charged_bytes": [
+            113791,
+            113791,
+            113791,
+            113791,
+            113791
+          ],
+          "proof_bytes": [
+            9441,
+            9441,
+            9441,
+            9441,
+            9441
+          ],
+          "output_sha256": "151cf6b034f44e89a5c821e9b4c8597904045a6c4d04a95304457e2ff72a61cf",
+          "comparable_output_sha256": "151cf6b034f44e89a5c821e9b4c8597904045a6c4d04a95304457e2ff72a61cf",
+          "median_ms": 113.40000000596046,
+          "median_charged_bytes": 113791,
+          "median_proof_bytes": 9441
+        },
+        "statistics": {
+          "samples_ms": [
+            26.700000017881393,
+            26.700000017881393,
+            27.299999982118607,
+            26.600000023841858,
+            25.899999976158142
+          ],
+          "charged_bytes": [
+            96047,
+            96047,
+            96047,
+            96047,
+            96047
+          ],
+          "proof_bytes": [
+            4209,
+            4209,
+            4209,
+            4209,
+            4209
+          ],
+          "output_sha256": "5c5949619fb3e62e16bc54341ccadb2682aa6a719adaef7f5b08403b780880f0",
+          "comparable_output_sha256": "5c5949619fb3e62e16bc54341ccadb2682aa6a719adaef7f5b08403b780880f0",
+          "median_ms": 26.700000017881393,
+          "median_charged_bytes": 96047,
+          "median_proof_bytes": 4209
+        },
+        "science": {
+          "samples_ms": [
+            35.80000001192093,
+            36.400000005960464,
+            34.900000005960464,
+            35.10000002384186,
+            33.099999994039536
+          ],
+          "charged_bytes": [
+            36620,
+            36620,
+            36620,
+            36620,
+            36620
+          ],
+          "proof_bytes": [
+            9546,
+            9547,
+            9547,
+            9546,
+            9547
+          ],
+          "output_sha256": "4b95deda1fe33c8740536a12f098423566e3430c976e0fe97c5e4dd59035feeb",
+          "comparable_output_sha256": "4b95deda1fe33c8740536a12f098423566e3430c976e0fe97c5e4dd59035feeb",
+          "median_ms": 35.10000002384186,
+          "median_charged_bytes": 36620,
+          "median_proof_bytes": 9547
+        }
+      }
+    },
+    "0.6.1": {
+      "files": 111,
+      "asset_set_sha256": "1cc76bae7026736c653ca6f5ecec117af4cb0947ddbe119a5cf2ab7ac8d563d9",
+      "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+      "flows": {
+        "finance": {
+          "samples_ms": [
+            93.5,
+            98,
+            101.2000000178814,
+            93.60000002384186,
+            96.30000001192093
+          ],
+          "charged_bytes": [
+            257981,
+            257981,
+            257981,
+            257981,
+            257981
+          ],
+          "proof_bytes": [
+            44877,
+            44875,
+            44890,
+            44890,
+            44890
+          ],
+          "output_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+          "comparable_output_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+          "median_ms": 96.30000001192093,
+          "median_charged_bytes": 257981,
+          "median_proof_bytes": 44890
+        },
+        "business": {
+          "samples_ms": [
+            125.40000000596046,
+            129.59999999403954,
+            134.30000001192093,
+            128.7000000178814,
+            127.69999998807907
+          ],
+          "charged_bytes": [
+            219996,
+            219996,
+            219996,
+            219996,
+            219996
+          ],
+          "proof_bytes": [
+            19546,
+            19546,
+            19546,
+            19545,
+            19546
+          ],
+          "output_sha256": "151cf6b034f44e89a5c821e9b4c8597904045a6c4d04a95304457e2ff72a61cf",
+          "comparable_output_sha256": "151cf6b034f44e89a5c821e9b4c8597904045a6c4d04a95304457e2ff72a61cf",
+          "median_ms": 128.7000000178814,
+          "median_charged_bytes": 219996,
+          "median_proof_bytes": 19546
+        },
+        "statistics": {
+          "samples_ms": [
+            31.19999998807907,
+            31.400000005960464,
+            31.299999982118607,
+            29.5,
+            30
+          ],
+          "charged_bytes": [
+            204884,
+            204884,
+            204884,
+            204884,
+            204884
+          ],
+          "proof_bytes": [
+            9824,
+            9825,
+            9825,
+            9811,
+            9809
+          ],
+          "output_sha256": "f6237d718fae12bea3da938045c92c29792eb227432fe9f8244cd8a0088924fa",
+          "comparable_output_sha256": "5c5949619fb3e62e16bc54341ccadb2682aa6a719adaef7f5b08403b780880f0",
+          "median_ms": 31.19999998807907,
+          "median_charged_bytes": 204884,
+          "median_proof_bytes": 9824
+        },
+        "science": {
+          "samples_ms": [
+            45.900000005960464,
+            51.80000001192093,
+            46.70000001788139,
+            47.900000005960464,
+            44.79999998211861
+          ],
+          "charged_bytes": [
+            505844,
+            505844,
+            505844,
+            505844,
+            505844
+          ],
+          "proof_bytes": [
+            72260,
+            72259,
+            72259,
+            72260,
+            72259
+          ],
+          "output_sha256": "4b95deda1fe33c8740536a12f098423566e3430c976e0fe97c5e4dd59035feeb",
+          "comparable_output_sha256": "4b95deda1fe33c8740536a12f098423566e3430c976e0fe97c5e4dd59035feeb",
+          "median_ms": 46.70000001788139,
+          "median_charged_bytes": 505844,
+          "median_proof_bytes": 72259
+        }
+      }
+    }
+  }
+}

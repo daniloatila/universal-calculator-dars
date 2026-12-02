@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "asset_set_sha256": "1cc76bae7026736c653ca6f5ecec117af4cb0947ddbe119a5cf2ab7ac8d563d9",
+  "files_count": 111,
+  "wasm_count": 22,
+  "asset_digest_method": "SHA-256 of UTF-8 compact JSON array of {path,sha256} for all files under apps/web/dist, sorted by relative path ascending with slash separators.",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108"
+  },
+  "source_scope": "Production build of the identified 0.6.1 source on physical Windows. The recorded channel distinguishes installed Edge and Chrome.",
+  "playwright": {
+    "started_utc": "2026-12-02T13:04:50.663Z",
+    "duration_ms": 331736.10000000003,
+    "passed": 267,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "report_sha256": "03ea9234465d1b158cb5cb89c23a39959e2e426bebf9dfd9aab3a80468485306",
+    "suites": {
+      "algebra.spec.ts": 5,
+      "automation-flow.spec.ts": 9,
+      "automation-semantics.spec.ts": 4,
+      "calculation-proof.spec.ts": 2,
+      "calculus.spec.ts": 6,
+      "converter.spec.ts": 8,
+      "data-lab-revision.spec.ts": 8,
+      "data-lab.spec.ts": 3,
+      "date-time.spec.ts": 8,
+      "discrete-mathematics.spec.ts": 8,
+      "finance-comparison.spec.ts": 12,
+      "finance.spec.ts": 14,
+      "formula-studio.spec.ts": 9,
+      "geometry.spec.ts": 8,
+      "integrated-mathematics.spec.ts": 4,
+      "intelligence.spec.ts": 7,
+      "linear-algebra.spec.ts": 8,
+      "locale-transitions.spec.ts": 47,
+      "math-notebook.spec.ts": 6,
+      "module-frames.spec.ts": 1,
+      "module-manager.spec.ts": 1,
+      "module-shell.spec.ts": 4,
+      "operations.spec.ts": 5,
+      "optimization-cancel.spec.ts": 1,
+      "programmer.spec.ts": 7,
+      "science.spec.ts": 48,
+      "scientific.spec.ts": 8,
+      "standard-revision.spec.ts": 5,
+      "standard.spec.ts": 10,
+      "worker.spec.ts": 1
+    },
+    "inherited_0_6_0": {
+      "mapped_and_passed": 261,
+      "earlier_report_sha256": "7e92c150d560cbe14f49516a02bb63aca42bb287edca16bf8d7e20ce0a749d23",
+      "public_reference": "chrome-0.6.0-reference.json"
+    },
+    "new_cases": 6
+  },
+  "notation": {
+    "mathematics": 420,
+    "finance": 210,
+    "science": 294,
+    "productivity": 126,
+    "total": 1050,
+    "receipt": "locale-transition-matrix.json",
+    "sha256": "4cac17cd7695fe977efe65b22f6ff9b09c1115978b474c1029c37c62520cb620"
+  },
+  "standalone_offline": {
+    "results": [
+      {
+        "suite": "production-web-offline-and-lazy-locales",
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "suite": "production-finance-offline",
+        "modules": [
+          "financial",
+          "investment",
+          "loans",
+          "tax",
+          "business"
+        ],
+        "passed": 5,
+        "failed": 0
+      }
+    ],
+    "log_sha256": "5951ef66d72322637b9e57f1a8c339fe617afba403e10cc3a20a08c198233d07"
+  },
+  "offline_science": {
+    "modules": [
+      "statistics",
+      "probability",
+      "simulation",
+      "optimization",
+      "physics-engineering",
+      "graph-lab",
+      "data-lab"
+    ],
+    "proofHashes": [
+      [
+        "statistics",
+        "d1b0f5b63220910d1e3ca9e3473530913d2c1869e00c7a4c4ed68b824dcfb008"
+      ],
+      [
+        "probability",
+        "5e8e5a44745f827a18aa2fc5adb9ed8440574635ff93eb7c529e428f8a677442"
+      ],
+      [
+        "simulation",
+        "860d0aaf380e776b17fc3856f614aa40f0ae218c663c981bf58119d3aaf24f33"
+      ],
+      [
+        "optimization",
+        "12c3e8ab3fa037fb0618ecc0ddf27fb0dc37584dabbfaf1d8598fa3f1a87baaf"
+      ],
+      [
+        "physics-engineering",
+        "e816fa210d2ef4a76564ef2f2ebac35bb2067679a23b6985b79d161b954ccd12"
+      ],
+      [
+        "graph-lab",
+        "b6c035c007fd93a3c59daa2f96b6141d019e86ea82fb2a542d0f81f33ea58b02"
+      ],
+      [
+        "data-lab",
+        "a4a0eb0fd6c9163a57e709af09cf0bf643727646d3b3debb67649199ae3e9ced"
+      ]
+    ],
+    "external": []
+  },
+  "node": {
+    "passed": 100,
+    "log_sha256": "f5c7602624362b87bedc6c1d0273137ad605e76dd86c96a41a74847b032b1dbb"
+  },
+  "screenshots": [
+    {
+      "path": "browser-captures/math-notebook.png",
+      "sha256": "3fb67cdedfe5a26ca2cfac562137091f164500b1d65200d641046dad377a6f86",
+      "width": 1072,
+      "height": 1385
+    },
+    {
+      "path": "browser-captures/formula-studio.png",
+      "sha256": "3c5798f153f02d9207985d9431d68a6fbae09a53c8c874514616a245d6f330de",
+      "width": 1072,
+      "height": 783
+    },
+    {
+      "path": "browser-captures/automation-studio.png",
+      "sha256": "0105a479dedd90940eee5dc889e69c11aeb8e1e51390379ca4457458b7ace0ad",
+      "width": 1072,
+      "height": 1399
+    },
+    {
+      "path": "browser-captures/intelligence-investment.png",
+      "sha256": "f8ec99890d0c004f22654af3dfabdd14cef010c5aa3209d6af9e3f8d1e8a48be",
+      "width": 688,
+      "height": 620
+    },
+    {
+      "path": "browser-captures/reviewed-printed-expression.png",
+      "sha256": "dd774c4b18bb06647852c2789f23108d17b5b4a2d37c4b45a1c4504000324f26",
+      "width": 688,
+      "height": 620
+    }
+  ],
+  "synthetic_screenshot_inputs": true
+}

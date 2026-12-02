@@ -1,0 +1,5 @@
+# Security checks
+
+The gateway binds a send to a specific provider, address, port, body, credential state and expiry. Offline mode blocks external AI. An explanation has a separate review and remains unverified. Synthetic tests cover edited or reused grants, closed ports, malformed responses and unknown operations. The packaging checks exercise cancellation by closing the panel during an active local socket. The schema lists five mathematical routes and excludes operating-system commands. [Gateway](gateway.md) · [Broker tests](../../../apps/desktop/src/intelligence_tests.rs) · [Provider constraints](intelligence-real-model.json)
+
+The workflow distinguishes evaluator-created values from imported objects. A version-1 result opens as historical data. Currency or unit conversion and extraction of a rounded scalar are explicit steps. Ambiguous decisions either use the declared indeterminate branch or stop. Under a reduced 24,576-byte budget both expansion cases stopped before dispatch, and the next calculation succeeded. [Corrected flows](automation-after.json) · [Portable contracts](value-contract.md)

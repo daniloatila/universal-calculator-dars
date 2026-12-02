@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "candidate_source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "run_id": 46886042025,
+  "artifact_id": 15606273530,
+  "platform": {
+    "release": "10.0.26200",
+    "processor": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logicalProcessors": 20,
+    "physicalBytes": 33752997888
+  },
+  "webview2": "158.0.4370.45",
+  "method": "Sequential runs on one physical Windows PC with separate profiles, using the same sampler and checked Standard inputs. Private working set and process commit are distinct. Page-level offline mode is followed by explicit native requests to synthetic loopback fixtures.",
+  "scope": "The tree includes the DARS host and WebView2 descendants. Shared pages may appear in more than one working set. Machine-wide ambient deltas contain unrelated activity. One ordered pair cannot establish causal physical RAM increment below 100 MB. No separate model server was running as part of the test.",
+  "0.6.0": {
+    "exe_sha256": "fd81e7a025553ebf5ddfcf057beb6d5e0ae8204cfe90011c86e18c174094221f",
+    "startup_to_checked_standard_ms": 548.3194999999996,
+    "standard_recalculation_ms": {
+      "n": 12,
+      "p50": 48.45125000000007,
+      "p95_nearest_rank": 61.94919999999911,
+      "maximum": 61.94919999999911
+    },
+    "phases": {
+      "ambient": {
+        "samples": 6,
+        "processes_end": 0,
+        "workers_end": 0,
+        "cpu_percent_one_logical": 0,
+        "system_physical_used_p50_bytes": 12201570304,
+        "system_commit_p50_bytes": 15957053440,
+        "system_physical_delta_from_ambient_bytes": 0,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "host": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          }
+        }
+      },
+      "startup_visible": {
+        "samples": 1,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": null,
+        "system_physical_used_p50_bytes": 12368326656,
+        "system_commit_p50_bytes": 16222478336,
+        "system_physical_delta_from_ambient_bytes": 166756352,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 106450944,
+            "workingSetBytes": 378843136,
+            "privateBytes": 206929920,
+            "sharedWorkingSetBytes": 272392192
+          },
+          "host": {
+            "privateWorkingSetBytes": 3858432,
+            "workingSetBytes": 27152384,
+            "privateBytes": 5783552,
+            "sharedWorkingSetBytes": 23293952
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 102592512,
+            "workingSetBytes": 351690752,
+            "privateBytes": 201146368,
+            "sharedWorkingSetBytes": 249098240
+          }
+        }
+      },
+      "standard_visible": {
+        "samples": 6,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 2.153092272105469,
+        "system_physical_used_p50_bytes": 12317736960,
+        "system_commit_p50_bytes": 16201187328,
+        "system_physical_delta_from_ambient_bytes": 116166656,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 103882752,
+            "workingSetBytes": 393056256,
+            "privateBytes": 249479168,
+            "sharedWorkingSetBytes": 289210368
+          },
+          "host": {
+            "privateWorkingSetBytes": 3858432,
+            "workingSetBytes": 27156480,
+            "privateBytes": 5783552,
+            "sharedWorkingSetBytes": 23298048
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 100024320,
+            "workingSetBytes": 365899776,
+            "privateBytes": 243695616,
+            "sharedWorkingSetBytes": 265912320
+          }
+        }
+      },
+      "standard_idle": {
+        "samples": 6,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 0.3084601894370003,
+        "system_physical_used_p50_bytes": 12322459648,
+        "system_commit_p50_bytes": 16216162304,
+        "system_physical_delta_from_ambient_bytes": 120889344,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 117673984,
+            "workingSetBytes": 408162304,
+            "privateBytes": 265490432,
+            "sharedWorkingSetBytes": 290492416
+          },
+          "host": {
+            "privateWorkingSetBytes": 3858432,
+            "workingSetBytes": 27156480,
+            "privateBytes": 5783552,
+            "sharedWorkingSetBytes": 23298048
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 113815552,
+            "workingSetBytes": 381005824,
+            "privateBytes": 259706880,
+            "sharedWorkingSetBytes": 267194368
+          }
+        }
+      },
+      "minimized_0": {
+        "samples": 4,
+        "processes_end": 8,
+        "workers_end": 0,
+        "cpu_percent_one_logical": 5.118416154684463,
+        "system_physical_used_p50_bytes": 12440514560,
+        "system_commit_p50_bytes": 16331112448,
+        "system_physical_delta_from_ambient_bytes": 238944256,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 128024576,
+            "workingSetBytes": 450891776,
+            "privateBytes": 322109440,
+            "sharedWorkingSetBytes": 320491520
+          },
+          "host": {
+            "privateWorkingSetBytes": 4014080,
+            "workingSetBytes": 28958720,
+            "privateBytes": 5697536,
+            "sharedWorkingSetBytes": 24944640
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 124010496,
+            "workingSetBytes": 421933056,
+            "privateBytes": 316411904,
+            "sharedWorkingSetBytes": 295546880
+          }
+        }
+      },
+      "restored_0": {
+        "samples": 4,
+        "processes_end": 8,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 5.624223990025582,
+        "system_physical_used_p50_bytes": 12449304576,
+        "system_commit_p50_bytes": 16376041472,
+        "system_physical_delta_from_ambient_bytes": 247734272,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 144068608,
+            "workingSetBytes": 492986368,
+            "privateBytes": 373428224,
+            "sharedWorkingSetBytes": 348884992
+          },
+          "host": {
+            "privateWorkingSetBytes": 5095424,
+            "workingSetBytes": 30040064,
+            "privateBytes": 6922240,
+            "sharedWorkingSetBytes": 24944640
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 138973184,
+            "workingSetBytes": 462946304,
+            "privateBytes": 366505984,
+            "sharedWorkingSetBytes": 323940352
+          }
+        }
+      },
+      "after_close": {
+        "samples": 6,
+        "processes_end": 0,
+        "workers_end": 0,
+        "cpu_percent_one_logical": 0,
+        "system_physical_used_p50_bytes": 12178808832,
+        "system_commit_p50_bytes": 15927037952,
+        "system_physical_delta_from_ambient_bytes": -22761472,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "host": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          }
+        }
+      }
+    },
+    "after_exit_confirmed_ms": 119.63930000000255,
+    "pairedProductivity": {
+      "notebook": {
+        "amount": "1126825030131969720661201/100000000000000000000",
+        "interest": "126825030131969720661201/100000000000000000000",
+        "initialMs": 833.0805,
+        "selectiveMs": 830.5993999999992,
+        "recalculated": "rate, growth, gain, trajectory, verification"
+      },
+      "formula": {
+        "pin": "arithmetic-mean@1.0.0",
+        "exact": "1/2"
+      },
+      "automation": {
+        "flow": "finance",
+        "runMs": 221.3215999999993,
+        "result_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+        "proofFileBytes": 14052,
+        "accountedBytes": 53560
+      },
+      "intelligence": {
+        "provider_mode": "disabled",
+        "source": "built-in declarative proposal",
+        "verified_amount": "1126825030131969720661201/100000000000000000000"
+      },
+      "workers": {
+        "opened": 40,
+        "closed": 40,
+        "peak": 2
+      }
+    },
+    "executable_bytes": 25769984,
+    "review_zip_bytes": 8337420
+  },
+  "0.6.1": {
+    "exe_sha256": "ad4e9384469862013d3ddeef9f6ead03487eedf8765f8b90c8badb2775db9af2",
+    "startup_to_checked_standard_ms": 551.4896999999983,
+    "standard_recalculation_ms": {
+      "n": 12,
+      "p50": 45.80525000000489,
+      "p95_nearest_rank": 57.66859999999724,
+      "maximum": 57.66859999999724
+    },
+    "phases": {
+      "ambient": {
+        "samples": 6,
+        "processes_end": 0,
+        "workers_end": 0,
+        "cpu_percent_one_logical": 0,
+        "system_physical_used_p50_bytes": 12169871360,
+        "system_commit_p50_bytes": 15915929600,
+        "system_physical_delta_from_ambient_bytes": 0,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "host": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          }
+        }
+      },
+      "startup_visible": {
+        "samples": 1,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": null,
+        "system_physical_used_p50_bytes": 12320923648,
+        "system_commit_p50_bytes": 16164503552,
+        "system_physical_delta_from_ambient_bytes": 151052288,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 96370688,
+            "workingSetBytes": 366809088,
+            "privateBytes": 190308352,
+            "sharedWorkingSetBytes": 270438400
+          },
+          "host": {
+            "privateWorkingSetBytes": 3809280,
+            "workingSetBytes": 27627520,
+            "privateBytes": 5496832,
+            "sharedWorkingSetBytes": 23818240
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 92561408,
+            "workingSetBytes": 339181568,
+            "privateBytes": 184811520,
+            "sharedWorkingSetBytes": 246620160
+          }
+        }
+      },
+      "standard_visible": {
+        "samples": 6,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 1.5404255782299188,
+        "system_physical_used_p50_bytes": 12360011776,
+        "system_commit_p50_bytes": 16241938432,
+        "system_physical_delta_from_ambient_bytes": 190140416,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 107884544,
+            "workingSetBytes": 397058048,
+            "privateBytes": 250675200,
+            "sharedWorkingSetBytes": 289128448
+          },
+          "host": {
+            "privateWorkingSetBytes": 3809280,
+            "workingSetBytes": 27631616,
+            "privateBytes": 5496832,
+            "sharedWorkingSetBytes": 23822336
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 104075264,
+            "workingSetBytes": 369426432,
+            "privateBytes": 245178368,
+            "sharedWorkingSetBytes": 265306112
+          }
+        }
+      },
+      "standard_idle": {
+        "samples": 6,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 0,
+        "system_physical_used_p50_bytes": 12357160960,
+        "system_commit_p50_bytes": 16247644160,
+        "system_physical_delta_from_ambient_bytes": 187289600,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 123478016,
+            "workingSetBytes": 413999104,
+            "privateBytes": 273367040,
+            "sharedWorkingSetBytes": 290488320
+          },
+          "host": {
+            "privateWorkingSetBytes": 3809280,
+            "workingSetBytes": 27631616,
+            "privateBytes": 5496832,
+            "sharedWorkingSetBytes": 23822336
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 119668736,
+            "workingSetBytes": 386367488,
+            "privateBytes": 267870208,
+            "sharedWorkingSetBytes": 266665984
+          }
+        }
+      },
+      "minimized_0": {
+        "samples": 4,
+        "processes_end": 8,
+        "workers_end": 0,
+        "cpu_percent_one_logical": 3.066018441144322,
+        "system_physical_used_p50_bytes": 12541759488,
+        "system_commit_p50_bytes": 16423706624,
+        "system_physical_delta_from_ambient_bytes": 371888128,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 134066176,
+            "workingSetBytes": 468852736,
+            "privateBytes": 358338560,
+            "sharedWorkingSetBytes": 334790656
+          },
+          "host": {
+            "privateWorkingSetBytes": 5054464,
+            "workingSetBytes": 35971072,
+            "privateBytes": 6914048,
+            "sharedWorkingSetBytes": 30916608
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 129011712,
+            "workingSetBytes": 432881664,
+            "privateBytes": 351424512,
+            "sharedWorkingSetBytes": 303874048
+          }
+        }
+      },
+      "restored_0": {
+        "samples": 4,
+        "processes_end": 8,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 1.0273519554600679,
+        "system_physical_used_p50_bytes": 12495835136,
+        "system_commit_p50_bytes": 16399441920,
+        "system_physical_delta_from_ambient_bytes": 325963776,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 150544384,
+            "workingSetBytes": 503803904,
+            "privateBytes": 405590016,
+            "sharedWorkingSetBytes": 353259520
+          },
+          "host": {
+            "privateWorkingSetBytes": 4718592,
+            "workingSetBytes": 35635200,
+            "privateBytes": 6520832,
+            "sharedWorkingSetBytes": 30916608
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 145825792,
+            "workingSetBytes": 468168704,
+            "privateBytes": 399069184,
+            "sharedWorkingSetBytes": 322342912
+          }
+        }
+      },
+      "after_close": {
+        "samples": 6,
+        "processes_end": 0,
+        "workers_end": 0,
+        "cpu_percent_one_logical": 0,
+        "system_physical_used_p50_bytes": 12127825920,
+        "system_commit_p50_bytes": 15868436480,
+        "system_physical_delta_from_ambient_bytes": -42045440,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "host": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 0,
+            "workingSetBytes": 0,
+            "privateBytes": 0,
+            "sharedWorkingSetBytes": 0
+          }
+        }
+      }
+    },
+    "after_exit_confirmed_ms": 132.40649999999732,
+    "pairedProductivity": {
+      "notebook": {
+        "amount": "1126825030131969720661201/100000000000000000000",
+        "interest": "126825030131969720661201/100000000000000000000",
+        "initialMs": 849.0025000000023,
+        "selectiveMs": 845.5642000000007,
+        "recalculated": "rate, growth, gain, trajectory, verification"
+      },
+      "formula": {
+        "pin": "arithmetic-mean@1.0.0",
+        "exact": "1/2"
+      },
+      "automation": {
+        "flow": "finance",
+        "runMs": 217.1356999999989,
+        "result_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+        "proofFileBytes": 44891,
+        "accountedBytes": 257981
+      },
+      "intelligence": {
+        "provider_mode": "disabled",
+        "source": "built-in declarative proposal",
+        "verified_amount": "1126825030131969720661201/100000000000000000000"
+      },
+      "workers": {
+        "opened": 40,
+        "closed": 40,
+        "peak": 2
+      }
+    },
+    "executable_bytes": 25963008,
+    "review_zip_bytes": 8381929
+  },
+  "candidate_validation": {
+    "registered_modules": 25,
+    "wasm_read_back": 22,
+    "historical_windows_passed": 17,
+    "offline_finance": 5,
+    "offline_science": 7,
+    "science_interactions": 11,
+    "historical_finance_comparison": true,
+    "science_workers": {
+      "scope": "science module workers",
+      "opened": 13,
+      "closed": 13
+    },
+    "productivity_workers": {
+      "opened": 25,
+      "closed": 25,
+      "peak": 2
+    },
+    "external_ui_http_requests": 0,
+    "native_fixture": {
+      "clarification": true,
+      "unknown_tool_rejected": true,
+      "closed_port": true
+    }
+  }
+}

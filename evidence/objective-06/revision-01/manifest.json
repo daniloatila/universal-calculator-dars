@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "algorithm": "SHA-256",
+  "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "scope": "Every evidence file in this directory except this manifest, using its exact staged Git bytes.",
+  "files": [
+    {
+      "path": "acceptance.json",
+      "bytes": 3891,
+      "sha256": "e4d852ce392cb6a43fef81c521bf37fe0a7890fb355a25f57d0c111f3ad9849f"
+    },
+    {
+      "path": "automation-after.json",
+      "bytes": 82033,
+      "sha256": "080dc472d19cd33521be655f5e46dd72c95aca718ed8b0f887e81728debefa18"
+    },
+    {
+      "path": "automation.md",
+      "bytes": 3187,
+      "sha256": "bb3e787f4008475c102c1abc28bcc7b69b12d8db0d9558f396a448cddfad57af"
+    },
+    {
+      "path": "automation.pt-BR.md",
+      "bytes": 3325,
+      "sha256": "b2fe644164c071987780345417b2814625352b3d45296e18ffa49cd53e19c4f2"
+    },
+    {
+      "path": "baseline-flows.json",
+      "bytes": 31740,
+      "sha256": "8e00808175714257066cf7e3f07b03610e9a4613c3e0d2e77905d2fa12fb7db3"
+    },
+    {
+      "path": "baseline.md",
+      "bytes": 2111,
+      "sha256": "3076d79ba5bd6acc76877499813bf7410eb58e4faeb6a436d5d1c9d6c8cbffb4"
+    },
+    {
+      "path": "baseline.pt-BR.md",
+      "bytes": 2149,
+      "sha256": "9b53e95c052ef899f03d8fa9d92c2bf8e18e433ca81488fc1f6748d36975a118"
+    },
+    {
+      "path": "benchmarks.json",
+      "bytes": 7707,
+      "sha256": "022c4726fdfcdc823bac1699acaeb7b8b63e731e8148c5c8b981cb9bbcda3aa6"
+    },
+    {
+      "path": "browser-captures/automation-studio.png",
+      "bytes": 385600,
+      "sha256": "0105a479dedd90940eee5dc889e69c11aeb8e1e51390379ca4457458b7ace0ad"
+    },
+    {
+      "path": "browser-captures/formula-studio.png",
+      "bytes": 68834,
+      "sha256": "3c5798f153f02d9207985d9431d68a6fbae09a53c8c874514616a245d6f330de"
+    },
+    {
+      "path": "browser-captures/intelligence-investment.png",
+      "bytes": 26392,
+      "sha256": "f8ec99890d0c004f22654af3dfabdd14cef010c5aa3209d6af9e3f8d1e8a48be"
+    },
+    {
+      "path": "browser-captures/math-notebook.png",
+      "bytes": 407753,
+      "sha256": "3fb67cdedfe5a26ca2cfac562137091f164500b1d65200d641046dad377a6f86"
+    },
+    {
+      "path": "browser-captures/reviewed-printed-expression.png",
+      "bytes": 25663,
+      "sha256": "dd774c4b18bb06647852c2789f23108d17b5b4a2d37c4b45a1c4504000324f26"
+    },
+    {
+      "path": "browser.json",
+      "bytes": 5132,
+      "sha256": "01fef3fada36f2de9e91b69721a5bcbaa0127eccc0f608804e8cbae303aa0a36"
+    },
+    {
+      "path": "chrome-0.6.0-reference.json",
+      "bytes": 41894,
+      "sha256": "76312d48344c95904c7206e40d41aebbdaacc058d53eebfee0e3623dd2ab4509"
+    },
+    {
+      "path": "ci.json",
+      "bytes": 7305,
+      "sha256": "cfa069ddcade9d414c208d193fea4486a246f6e87ae21d699ded0f756299a6a0"
+    },
+    {
+      "path": "collect-automation.py",
+      "bytes": 3111,
+      "sha256": "d36859befa7b0b6c64c6035256897de6cd47e80b414b1e2f36fb3c632cd4aecc"
+    },
+    {
+      "path": "collect-browser.py",
+      "bytes": 10682,
+      "sha256": "d607baccfd58579c7391e73a7d57f7ea29a92ad5c298e113b23d788c48c379bc"
+    },
+    {
+      "path": "collect-regression.py",
+      "bytes": 8845,
+      "sha256": "d43208e2dce4714bebb781a156f22df3e380e072281c9c6fc0d5953e052cd63b"
+    },
+    {
+      "path": "collect-source-ci.py",
+      "bytes": 6627,
+      "sha256": "8e76e0db4b196a2cd8be03ecab5202be87b75afcfffca51c05d5d0df9060a336"
+    },
+    {
+      "path": "compare-flow-bundles.mjs",
+      "bytes": 6526,
+      "sha256": "b0a150569d4a50e26814e8a6e85f4e56e140f027c5d6964350cba5e6f686feec"
+    },
+    {
+      "path": "compatibility.md",
+      "bytes": 1920,
+      "sha256": "c7ce539938601627203a42f306443fcb867960755643e78df65764d84129ef42"
+    },
+    {
+      "path": "compatibility.pt-BR.md",
+      "bytes": 2015,
+      "sha256": "b3a77aa16edb788c12221f212f3af0d77d33d4e79736972e667854930934b94a"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 2842,
+      "sha256": "1c96814d8dcbd63e9c833ba9bf47ee19623ba3073fbf216249562d6cc4b309ee"
+    },
+    {
+      "path": "edge-first-run.json",
+      "bytes": 1619,
+      "sha256": "cc04099613f5db4cea9956364b1649488af88b1334c07188199bb588526cf8c5"
+    },
+    {
+      "path": "finance-verifier-version.mjs",
+      "bytes": 1161,
+      "sha256": "10e25adc32b7dbf1eb4b0db82772b58e8629890ac2c458f3aa316ae5891892c5"
+    },
+    {
+      "path": "financial-transfer-audit.json",
+      "bytes": 25619,
+      "sha256": "9567949126af09b92bdb9c34a68675668ca55e1a254069fbe5ad7473485600f9"
+    },
+    {
+      "path": "findings.json",
+      "bytes": 4947,
+      "sha256": "1f5dab4650493f3c03fa7949fd28744e89230b0f7d461e75cdda5c858058248a"
+    },
+    {
+      "path": "flow-benchmarks.json",
+      "bytes": 7753,
+      "sha256": "7b9a942417c2a3ebd0bc9a5188311d41b8beecfcec81cdf4a2ec1a6b34b4706e"
+    },
+    {
+      "path": "gateway.md",
+      "bytes": 5490,
+      "sha256": "dc6ce64faba150f4532e769130cd5a57c50ca8af72049b8ac45e113238c6a531"
+    },
+    {
+      "path": "gateway.pt-BR.md",
+      "bytes": 5885,
+      "sha256": "6c0d89a2a178b73c6cd7c2fb0cdb33668c8b7e0c0077b9a64b31e03251cc5961"
+    },
+    {
+      "path": "hosted-capacity.json",
+      "bytes": 741,
+      "sha256": "4d7dd2f02e978b4bfe82625367ffce48a8578453a3fa01fad0b4325a0aa73f4b"
+    },
+    {
+      "path": "intelligence-browser-edge.json",
+      "bytes": 9458,
+      "sha256": "0ec431c35c9d38655618ebda23c61850ca0572bf5553a70be40423d573d15d60"
+    },
+    {
+      "path": "intelligence-browser.json",
+      "bytes": 9474,
+      "sha256": "95f1da808aa60956a2cfc008b2db49a9b14fa23600822915e6dfb638ef517d4e"
+    },
+    {
+      "path": "intelligence-real-model.json",
+      "bytes": 2680,
+      "sha256": "328623778a872e4a1e28cf668ae8855ea23307038244d67a84bd6ba6d7e82760"
+    },
+    {
+      "path": "local-services-diagnostic.json",
+      "bytes": 1878,
+      "sha256": "c8539058d5fa084cf6b8d7059e997c2563c3b573bf95cc5812414e9e36cde57b"
+    },
+    {
+      "path": "locale-transition-matrix.json",
+      "bytes": 266166,
+      "sha256": "38d599f7ba09285dccab1e4e65c86bdb51297ddcce1abf7fdff568f7c57aa58e"
+    },
+    {
+      "path": "physical-windows-comparison.json",
+      "bytes": 18047,
+      "sha256": "1489e51fdfe31c24994302e913851456a0ec16e2e80a97117eab7954149261eb"
+    },
+    {
+      "path": "physical-windows-results.md",
+      "bytes": 2286,
+      "sha256": "14115e570f0810adf9ce437058cb8cb3b50d30583c4ed28092a6c30f3178ddbc"
+    },
+    {
+      "path": "physical-windows-results.pt-BR.md",
+      "bytes": 2479,
+      "sha256": "bbfe880a8624435b470cc92e480a111465aef8e7ea8ae8607c96d569a788cd3d"
+    },
+    {
+      "path": "precision-propagation.md",
+      "bytes": 3810,
+      "sha256": "b3a2dc9ebd77f6b585180e2ed3b96c0dbdf8c713f5a1cb5eebf2843b7f6320ae"
+    },
+    {
+      "path": "precision-propagation.pt-BR.md",
+      "bytes": 4080,
+      "sha256": "709530313d36f8d41da99485cec19b0a8053f4d2f191fc836b60e3eae7930965"
+    },
+    {
+      "path": "privacy.md",
+      "bytes": 1341,
+      "sha256": "bc45cdbc7d4f7fcf0821ba027ac9977284d441334664139f3345134c0ed0049b"
+    },
+    {
+      "path": "privacy.pt-BR.md",
+      "bytes": 1325,
+      "sha256": "2504fb7fecf3bdf5e0528aacb2de33443e77aa328e2157bd0858b0546993c22c"
+    },
+    {
+      "path": "regression.json",
+      "bytes": 8088,
+      "sha256": "8ff6d7fb686d4b0d872bcb1c1004297ee3e8b07edc62809f04b018983376f926"
+    },
+    {
+      "path": "regression.md",
+      "bytes": 3412,
+      "sha256": "cf1305822c66970aad470363bdf05c597c614127ca2a6ffe8988cb34c30e9b4b"
+    },
+    {
+      "path": "regression.pt-BR.md",
+      "bytes": 3745,
+      "sha256": "04ea28dedd9f0598fd3eb6d34f096af56d19aab2a4774546cf5e3488047c533f"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 6867,
+      "sha256": "5b4425e80877626cd6b5b35092afaaf40ddf97a4cb583e233154cd1c2b70bfdf"
+    },
+    {
+      "path": "REPORT.pt-BR.md",
+      "bytes": 7568,
+      "sha256": "11f326cea21610cf22053ca360a1a7a6b7a65a769fd5e66d0da8ebc52b16de26"
+    },
+    {
+      "path": "reproduction.md",
+      "bytes": 2421,
+      "sha256": "2fc91c5185feb745f3258b4400e711898056f2d546ed1b97e97a2011ce6033d4"
+    },
+    {
+      "path": "reproduction.pt-BR.md",
+      "bytes": 2532,
+      "sha256": "83e9963a348f581b4cff8e5a9025220945a938ae09bfaf9ac81278461b312721"
+    },
+    {
+      "path": "security.md",
+      "bytes": 1118,
+      "sha256": "0b813bc2689c40fc4a010a1668abf90581f5afd17e148c01a0f6f09866234c0c"
+    },
+    {
+      "path": "security.pt-BR.md",
+      "bytes": 1250,
+      "sha256": "0316932ef9a270a157f92f949c2ef6e1154db078c6523ca226563a522278e9e3"
+    },
+    {
+      "path": "tests.json",
+      "bytes": 8174,
+      "sha256": "6a21ae46a9ec53f4e58ec7d5b16d5723384339c97e7b2e74884f00e28f99e717"
+    },
+    {
+      "path": "value-contract.md",
+      "bytes": 5303,
+      "sha256": "b5e6d13bccd030145b6e6776bad18123e2a818287252b0b34997b21d5bfd1f22"
+    },
+    {
+      "path": "value-contract.pt-BR.md",
+      "bytes": 5560,
+      "sha256": "cbd29efdaa3bd08847f26cbd5e388e91148b00aa66c31def2e1100b6a545a3e5"
+    },
+    {
+      "path": "verify-finance-transfers.mjs",
+      "bytes": 3250,
+      "sha256": "98497cc8d6a4fae0eeb80cdeb0f856f34f6de944d760eddbc3a934f9492fea37"
+    },
+    {
+      "path": "verify-windows-attempt.ps1",
+      "bytes": 1512,
+      "sha256": "d508f37dca6bca2a368c57d62b7ef444a11977936cc3c03d289c33fc948b1f5f"
+    },
+    {
+      "path": "windows-artifact.json",
+      "bytes": 4045,
+      "sha256": "1b62de6f1f7965dace86ca8a4fdf3feea4728fe42d6ba508bc73ba5618387282"
+    },
+    {
+      "path": "windows-baseline.json",
+      "bytes": 22215,
+      "sha256": "f37d5f7204a1524165fc9458344e8352a623108e623a7f54d1d923e4c23cd83d"
+    },
+    {
+      "path": "windows-candidate.json",
+      "bytes": 61137,
+      "sha256": "0feeb7a1c9ac54d7fb2e4f8d64bcf6d157958d1a2579aee6082cea9df814368d"
+    },
+    {
+      "path": "windows-captures/automation-studio.png",
+      "bytes": 368842,
+      "sha256": "17c9a0f673648aaf5778c690c3301af91c319bd7c9c2113829d5e57c7a3641a5"
+    },
+    {
+      "path": "windows-captures/data-lab.png",
+      "bytes": 342839,
+      "sha256": "3477ba9644d0853e4e3ab9f0ba33e1eac6ad391ce7217e2bf8312d91536bbb05"
+    },
+    {
+      "path": "windows-captures/formula-studio.png",
+      "bytes": 175979,
+      "sha256": "df293f3ba00d62d55ab77c22fbfe17325fc38d16667dded74723971e2d7001e1"
+    },
+    {
+      "path": "windows-captures/graph-lab-surface.png",
+      "bytes": 241138,
+      "sha256": "ef47097e8e093a8392ced7033a4706e29df653c30a386a2f77e5a6759b67f4eb"
+    },
+    {
+      "path": "windows-captures/graph-lab.png",
+      "bytes": 130797,
+      "sha256": "40fa5216d8a77e3118d5b19af62687e99f9335f9313a92635e17a99f5ad2f932"
+    },
+    {
+      "path": "windows-captures/intelligence-native-proof.png",
+      "bytes": 34733,
+      "sha256": "ab08f73ca43756405fa6821a778211ce1443e7c0dbdf659a052f842a7130c4fe"
+    },
+    {
+      "path": "windows-captures/intelligence-native-refused.png",
+      "bytes": 30334,
+      "sha256": "4019cf4488a409f2a1c4eace60873bcc749716316bad0e1cb3efeda85ba1991e"
+    },
+    {
+      "path": "windows-captures/intelligence.png",
+      "bytes": 72731,
+      "sha256": "a887384053fb82c53ffdcd005bff82bece5360abc523626b84615827d6176b0b"
+    },
+    {
+      "path": "windows-captures/manifest.json",
+      "bytes": 2576,
+      "sha256": "eceeb731064f033145ba92c0e03edec625592d8e91b0f1f72415b70c9aa97f44"
+    },
+    {
+      "path": "windows-captures/math-notebook.png",
+      "bytes": 367217,
+      "sha256": "0ee71a2e8abdba63939566bec7798b1cacf70d3f20e3bb29962656fe6dade4a1"
+    },
+    {
+      "path": "windows-captures/mixed-json.png",
+      "bytes": 335931,
+      "sha256": "252a3fb8a34de00736caa7070aea34dab7f2a4def2a1636e98815bf74b32bf37"
+    },
+    {
+      "path": "windows-captures/optimization.png",
+      "bytes": 78906,
+      "sha256": "c85f750225f80d0d9b97865e6665b24dea96a54904e94e84594f5d15827b69cf"
+    },
+    {
+      "path": "windows-captures/physics-engineering.png",
+      "bytes": 109356,
+      "sha256": "34a927ccc164bc11aa5fd74b3255050044f5a27de514acbd82d3b1ea2acc577a"
+    },
+    {
+      "path": "windows-captures/probability.png",
+      "bytes": 188880,
+      "sha256": "ee86fd2fee1b3ef629e4c9513ce87d8ac2b48c6f5bc9d95d91aa9e63cc704dfa"
+    },
+    {
+      "path": "windows-captures/simulation.png",
+      "bytes": 173383,
+      "sha256": "0b48b43b511df1aecedc7387c95c90df617891a2a817ac8da22316fc217353ed"
+    },
+    {
+      "path": "windows-captures/statistics.png",
+      "bytes": 162425,
+      "sha256": "d81cc05b68c2957445633d1b9429cbdf30f60745c4159dad63a7204c4dd4915d"
+    },
+    {
+      "path": "windows-finance-captures/candidate-business.png",
+      "bytes": 209587,
+      "sha256": "8ed972ad4548f29b7ca6c916f5257a614e6263228e18120229ad5d8d973af2d7"
+    },
+    {
+      "path": "windows-finance-captures/candidate-financial.png",
+      "bytes": 177861,
+      "sha256": "0f3046056190100dd4b34165af41b856d166f860c037a0db6bee9ae6d3351f7b"
+    },
+    {
+      "path": "windows-finance-captures/candidate-investment.png",
+      "bytes": 242636,
+      "sha256": "eafd018408fa7bc6d1846e3d3516ac4a154de128ed2aacc97273bf29bfe80f39"
+    },
+    {
+      "path": "windows-finance-captures/candidate-loans.png",
+      "bytes": 215641,
+      "sha256": "4620f3a0b7a0831e2d9b872c375ea9b7680fd4fcf77d11b4edd2a8f241c404dd"
+    },
+    {
+      "path": "windows-finance-captures/candidate-tax.png",
+      "bytes": 178010,
+      "sha256": "8a99e5bd1b79c928b100550f788b1c8096d330d0498cedd477e9463338558d3a"
+    },
+    {
+      "path": "windows-finance-captures/equivalent-rate-comparison.png",
+      "bytes": 260474,
+      "sha256": "f48528041a5f433bc95780cf7038d57a08485ea490fd144eafc87840881ca4a3"
+    },
+    {
+      "path": "windows-finance-captures/manifest.json",
+      "bytes": 1208,
+      "sha256": "082f94fbdda18225c127cd0ba8f38fab678060824e2441eeb76d8b6e6d737e3f"
+    },
+    {
+      "path": "windows-finance-comparison-proof.json",
+      "bytes": 6009,
+      "sha256": "e52bce4365c9703de50d4f92d4b2509c17de24007b3ce8b35deff340e50246d8"
+    },
+    {
+      "path": "windows-finance-comparison.json",
+      "bytes": 2057,
+      "sha256": "33d95c6a3b9b721a65623dad988d35d903acc1d264a98e78660243b90d168246"
+    },
+    {
+      "path": "windows-finance-offline.json",
+      "bytes": 29696,
+      "sha256": "fb9745eccc4790ce6bc565816894016c1b1f5ce77d2b04282d39ea67c56a69f7"
+    },
+    {
+      "path": "windows-intelligence-native.json",
+      "bytes": 743,
+      "sha256": "8b74d129ea0fbd87d9c34bdda3faf6f66251361211d819956aded94c90d63db2"
+    },
+    {
+      "path": "windows-intelligence-revision.json",
+      "bytes": 886,
+      "sha256": "05d8e44c32170b7db3b032e8e4feb553da459a635bee7f56cb24792a02e47bb0"
+    },
+    {
+      "path": "windows-method.md",
+      "bytes": 3589,
+      "sha256": "b072da81cc3ef01f056b67015b94185ab4949b2d90d0bfd18640fc9e26ce1399"
+    },
+    {
+      "path": "windows-method.pt-BR.md",
+      "bytes": 3615,
+      "sha256": "00193da1fc3c22b59be5d49371056883713dd6ba9b727c3808547969532afbb2"
+    },
+    {
+      "path": "windows-mixed-json-proof.json",
+      "bytes": 2885,
+      "sha256": "e54c350bb6629c203d6e9eae2e3a96d784f736bf4d8c234d13b3b206fc14a10b"
+    },
+    {
+      "path": "windows-regression.json",
+      "bytes": 804,
+      "sha256": "d8aeed0919bd79f8626402e49b05917bf4733dac6a02849d7d1557e7b57d2029"
+    }
+  ]
+}

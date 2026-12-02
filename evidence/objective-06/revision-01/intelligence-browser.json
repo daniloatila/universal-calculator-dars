@@ -1,0 +1,321 @@
+{
+  "audited_source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "method": "Google Chrome 158.0.8127.108 on physical Windows, isolated production web bundle, local Rust/WASM; no trained model participated.",
+  "containingSuite": {
+    "startTime": "2026-12-02T13:04:50.663Z",
+    "duration": 331736.10000000003,
+    "expected": 267,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "rawReportSha256": "03ea9234465d1b158cb5cb89c23a39959e2e426bebf9dfd9aab3a80468485306",
+  "results": [
+    {
+      "scenario": "A well-formed proposal still needs Rust to validate its mathematical expression",
+      "status": "passed",
+      "durationMs": 1029
+    },
+    {
+      "scenario": "Intelligence is off by default; synthetic financial proposal replays with the real Rust engine and zero external calls",
+      "status": "passed",
+      "durationMs": 1354
+    },
+    {
+      "scenario": "Imported suggestion, clarification and model explanation stay unverified; unregistered effects get no controls",
+      "status": "passed",
+      "durationMs": 1035
+    },
+    {
+      "scenario": "Local OCR on selected synthetic PNG requires human review before Rust computation",
+      "status": "passed",
+      "durationMs": 1181
+    },
+    {
+      "scenario": "A fresh Rust replay survives the 42 directed language transitions",
+      "status": "passed",
+      "durationMs": 8107
+    },
+    {
+      "scenario": "Installed voice availability is observed without capturing or playing audio; invalid images cannot produce a calculation",
+      "status": "passed",
+      "durationMs": 1018
+    },
+    {
+      "scenario": "Five allowlisted calculations replay through local Rust and export their mathematical context",
+      "status": "passed",
+      "durationMs": 1864
+    }
+  ],
+  "languagePairs": 42,
+  "records": [
+    {
+      "module": "scientific",
+      "operation": "evaluate",
+      "engineVersion": "0.6.1",
+      "exactnessInEngine": "symbolic",
+      "projection": "symbolic_proof",
+      "values": []
+    },
+    {
+      "module": "financial",
+      "operation": "compound_interest",
+      "engineVersion": "0.6.1",
+      "exactnessInEngine": "exact",
+      "projection": "numeric",
+      "values": [
+        {
+          "canonical": "1126825030131969720661201/100000000000000000000",
+          "unit": "BRL",
+          "exactness": "exact",
+          "context": {
+            "calculation_basis": "principal_and_interest_at_horizon",
+            "capitalization": "discrete_compounding",
+            "currency": "BRL",
+            "horizon": "12",
+            "periodicity": "month",
+            "purchasing_power": "nominal",
+            "rate": "1/100",
+            "reference_date": "t0",
+            "rounding_policy": "half_even",
+            "semantic": "loan_or_deposit_final_value",
+            "periodicity_source": "reviewed_interpretation",
+            "rate_nature": "effective"
+          },
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "financial",
+            "operation": "compound_interest",
+            "algorithm": "financial/1",
+            "engine": "0.6.1",
+            "path": "amount_exact"
+          }
+        },
+        {
+          "canonical": "126825030131969720661201/100000000000000000000",
+          "unit": "BRL",
+          "exactness": "exact",
+          "context": {
+            "calculation_basis": "final_value_less_initial_principal",
+            "capitalization": "discrete_compounding",
+            "currency": "BRL",
+            "horizon": "12",
+            "periodicity": "month",
+            "purchasing_power": "nominal",
+            "rate": "1/100",
+            "reference_date": "t0",
+            "rounding_policy": "half_even",
+            "semantic": "lump_sum_interest_earned",
+            "periodicity_source": "reviewed_interpretation",
+            "rate_nature": "effective"
+          },
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "financial",
+            "operation": "compound_interest",
+            "algorithm": "financial/1",
+            "engine": "0.6.1",
+            "path": "interest_exact"
+          }
+        }
+      ]
+    },
+    {
+      "module": "converter",
+      "operation": "convert",
+      "engineVersion": "0.6.1",
+      "exactnessInEngine": "exact",
+      "projection": "numeric",
+      "values": [
+        {
+          "canonical": "125",
+          "unit": "cm",
+          "exactness": "exact",
+          "context": {},
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "converter",
+            "operation": "convert",
+            "algorithm": "converter/1",
+            "engine": "0.6.1",
+            "path": ""
+          }
+        }
+      ]
+    },
+    {
+      "module": "statistics",
+      "operation": "descriptive",
+      "engineVersion": "0.6.1",
+      "exactnessInEngine": "approximate",
+      "projection": "numeric",
+      "values": [
+        {
+          "canonical": "2",
+          "unit": "1",
+          "exactness": "exact",
+          "context": {
+            "statistical_nature": "statistics.descriptive",
+            "measure": "exact.mean"
+          },
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "statistics",
+            "operation": "descriptive",
+            "algorithm": "statistics/1",
+            "engine": "0.6.1",
+            "path": "exact.mean"
+          }
+        },
+        {
+          "canonical": "2",
+          "unit": "1",
+          "exactness": "exact",
+          "context": {
+            "statistical_nature": "statistics.descriptive",
+            "measure": "exact.median"
+          },
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "statistics",
+            "operation": "descriptive",
+            "algorithm": "statistics/1",
+            "engine": "0.6.1",
+            "path": "exact.median"
+          }
+        },
+        {
+          "canonical": "1",
+          "unit": "1",
+          "exactness": "exact",
+          "context": {
+            "statistical_nature": "statistics.descriptive",
+            "measure": "exact.minimum"
+          },
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "statistics",
+            "operation": "descriptive",
+            "algorithm": "statistics/1",
+            "engine": "0.6.1",
+            "path": "exact.minimum"
+          }
+        },
+        {
+          "canonical": "3",
+          "unit": "1",
+          "exactness": "exact",
+          "context": {
+            "statistical_nature": "statistics.descriptive",
+            "measure": "exact.maximum"
+          },
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "statistics",
+            "operation": "descriptive",
+            "algorithm": "statistics/1",
+            "engine": "0.6.1",
+            "path": "exact.maximum"
+          }
+        }
+      ]
+    },
+    {
+      "module": "physics-engineering",
+      "operation": "ohm",
+      "engineVersion": "0.6.1",
+      "exactnessInEngine": "exact",
+      "projection": "numeric",
+      "values": [
+        {
+          "canonical": "2",
+          "unit": "A",
+          "exactness": "exact",
+          "context": {},
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "physics-engineering",
+            "operation": "ohm",
+            "algorithm": "physics-engineering/1",
+            "engine": "0.6.1",
+            "path": "values.current.value"
+          }
+        },
+        {
+          "canonical": "24",
+          "unit": "W",
+          "exactness": "exact",
+          "context": {},
+          "provenance": {
+            "kind": "engine",
+            "source": "intelligence-result",
+            "parents": [],
+            "module": "physics-engineering",
+            "operation": "ohm",
+            "algorithm": "physics-engineering/1",
+            "engine": "0.6.1",
+            "path": "values.power.value"
+          }
+        }
+      ]
+    }
+  ],
+  "voiceAvailability": {
+    "microphoneOpened": false,
+    "audioPlayed": false,
+    "entries": [
+      {
+        "lang": "en",
+        "recognition": "downloadable",
+        "localVoices": 0
+      },
+      {
+        "lang": "pt-BR",
+        "recognition": "downloadable",
+        "localVoices": 2
+      },
+      {
+        "lang": "es",
+        "recognition": "downloadable",
+        "localVoices": 0
+      },
+      {
+        "lang": "fr",
+        "recognition": "downloadable",
+        "localVoices": 0
+      },
+      {
+        "lang": "zh-CN",
+        "recognition": "downloadable",
+        "localVoices": 0
+      },
+      {
+        "lang": "hi",
+        "recognition": "downloadable",
+        "localVoices": 0
+      },
+      {
+        "lang": "ar",
+        "recognition": "unavailable",
+        "localVoices": 0
+      }
+    ]
+  },
+  "ocr": "Synthetic printed 2+3 recognized locally, reviewed in the UI and calculated by Rust as 5."
+}

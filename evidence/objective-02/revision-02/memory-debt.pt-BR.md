@@ -79,3 +79,15 @@ A comparação pareada usou o mesmo Windows físico e o mesmo WebView2. As linha
 | Delta físico do sistema em relação ao controle | 183762944 | 200093696 |
 
 [0.6.0](../../objective-06/integrated-audit/physical-windows-comparison.json)
+
+## Medição pareada de 0.6.0 e 0.6.1
+
+As duas versões rodaram no mesmo Windows físico com perfis novos do WebView2. A tabela cobre o modo básico visível em repouso, sem um servidor de modelos. A variação do sistema inclui outros processos. A meta de menos de 100 MB de RAM física incremental permanece aberta.
+
+| Mediana em bytes | 0.6.0 | 0.6.1 |
+| --- | ---: | ---: |
+| Memória residente privada da árvore de processos | 117673984 | 123478016 |
+| Memória privada comprometida da árvore | 265490432 | 273367040 |
+| Variação física do sistema em relação ao ambiente inicial | 120889344 | 187289600 |
+
+[0.6.1](../../objective-06/revision-01/physical-windows-comparison.json)

@@ -1,0 +1,900 @@
+{
+  "version": "0.6.0",
+  "audited_source_commit": "9ca50cffaa31ab71867809c473968f3fcd46368d",
+  "asset_set_sha256": "1c8665bfef22e0353041d533f2877c33c7d8edfbc617406034e1d5856ba76474",
+  "assets": 110,
+  "browser": "158.0.4370.45",
+  "browser_channel": "msedge",
+  "method": "Installed browser, original production assets, Automation Studio editor, exported receipts",
+  "external_requests": 0,
+  "receipts": {
+    "money": {
+      "format": "dars-flow-proof",
+      "version": 1,
+      "flow": {
+        "format": "dars-flow",
+        "version": 1,
+        "id": "money",
+        "inputs": {},
+        "steps": [
+          {
+            "id": "brl",
+            "op": "call",
+            "module": "financial",
+            "operation": "compound_interest",
+            "input": {
+              "principal": "100",
+              "rate": "0.10",
+              "periods": 1
+            },
+            "options": {
+              "currency": "BRL",
+              "rounding": "half_even"
+            }
+          },
+          {
+            "id": "usd",
+            "op": "call",
+            "module": "financial",
+            "operation": "compound_interest",
+            "input": {
+              "principal": "100",
+              "rate": "0.10",
+              "periods": 1
+            },
+            "options": {
+              "currency": "USD",
+              "rounding": "half_even"
+            }
+          },
+          {
+            "id": "sum",
+            "op": "arithmetic",
+            "left": {
+              "ref": "brl.amount_exact"
+            },
+            "operator": "+",
+            "right": {
+              "ref": "usd.amount_exact"
+            }
+          },
+          {
+            "id": "difference",
+            "op": "arithmetic",
+            "left": {
+              "ref": "brl.amount_exact"
+            },
+            "operator": "-",
+            "right": {
+              "ref": "usd.amount_exact"
+            }
+          },
+          {
+            "id": "eq",
+            "op": "choose",
+            "left": {
+              "ref": "brl.amount_exact"
+            },
+            "compare": "eq",
+            "right": {
+              "ref": "usd.amount_exact"
+            },
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": true
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": false
+              }
+            ],
+            "result": "answer"
+          },
+          {
+            "id": "gt",
+            "op": "choose",
+            "left": {
+              "ref": "brl.amount_exact"
+            },
+            "compare": "gt",
+            "right": {
+              "ref": "usd.amount_exact"
+            },
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": true
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": false
+              }
+            ],
+            "result": "answer"
+          },
+          {
+            "id": "lt",
+            "op": "choose",
+            "left": {
+              "ref": "brl.amount_exact"
+            },
+            "compare": "lt",
+            "right": {
+              "ref": "usd.amount_exact"
+            },
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": true
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": false
+              }
+            ],
+            "result": "answer"
+          },
+          {
+            "id": "comparator",
+            "op": "comparison",
+            "metric": "amount",
+            "reference": {
+              "ref": "brl"
+            },
+            "alternative": {
+              "ref": "usd"
+            }
+          }
+        ],
+        "outputs": [
+          "brl",
+          "usd",
+          "sum",
+          "difference",
+          "eq",
+          "gt",
+          "lt",
+          "comparator"
+        ]
+      },
+      "status": "verified",
+      "trace": [
+        {
+          "step": "brl",
+          "op": "call",
+          "proof": {
+            "algorithm_version": "financial/1",
+            "assumptions": [],
+            "constraints": [
+              "Decimal inputs and rational arithmetic before presentation, with operation-specific exceptions stated below.",
+              "Rates in canonical inputs are fractional (0.01 means 1%). One currency applies to the entire calculation.",
+              "Monetary display follows the selected rounding rule and ISO 4217 minor-unit scale."
+            ],
+            "domain": "financial_decimal",
+            "engine_version": "0.6.0",
+            "error_bound": null,
+            "exactness": "exact",
+            "expression": "{\"principal\":\"100\",\"rate\":\"0.10\",\"periods\":1}",
+            "formula": "FV = PV(1 + i)^n; interest = FV − PV",
+            "method": "interest_factor",
+            "module": "financial",
+            "normalized": "{\"periods\":1,\"principal\":\"100\",\"rate\":\"0.10\"}",
+            "operation": "compound_interest",
+            "options": {
+              "currency": "BRL",
+              "rounding": "half_even"
+            },
+            "precision": null,
+            "references": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.135e2025.pdf",
+              "https://www.isda.org/2008/12/22/30-360-day-count-conventions/"
+            ],
+            "result": "{\"amount\":\"110.00\",\"amount_exact\":\"110\",\"interest\":\"10.00\",\"interest_exact\":\"10\"}",
+            "rounding": "monetary presentation: nearest, ties to even",
+            "schema": 1,
+            "tolerance": null,
+            "units": {
+              "currency": "BRL"
+            },
+            "variables": {
+              "minor_unit_scale": "2",
+              "rounding_policy": "half_even"
+            }
+          }
+        },
+        {
+          "step": "usd",
+          "op": "call",
+          "proof": {
+            "algorithm_version": "financial/1",
+            "assumptions": [],
+            "constraints": [
+              "Decimal inputs and rational arithmetic before presentation, with operation-specific exceptions stated below.",
+              "Rates in canonical inputs are fractional (0.01 means 1%). One currency applies to the entire calculation.",
+              "Monetary display follows the selected rounding rule and ISO 4217 minor-unit scale."
+            ],
+            "domain": "financial_decimal",
+            "engine_version": "0.6.0",
+            "error_bound": null,
+            "exactness": "exact",
+            "expression": "{\"principal\":\"100\",\"rate\":\"0.10\",\"periods\":1}",
+            "formula": "FV = PV(1 + i)^n; interest = FV − PV",
+            "method": "interest_factor",
+            "module": "financial",
+            "normalized": "{\"periods\":1,\"principal\":\"100\",\"rate\":\"0.10\"}",
+            "operation": "compound_interest",
+            "options": {
+              "currency": "USD",
+              "rounding": "half_even"
+            },
+            "precision": null,
+            "references": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.135e2025.pdf",
+              "https://www.isda.org/2008/12/22/30-360-day-count-conventions/"
+            ],
+            "result": "{\"amount\":\"110.00\",\"amount_exact\":\"110\",\"interest\":\"10.00\",\"interest_exact\":\"10\"}",
+            "rounding": "monetary presentation: nearest, ties to even",
+            "schema": 1,
+            "tolerance": null,
+            "units": {
+              "currency": "USD"
+            },
+            "variables": {
+              "minor_unit_scale": "2",
+              "rounding_policy": "half_even"
+            }
+          }
+        },
+        {
+          "step": "sum",
+          "op": "arithmetic",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(110)+(110)",
+            "normalized": "(110)+(110)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "220",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          }
+        },
+        {
+          "step": "difference",
+          "op": "arithmetic",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(110)-(110)",
+            "normalized": "(110)-(110)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "0",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          }
+        },
+        {
+          "step": "eq",
+          "op": "choose",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(110)-(110)",
+            "normalized": "(110)-(110)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "0",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          },
+          "branch": "then"
+        },
+        {
+          "step": "eq.then.answer",
+          "op": "let"
+        },
+        {
+          "step": "gt",
+          "op": "choose",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(110)-(110)",
+            "normalized": "(110)-(110)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "0",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          },
+          "branch": "else"
+        },
+        {
+          "step": "gt.else.answer",
+          "op": "let"
+        },
+        {
+          "step": "lt",
+          "op": "choose",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(110)-(110)",
+            "normalized": "(110)-(110)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "0",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          },
+          "branch": "else"
+        },
+        {
+          "step": "lt.else.answer",
+          "op": "let"
+        },
+        {
+          "step": "comparator",
+          "op": "comparison",
+          "proof": {
+            "algorithm_version": "finance-comparison/2",
+            "assumptions": [],
+            "constraints": [
+              "Both canonical scenario recipes are recalculated in the same financial module. Supplied scalar results are not accepted.",
+              "The comparison matches semantic identity, unit, required context and the precision source. Contextual results are side by side only, without ranking.",
+              "Relative changes divide by the magnitude of the reference. A zero reference has no relative change.",
+              "Annual compound normalization uses exact originated rates or exact quotes with a known period and capitalization. Approximate results carry no certified comparison error bound.",
+              "Known solver stopping tolerances limit displayed precision. Their sum is a resolution heuristic, not a certified error bound. Suppressed differences do not establish equality.",
+              "The bounded proof may omit individual fractions beyond 6 KiB. The calculation still uses the original numerical value, which can be regenerated from the recipes."
+            ],
+            "domain": "financial_comparison",
+            "engine_version": "0.6.0",
+            "error_bound": null,
+            "exactness": "exact",
+            "expression": "{\"reference\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"BRL\",\"rounding\":\"half_even\"}},\"alternative\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"USD\",\"rounding\":\"half_even\"}},\"metric\":\"amount\"}",
+            "formula": "Delta = alternative - reference; percentage points = 100 * Delta for fractional rates; relative percentage = 100 * Delta / abs(reference)",
+            "method": "semantic_scenario_comparison",
+            "module": "financial",
+            "normalized": "{\"reference\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"BRL\",\"rounding\":\"half_even\"}},\"alternative\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"USD\",\"rounding\":\"half_even\"}},\"metric\":\"amount\"}",
+            "operation": "scenario_compare",
+            "options": {},
+            "precision": null,
+            "references": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.135e2025.pdf",
+              "https://www.isda.org/2008/12/22/30-360-day-count-conventions/"
+            ],
+            "result": "{\"items\":[{\"id\":\"amount\",\"key\":\"amount\",\"reason\":\"currency_mismatch\",\"status\":\"incompatible\",\"unit\":\"money\"},{\"id\":\"interest\",\"key\":\"interest\",\"reason\":\"currency_mismatch\",\"status\":\"incompatible\",\"unit\":\"money\"}],\"schema\":1,\"selected\":{\"absolute_difference\":null,\"alternative\":{\"context\":{\"calculation_basis\":\"principal_and_interest_at_horizon\",\"capitalization\":\"discrete_compounding\",\"currency\":\"USD\",\"horizon\":1,\"periodicity\":\"abstract_period\",\"purchasing_power\":\"nominal\",\"rate\":\"1/10\",\"reference_date\":\"t0\",\"rounding_policy\":\"half_even\"},\"decimal_places\":2,\"exactness\":\"exact\",\"operation\":\"compound_interest\",\"presentation\":\"110.00\",\"semantic_id\":\"loan_or_deposit_final_value\",\"solver_tolerance\":null,\"source\":\"canonical\",\"value\":\"110\",\"value_omitted\":false,\"working_precision_bits\":null},\"common_basis\":null,\"differences\":[\"currency\"],\"exact_difference\":null,\"formula\":null,\"id\":\"amount\",\"key\":\"amount\",\"normalization\":null,\"percentage_points\":null,\"precision_source\":null,\"precision_used\":null,\"precision_warning\":null,\"reason\":\"currency_mismatch\",\"reference\":{\"context\":{\"calculation_basis\":\"principal_and_interest_at_horizon\",\"capitalization\":\"discrete_compounding\",\"currency\":\"BRL\",\"horizon\":1,\"periodicity\":\"abstract_period\",\"purchasing_power\":\"nominal\",\"rate\":\"1/10\",\"reference_date\":\"t0\",\"rounding_policy\":\"half_even\"},\"decimal_places\":2,\"exactness\":\"exact\",\"operation\":\"compound_interest\",\"presentation\":\"110.00\",\"semantic_id\":\"loan_or_deposit_final_value\",\"solver_tolerance\":null,\"source\":\"canonical\",\"value\":\"110\",\"value_omitted\":false,\"working_precision_bits\":null},\"relative_difference\":null,\"relative_percent\":null,\"relative_reason\":null,\"status\":\"incompatible\",\"unit\":\"money\"}}",
+            "rounding": null,
+            "schema": 1,
+            "tolerance": null,
+            "units": {},
+            "variables": {
+              "comparison_contract": "1"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "brl": {
+          "amount": "110.00",
+          "amount_exact": "110",
+          "interest": "10.00",
+          "interest_exact": "10"
+        },
+        "usd": {
+          "amount": "110.00",
+          "amount_exact": "110",
+          "interest": "10.00",
+          "interest_exact": "10"
+        },
+        "sum": "220",
+        "difference": "0",
+        "eq": true,
+        "gt": false,
+        "lt": false,
+        "comparator": {
+          "items": [
+            {
+              "id": "amount",
+              "key": "amount",
+              "reason": "currency_mismatch",
+              "status": "incompatible",
+              "unit": "money"
+            },
+            {
+              "id": "interest",
+              "key": "interest",
+              "reason": "currency_mismatch",
+              "status": "incompatible",
+              "unit": "money"
+            }
+          ],
+          "schema": 1,
+          "selected": {
+            "absolute_difference": null,
+            "alternative": {
+              "context": {
+                "calculation_basis": "principal_and_interest_at_horizon",
+                "capitalization": "discrete_compounding",
+                "currency": "USD",
+                "horizon": 1,
+                "periodicity": "abstract_period",
+                "purchasing_power": "nominal",
+                "rate": "1/10",
+                "reference_date": "t0",
+                "rounding_policy": "half_even"
+              },
+              "decimal_places": 2,
+              "exactness": "exact",
+              "operation": "compound_interest",
+              "presentation": "110.00",
+              "semantic_id": "loan_or_deposit_final_value",
+              "solver_tolerance": null,
+              "source": "canonical",
+              "value": "110",
+              "value_omitted": false,
+              "working_precision_bits": null
+            },
+            "common_basis": null,
+            "differences": [
+              "currency"
+            ],
+            "exact_difference": null,
+            "formula": null,
+            "id": "amount",
+            "key": "amount",
+            "normalization": null,
+            "percentage_points": null,
+            "precision_source": null,
+            "precision_used": null,
+            "precision_warning": null,
+            "reason": "currency_mismatch",
+            "reference": {
+              "context": {
+                "calculation_basis": "principal_and_interest_at_horizon",
+                "capitalization": "discrete_compounding",
+                "currency": "BRL",
+                "horizon": 1,
+                "periodicity": "abstract_period",
+                "purchasing_power": "nominal",
+                "rate": "1/10",
+                "reference_date": "t0",
+                "rounding_policy": "half_even"
+              },
+              "decimal_places": 2,
+              "exactness": "exact",
+              "operation": "compound_interest",
+              "presentation": "110.00",
+              "semantic_id": "loan_or_deposit_final_value",
+              "solver_tolerance": null,
+              "source": "canonical",
+              "value": "110",
+              "value_omitted": false,
+              "working_precision_bits": null
+            },
+            "relative_difference": null,
+            "relative_percent": null,
+            "relative_reason": null,
+            "status": "incompatible",
+            "unit": "money"
+          }
+        }
+      },
+      "sourceHashes": [],
+      "elapsedMs": 164,
+      "includesApproximation": false,
+      "limits": {
+        "iterations": 64,
+        "operations": 240,
+        "bytes": 134217728,
+        "rows": 200000,
+        "deadlineMs": 60000
+      },
+      "used": {
+        "operations": 11,
+        "chargedBytes": 53252,
+        "rows": 0
+      }
+    },
+    "root": {
+      "format": "dars-flow-proof",
+      "version": 1,
+      "flow": {
+        "format": "dars-flow",
+        "version": 1,
+        "id": "root",
+        "inputs": {},
+        "steps": [
+          {
+            "id": "root_two",
+            "op": "call",
+            "module": "standard",
+            "operation": "evaluate",
+            "input": "sqrt(2)"
+          },
+          {
+            "id": "square",
+            "op": "arithmetic",
+            "left": {
+              "ref": "root_two"
+            },
+            "operator": "^",
+            "right": "2"
+          },
+          {
+            "id": "eq",
+            "op": "choose",
+            "left": {
+              "ref": "square"
+            },
+            "compare": "eq",
+            "right": "2",
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": true
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": false
+              }
+            ],
+            "result": "answer"
+          },
+          {
+            "id": "gt",
+            "op": "choose",
+            "left": {
+              "ref": "square"
+            },
+            "compare": "gt",
+            "right": "2",
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": true
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": false
+              }
+            ],
+            "result": "answer"
+          },
+          {
+            "id": "lt",
+            "op": "choose",
+            "left": {
+              "ref": "square"
+            },
+            "compare": "lt",
+            "right": "2",
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": true
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": false
+              }
+            ],
+            "result": "answer"
+          }
+        ],
+        "outputs": [
+          "root_two",
+          "square",
+          "eq",
+          "gt",
+          "lt"
+        ]
+      },
+      "status": "verified",
+      "trace": [
+        {
+          "step": "root_two",
+          "op": "call",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "sqrt(2)",
+            "normalized": "sqrt(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_certified_interval",
+            "formula": null,
+            "result": "1.41421356237309504880169",
+            "exactness": "approximate",
+            "precision": 24,
+            "tolerance": null,
+            "rounding": "nearest_ties_even",
+            "error_bound": "5e-24",
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          }
+        },
+        {
+          "step": "square",
+          "op": "arithmetic",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(1.41421356237309504880169)^(2)",
+            "normalized": "(1.41421356237309504880169)^(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          }
+        },
+        {
+          "step": "eq",
+          "op": "choose",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000)-(2)",
+            "normalized": "(20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000)-(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "36084798954427049468561/10000000000000000000000000000000000000000000000",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          },
+          "branch": "else"
+        },
+        {
+          "step": "eq.else.answer",
+          "op": "let"
+        },
+        {
+          "step": "gt",
+          "op": "choose",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000)-(2)",
+            "normalized": "(20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000)-(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "36084798954427049468561/10000000000000000000000000000000000000000000000",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          },
+          "branch": "then"
+        },
+        {
+          "step": "gt.then.answer",
+          "op": "let"
+        },
+        {
+          "step": "lt",
+          "op": "choose",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000)-(2)",
+            "normalized": "(20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000)-(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "36084798954427049468561/10000000000000000000000000000000000000000000000",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.0",
+            "algorithm_version": "standard/1"
+          },
+          "branch": "else"
+        },
+        {
+          "step": "lt.else.answer",
+          "op": "let"
+        }
+      ],
+      "outputs": {
+        "root_two": "1.41421356237309504880169",
+        "square": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+        "eq": false,
+        "gt": true,
+        "lt": false
+      },
+      "sourceHashes": [],
+      "elapsedMs": 81.40000000596046,
+      "includesApproximation": true,
+      "limits": {
+        "iterations": 64,
+        "operations": 240,
+        "bytes": 134217728,
+        "rows": 200000,
+        "deadlineMs": 60000
+      },
+      "used": {
+        "operations": 8,
+        "chargedBytes": 18352,
+        "rows": 0
+      }
+    }
+  }
+}

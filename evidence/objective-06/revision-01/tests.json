@@ -1,0 +1,303 @@
+{
+  "objective": "06",
+  "version": "0.6.1",
+  "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "required_checks": [
+    {
+      "item": 1,
+      "check": "Incompatible monetary addition",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "../../../apps/web/tests/automation-semantics.spec.ts"
+      ]
+    },
+    {
+      "item": 2,
+      "check": "Incompatible monetary comparisons and independent Scenario Comparator",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "financial-transfer-audit.json"
+      ]
+    },
+    {
+      "item": 3,
+      "check": "Authorized FX with rate, date and source",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "../../../apps/web/tests/transfer-value.test.mts"
+      ]
+    },
+    {
+      "item": 4,
+      "check": "Physical dimensions, unit scales, absolute temperature and differences",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/transfer-value.test.mts",
+        "../../../apps/web/tests/formula-studio.test.mts",
+        "../../../apps/web/tests/automation-semantics.spec.ts"
+      ]
+    },
+    {
+      "item": 5,
+      "check": "Rate periods and conventions, margin, markup, gross and net",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/transfer-value.test.mts",
+        "financial-transfer-audit.json"
+      ]
+    },
+    {
+      "item": 6,
+      "check": "Transfer of exact fractions",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/automation-semantics.spec.ts",
+        "automation-after.json"
+      ]
+    },
+    {
+      "item": 7,
+      "check": "Transfer of irrational results",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/transfer-value.test.mts",
+        "automation-after.json"
+      ]
+    },
+    {
+      "item": 8,
+      "check": "Propagation of approximations through functions and operands",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/notebook.test.mts",
+        "../../../apps/web/tests/formula-studio.test.mts",
+        "../../../apps/web/tests/transfer-value.test.mts",
+        "precision-propagation.md"
+      ]
+    },
+    {
+      "item": 9,
+      "check": "Indeterminate comparisons and conditional termination",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "../../../apps/web/tests/automation-semantics.spec.ts"
+      ]
+    },
+    {
+      "item": 10,
+      "check": "Comparisons with an explicit absolute tolerance",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/transfer-value.test.mts",
+        "automation-after.json"
+      ]
+    },
+    {
+      "item": 11,
+      "check": "Simulated values and statistical uncertainty",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/transfer-value.test.mts",
+        "automation-after.json"
+      ]
+    },
+    {
+      "item": 12,
+      "check": "Table transfer with source coordinates and statistical use",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "regression.json"
+      ]
+    },
+    {
+      "item": 13,
+      "check": "Calendar dates remain distinct from durations",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "../../../apps/web/tests/transfer-value.test.mts"
+      ]
+    },
+    {
+      "item": 14,
+      "check": "Chained formulas and dependent proof references",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/formula-studio.test.mts",
+        "browser.json"
+      ]
+    },
+    {
+      "item": 15,
+      "check": "Selective notebook dependencies",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/notebook.test.mts",
+        "physical-windows-comparison.json"
+      ]
+    },
+    {
+      "item": 16,
+      "check": "Branch and iteration decisions preserve typed values",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "../../../apps/web/tests/automation-semantics.spec.ts"
+      ]
+    },
+    {
+      "item": 17,
+      "check": "Historical documents and explicit migration",
+      "status": "verified",
+      "evidence": [
+        "compatibility.md",
+        "browser.json",
+        "../../../apps/web/tests/automation-semantics.spec.ts"
+      ]
+    },
+    {
+      "item": 18,
+      "check": "Re-execution of recorded proofs and detection of changed history",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "regression.json",
+        "../../../apps/web/tests/formula-studio.test.mts"
+      ]
+    },
+    {
+      "item": 19,
+      "check": "Cumulative bounded resources and repeated-reference preflight",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "../../../apps/web/tests/notebook.test.mts"
+      ]
+    },
+    {
+      "item": 20,
+      "check": "Recovery following resource rejection",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "../../../apps/web/tests/notebook.test.mts",
+        "../../../apps/web/tests/formula-studio.test.mts"
+      ]
+    },
+    {
+      "item": 21,
+      "check": "Cancellation including the native response socket",
+      "status": "verified",
+      "evidence": [
+        "automation-after.json",
+        "windows-intelligence-revision.json"
+      ]
+    },
+    {
+      "item": 22,
+      "check": "Directed notation changes for every module and the Intelligence panel",
+      "status": "verified",
+      "evidence": [
+        "locale-transition-matrix.json"
+      ]
+    },
+    {
+      "item": 23,
+      "check": "Inference using a real authorized local model when available",
+      "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+      "evidence": [
+        "local-services-diagnostic.json",
+        "intelligence-real-model.json"
+      ]
+    },
+    {
+      "item": 24,
+      "check": "Malformed AI proposals, additional prose, invalid fields and recovery",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/intelligence.test.mts",
+        "intelligence-browser.json",
+        "ci.json"
+      ]
+    },
+    {
+      "item": 25,
+      "check": "Unknown capabilities rejected before execution",
+      "status": "verified",
+      "evidence": [
+        "../../../apps/web/tests/intelligence.test.mts",
+        "windows-intelligence-native.json"
+      ]
+    },
+    {
+      "item": 26,
+      "check": "No external fallback",
+      "status": "verified",
+      "evidence": [
+        "windows-intelligence-native.json",
+        "ci.json",
+        "gateway.md"
+      ]
+    },
+    {
+      "item": 27,
+      "check": "Preservation of VPN and system policies during the diagnostic",
+      "status": "verified",
+      "evidence": [
+        "local-services-diagnostic.json",
+        "privacy.md"
+      ]
+    }
+  ],
+  "historical_equivalents": 602,
+  "math_independent": 2355,
+  "math_cli_wasm": 305,
+  "finance_independent": 577,
+  "finance_comparisons": {
+    "independent": 84,
+    "cli_wasm": 84,
+    "bound_replays": 79
+  },
+  "financial_field_projections": 306,
+  "simulation_replays": 36,
+  "data_lab_groups": 23,
+  "data_lab_cli_wasm": 31,
+  "node": 100,
+  "physical_browser": {
+    "suite": 267,
+    "browser": {
+      "channel": "chrome",
+      "version": "158.0.8127.108"
+    },
+    "mapped_original_cases": 261
+  },
+  "hosted_chromium": 267,
+  "notation": {
+    "pre_productivity": 924,
+    "inherited": 1050,
+    "current": 1050,
+    "intelligence_separate": 42
+  },
+  "offline_finance": 5,
+  "offline_science": 7,
+  "historical_physical_windows": 17,
+  "automation_examples_replayed": [
+    "finance",
+    "business",
+    "statistics",
+    "science"
+  ],
+  "native_gateway": 14,
+  "credential_checks": 2,
+  "scientific_rust_line_coverage": {
+    "covered": 6823,
+    "total": 7107,
+    "percent": 96.0
+  },
+  "counting": "Each receipt reports its own scope. Historical identities recur inside current suites. The independent, parity, replay, and browser counts overlap."
+}

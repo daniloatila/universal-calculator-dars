@@ -1,0 +1,9 @@
+# Compatibilidade da 0.6.1
+
+O aplicativo abre fluxos e recibos da 0.6.0 como histórico. A tela mostra o resultado armazenado e exige migração explícita antes da execução de um fluxo v1 pelas regras novas. O recibo v2 identifica o ramo escolhido, unidades, incerteza e origem da extração. Uma igualdade numérica histórica entre moedas diferentes pode, portanto, passar a ser recusada. O arquivo original conserva o resultado anterior. [Contrato de automação](../../../schemas/automation-flow-v2.schema.json)
+
+O caderno aceita documentos v0 e v1, preservando os resultados armazenados até o recálculo autorizado. Uma exportação com histórico tipado grava a versão 2. As células de tabela referenciam a célula e o campo de origem, inclusive para recuperar moeda e exatidão após a reabertura. As definições de fórmula conservam a versão e os testes. O novo recibo distingue a prova Rust do representante numérico e o registro da quantidade matemática. Dependências irracionais podem ser reavaliadas em uma expressão limitada pelo Rust. Uma fórmula v1 recusa uma entrada especializada se seus parâmetros não puderem representar a base tributária, convenção de taxa ou natureza estatística. [Formato do caderno](../../../schemas/notebook-v2.schema.json) · [Formato dos valores](../../../schemas/transfer-value-v1.schema.json)
+
+O Formula Studio também abre recibos de execução da 0.6.0 como histórico. A reprodução pede uma ação do usuário e usa a definição e os argumentos gravados. Se as entradas tipadas vieram de outro cálculo, o arquivo orienta a reexecução no caderno ou no fluxo de origem.
+
+Propostas matemáticas v1, documentos e históricos da IA continuam legíveis. O novo contrato enumera três operações registradas adicionais. Reproduzir um cálculo exportado exige revisão do usuário e execução pelo Rust. A calculadora inicia com IA desativada e tema azul-marinho escuro. [Contrato de propostas](../../../schemas/intelligence-proposal.schema.json)

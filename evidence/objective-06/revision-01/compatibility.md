@@ -1,0 +1,9 @@
+# Compatibility of 0.6.1
+
+A 0.6.0 flow or receipt opens as history. The application displays the stored output and requires explicit migration before executing a version-1 flow under the new rules. A fresh version-2 receipt records the chosen branch, units, uncertainty and extraction provenance. A stored numeric equality between two currencies can therefore differ from the new disposition. Keep the original file to retain the earlier result. [Automation contract](../../../schemas/automation-flow-v2.schema.json)
+
+Notebook v0 and v1 documents still open. Stored results remain historical until the owner authorizes a replay. A fresh export with typed history writes version 2. Table cells refer to their source cell and field, so their currency and accuracy can be recovered when the document is reopened. Formula definitions retain their version and declarative tests. A new run receipt holds the original Rust proof and a separate value record for the mathematical quantity. Pinned irrational children can be re-evaluated as a single bounded Rust expression. V1 formula parameters cannot declare tax, rate or statistical conventions, so the evaluator refuses a specialized input that would lose that meaning. [Notebook format](../../../schemas/notebook-v2.schema.json) · [Value format](../../../schemas/transfer-value-v1.schema.json)
+
+Formula Studio also opens 0.6.0 run receipts as history. A user action replays the recorded definition and arguments. If typed inputs came from another calculation, the receipt directs replay to the source notebook or flow.
+
+Version-1 AI calculations, documents and history remain readable. The new proposal forms enumerate three additional registered operations. A replay of an exported calculation requires user review and the Rust engine. The application opens with AI disabled and the dark navy theme. [Proposal contract](../../../schemas/intelligence-proposal.schema.json)

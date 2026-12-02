@@ -1,0 +1,2332 @@
+{
+  "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "browser_version": "158.0.4370.45",
+  "external_requests": 0,
+  "scenarios": [
+    "Money retains its currency across projections, aliases, comparisons and an explicit FX conversion",
+    "An irrational projection carries its interval through arithmetic, arrays, iteration, branches and replay",
+    "Typed literals, nested paths and formulas retain their dimensions and exact fractions",
+    "A version 1 saved flow shows its old outputs and requires a deliberate migration before execution"
+  ],
+  "currency": {
+    "blocked": {
+      "+": {
+        "status": "failed",
+        "error": "semantic_mismatch",
+        "outputs": {}
+      },
+      "-": {
+        "status": "failed",
+        "error": "semantic_mismatch",
+        "outputs": {}
+      },
+      "eq": {
+        "status": "failed",
+        "error": "semantic_mismatch",
+        "outputs": {}
+      },
+      "lt": {
+        "status": "failed",
+        "error": "semantic_mismatch",
+        "outputs": {}
+      },
+      "gt": {
+        "status": "failed",
+        "error": "semantic_mismatch",
+        "outputs": {}
+      }
+    },
+    "alias": "semantic_mismatch",
+    "verified": {
+      "format": "dars-flow-proof",
+      "version": 2,
+      "values": {
+        "/fx": {
+          "transfer": {
+            "version": 1,
+            "kind": "money",
+            "canonical": "550",
+            "display": "550",
+            "unit": "BRL",
+            "dimension": "currency",
+            "exactness": "exact",
+            "context": {
+              "calculation_basis": "principal_and_interest_at_horizon",
+              "capitalization": "discrete_compounding",
+              "currency": "BRL",
+              "horizon": "1",
+              "periodicity": "abstract_period",
+              "purchasing_power": "nominal",
+              "rate": "1/10",
+              "reference_date": "t0",
+              "rounding_policy": "half_even",
+              "semantic": "loan_or_deposit_final_value",
+              "fx_from": "USD",
+              "fx_to": "BRL",
+              "fx_rate": "5",
+              "fx_date": "2026-12-02",
+              "fx_source": "Synthetic fixed scenario"
+            },
+            "required": [
+              "periodicity",
+              "horizon",
+              "reference_date",
+              "semantic",
+              "calculation_basis",
+              "currency"
+            ],
+            "provenance": {
+              "kind": "currency_conversion",
+              "source": "fx",
+              "parents": [
+                "usd.amount_exact"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            }
+          }
+        },
+        "/x": {
+          "transfer": {
+            "version": 1,
+            "kind": "money",
+            "canonical": "660",
+            "display": "660",
+            "unit": "BRL",
+            "dimension": "currency",
+            "exactness": "exact",
+            "context": {
+              "calculation_basis": "principal_and_interest_at_horizon",
+              "capitalization": "discrete_compounding",
+              "currency": "BRL",
+              "horizon": "1",
+              "periodicity": "abstract_period",
+              "purchasing_power": "nominal",
+              "rate": "1/10",
+              "reference_date": "t0",
+              "rounding_policy": "half_even",
+              "semantic": "loan_or_deposit_final_value",
+              "fx_from": "USD",
+              "fx_to": "BRL",
+              "fx_rate": "5",
+              "fx_date": "2026-12-02",
+              "fx_source": "Synthetic fixed scenario"
+            },
+            "required": [
+              "periodicity",
+              "horizon",
+              "reference_date",
+              "semantic",
+              "calculation_basis",
+              "currency"
+            ],
+            "provenance": {
+              "kind": "derived",
+              "source": "x",
+              "parents": [
+                "fx",
+                "brl.amount_exact"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            }
+          }
+        },
+        "/compare/items/0/id": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.0.id"
+          }
+        },
+        "/compare/items/0/key": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.0.key"
+          }
+        },
+        "/compare/items/0/reason": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.0.reason"
+          }
+        },
+        "/compare/items/0/status": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.0.status"
+          }
+        },
+        "/compare/items/0/unit": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.0.unit"
+          }
+        },
+        "/compare/items/1/id": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.1.id"
+          }
+        },
+        "/compare/items/1/key": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.1.key"
+          }
+        },
+        "/compare/items/1/reason": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.1.reason"
+          }
+        },
+        "/compare/items/1/status": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.1.status"
+          }
+        },
+        "/compare/items/1/unit": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.items.1.unit"
+          }
+        },
+        "/compare/schema": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "1",
+            "display": "1",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.schema",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "schema"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/absolute_difference": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.absolute_difference"
+          }
+        },
+        "/compare/selected/alternative/context/calculation_basis": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.context.calculation_basis"
+          }
+        },
+        "/compare/selected/alternative/context/capitalization": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.context.capitalization"
+          }
+        },
+        "/compare/selected/alternative/context/currency": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.context.currency"
+          }
+        },
+        "/compare/selected/alternative/context/horizon": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "1",
+            "display": "1",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.alternative.context.horizon",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.alternative.context.horizon"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/alternative/context/periodicity": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.context.periodicity"
+          }
+        },
+        "/compare/selected/alternative/context/purchasing_power": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.context.purchasing_power"
+          }
+        },
+        "/compare/selected/alternative/context/rate": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "1/10",
+            "display": "1/10",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.alternative.context.rate",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.alternative.context.rate"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/alternative/context/reference_date": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.context.reference_date"
+          }
+        },
+        "/compare/selected/alternative/context/rounding_policy": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.context.rounding_policy"
+          }
+        },
+        "/compare/selected/alternative/decimal_places": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "2",
+            "display": "2",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.alternative.decimal_places",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.alternative.decimal_places"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/alternative/exactness": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.exactness"
+          }
+        },
+        "/compare/selected/alternative/operation": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.operation"
+          }
+        },
+        "/compare/selected/alternative/presentation": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "110",
+            "display": "110.00",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.alternative.presentation",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.alternative.presentation"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/alternative/semantic_id": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.semantic_id"
+          }
+        },
+        "/compare/selected/alternative/solver_tolerance": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.solver_tolerance"
+          }
+        },
+        "/compare/selected/alternative/source": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.source"
+          }
+        },
+        "/compare/selected/alternative/value": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "110",
+            "display": "110",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.alternative.value",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.alternative.value"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/alternative/value_omitted": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.value_omitted"
+          }
+        },
+        "/compare/selected/alternative/working_precision_bits": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.alternative.working_precision_bits"
+          }
+        },
+        "/compare/selected/common_basis": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.common_basis"
+          }
+        },
+        "/compare/selected/differences/0": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.differences.0"
+          }
+        },
+        "/compare/selected/exact_difference": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.exact_difference"
+          }
+        },
+        "/compare/selected/formula": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.formula"
+          }
+        },
+        "/compare/selected/id": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.id"
+          }
+        },
+        "/compare/selected/key": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.key"
+          }
+        },
+        "/compare/selected/normalization": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.normalization"
+          }
+        },
+        "/compare/selected/percentage_points": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.percentage_points"
+          }
+        },
+        "/compare/selected/precision_source": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.precision_source"
+          }
+        },
+        "/compare/selected/precision_used": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.precision_used"
+          }
+        },
+        "/compare/selected/precision_warning": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.precision_warning"
+          }
+        },
+        "/compare/selected/reason": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reason"
+          }
+        },
+        "/compare/selected/reference/context/calculation_basis": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.context.calculation_basis"
+          }
+        },
+        "/compare/selected/reference/context/capitalization": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.context.capitalization"
+          }
+        },
+        "/compare/selected/reference/context/currency": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.context.currency"
+          }
+        },
+        "/compare/selected/reference/context/horizon": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "1",
+            "display": "1",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.reference.context.horizon",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.reference.context.horizon"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/reference/context/periodicity": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.context.periodicity"
+          }
+        },
+        "/compare/selected/reference/context/purchasing_power": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.context.purchasing_power"
+          }
+        },
+        "/compare/selected/reference/context/rate": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "1/10",
+            "display": "1/10",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.reference.context.rate",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.reference.context.rate"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/reference/context/reference_date": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.context.reference_date"
+          }
+        },
+        "/compare/selected/reference/context/rounding_policy": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.context.rounding_policy"
+          }
+        },
+        "/compare/selected/reference/decimal_places": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "2",
+            "display": "2",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.reference.decimal_places",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.reference.decimal_places"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/reference/exactness": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.exactness"
+          }
+        },
+        "/compare/selected/reference/operation": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.operation"
+          }
+        },
+        "/compare/selected/reference/presentation": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "110",
+            "display": "110.00",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.reference.presentation",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.reference.presentation"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/reference/semantic_id": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.semantic_id"
+          }
+        },
+        "/compare/selected/reference/solver_tolerance": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.solver_tolerance"
+          }
+        },
+        "/compare/selected/reference/source": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.source"
+          }
+        },
+        "/compare/selected/reference/value": {
+          "transfer": {
+            "version": 1,
+            "kind": "opaque",
+            "canonical": "110",
+            "display": "110",
+            "unit": "1",
+            "dimension": "unclassified_financial_metric",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "compare.selected.reference.value",
+              "parents": [],
+              "module": "financial",
+              "operation": "scenario_compare",
+              "algorithm": "finance-comparison/2",
+              "engine": "0.6.1",
+              "path": "selected.reference.value"
+            },
+            "limitation": "No certified enclosure for this quantity."
+          }
+        },
+        "/compare/selected/reference/value_omitted": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.value_omitted"
+          }
+        },
+        "/compare/selected/reference/working_precision_bits": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.reference.working_precision_bits"
+          }
+        },
+        "/compare/selected/relative_difference": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.relative_difference"
+          }
+        },
+        "/compare/selected/relative_percent": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.relative_percent"
+          }
+        },
+        "/compare/selected/relative_reason": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.relative_reason"
+          }
+        },
+        "/compare/selected/status": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.status"
+          }
+        },
+        "/compare/selected/unit": {
+          "origin": {
+            "kind": "engine-field",
+            "source": "compare.selected.unit"
+          }
+        }
+      },
+      "flow": {
+        "format": "dars-flow",
+        "version": 2,
+        "id": "review",
+        "inputs": {},
+        "steps": [
+          {
+            "id": "brl",
+            "op": "call",
+            "module": "financial",
+            "operation": "compound_interest",
+            "input": {
+              "principal": "100",
+              "rate": "0.10",
+              "periods": 1
+            },
+            "options": {
+              "currency": "BRL",
+              "rounding": "half_even"
+            }
+          },
+          {
+            "id": "usd",
+            "op": "call",
+            "module": "financial",
+            "operation": "compound_interest",
+            "input": {
+              "principal": "100",
+              "rate": "0.10",
+              "periods": 1
+            },
+            "options": {
+              "currency": "USD",
+              "rounding": "half_even"
+            }
+          },
+          {
+            "id": "fx",
+            "op": "convert_currency",
+            "value": {
+              "ref": "usd.amount_exact"
+            },
+            "to": "BRL",
+            "rate": "5",
+            "reference_date": "2026-12-02",
+            "rate_source": "Synthetic fixed scenario"
+          },
+          {
+            "id": "x",
+            "op": "arithmetic",
+            "left": {
+              "ref": "fx"
+            },
+            "operator": "+",
+            "right": {
+              "ref": "brl.amount_exact"
+            }
+          },
+          {
+            "id": "compare",
+            "op": "comparison",
+            "reference": {
+              "ref": "brl"
+            },
+            "alternative": {
+              "ref": "usd"
+            },
+            "metric": "amount"
+          }
+        ],
+        "outputs": [
+          "fx",
+          "x",
+          "compare"
+        ]
+      },
+      "status": "verified",
+      "trace": [
+        {
+          "step": "brl",
+          "op": "call",
+          "proof": {
+            "algorithm_version": "financial/1",
+            "assumptions": [],
+            "constraints": [
+              "Decimal inputs and rational arithmetic before presentation, with operation-specific exceptions stated below.",
+              "Rates in canonical inputs are fractional (0.01 means 1%). One currency applies to the entire calculation.",
+              "Monetary display follows the selected rounding rule and ISO 4217 minor-unit scale."
+            ],
+            "domain": "financial_decimal",
+            "engine_version": "0.6.1",
+            "error_bound": null,
+            "exactness": "exact",
+            "expression": "{\"principal\":\"100\",\"rate\":\"0.10\",\"periods\":1}",
+            "formula": "FV = PV(1 + i)^n; interest = FV − PV",
+            "method": "interest_factor",
+            "module": "financial",
+            "normalized": "{\"periods\":1,\"principal\":\"100\",\"rate\":\"0.10\"}",
+            "operation": "compound_interest",
+            "options": {
+              "currency": "BRL",
+              "rounding": "half_even"
+            },
+            "precision": null,
+            "references": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.135e2025.pdf",
+              "https://www.isda.org/2008/12/22/30-360-day-count-conventions/"
+            ],
+            "result": "{\"amount\":\"110.00\",\"amount_exact\":\"110\",\"interest\":\"10.00\",\"interest_exact\":\"10\"}",
+            "rounding": "monetary presentation: nearest, ties to even",
+            "schema": 1,
+            "tolerance": null,
+            "transfer_metrics": {
+              "amount": {
+                "canonical": "110",
+                "context": {
+                  "calculation_basis": "principal_and_interest_at_horizon",
+                  "capitalization": "discrete_compounding",
+                  "currency": "BRL",
+                  "horizon": "1",
+                  "periodicity": "abstract_period",
+                  "purchasing_power": "nominal",
+                  "rate": "1/10",
+                  "reference_date": "t0",
+                  "rounding_policy": "half_even"
+                },
+                "exactness": "exact",
+                "presentation": "110.00",
+                "required": [
+                  "periodicity",
+                  "horizon",
+                  "reference_date"
+                ],
+                "semantic": "loan_or_deposit_final_value",
+                "source": "canonical",
+                "unit": "money"
+              },
+              "interest": {
+                "canonical": "10",
+                "context": {
+                  "calculation_basis": "final_value_less_initial_principal",
+                  "capitalization": "discrete_compounding",
+                  "currency": "BRL",
+                  "horizon": "1",
+                  "periodicity": "abstract_period",
+                  "purchasing_power": "nominal",
+                  "rate": "1/10",
+                  "reference_date": "t0",
+                  "rounding_policy": "half_even"
+                },
+                "exactness": "exact",
+                "presentation": "10.00",
+                "required": [
+                  "periodicity",
+                  "horizon",
+                  "reference_date"
+                ],
+                "semantic": "lump_sum_interest_earned",
+                "source": "canonical",
+                "unit": "money"
+              }
+            },
+            "units": {
+              "currency": "BRL"
+            },
+            "variables": {
+              "minor_unit_scale": "2",
+              "rounding_policy": "half_even"
+            }
+          }
+        },
+        {
+          "step": "usd",
+          "op": "call",
+          "proof": {
+            "algorithm_version": "financial/1",
+            "assumptions": [],
+            "constraints": [
+              "Decimal inputs and rational arithmetic before presentation, with operation-specific exceptions stated below.",
+              "Rates in canonical inputs are fractional (0.01 means 1%). One currency applies to the entire calculation.",
+              "Monetary display follows the selected rounding rule and ISO 4217 minor-unit scale."
+            ],
+            "domain": "financial_decimal",
+            "engine_version": "0.6.1",
+            "error_bound": null,
+            "exactness": "exact",
+            "expression": "{\"principal\":\"100\",\"rate\":\"0.10\",\"periods\":1}",
+            "formula": "FV = PV(1 + i)^n; interest = FV − PV",
+            "method": "interest_factor",
+            "module": "financial",
+            "normalized": "{\"periods\":1,\"principal\":\"100\",\"rate\":\"0.10\"}",
+            "operation": "compound_interest",
+            "options": {
+              "currency": "USD",
+              "rounding": "half_even"
+            },
+            "precision": null,
+            "references": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.135e2025.pdf",
+              "https://www.isda.org/2008/12/22/30-360-day-count-conventions/"
+            ],
+            "result": "{\"amount\":\"110.00\",\"amount_exact\":\"110\",\"interest\":\"10.00\",\"interest_exact\":\"10\"}",
+            "rounding": "monetary presentation: nearest, ties to even",
+            "schema": 1,
+            "tolerance": null,
+            "transfer_metrics": {
+              "amount": {
+                "canonical": "110",
+                "context": {
+                  "calculation_basis": "principal_and_interest_at_horizon",
+                  "capitalization": "discrete_compounding",
+                  "currency": "USD",
+                  "horizon": "1",
+                  "periodicity": "abstract_period",
+                  "purchasing_power": "nominal",
+                  "rate": "1/10",
+                  "reference_date": "t0",
+                  "rounding_policy": "half_even"
+                },
+                "exactness": "exact",
+                "presentation": "110.00",
+                "required": [
+                  "periodicity",
+                  "horizon",
+                  "reference_date"
+                ],
+                "semantic": "loan_or_deposit_final_value",
+                "source": "canonical",
+                "unit": "money"
+              },
+              "interest": {
+                "canonical": "10",
+                "context": {
+                  "calculation_basis": "final_value_less_initial_principal",
+                  "capitalization": "discrete_compounding",
+                  "currency": "USD",
+                  "horizon": "1",
+                  "periodicity": "abstract_period",
+                  "purchasing_power": "nominal",
+                  "rate": "1/10",
+                  "reference_date": "t0",
+                  "rounding_policy": "half_even"
+                },
+                "exactness": "exact",
+                "presentation": "10.00",
+                "required": [
+                  "periodicity",
+                  "horizon",
+                  "reference_date"
+                ],
+                "semantic": "lump_sum_interest_earned",
+                "source": "canonical",
+                "unit": "money"
+              }
+            },
+            "units": {
+              "currency": "USD"
+            },
+            "variables": {
+              "minor_unit_scale": "2",
+              "rounding_policy": "half_even"
+            }
+          }
+        },
+        {
+          "step": "fx",
+          "op": "convert_currency",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(110)*(5)",
+            "normalized": "(110)*(5)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "550",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.1",
+            "algorithm_version": "standard/1",
+            "standard_value": "q:550/1"
+          },
+          "operands": [
+            {
+              "version": 1,
+              "kind": "money",
+              "canonical": "110",
+              "display": "110.00",
+              "unit": "USD",
+              "dimension": "currency",
+              "exactness": "exact",
+              "context": {
+                "calculation_basis": "principal_and_interest_at_horizon",
+                "capitalization": "discrete_compounding",
+                "currency": "USD",
+                "horizon": "1",
+                "periodicity": "abstract_period",
+                "purchasing_power": "nominal",
+                "rate": "1/10",
+                "reference_date": "t0",
+                "rounding_policy": "half_even",
+                "semantic": "loan_or_deposit_final_value"
+              },
+              "required": [
+                "periodicity",
+                "horizon",
+                "reference_date",
+                "semantic",
+                "calculation_basis",
+                "currency"
+              ],
+              "provenance": {
+                "kind": "derived",
+                "source": "usd.amount_exact",
+                "parents": [
+                  "usd.input.principal",
+                  "usd.input.rate",
+                  "usd.input.periods"
+                ],
+                "module": "financial",
+                "operation": "compound_interest",
+                "algorithm": "financial/1",
+                "engine": "0.6.1",
+                "path": "amount_exact"
+              }
+            },
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "5",
+              "display": "5",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "literal",
+                "source": "fx.rate",
+                "parents": []
+              }
+            }
+          ],
+          "value": {
+            "version": 1,
+            "kind": "money",
+            "canonical": "550",
+            "display": "550",
+            "unit": "BRL",
+            "dimension": "currency",
+            "exactness": "exact",
+            "context": {
+              "calculation_basis": "principal_and_interest_at_horizon",
+              "capitalization": "discrete_compounding",
+              "currency": "BRL",
+              "horizon": "1",
+              "periodicity": "abstract_period",
+              "purchasing_power": "nominal",
+              "rate": "1/10",
+              "reference_date": "t0",
+              "rounding_policy": "half_even",
+              "semantic": "loan_or_deposit_final_value",
+              "fx_from": "USD",
+              "fx_to": "BRL",
+              "fx_rate": "5",
+              "fx_date": "2026-12-02",
+              "fx_source": "Synthetic fixed scenario"
+            },
+            "required": [
+              "periodicity",
+              "horizon",
+              "reference_date",
+              "semantic",
+              "calculation_basis",
+              "currency"
+            ],
+            "provenance": {
+              "kind": "currency_conversion",
+              "source": "fx",
+              "parents": [
+                "usd.amount_exact"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            }
+          }
+        },
+        {
+          "step": "x",
+          "op": "arithmetic",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(550)+(110)",
+            "normalized": "(550)+(110)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "660",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.1",
+            "algorithm_version": "standard/1",
+            "standard_value": "q:660/1"
+          },
+          "operands": [
+            {
+              "version": 1,
+              "kind": "money",
+              "canonical": "550",
+              "display": "550",
+              "unit": "BRL",
+              "dimension": "currency",
+              "exactness": "exact",
+              "context": {
+                "calculation_basis": "principal_and_interest_at_horizon",
+                "capitalization": "discrete_compounding",
+                "currency": "BRL",
+                "horizon": "1",
+                "periodicity": "abstract_period",
+                "purchasing_power": "nominal",
+                "rate": "1/10",
+                "reference_date": "t0",
+                "rounding_policy": "half_even",
+                "semantic": "loan_or_deposit_final_value",
+                "fx_from": "USD",
+                "fx_to": "BRL",
+                "fx_rate": "5",
+                "fx_date": "2026-12-02",
+                "fx_source": "Synthetic fixed scenario"
+              },
+              "required": [
+                "periodicity",
+                "horizon",
+                "reference_date",
+                "semantic",
+                "calculation_basis",
+                "currency"
+              ],
+              "provenance": {
+                "kind": "currency_conversion",
+                "source": "fx",
+                "parents": [
+                  "usd.amount_exact"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.1",
+                "path": ""
+              }
+            },
+            {
+              "version": 1,
+              "kind": "money",
+              "canonical": "110",
+              "display": "110.00",
+              "unit": "BRL",
+              "dimension": "currency",
+              "exactness": "exact",
+              "context": {
+                "calculation_basis": "principal_and_interest_at_horizon",
+                "capitalization": "discrete_compounding",
+                "currency": "BRL",
+                "horizon": "1",
+                "periodicity": "abstract_period",
+                "purchasing_power": "nominal",
+                "rate": "1/10",
+                "reference_date": "t0",
+                "rounding_policy": "half_even",
+                "semantic": "loan_or_deposit_final_value"
+              },
+              "required": [
+                "periodicity",
+                "horizon",
+                "reference_date",
+                "semantic",
+                "calculation_basis",
+                "currency"
+              ],
+              "provenance": {
+                "kind": "derived",
+                "source": "brl.amount_exact",
+                "parents": [
+                  "brl.input.principal",
+                  "brl.input.rate",
+                  "brl.input.periods"
+                ],
+                "module": "financial",
+                "operation": "compound_interest",
+                "algorithm": "financial/1",
+                "engine": "0.6.1",
+                "path": "amount_exact"
+              }
+            }
+          ],
+          "value": {
+            "version": 1,
+            "kind": "money",
+            "canonical": "660",
+            "display": "660",
+            "unit": "BRL",
+            "dimension": "currency",
+            "exactness": "exact",
+            "context": {
+              "calculation_basis": "principal_and_interest_at_horizon",
+              "capitalization": "discrete_compounding",
+              "currency": "BRL",
+              "horizon": "1",
+              "periodicity": "abstract_period",
+              "purchasing_power": "nominal",
+              "rate": "1/10",
+              "reference_date": "t0",
+              "rounding_policy": "half_even",
+              "semantic": "loan_or_deposit_final_value",
+              "fx_from": "USD",
+              "fx_to": "BRL",
+              "fx_rate": "5",
+              "fx_date": "2026-12-02",
+              "fx_source": "Synthetic fixed scenario"
+            },
+            "required": [
+              "periodicity",
+              "horizon",
+              "reference_date",
+              "semantic",
+              "calculation_basis",
+              "currency"
+            ],
+            "provenance": {
+              "kind": "derived",
+              "source": "x",
+              "parents": [
+                "fx",
+                "brl.amount_exact"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            }
+          }
+        },
+        {
+          "step": "compare",
+          "op": "comparison",
+          "proof": {
+            "algorithm_version": "finance-comparison/2",
+            "assumptions": [],
+            "constraints": [
+              "Both canonical scenario recipes are recalculated in the same financial module. Supplied scalar results are not accepted.",
+              "The comparison matches semantic identity, unit, required context and the precision source. Contextual results are side by side only, without ranking.",
+              "Relative changes divide by the magnitude of the reference. A zero reference has no relative change.",
+              "Annual compound normalization uses exact originated rates or exact quotes with a known period and capitalization. Approximate results carry no certified comparison error bound.",
+              "Known solver stopping tolerances limit displayed precision. Their sum is a resolution heuristic, not a certified error bound. Suppressed differences do not establish equality.",
+              "The bounded proof may omit individual fractions beyond 6 KiB. The calculation still uses the original numerical value, which can be regenerated from the recipes."
+            ],
+            "domain": "financial_comparison",
+            "engine_version": "0.6.1",
+            "error_bound": null,
+            "exactness": "exact",
+            "expression": "{\"reference\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"BRL\",\"rounding\":\"half_even\"}},\"alternative\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"USD\",\"rounding\":\"half_even\"}},\"metric\":\"amount\"}",
+            "formula": "Delta = alternative - reference; percentage points = 100 * Delta for fractional rates; relative percentage = 100 * Delta / abs(reference)",
+            "method": "semantic_scenario_comparison",
+            "module": "financial",
+            "normalized": "{\"reference\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"BRL\",\"rounding\":\"half_even\"}},\"alternative\":{\"operation\":\"compound_interest\",\"input\":\"{\\\"periods\\\":1,\\\"principal\\\":\\\"100\\\",\\\"rate\\\":\\\"0.10\\\"}\",\"options\":{\"currency\":\"USD\",\"rounding\":\"half_even\"}},\"metric\":\"amount\"}",
+            "operation": "scenario_compare",
+            "options": {},
+            "precision": null,
+            "references": [
+              "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+              "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.135e2025.pdf",
+              "https://www.isda.org/2008/12/22/30-360-day-count-conventions/"
+            ],
+            "result": "{\"items\":[{\"id\":\"amount\",\"key\":\"amount\",\"reason\":\"currency_mismatch\",\"status\":\"incompatible\",\"unit\":\"money\"},{\"id\":\"interest\",\"key\":\"interest\",\"reason\":\"currency_mismatch\",\"status\":\"incompatible\",\"unit\":\"money\"}],\"schema\":1,\"selected\":{\"absolute_difference\":null,\"alternative\":{\"context\":{\"calculation_basis\":\"principal_and_interest_at_horizon\",\"capitalization\":\"discrete_compounding\",\"currency\":\"USD\",\"horizon\":1,\"periodicity\":\"abstract_period\",\"purchasing_power\":\"nominal\",\"rate\":\"1/10\",\"reference_date\":\"t0\",\"rounding_policy\":\"half_even\"},\"decimal_places\":2,\"exactness\":\"exact\",\"operation\":\"compound_interest\",\"presentation\":\"110.00\",\"semantic_id\":\"loan_or_deposit_final_value\",\"solver_tolerance\":null,\"source\":\"canonical\",\"value\":\"110\",\"value_omitted\":false,\"working_precision_bits\":null},\"common_basis\":null,\"differences\":[\"currency\"],\"exact_difference\":null,\"formula\":null,\"id\":\"amount\",\"key\":\"amount\",\"normalization\":null,\"percentage_points\":null,\"precision_source\":null,\"precision_used\":null,\"precision_warning\":null,\"reason\":\"currency_mismatch\",\"reference\":{\"context\":{\"calculation_basis\":\"principal_and_interest_at_horizon\",\"capitalization\":\"discrete_compounding\",\"currency\":\"BRL\",\"horizon\":1,\"periodicity\":\"abstract_period\",\"purchasing_power\":\"nominal\",\"rate\":\"1/10\",\"reference_date\":\"t0\",\"rounding_policy\":\"half_even\"},\"decimal_places\":2,\"exactness\":\"exact\",\"operation\":\"compound_interest\",\"presentation\":\"110.00\",\"semantic_id\":\"loan_or_deposit_final_value\",\"solver_tolerance\":null,\"source\":\"canonical\",\"value\":\"110\",\"value_omitted\":false,\"working_precision_bits\":null},\"relative_difference\":null,\"relative_percent\":null,\"relative_reason\":null,\"status\":\"incompatible\",\"unit\":\"money\"}}",
+            "rounding": null,
+            "schema": 1,
+            "tolerance": null,
+            "units": {},
+            "variables": {
+              "comparison_contract": "1"
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "fx": "550",
+        "x": "660",
+        "compare": {
+          "items": [
+            {
+              "id": "amount",
+              "key": "amount",
+              "reason": "currency_mismatch",
+              "status": "incompatible",
+              "unit": "money"
+            },
+            {
+              "id": "interest",
+              "key": "interest",
+              "reason": "currency_mismatch",
+              "status": "incompatible",
+              "unit": "money"
+            }
+          ],
+          "schema": 1,
+          "selected": {
+            "absolute_difference": null,
+            "alternative": {
+              "context": {
+                "calculation_basis": "principal_and_interest_at_horizon",
+                "capitalization": "discrete_compounding",
+                "currency": "USD",
+                "horizon": 1,
+                "periodicity": "abstract_period",
+                "purchasing_power": "nominal",
+                "rate": "1/10",
+                "reference_date": "t0",
+                "rounding_policy": "half_even"
+              },
+              "decimal_places": 2,
+              "exactness": "exact",
+              "operation": "compound_interest",
+              "presentation": "110.00",
+              "semantic_id": "loan_or_deposit_final_value",
+              "solver_tolerance": null,
+              "source": "canonical",
+              "value": "110",
+              "value_omitted": false,
+              "working_precision_bits": null
+            },
+            "common_basis": null,
+            "differences": [
+              "currency"
+            ],
+            "exact_difference": null,
+            "formula": null,
+            "id": "amount",
+            "key": "amount",
+            "normalization": null,
+            "percentage_points": null,
+            "precision_source": null,
+            "precision_used": null,
+            "precision_warning": null,
+            "reason": "currency_mismatch",
+            "reference": {
+              "context": {
+                "calculation_basis": "principal_and_interest_at_horizon",
+                "capitalization": "discrete_compounding",
+                "currency": "BRL",
+                "horizon": 1,
+                "periodicity": "abstract_period",
+                "purchasing_power": "nominal",
+                "rate": "1/10",
+                "reference_date": "t0",
+                "rounding_policy": "half_even"
+              },
+              "decimal_places": 2,
+              "exactness": "exact",
+              "operation": "compound_interest",
+              "presentation": "110.00",
+              "semantic_id": "loan_or_deposit_final_value",
+              "solver_tolerance": null,
+              "source": "canonical",
+              "value": "110",
+              "value_omitted": false,
+              "working_precision_bits": null
+            },
+            "relative_difference": null,
+            "relative_percent": null,
+            "relative_reason": null,
+            "status": "incompatible",
+            "unit": "money"
+          }
+        }
+      },
+      "sourceHashes": [],
+      "elapsedMs": 120.30000001192093,
+      "includesApproximation": false,
+      "limits": {
+        "iterations": 64,
+        "operations": 240,
+        "bytes": 134217728,
+        "rows": 200000,
+        "deadlineMs": 60000
+      },
+      "used": {
+        "operations": 5,
+        "chargedBytes": 201802,
+        "rows": 0
+      }
+    }
+  },
+  "irrational": {
+    "verified": {
+      "format": "dars-flow-proof",
+      "version": 2,
+      "values": {
+        "/squares/0": {
+          "transfer": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "display": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "derived",
+              "source": "squares.0.squared",
+              "parents": [
+                "root",
+                "squares.0.squared.right"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            },
+            "interval": {
+              "lower": "124999999999999999999999999999999999999999999999999987064068383137630325081727067987961060813568112169/62500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "upper": "2000000000000000000000000000000000000000000000000002621452218876392182804685081507203534112360840548601/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          }
+        },
+        "/display_square": {
+          "transfer": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "display": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "exact",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "derived",
+              "source": "display_square",
+              "parents": [
+                "display",
+                "display_square.right"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            }
+          }
+        }
+      },
+      "flow": {
+        "format": "dars-flow",
+        "version": 2,
+        "id": "review",
+        "inputs": {},
+        "steps": [
+          {
+            "id": "root",
+            "op": "call",
+            "module": "standard",
+            "operation": "evaluate",
+            "input": "sqrt(2)"
+          },
+          {
+            "id": "samples",
+            "op": "let",
+            "value": [
+              {
+                "v": {
+                  "ref": "root"
+                }
+              }
+            ]
+          },
+          {
+            "id": "col",
+            "op": "collect",
+            "items": {
+              "ref": "samples"
+            },
+            "field": "v"
+          },
+          {
+            "id": "squares",
+            "op": "each",
+            "items": {
+              "ref": "col"
+            },
+            "body": [
+              {
+                "id": "squared",
+                "op": "arithmetic",
+                "left": {
+                  "ref": "item"
+                },
+                "operator": "^",
+                "right": "2"
+              }
+            ],
+            "result": "squared"
+          },
+          {
+            "id": "relation",
+            "op": "choose",
+            "left": {
+              "ref": "squares.0"
+            },
+            "compare": "eq",
+            "right": "2",
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "yes"
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "no"
+              }
+            ],
+            "result": "answer",
+            "indeterminate": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "id": "within",
+            "op": "choose",
+            "left": {
+              "ref": "squares.0"
+            },
+            "compare": "eq",
+            "right": "2",
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "yes"
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "no"
+              }
+            ],
+            "result": "answer",
+            "indeterminate": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "unknown"
+              }
+            ],
+            "tolerance": "0.00000000000000000001"
+          },
+          {
+            "id": "lower",
+            "op": "choose",
+            "left": {
+              "ref": "squares.0"
+            },
+            "compare": "gt",
+            "right": "1",
+            "then": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "yes"
+              }
+            ],
+            "else": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "no"
+              }
+            ],
+            "result": "answer",
+            "indeterminate": [
+              {
+                "id": "answer",
+                "op": "let",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "id": "display",
+            "op": "extract_scalar",
+            "value": {
+              "ref": "root"
+            },
+            "purpose": "Check the presented decimal as a separate number"
+          },
+          {
+            "id": "display_square",
+            "op": "arithmetic",
+            "left": {
+              "ref": "display"
+            },
+            "operator": "^",
+            "right": "2"
+          }
+        ],
+        "outputs": [
+          "squares",
+          "relation",
+          "within",
+          "lower",
+          "display_square"
+        ]
+      },
+      "status": "verified",
+      "trace": [
+        {
+          "step": "root",
+          "op": "call",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "sqrt(2)",
+            "normalized": "sqrt(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_certified_interval",
+            "formula": null,
+            "result": "1.41421356237309504880169",
+            "exactness": "approximate",
+            "precision": 24,
+            "tolerance": null,
+            "rounding": "nearest_ties_even",
+            "error_bound": "5e-24",
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.1",
+            "algorithm_version": "standard/1",
+            "standard_value": "i:353553390593273762200422181052424519642417968844237/250000000000000000000000000000000000000000000000000:1414213562373095048801688724209698078569671875376949/1000000000000000000000000000000000000000000000000000"
+          },
+          "value": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "141421356237309504880169/100000000000000000000000",
+            "display": "1.41421356237309504880169",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "engine",
+              "source": "root",
+              "parents": [],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            },
+            "precision": 24,
+            "interval": {
+              "lower": "353553390593273762200422181052424519642417968844237/250000000000000000000000000000000000000000000000000",
+              "upper": "1414213562373095048801688724209698078569671875376949/1000000000000000000000000000000000000000000000000000"
+            }
+          }
+        },
+        {
+          "step": "samples",
+          "op": "let"
+        },
+        {
+          "step": "col",
+          "op": "collect"
+        },
+        {
+          "step": "squares",
+          "op": "each",
+          "iteration": 1
+        },
+        {
+          "step": "squares.0.squared",
+          "op": "arithmetic",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(141421356237309504880169/100000000000000000000000)^(2)",
+            "normalized": "(141421356237309504880169/100000000000000000000000)^(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.1",
+            "algorithm_version": "standard/1",
+            "standard_value": "q:20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000"
+          },
+          "operands": [
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "141421356237309504880169/100000000000000000000000",
+              "display": "1.41421356237309504880169",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "approximate",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "engine",
+                "source": "root",
+                "parents": [],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.1",
+                "path": ""
+              },
+              "precision": 24,
+              "interval": {
+                "lower": "353553390593273762200422181052424519642417968844237/250000000000000000000000000000000000000000000000000",
+                "upper": "1414213562373095048801688724209698078569671875376949/1000000000000000000000000000000000000000000000000000"
+              }
+            },
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "2",
+              "display": "2",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "literal",
+                "source": "squares.0.squared.right",
+                "parents": []
+              }
+            }
+          ],
+          "value": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "display": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "approximate",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "derived",
+              "source": "squares.0.squared",
+              "parents": [
+                "root",
+                "squares.0.squared.right"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            },
+            "interval": {
+              "lower": "124999999999999999999999999999999999999999999999999987064068383137630325081727067987961060813568112169/62500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "upper": "2000000000000000000000000000000000000000000000000002621452218876392182804685081507203534112360840548601/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          }
+        },
+        {
+          "step": "relation",
+          "op": "choose",
+          "operands": [
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+              "display": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "approximate",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "squares.0.squared",
+                "parents": [
+                  "root",
+                  "squares.0.squared.right"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.1",
+                "path": ""
+              },
+              "interval": {
+                "lower": "124999999999999999999999999999999999999999999999999987064068383137630325081727067987961060813568112169/62500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "upper": "2000000000000000000000000000000000000000000000000002621452218876392182804685081507203534112360840548601/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            },
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "2",
+              "display": "2",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "literal",
+                "source": "relation.right",
+                "parents": []
+              }
+            }
+          ],
+          "outcome": "indeterminate",
+          "relation": "eq",
+          "branch": "indeterminate"
+        },
+        {
+          "step": "relation.indeterminate.answer",
+          "op": "let"
+        },
+        {
+          "step": "within",
+          "op": "choose",
+          "operands": [
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+              "display": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "approximate",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "squares.0.squared",
+                "parents": [
+                  "root",
+                  "squares.0.squared.right"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.1",
+                "path": ""
+              },
+              "interval": {
+                "lower": "124999999999999999999999999999999999999999999999999987064068383137630325081727067987961060813568112169/62500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "upper": "2000000000000000000000000000000000000000000000000002621452218876392182804685081507203534112360840548601/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            },
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "2",
+              "display": "2",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "literal",
+                "source": "within.right",
+                "parents": []
+              }
+            }
+          ],
+          "outcome": "true",
+          "relation": "eq",
+          "tolerance": "1/100000000000000000000",
+          "branch": "then"
+        },
+        {
+          "step": "within.then.answer",
+          "op": "let"
+        },
+        {
+          "step": "lower",
+          "op": "choose",
+          "operands": [
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+              "display": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "approximate",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "squares.0.squared",
+                "parents": [
+                  "root",
+                  "squares.0.squared.right"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.1",
+                "path": ""
+              },
+              "interval": {
+                "lower": "124999999999999999999999999999999999999999999999999987064068383137630325081727067987961060813568112169/62500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "upper": "2000000000000000000000000000000000000000000000000002621452218876392182804685081507203534112360840548601/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+              }
+            },
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "1",
+              "display": "1",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "literal",
+                "source": "lower.right",
+                "parents": []
+              }
+            }
+          ],
+          "outcome": "true",
+          "relation": "gt",
+          "branch": "then"
+        },
+        {
+          "step": "lower.then.answer",
+          "op": "let"
+        },
+        {
+          "step": "display",
+          "op": "extract_scalar",
+          "operands": [
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "141421356237309504880169/100000000000000000000000",
+              "display": "1.41421356237309504880169",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "approximate",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "engine",
+                "source": "root",
+                "parents": [],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.1",
+                "path": ""
+              },
+              "precision": 24,
+              "interval": {
+                "lower": "353553390593273762200422181052424519642417968844237/250000000000000000000000000000000000000000000000000",
+                "upper": "1414213562373095048801688724209698078569671875376949/1000000000000000000000000000000000000000000000000000"
+              }
+            }
+          ],
+          "scalarPurpose": "Check the presented decimal as a separate number",
+          "value": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "141421356237309504880169/100000000000000000000000",
+            "display": "1.41421356237309504880169",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "exact",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "displayed_scalar",
+              "source": "display",
+              "parents": [
+                "root"
+              ]
+            }
+          }
+        },
+        {
+          "step": "display_square",
+          "op": "arithmetic",
+          "proof": {
+            "schema": 1,
+            "module": "standard",
+            "operation": "evaluate",
+            "expression": "(141421356237309504880169/100000000000000000000000)^(2)",
+            "normalized": "(141421356237309504880169/100000000000000000000000)^(2)",
+            "variables": {},
+            "units": {},
+            "options": {},
+            "domain": "real",
+            "method": "standard_rational_expression",
+            "formula": null,
+            "result": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "exactness": "exact",
+            "precision": null,
+            "tolerance": null,
+            "rounding": null,
+            "error_bound": null,
+            "assumptions": [],
+            "constraints": [],
+            "references": [
+              "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+              "https://dlmf.nist.gov/3.1"
+            ],
+            "engine_version": "0.6.1",
+            "algorithm_version": "standard/1",
+            "standard_value": "q:20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000"
+          },
+          "operands": [
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "141421356237309504880169/100000000000000000000000",
+              "display": "1.41421356237309504880169",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "displayed_scalar",
+                "source": "display",
+                "parents": [
+                  "root"
+                ]
+              }
+            },
+            {
+              "version": 1,
+              "kind": "scalar",
+              "canonical": "2",
+              "display": "2",
+              "unit": "1",
+              "dimension": "dimensionless",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "literal",
+                "source": "display_square.right",
+                "parents": []
+              }
+            }
+          ],
+          "value": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "display": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "exact",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "derived",
+              "source": "display_square",
+              "parents": [
+                "display",
+                "display_square.right"
+              ],
+              "module": "standard",
+              "operation": "evaluate",
+              "algorithm": "standard/1",
+              "engine": "0.6.1",
+              "path": ""
+            }
+          }
+        }
+      ],
+      "outputs": {
+        "squares": [
+          "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000"
+        ],
+        "relation": "unknown",
+        "within": "yes",
+        "lower": "yes",
+        "display_square": "20000000000000000000000036084798954427049468561/10000000000000000000000000000000000000000000000"
+      },
+      "sourceHashes": [],
+      "elapsedMs": 69.59999999403954,
+      "includesApproximation": true,
+      "limits": {
+        "iterations": 64,
+        "operations": 240,
+        "bytes": 134217728,
+        "rows": 200000,
+        "deadlineMs": 60000
+      },
+      "used": {
+        "operations": 13,
+        "chargedBytes": 55284,
+        "rows": 0
+      }
+    },
+    "without_indeterminate_branch": "indeterminate",
+    "replay_equal": true
+  },
+  "replayed_examples": {
+    "finance": {
+      "operations": 6,
+      "bytes_charged": 257981,
+      "rows_charged": 0,
+      "proofs": 5,
+      "historical_replay": true
+    },
+    "business": {
+      "operations": 12,
+      "bytes_charged": 219943,
+      "rows_charged": 2,
+      "proofs": 9,
+      "historical_replay": true
+    },
+    "statistics": {
+      "operations": 3,
+      "bytes_charged": 204831,
+      "rows_charged": 4,
+      "proofs": 1,
+      "historical_replay": true
+    },
+    "science": {
+      "operations": 3,
+      "bytes_charged": 505844,
+      "rows_charged": 0,
+      "proofs": 2,
+      "historical_replay": true
+    }
+  },
+  "controlled_checks": {
+    "cell_transfer": {
+      "status": "verified",
+      "out": {
+        "date": "2026-12-02",
+        "value": "5/4"
+      },
+      "values": {
+        "/x/date": {
+          "origin": {
+            "kind": "data-lab-cell",
+            "source": "table.rows.0.date",
+            "hash": "bbdf535fb1d7a9528bce6419ea3f3db97f73f9f818017c612da0f8552d464a6f",
+            "row": 0,
+            "column": "date",
+            "type": "date",
+            "notation": "text_point",
+            "validity": "valid",
+            "source_type": "text",
+            "workbook": null,
+            "derivation": null
+          }
+        },
+        "/x/value": {
+          "transfer": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "5/4",
+            "display": "5/4",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "exact",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "literal",
+              "source": "table.rows.0.value",
+              "parents": []
+            }
+          },
+          "origin": {
+            "kind": "data-lab-cell",
+            "source": "table.rows.0.value",
+            "hash": "bbdf535fb1d7a9528bce6419ea3f3db97f73f9f818017c612da0f8552d464a6f",
+            "row": 0,
+            "column": "value",
+            "type": "decimal",
+            "notation": "text_point",
+            "validity": "valid",
+            "source_type": "text",
+            "workbook": null,
+            "derivation": null
+          }
+        }
+      },
+      "calendar": "2026-12-02"
+    },
+    "simulation_transfer": {
+      "status": "verified",
+      "approximate": "approximate"
+    },
+    "mixed_statistical_measures": "semantic_mismatch",
+    "cumulative": "resource_budget",
+    "cumulative_rows": "row_limit",
+    "request_expansion": {
+      "error": "resource_budget",
+      "worker_requests": 0,
+      "configured_bytes": 24576,
+      "recovery": "verified"
+    },
+    "annotated_expansion": {
+      "error": "resource_budget",
+      "worker_requests": 0,
+      "configured_bytes": 24576
+    },
+    "iterations": "limit",
+    "cancel": "cancelled",
+    "recovery": "verified",
+    "legacy_requires_migration": true,
+    "modified_history": false
+  }
+}

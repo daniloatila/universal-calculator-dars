@@ -1,0 +1,115 @@
+{
+  "objective": "06",
+  "version": "0.6.1",
+  "status": "READY_FOR_REVIEW",
+  "owner_approved": false,
+  "independent_0_6_0_score": 88,
+  "audited_source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "source_workflow": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46886042025",
+  "main_approval_commit": "281da8ef144577fde382683f1ec6439c1e0260c2",
+  "review_branch": "codex/objective-06-productivity-automation-ai",
+  "delivery_gate": {
+    "rule": "This status takes effect only after the push workflow for the evidence commit completes with four successful jobs. Use the commit checks on GitHub to resolve the final delivery identity.",
+    "while_pending": "IN_PROGRESS",
+    "on_failure": "FAILED_VALIDATION"
+  },
+  "criteria": [
+    {
+      "criterion": "Cross-engine value metadata and source proofs",
+      "evidence": "value-contract.md",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Incompatible currencies and units require explicit action",
+      "evidence": "automation-after.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Certified interval propagation and unavailable guarantees",
+      "evidence": "precision-propagation.md",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Uncertainty-aware decisions and explicit tolerances",
+      "evidence": "automation-after.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Replay and historical provenance",
+      "evidence": "compatibility.md",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Cumulative preflight and worker recovery",
+      "evidence": "automation-after.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "25 registered functional modules and 22 packaged WASM assets",
+      "evidence": "physical-windows-comparison.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "AI disabled by default and destination-bound per-request consent",
+      "evidence": "windows-intelligence-revision.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Unavailable real inference documented by local inventory",
+      "evidence": "intelligence-real-model.json",
+      "disposition": "external-unavailability-evidenced"
+    },
+    {
+      "criterion": "No external fallback, structural gateway enforcement",
+      "evidence": "windows-intelligence-native.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Privacy, local OCR and limits of speech availability",
+      "evidence": "intelligence-browser.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "VPN and system protections preserved",
+      "evidence": "local-services-diagnostic.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Mapped full regression and scientific coverage",
+      "evidence": "regression.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Verified review executable on physical Windows",
+      "evidence": "windows-artifact.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Seven languages and directed proof comparisons",
+      "evidence": "locale-transition-matrix.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Source workflow on the audited SHA",
+      "evidence": "ci.json",
+      "disposition": "verified"
+    },
+    {
+      "criterion": "Evidence published on review branch and verified at its own SHA",
+      "evidence": "manifest.json",
+      "disposition": "verify-at-evidence-commit"
+    }
+  ],
+  "objectives": {
+    "01-05": "APPROVED",
+    "06": "Independent review and owner decision pending",
+    "07": "NOT_STARTED",
+    "08": "NOT_STARTED"
+  },
+  "open": [
+    "Real local inference",
+    "Commercial provider calls",
+    "Actual dictation and sound playback",
+    "Incremental physical RAM below 100 MB"
+  ]
+}

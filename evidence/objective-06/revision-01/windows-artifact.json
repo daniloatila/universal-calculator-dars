@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "repository": "daniloatila/universal-calculator-dars",
+  "branch": "codex/objective-06-productivity-automation-ai",
+  "commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "run_id": 46886042025,
+  "run_attempt": 1,
+  "windows_job_id": 143477355107,
+  "windows_job_conclusion": "success",
+  "artifact_id": 15606273530,
+  "archive_sha256": "9680d178b7b56336342b97bdc39dcea8808c314046696f0edf6cf792b1366367",
+  "archive_bytes": 8381929,
+  "retention_expires_utc": "2026-12-03T13:10:56Z",
+  "target": "windows-x64",
+  "exe_sha256": "ad4e9384469862013d3ddeef9f6ead03487eedf8765f8b90c8badb2775db9af2",
+  "exe_bytes": 25963008,
+  "exe_version": "0.6.1",
+  "pe_machine": "AMD64 (0x8664)",
+  "signature_status": "NotSigned",
+  "packaged_wasm_receipt_count": 22,
+  "packaged_wasm_receipt": [
+    {
+      "name": "dars_tool_wasm_bg-3z0p1p3n.wasm",
+      "sha256": "20d6e2d3b77a390dde5274e591399882ac25313342379fc8e8d1c9e24b4c2f25"
+    },
+    {
+      "name": "dars_tool_wasm_bg-8LcLnJDj.wasm",
+      "sha256": "b09e1b53e0fcb024070074363dfd262d98d3e8dc0a450cceeda9fd46d7c3199b"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BHbTXfuB.wasm",
+      "sha256": "bfec64d6169aa6a424360ac1095c65760d110978ee4f074c8987207cce8a48d8"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BVvABowO.wasm",
+      "sha256": "376bfcd1eacc8bf44ebe94dd792a6fa4e22cd82d7d66ed473c0965ed709399f4"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BxHpIY3M.wasm",
+      "sha256": "c3fe3af17710e515fb7f50183302b082adc4961998e633e9722d36a96b53e105"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BZD8FM0n.wasm",
+      "sha256": "f3f5e44ee22671c85d0ebdb726ba1db6b685cb1adb1b230bc0fd09bbe1fca65b"
+    },
+    {
+      "name": "dars_tool_wasm_bg-C7xDIuRF.wasm",
+      "sha256": "e48c0aeab52d333e9482aebe43ed47a1b8627ebaf07fd49a7bbf36e7917a3ce1"
+    },
+    {
+      "name": "dars_tool_wasm_bg-Cjc4cqjd.wasm",
+      "sha256": "6374ba8b9c5bf49819dccc4c6139d42334acc9e2e3f4ae68f4e9a090d25c4674"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CqliqG1X.wasm",
+      "sha256": "c09eac8baeda435bb0ac79f649225a4523e59177eb649c5436cbe2a248d76225"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CugNOVgE.wasm",
+      "sha256": "f27cee08d9c439802e135596b589399d3c44cee0d027e6645af44058ea2bff7c"
+    },
+    {
+      "name": "dars_tool_wasm_bg-D6cRrsWT.wasm",
+      "sha256": "80fd7f5c288e1860abf01b6b39fbde2429ae9219f0850a179a6fa044efa1c87c"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DiIv40L0.wasm",
+      "sha256": "2de5aaaea064e836e11762402844e10242a2eae694bfb43b3625c811fff95694"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DOefINfH.wasm",
+      "sha256": "eb319620350c1316561a9dfee26ce1d85cafa5e7e60d56775eb2934e4729d2e1"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DQ8S_sgL.wasm",
+      "sha256": "34b1d638d4598ac40d13ea7c73cf3219a5ab269b0d7598b13dfe96b8151fd7d9"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DyWSu8nR.wasm",
+      "sha256": "ac9fb8e59576c49c538e0840ee459fda7bf8a11b8d54db6a238dada856e45444"
+    },
+    {
+      "name": "dars_tool_wasm_bg-HFq5ZS2l.wasm",
+      "sha256": "abac747250f36f0fbf813c33844b9f9f2f87e73c03f25e54e925fce37e161717"
+    },
+    {
+      "name": "dars_tool_wasm_bg-m8utFgKG.wasm",
+      "sha256": "9b1d75a82c755b6753aed4ade678ee1703b3db5a43781047f1c5ae56275c6ee9"
+    },
+    {
+      "name": "dars_tool_wasm_bg-oW4aPS1c.wasm",
+      "sha256": "ccd2774ae610e30da8387132fd38288dc8ddfd9133212b5cc0d73a84905cc373"
+    },
+    {
+      "name": "dars_tool_wasm_bg-qQ3RVlMv.wasm",
+      "sha256": "34546b3113f5fd1473e566a25da6e4435da179930998aab59fb97c34b879adf2"
+    },
+    {
+      "name": "dars_tool_wasm_bg-rW8Ion10.wasm",
+      "sha256": "3c8edbf82279a67222277cb1f1619ddc6c294e2a05b420ad3682f1099c03cd03"
+    },
+    {
+      "name": "dars_tool_wasm_bg-vyQdcByE.wasm",
+      "sha256": "cf5cf3926f80646b6c9e217df602d1d4c54a5153f3e66d5bc5f682e189097eb6"
+    },
+    {
+      "name": "dars_wasm_bg-BHcPP9XV.wasm",
+      "sha256": "784f8213926bed1b568915433111ef4d243eec57cba86e996af6cf7ae5b0d39a"
+    }
+  ],
+  "checked_at_utc": "2026-12-02T13:12:19.6133006Z"
+}

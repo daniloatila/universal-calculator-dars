@@ -79,3 +79,15 @@ The paired run used the same physical Windows system and WebView2 runtime. The t
 | System physical delta from ambient | 183762944 | 200093696 |
 
 [0.6.0](../../objective-06/integrated-audit/physical-windows-comparison.json)
+
+## Paired measurement of 0.6.0 and 0.6.1
+
+Both versions ran on the same physical Windows machine with fresh WebView2 profiles. The table covers the visible, idle basic mode without a model server. Operating-system deltas include unrelated processes. The target of less than 100 MB incremental physical RAM remains open.
+
+| Median, bytes | 0.6.0 | 0.6.1 |
+| --- | ---: | ---: |
+| Private working set of the process tree | 117673984 | 123478016 |
+| Private committed bytes of the process tree | 265490432 | 273367040 |
+| System physical delta from ambient | 120889344 | 187289600 |
+
+[0.6.1](../../objective-06/revision-01/physical-windows-comparison.json)

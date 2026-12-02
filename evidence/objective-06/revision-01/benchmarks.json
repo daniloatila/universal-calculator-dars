@@ -1,0 +1,228 @@
+{
+  "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "physical_windows_receipt": "physical-windows-comparison.json",
+  "paired_browser_receipt": "flow-benchmarks.json",
+  "versions": {
+    "0.6.0": {
+      "startup_to_checked_standard_ms": 548.3194999999996,
+      "standard_recalculation_ms": {
+        "n": 12,
+        "p50": 48.45125000000007,
+        "p95_nearest_rank": 61.94919999999911,
+        "maximum": 61.94919999999911
+      },
+      "paired_productivity": {
+        "notebook": {
+          "amount": "1126825030131969720661201/100000000000000000000",
+          "interest": "126825030131969720661201/100000000000000000000",
+          "initialMs": 833.0805,
+          "selectiveMs": 830.5993999999992,
+          "recalculated": "rate, growth, gain, trajectory, verification"
+        },
+        "formula": {
+          "pin": "arithmetic-mean@1.0.0",
+          "exact": "1/2"
+        },
+        "automation": {
+          "flow": "finance",
+          "runMs": 221.3215999999993,
+          "result_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+          "proofFileBytes": 14052,
+          "accountedBytes": 53560
+        },
+        "intelligence": {
+          "provider_mode": "disabled",
+          "source": "built-in declarative proposal",
+          "verified_amount": "1126825030131969720661201/100000000000000000000"
+        },
+        "workers": {
+          "opened": 40,
+          "closed": 40,
+          "peak": 2
+        }
+      },
+      "desktop_exe_bytes": 25769984,
+      "idle_memory": {
+        "samples": 6,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 0.3084601894370003,
+        "system_physical_used_p50_bytes": 12322459648,
+        "system_commit_p50_bytes": 16216162304,
+        "system_physical_delta_from_ambient_bytes": 120889344,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 117673984,
+            "workingSetBytes": 408162304,
+            "privateBytes": 265490432,
+            "sharedWorkingSetBytes": 290492416
+          },
+          "host": {
+            "privateWorkingSetBytes": 3858432,
+            "workingSetBytes": 27156480,
+            "privateBytes": 5783552,
+            "sharedWorkingSetBytes": 23298048
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 113815552,
+            "workingSetBytes": 381005824,
+            "privateBytes": 259706880,
+            "sharedWorkingSetBytes": 267194368
+          }
+        }
+      },
+      "remaining_processes_after_exit": 0,
+      "after_exit_confirmed_ms": 119.63930000000255,
+      "four_browser_flows": {
+        "finance": {
+          "median_ms": 78,
+          "median_proof_bytes": 14050,
+          "median_charged_bytes": 53560
+        },
+        "business": {
+          "median_ms": 113.40000000596046,
+          "median_proof_bytes": 9441,
+          "median_charged_bytes": 113791
+        },
+        "statistics": {
+          "median_ms": 26.700000017881393,
+          "median_proof_bytes": 4209,
+          "median_charged_bytes": 96047
+        },
+        "science": {
+          "median_ms": 35.10000002384186,
+          "median_proof_bytes": 9547,
+          "median_charged_bytes": 36620
+        }
+      }
+    },
+    "0.6.1": {
+      "startup_to_checked_standard_ms": 551.4896999999983,
+      "standard_recalculation_ms": {
+        "n": 12,
+        "p50": 45.80525000000489,
+        "p95_nearest_rank": 57.66859999999724,
+        "maximum": 57.66859999999724
+      },
+      "paired_productivity": {
+        "notebook": {
+          "amount": "1126825030131969720661201/100000000000000000000",
+          "interest": "126825030131969720661201/100000000000000000000",
+          "initialMs": 849.0025000000023,
+          "selectiveMs": 845.5642000000007,
+          "recalculated": "rate, growth, gain, trajectory, verification"
+        },
+        "formula": {
+          "pin": "arithmetic-mean@1.0.0",
+          "exact": "1/2"
+        },
+        "automation": {
+          "flow": "finance",
+          "runMs": 217.1356999999989,
+          "result_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a",
+          "proofFileBytes": 44891,
+          "accountedBytes": 257981
+        },
+        "intelligence": {
+          "provider_mode": "disabled",
+          "source": "built-in declarative proposal",
+          "verified_amount": "1126825030131969720661201/100000000000000000000"
+        },
+        "workers": {
+          "opened": 40,
+          "closed": 40,
+          "peak": 2
+        }
+      },
+      "desktop_exe_bytes": 25963008,
+      "idle_memory": {
+        "samples": 6,
+        "processes_end": 7,
+        "workers_end": 1,
+        "cpu_percent_one_logical": 0,
+        "system_physical_used_p50_bytes": 12357160960,
+        "system_commit_p50_bytes": 16247644160,
+        "system_physical_delta_from_ambient_bytes": 187289600,
+        "process_memory_p50_bytes": {
+          "tree": {
+            "privateWorkingSetBytes": 123478016,
+            "workingSetBytes": 413999104,
+            "privateBytes": 273367040,
+            "sharedWorkingSetBytes": 290488320
+          },
+          "host": {
+            "privateWorkingSetBytes": 3809280,
+            "workingSetBytes": 27631616,
+            "privateBytes": 5496832,
+            "sharedWorkingSetBytes": 23822336
+          },
+          "auxiliary": {
+            "privateWorkingSetBytes": 119668736,
+            "workingSetBytes": 386367488,
+            "privateBytes": 267870208,
+            "sharedWorkingSetBytes": 266665984
+          }
+        }
+      },
+      "remaining_processes_after_exit": 0,
+      "after_exit_confirmed_ms": 132.40649999999732,
+      "four_browser_flows": {
+        "finance": {
+          "median_ms": 96.30000001192093,
+          "median_proof_bytes": 44890,
+          "median_charged_bytes": 257981
+        },
+        "business": {
+          "median_ms": 128.7000000178814,
+          "median_proof_bytes": 19546,
+          "median_charged_bytes": 219996
+        },
+        "statistics": {
+          "median_ms": 31.19999998807907,
+          "median_proof_bytes": 9824,
+          "median_charged_bytes": 204884
+        },
+        "science": {
+          "median_ms": 46.70000001788139,
+          "median_proof_bytes": 72259,
+          "median_charged_bytes": 505844
+        }
+      }
+    }
+  },
+  "transfer_microbenchmark": {
+    "method": "Same process, same 128 Rust representatives, ten warm-ups then 101 encode/decode trials per representation. Serialized bytes are independent of physical RAM.",
+    "node": "v24.22.3",
+    "values": 128,
+    "samples": 101,
+    "display_string": {
+      "json_bytes": 3585,
+      "median_ms": 0.005799999999993588,
+      "p95_ms": 0.008499999999997954
+    },
+    "structured_value": {
+      "json_bytes": 67713,
+      "median_ms": 0.14969999999999573,
+      "p95_ms": 0.20720000000000027
+    }
+  },
+  "cancellation": {
+    "flow": "cancelled",
+    "bounded_native_socket": "windows-intelligence-revision.json"
+  },
+  "resource_recovery": {
+    "request_expansion": {
+      "error": "resource_budget",
+      "worker_requests": 0,
+      "configured_bytes": 24576,
+      "recovery": "verified"
+    },
+    "annotated_expansion": {
+      "error": "resource_budget",
+      "worker_requests": 0,
+      "configured_bytes": 24576
+    },
+    "recovery": "verified"
+  },
+  "limitations": "One ordered executable pair on a shared OS. Four flows have five measured samples per version. Intermediate values use cumulative byte accounting. A separate node microbenchmark measures JSON representation cost only. No trained model process participated. The <100 MB incremental physical RAM target remains open."
+}

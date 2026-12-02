@@ -1,0 +1,41 @@
+{
+  "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "results": {
+    "startTime": "2026-12-02T12:56:47.307Z",
+    "duration": 330237.215,
+    "expected": 265,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "failed_checks": [
+    {
+      "test_file": "date-time.spec.ts",
+      "test": "Date & Time exports bundled time-zone provenance with exact offsets and DST flags",
+      "assertion": "The browser-context recorder expected an empty list of non-application URLs after a synthetic download.",
+      "observed_url_origins_in_assertion": [
+        "edge://downloads-hub",
+        "edge://fileicon",
+        "edge://resources"
+      ],
+      "reported_entries": 43
+    },
+    {
+      "test_file": "integrated-mathematics.spec.ts",
+      "test": "Standard exports localized originals and retained @ bindings and imports as inert text",
+      "assertion": "The browser-context recorder expected an empty list of non-application URLs after a synthetic download.",
+      "observed_url_origins_in_assertion": [
+        "edge://downloads-hub",
+        "edge://fileicon",
+        "edge://resources"
+      ],
+      "reported_entries": 50
+    }
+  ],
+  "raw_report_sha256": "4f56d1f90f104726947428f0e55362440ebfa0e3d285a6a04c8ea518b0849f95",
+  "scope": "The two assertions observed internal browser download UI resources. Their failure lists contained only internal Edge URLs. Path and query components were omitted. The entire suite passed on a repeat in the installed Chrome using the same tests and request observers."
+}

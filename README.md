@@ -16,7 +16,7 @@ Search for a workspace by name or description. In a science workspace, select an
 
 The active workspace loads its own mathematical resources. Calculation records can be inspected and downloaded locally. Standard is available offline after the web shell is prepared, and advanced workspaces become available offline once their resources are cached. [0.3.1 locale audit](evidence/objective-03/revision-01/REPORT.md) · [0.3.0 audit](evidence/objective-03/REPORT.md) · [Calculation records](evidence/objective-03/calculation-proof/contract.md)
 
-Version 0.6.1 preserves currency and precision across linked calculations. A condition can return an indeterminate result when the available bounds overlap. Version 0.6.0 introduced Math Notebook, Formula Studio and Automation Studio. Each runs locally with AI disabled. The optional desktop Intelligence panel can inspect a model server on a selected loopback address. See the [review report](evidence/objective-06/REPORT.md) and [community formula library](community/formulas/README.md).
+Version 0.6.1 preserves currency and precision across linked calculations. A condition can return an indeterminate result when the available bounds overlap. Version 0.6.0 introduced Math Notebook, Formula Studio and Automation Studio. Each runs locally with AI disabled. The optional desktop Intelligence panel can inspect a model server on a selected loopback address. See the [review report](evidence/objective-06/revision-01/REPORT.md) and [community formula library](community/formulas/README.md).
 
 ## Foundation
 

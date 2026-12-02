@@ -1,0 +1,63 @@
+{
+  "measuredUtc": "2026-12-02T12:29:58.2037204+00:00",
+  "source": "Windows provider-specific inspection and four inventory GETs with empty bodies and no credentials",
+  "registeredApplications": [],
+  "executableCommands": [],
+  "applicationFiles": {
+    "ollama": false,
+    "lmStudio": false,
+    "lmStudioCli": false
+  },
+  "providerProcessCount": 0,
+  "providerServiceCount": 0,
+  "defaultOrProviderOwnedListeners": [],
+  "ollama": {
+    "customModelDirectory": true,
+    "modelDirectoryInspected": true,
+    "manifests": 0,
+    "manifestsV2": 0,
+    "blobs": 0,
+    "customEndpointPresent": false
+  },
+  "lmStudio": {
+    "conventionalModelDirectoriesFound": 0,
+    "conventionalGgufFiles": 0.0
+  },
+  "providerLogFilesInKnownLocations": 0.0,
+  "queries": [
+    {
+      "provider": "ollama",
+      "endpoint": "http://127.0.0.1:11434/api/tags",
+      "result": "ConnectionRefused",
+      "httpStatus": null
+    },
+    {
+      "provider": "ollama",
+      "endpoint": "http://[::1]:11434/api/tags",
+      "result": "ConnectionRefused",
+      "httpStatus": null
+    },
+    {
+      "provider": "lm_studio",
+      "endpoint": "http://127.0.0.1:1234/api/v1/models",
+      "result": "ConnectionRefused",
+      "httpStatus": null
+    },
+    {
+      "provider": "lm_studio",
+      "endpoint": "http://[::1]:1234/api/v1/models",
+      "result": "ConnectionRefused",
+      "httpStatus": null
+    }
+  ],
+  "changes": {
+    "vpn": false,
+    "killSwitch": false,
+    "networkPolicy": false,
+    "securityPolicy": false,
+    "installation": false,
+    "modelDownloads": false,
+    "serviceStarts": false
+  },
+  "scope": "Conventional Windows locations, configured local Ollama model root, command path, Windows services/processes and model-provider listeners. No arbitrary ports, other drives, WSL, or unrelated caches were scanned. Logs are counted without reading their contents."
+}

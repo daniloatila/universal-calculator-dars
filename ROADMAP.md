@@ -38,3 +38,5 @@ On 2026-11-26 the owner formally approved Objective 05 at 95/100 and authorized 
 The audited code passed technical verification for 25 workspaces and the optional gateway. READY_FOR_REVIEW takes effect after four successful jobs on the evidence commit. The owner’s Objective 06 decision is pending. [0.6.0](evidence/objective-06/REPORT.md)
 
 The independent review of 0.6.0 scored 88/100 and requested corrections to cross-engine value semantics and verification of local inference availability. Owner approval of Objective 06 is pending.
+
+Revision 0.6.1 reproduced and corrected the loss of currency and precision in dependent calculations. The regression includes the 261 browser cases from 0.6.0 and the review executable on physical Windows. Trained-model inference awaits an available and authorized local provider. READY_FOR_REVIEW takes effect upon four successful jobs on this evidence commit. Objective 06 awaits the owner’s decision. [0.6.1 report](evidence/objective-06/revision-01/REPORT.md)
