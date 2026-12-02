@@ -9,6 +9,10 @@ on:
         description: Build and exercise the review packages on each native target
         type: boolean
         default: false
+      ios_intel:
+        description: Use the Intel macOS runner for the iPhone and iPad simulators
+        type: boolean
+        default: true
       package_review_run:
         description: Exercise existing Linux and Android packages from this candidate run
         type: string
@@ -18,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dars-ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.sha || '' }}
+  group: dars-ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.sha || '' }}-${{ inputs.package_review_run != '' && 'package-replay' || (inputs.distribution && 'distribution' || 'checks') }}
   cancel-in-progress: true
 
 jobs:
@@ -94,6 +98,8 @@ jobs:
   distribution:
     if: github.event_name == 'workflow_dispatch' && inputs.distribution && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
     uses: ./.github/workflows/distribution.yml
+    with:
+      ios_intel: ${{ inputs.ios_intel }}
     permissions:
       contents: read
       actions: read

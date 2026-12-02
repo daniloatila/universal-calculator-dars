@@ -73,7 +73,8 @@ elif TARGET.startswith("ios"):
         candidates=list(FOLDER.glob(pattern))
         if not candidates: continue
         info=apple(one(candidates),label)
-        if info["platforms"] != [platform] or info["architecture"]!=ARM:
+        allowed = {X86, ARM} if label == "simulator" else {ARM}
+        if info["platforms"] != [platform] or info["architecture"] not in allowed:
             raise ValueError("Unexpected iOS platform or ABI")
         facts[label]=info
 else:

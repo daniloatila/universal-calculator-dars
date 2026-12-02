@@ -3,30 +3,26 @@ import { createRequire } from 'node:module';
 import { writeFile } from 'node:fs/promises';
 
 const require = createRequire(new URL('../../apps/web/package.json', import.meta.url));
-const { chromium } = require('@playwright/test');
-const [port, output] = process.argv.slice(2);
-assert(/^\d{1,5}$/.test(port));
-const endpoint = `http://127.0.0.1:${port}`;
-const until = Date.now() + 30_000;
-while (Date.now() < until) {
-  const reply = await fetch(endpoint + '/json/version', { signal: AbortSignal.timeout(1_000) }).catch(() => null);
-  if (reply?.ok) break;
-  await new Promise(resolve => setTimeout(resolve, 250));
-}
-const browser = await chromium.connectOverCDP(endpoint, { timeout: 10_000 });
+const { _android: android } = require('@playwright/test');
+const [output] = process.argv.slice(2);
+assert.equal(process.env.ANDROID_SERIAL, 'emulator-5554');
+// Only the already running review APK is inspected. An Android WebView
+// cannot implement browser-wide context and download management commands.
+const devices = await android.devices({ host: '127.0.0.1', omitDriverInstall: true });
+const device = devices.find(candidate => candidate.serial() === process.env.ANDROID_SERIAL);
+assert(device, 'The isolated Android emulator was not discovered');
 try {
-  const pages = browser.contexts().flatMap(context => context.pages());
-  const page = pages.find(p => {
-    const u = new URL(p.url());
-    return ['http:', 'https:'].includes(u.protocol) && u.hostname === 'tauri.localhost';
-  });
-  assert(page, 'No local packaged DARS Android WebView found');
+  const view = await device.webView({ pkg: 'io.github.daniloatila.dars', timeout: 30_000 });
+  const page = await view.page();
+  await page.waitForURL(url => ['http:', 'https:'].includes(url.protocol) && url.hostname === 'tauri.localhost');
   const expression = page.locator('input[name="expression"]');
   await expression.fill('6*7');
   await expression.press('Enter');
   await page.waitForFunction(() => /\b42\b/.test(document.querySelector('[data-testid=result]')?.textContent || ''));
-  await writeFile(output, JSON.stringify({engine:'Android System WebView',version:browser.version(),
+  const version = await page.evaluate(() => navigator.userAgent.match(/Chrome\/([\d.]+)/)?.[1]);
+  assert(version, 'The installed System WebView should report a Chromium version');
+  await writeFile(output, JSON.stringify({engine:'Android System WebView',version,
     origin:new URL(page.url()).origin,expression:'6*7',result:'42',execution:'installed APK in Android emulator'}, null, 2)+'\n');
 } finally {
-  await browser.close();
+  await device.close();
 }

@@ -1,7 +1,16 @@
 name: DARS distribution candidate
 on:
   workflow_dispatch:
+    inputs:
+      ios_intel:
+        description: Use the Intel macOS runner for the iPhone and iPad simulators
+        type: boolean
+        default: true
   workflow_call:
+    inputs:
+      ios_intel:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -150,7 +159,7 @@ jobs:
 
   ios:
     needs: frontend
-    runs-on: macos-latest
+    runs-on: ${{ inputs.ios_intel && 'macos-15-intel' || 'macos-latest' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -160,7 +169,7 @@ jobs:
       - name: Build unsigned device IPA and exercise iPhone and iPad simulators
         run: bash scripts/distribution/ios.sh
       - if: ${{ !cancelled() && hashFiles('artifacts/native/*') != '' }}
-        run: python3 scripts/distribution/package.py manifest ios-arm64-simulator-and-device artifacts/native
+        run: python3 scripts/distribution/package.py manifest ios-simulator-and-arm64-device artifacts/native
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('artifacts/native/manifest.json') != '' }}
         with:

@@ -115,13 +115,7 @@ def android(output):
         pid = text("adb", "shell", "pidof", IDENTIFIER)
         if not pid.isdigit():
             raise RuntimeError("No live Android process")
-        port = text("adb", "forward", "tcp:0", "localabstract:webview_devtools_remote_" + pid)
-        if not port.isdigit():
-            raise RuntimeError("Android debug WebView forwarding unavailable")
-        try:
-            run("node", Path(__file__).with_name("android-webview.mjs"), port, output / "android-webview.json")
-        finally:
-            run("adb", "forward", "--remove", "tcp:" + port)
+        run("node", Path(__file__).with_name("android-webview.mjs"), output / "android-webview.json", timeout=90)
         with (output / "android-emulator.png").open("wb") as screenshot:
             run("adb", "exec-out", "screencap", "-p", stdout=screenshot)
         run("adb", "shell", "input", "keyevent", "KEYCODE_HOME")
