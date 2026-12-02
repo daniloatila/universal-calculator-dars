@@ -1,3 +1,4 @@
+mod exchange;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
@@ -9,14 +10,27 @@ fn main() -> ExitCode {
     if expression == "dataset" || expression == "dataset-replay" {
         return dataset(args, expression == "dataset-replay");
     }
-    if expression == "tool" {
-        let request = args.next();
-        if let Some(request) = request.as_deref().and_then(std::ffi::OsStr::to_str)
+    if expression == "capabilities" {
+        if args.next().is_some() {
+            eprintln!("Usage: dars capabilities");
+            return ExitCode::from(2);
+        }
+        print!(
+            "{}",
+            include_str!("../../../schemas/cli-capabilities-v1.json")
+        );
+        return ExitCode::SUCCESS;
+    }
+    if let Some(command @ ("tool" | "eval" | "proof" | "tool-record" | "replay")) =
+        expression.to_str()
+    {
+        let argument = args.next();
+        if let Some(value) = argument.as_deref().and_then(std::ffi::OsStr::to_str)
             && args.next().is_none()
         {
-            return emit(dars_universal::evaluate_tool_json(request));
+            return emit(exchange::run(command, value));
         }
-        eprintln!("Usage: dars tool \"REQUEST_JSON\"");
+        eprintln!("Expected one argument or '-' to read UTF-8 from stdin. See dars --help.");
         return ExitCode::from(2);
     }
     if expression == "standard-record" {
@@ -43,7 +57,7 @@ fn main() -> ExitCode {
     match expression {
         "-h" | "--help" => {
             println!(
-                "Usage: dars \"EXPRESSION\"\n       dars tool \"REQUEST_JSON\"\n       dars standard-record \"EXPRESSION\" [\"BINDINGS_JSON\"]\n       dars dataset SETTINGS_JSON [--page OFFSET LENGTH] < source-file\n       dars dataset-replay DESCRIPTOR_JSON [--page OFFSET LENGTH] < source-file\nPrint a DARS result as JSON."
+                "Usage: dars \"EXPRESSION\"\n       dars tool \"REQUEST_JSON\"\n       dars standard-record \"EXPRESSION\" [\"BINDINGS_JSON\"]\n       dars dataset SETTINGS_JSON [--page OFFSET LENGTH] < source-file\n       dars dataset-replay DESCRIPTOR_JSON [--page OFFSET LENGTH] < source-file\n       dars eval|proof EXPRESSION_OR_DASH\n       dars tool-record REQUEST_JSON_OR_DASH\n       dars replay RECORD_JSON_OR_DASH\n       dars capabilities\n       dars --version\nExample: dars proof \"1/3+2/7\"\nResult JSON goes to stdout. Invalid usage goes to stderr. Exit 0 = success, 1 = rejected input, 2 = usage."
             )
         }
         "-V" | "--version" => println!("dars {}", env!("CARGO_PKG_VERSION")),

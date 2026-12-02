@@ -2,15 +2,15 @@ param(
     [Parameter(Mandatory)][ValidateRange(1, [long]::MaxValue)][long] $ArtifactId,
     [Parameter(Mandatory)][ValidateRange(1, [long]::MaxValue)][long] $RunId,
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string] $Commit,
-    [ValidateSet('0.5.0','0.5.1','0.6.0','0.6.1','0.6.2')][string] $Version = '0.5.0',
+    [ValidateSet('0.5.0','0.5.1','0.6.0','0.6.1','0.6.2','0.9.0')][string] $Version = '0.5.0',
     [ValidateRange(1, [int]::MaxValue)][int] $RunAttempt
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repository = 'daniloatila/universal-calculator-dars'
-$objective = if ($Version.StartsWith('0.6.')) { 'objective-06' } else { 'objective-05' }
-$branch = if ($objective -eq 'objective-06') { 'codex/objective-06-productivity-automation-ai' } else { 'codex/objective-05-science-engineering-data' }
+$objective = if ($Version -eq '0.9.0') { 'objective-07' } elseif ($Version.StartsWith('0.6.')) { 'objective-06' } else { 'objective-05' }
+$branch = if ($objective -eq 'objective-07') { 'codex/objective-07-distribution-updates' } elseif ($objective -eq 'objective-06') { 'codex/objective-06-productivity-automation-ai' } else { 'codex/objective-05-science-engineering-data' }
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $api = "repos/$repository/actions"
 $artifactPath = "$api/artifacts/$ArtifactId"

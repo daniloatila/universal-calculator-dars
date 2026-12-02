@@ -1,0 +1,142 @@
+name: DARS distribution candidate
+on:
+  push:
+    branches: [codex/objective-07-distribution-updates]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dars-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    if: github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.19.0
+      - run: node scripts/install-wasm-bindgen.mjs
+      - run: node scripts/build-wasm.mjs
+      - run: npm ci --prefix apps/web --ignore-scripts
+      - run: npm run build --prefix apps/web
+      - name: Package and hash the shared offline web assets
+        run: |
+          test "$(find apps/web/dist -name '*.wasm' | wc -l)" = 22
+          mkdir web-artifact
+          tar -C apps/web/dist -czf web-artifact/frontend.tar.gz .
+          cd web-artifact
+          sha256sum frontend.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-frontend
+          path: web-artifact/
+          retention-days: 7
+          if-no-files-found: error
+
+  desktop:
+    needs: frontend
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: windows-2025, kind: windows, target: x86_64-pc-windows-msvc}
+          - {runner: windows-11-arm, kind: windows, target: aarch64-pc-windows-msvc}
+          - {runner: ubuntu-24.04, kind: linux, target: x86_64-unknown-linux-gnu}
+          - {runner: ubuntu-24.04-arm, kind: linux, target: aarch64-unknown-linux-gnu}
+          - {runner: macos-15-intel, kind: macos, target: x86_64-apple-darwin}
+          - {runner: macos-15, kind: macos, target: aarch64-apple-darwin}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/candidate-assets
+      - name: Install native build and verification dependencies on the disposable Linux runner
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf libfuse2t64 rpm xvfb xdotool desktop-file-utils imagemagick
+      - name: Build the locked installers
+        run: python scripts/distribution/package.py ${{ matrix.kind }} ${{ matrix.target }} artifacts/native
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+          NO_STRIP: '1'
+      - if: runner.os == 'Linux'
+        run: dbus-run-session -- xvfb-run -a python scripts/distribution/smoke.py linux artifacts/native
+        env:
+          GDK_BACKEND: x11
+      - if: runner.os == 'macOS'
+        run: python3 scripts/distribution/smoke.py macos artifacts/native
+      - if: runner.os == 'Windows'
+        run: ./scripts/distribution/smoke-windows.ps1 artifacts/native
+      - run: python scripts/distribution/package.py manifest ${{ matrix.target }} artifacts/native
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-${{ matrix.target }}
+          path: artifacts/native/
+          retention-days: 7
+          if-no-files-found: error
+
+  android:
+    needs: frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/candidate-assets
+      - name: Build and exercise the Android package on an emulator
+        run: bash scripts/distribution/android.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-android
+          path: artifacts/native/
+          retention-days: 7
+          if-no-files-found: error
+
+  ios:
+    needs: frontend
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/candidate-assets
+      - name: Build unsigned device IPA and exercise iPhone and iPad simulators
+        run: bash scripts/distribution/ios.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-ios-ipados
+          path: artifacts/native/
+          retention-days: 7
+          if-no-files-found: error
+
+  attest:
+    needs: [desktop, android, ios]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: candidate-*
+          path: candidates
+      - name: Attest review artifacts with GitHub build identity
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: candidates/**/*
+          create-storage-record: false

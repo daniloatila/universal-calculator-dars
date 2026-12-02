@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "DARS Universal Calculator",
+  "short_name": "DARS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1427",
+  "theme_color": "#0a1427",
+  "icons": [
+    { "src": "./dars-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "./dars-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

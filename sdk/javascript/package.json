@@ -1,0 +1,10 @@
+{
+  "name": "@dars-calculator/sdk",
+  "version": "0.9.0",
+  "description": "Local DARS WebAssembly workers and portable calculation proofs for browsers",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "import": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "assets", "LICENSE", "README.md", "README.pt-BR.md"]
+}

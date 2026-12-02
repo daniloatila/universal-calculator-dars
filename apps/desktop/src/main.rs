@@ -2,6 +2,7 @@
 
 mod capabilities;
 use dars_desktop::intelligence;
+use dars_desktop::updater;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{Manager, WindowEvent};
@@ -73,9 +74,11 @@ fn main() {
     tauri::Builder::default()
         .manage(capabilities::NativeSensorState::default())
         .manage(intelligence::Gateway::default())
+        .manage(updater::UpdateManager::default())
         .invoke_handler(tauri::generate_handler![
             capabilities::dars_native_capabilities,
-            intelligence::dars_intelligence
+            intelligence::dars_intelligence,
+            updater::dars_update
         ])
         .on_window_event(move |window, event| {
             if window.label() != "main"

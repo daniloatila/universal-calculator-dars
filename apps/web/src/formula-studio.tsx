@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createCapabilitySession } from './capability-session';
+import { enterCalculation } from './update-policy';
 import { proofLabels } from './calculation-proof-labels';
 import { formulaLabels } from './formula-labels';
 import { FORMULA_FILE_BYTES, formulaBytes } from './formula-definition';
@@ -103,8 +104,11 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
       } catch (err) { if(revision===tick.current) setError(err instanceof Error?err.message:'schema'); }
     }
     async function perform(verify:boolean) {
+      const controller=new AbortController();
+      const release=enterCalculation(controller.signal,true);
+      if(!release)return;
       const revision=++tick.current;
-      active.current?.abort(); const controller=new AbortController();active.current=controller;
+      active.current?.abort();active.current=controller;
       setError('');setChecks(undefined);setResult(undefined);setBusy(true);
       const start=performance.now();
       try {
@@ -136,7 +140,7 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
         }
         if (tick.current===revision) recordInteraction(performance.now()-start);
       } catch(err) { if (tick.current===revision) setError(err instanceof Error?err.message:'failure'); }
-      finally {if (tick.current===revision) {active.current=undefined;setBusy(false);}}
+      finally {release();if (tick.current===revision) {active.current=undefined;setBusy(false);}}
     }
     const displayName=(f:{id:string;name:string;version:string})=>f.version==='1.0.0'&&Object.hasOwn(labelsForBuiltins,f.id)?t[labelsForBuiltins[f.id]!]:f.name;
     const filtered=pins.filter(f=>[f.id,f.name,f.category,displayName(f)].join(' ').toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()));

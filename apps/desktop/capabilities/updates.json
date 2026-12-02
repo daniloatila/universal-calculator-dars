@@ -1,0 +1,8 @@
+{
+  "identifier": "updates",
+  "description": "Inspect or explicitly request a first-party release from the packaged main window.",
+  "local": true,
+  "windows": ["main"],
+  "webviews": ["main"],
+  "permissions": ["allow-dars-update"]
+}

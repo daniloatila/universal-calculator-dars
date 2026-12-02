@@ -76,7 +76,7 @@ function createSession(signal: AbortSignal, own?: (worker: Worker) => void) {
             throw new Error('invalid_response');
           return { proof } as const;
         }
-      }, { signal: s, timeoutMs: c.maximumTimeMs, kind: c.module === 'simulation' ? 'scientific' : 'interactive' });
+      }, { signal: s, groupSignal: requestSignal, timeoutMs: c.maximumTimeMs, kind: c.module === 'simulation' ? 'scientific' : 'interactive' });
       if (reply.status !== 'completed') throw new Error(reply.status);
       if (!reply.value.proof) throw new Error(reply.value.error);
       return reply.value.proof;
@@ -92,7 +92,7 @@ function createSession(signal: AbortSignal, own?: (worker: Worker) => void) {
       const reply = await work.submit({ request: { file, settings, budget, offset, includeResourceReceipt:true },
         createWorker: () => owned(() => new Worker(new URL('./data-lab-worker.ts', import.meta.url), {type:'module'})),
         progress:{update() {},watchdogMs:25000}, decode:decodeDataLabReply
-      }, { signal:s, kind:'import', timeoutMs:45000 });
+      }, { signal:s, groupSignal:requestSignal, kind:'import', timeoutMs:45000 });
       if (reply.status !== 'completed') throw new Error(reply.status);
       if (!reply.value.ok) throw new Error(reply.value.code);
       const estimatedPeak=reply.value.estimatedPeak;

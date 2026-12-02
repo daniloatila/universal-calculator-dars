@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ModuleActivation } from './module-manager';
 import type { ModuleWorkspaceProps, PrimaryModule } from './module-registry';
 import { createCapabilitySession } from './capability-session';
+import { enterCalculation } from './update-policy';
 import { CalculationProofPanel } from './calculation-proof-panel';
 import InputNotation from './input-notation';
 import { LOCALES } from './i18n';
@@ -110,8 +111,11 @@ export function activate(scope:ModuleActivation<NotebookState>):PrimaryModule<No
     }
     function errorText(code:string) {return l.errors[code as keyof typeof l.errors]??l.errors.invalid_input;}
     async function calculate(document:NotebookDocument,prior:Records,edited:string[]) {
+      const controller=new AbortController();
+      const release=enterCalculation(controller.signal,true);
+      if(!release)return;
       cancel(); setMessage(''); setNeedsConsent(false); setConsent(true);
-      const token=revision.current;const controller=new AbortController();active=controller;
+      const token=revision.current;active=controller;
       setProgress([0,document.cells.length]);const started=performance.now();
       let expired=false;
       const timer=setTimeout(()=>{expired=true;controller.abort();},45_000);
@@ -134,7 +138,7 @@ export function activate(scope:ModuleActivation<NotebookState>):PrimaryModule<No
         if(token!==revision.current) return;
         setLedger(fresh);setChanged([]);setStale(new Set());setHistory(Object.create(null));recordInteraction(performance.now()-started);
       } catch(e) {if(token===revision.current) setMessage(expired?'timed_out':notebookError(e));}
-      finally {clearTimeout(timer);if(token===revision.current){active=undefined;setProgress(undefined);}}
+      finally {release();clearTimeout(timer);if(token===revision.current){active=undefined;setProgress(undefined);}}
     }
     function update(next:NotebookDocument,remember=true,auto=true) {
       if(sizeOf(next)>notebookLimits.historyBytes) {setMessage('resource_budget');return;}

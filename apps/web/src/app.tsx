@@ -9,6 +9,7 @@ import type { Locale, Messages } from './i18n';
 import { createModuleManager } from './module-manager';
 import type { ModuleManagerOptions } from './module-manager';
 import ModuleNavigation from './module-navigation';
+import UpdatePanel from './update-panel';
 import { primaryModules } from './module-registry';
 import type { RegisteredModule } from './module-registry';
 import { getAssetMode, observeAssetMode, packagedAssets } from './offline';
@@ -250,6 +251,7 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
           <h1>{description?.title ?? 'DARS'}</h1>
           {description?.description && <p>{description.description}</p>}
         </div>
+        <UpdatePanel messages={m} expanded={operationsOpen} mode={assetMode} nativeOffline={nativeOffline}/>
         {modules.length > 1 && <ModuleNavigation modules={modules} selectedId={selectedId}
           locale={locale} messages={m} select={chooseModule}>
           {phase === 'active' && <button type="button" className="quiet-action"

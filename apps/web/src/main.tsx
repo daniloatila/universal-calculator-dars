@@ -3,12 +3,14 @@ import App from './app';
 import { isLocale, loadMessages, LOCALES, preferredLocale } from './i18n';
 import { readPreference, storedTheme } from './preferences';
 import { registerOffline } from './offline';
+import { updateAction } from './update-policy';
 import './styles.css';
 
 const container = document.getElementById('app');
 
 async function start() {
   if (!container) return;
+  void updateAction('status', true);
   document.documentElement.dataset.theme = storedTheme();
   const saved = readPreference('language');
   const selected = isLocale(saved) ? saved : preferredLocale(navigator.languages);

@@ -1,3 +1,21 @@
+let registration: ServiceWorkerRegistration | undefined;
+let webState: 'current' | 'checking' | 'available' | 'temporaryFailure' = 'current';
+const listeners = new Set<() => void>();
+function announce(state: typeof webState) {
+  webState = state;
+  for (const fn of listeners) fn();
+}
+export const readWebUpdate = () => webState;
+export const subscribeWebUpdate = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
+export async function checkWebUpdate() {
+  if (!registration || await getAssetMode() !== 'online') return;
+  announce('checking');
+  try {
+    await registration.update();
+    if (!registration.installing) announce(registration.waiting ? 'available' : 'current');
+  } catch { announce('temporaryFailure'); }
+}
+
 /**
  * Cache public build assets only. The packaged Tauri app serves those assets
  * directly, and neither runtime persists calculation state in this cache.
@@ -41,7 +59,20 @@ export function registerOffline(locale: string) {
   // Registration failures (for example, disabled site storage) do not affect calculations.
   void workers
     .register(new URL("./dars-worker.js", window.location.href), { updateViaCache: "none" })
-    .then(() => navigator.serviceWorker.ready)
+    .then((result) => {
+      registration = result;
+      function track() {
+        const pending = result.installing;
+        if (pending) pending.addEventListener('statechange', () => {
+          if (pending.state === 'installed' && workers.controller) announce('available');
+          else if (pending.state === 'redundant' && workers.controller) announce('temporaryFailure');
+        });
+        if (result.waiting && workers.controller) announce('available');
+      }
+      result.addEventListener('updatefound', track);
+      track();
+      return workers.ready;
+    })
     .then(({ active }) => active?.postMessage({ type: "dars-cache-locale", locale }))
     .catch(() => workers.removeEventListener('controllerchange', rememberFirstVisit));
 }

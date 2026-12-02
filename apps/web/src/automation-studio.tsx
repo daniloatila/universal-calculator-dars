@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ModuleActivation } from './module-manager';
 import type { PrimaryModule, ModuleWorkspaceProps } from './module-registry';
 import { createCapabilitySession } from './capability-session';
+import { enterCalculation } from './update-policy';
 import { matchesHistoric, maxFlowFileBytes, openFlowFile, parseFlow, runFlow } from './automation-flow';
 import type { FlowReceipt } from './automation-flow';
 import { localizedDecimal } from './locale-format';
@@ -80,8 +81,11 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
       change({demo:draft.demo,text:format(examples[draft.demo])});setFile(sample);
     }
     async function start() {
+      const c=new AbortController();
+      const release=enterCalculation(c.signal,true);
+      if(!release)return;
       const current=++serial.current;controller.current?.abort();
-      const c=new AbortController();controller.current=c;setStatus(15);setError('');setReceipt(undefined);setProgress('');
+      controller.current=c;setStatus(15);setError('');setReceipt(undefined);setProgress('');
       try {
         const flow=parseFlow(draft.text);
         const result=await runFlow(flow,session,file,c.signal,(n,id)=>{if(serial.current===current)setProgress(n+' · '+id);},
@@ -92,6 +96,7 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
         }
         setReceipt(result);setStatus(result.status==='verified'?20:result.status==='cancelled'?17:16);setError(result.error??'');
       }catch(e){if(current===serial.current){setStatus(16);setError(e instanceof Error?e.message:'invalid_input');}}
+      finally {release();}
     }
     async function open(f?:File) {
       if(!f)return;const current=++serial.current;controller.current?.abort();

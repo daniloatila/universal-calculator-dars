@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "modules": {
+    "standard": [
+      "evaluate"
+    ],
+    "scientific": [
+      "evaluate"
+    ],
+    "algebra": [
+      "simplify",
+      "expand",
+      "factor",
+      "polynomial",
+      "solve",
+      "inequality",
+      "system",
+      "substitute",
+      "verify"
+    ],
+    "calculus": [
+      "derivative",
+      "antiderivative",
+      "integral",
+      "limit",
+      "series",
+      "numerical_integral"
+    ],
+    "linear_algebra": [
+      "add",
+      "subtract",
+      "multiply",
+      "transpose",
+      "determinant",
+      "inverse",
+      "rank",
+      "dot",
+      "cross",
+      "solve",
+      "eigenvalues",
+      "eigenvectors",
+      "lu",
+      "qr"
+    ],
+    "geometry": [
+      "rectangle",
+      "circle",
+      "triangle",
+      "polygon",
+      "sphere",
+      "cylinder",
+      "cone",
+      "prism",
+      "distance",
+      "angle",
+      "segments"
+    ],
+    "discrete-mathematics": [
+      "permutations",
+      "arrangements",
+      "combinations",
+      "set_union",
+      "set_intersection",
+      "set_difference",
+      "set_symmetric_difference",
+      "set_subset",
+      "logic",
+      "truth_table",
+      "prime",
+      "factor",
+      "gcd",
+      "lcm",
+      "modular",
+      "sequence"
+    ],
+    "programmer": [
+      "convert",
+      "and",
+      "or",
+      "xor",
+      "not",
+      "shift_left",
+      "shift_right_logical",
+      "shift_right_arithmetic",
+      "rotate_left",
+      "rotate_right",
+      "twos_complement"
+    ],
+    "converter": [
+      "convert",
+      "currency"
+    ],
+    "date-time": [
+      "difference",
+      "age",
+      "period",
+      "calendar",
+      "business_days",
+      "deadline",
+      "timezone",
+      "duration"
+    ],
+    "financial": [
+      "simple_interest",
+      "compound_interest",
+      "nominal_effective",
+      "equivalent_rate",
+      "present_value",
+      "future_value",
+      "annuity_present_value",
+      "annuity_future_value",
+      "annuity_payment",
+      "periods",
+      "rate",
+      "discount",
+      "npv",
+      "irr",
+      "mirr",
+      "payback",
+      "discounted_payback",
+      "profitability_index",
+      "scenario_compare"
+    ],
+    "investment": [
+      "project",
+      "scenario_compare"
+    ],
+    "loans": [
+      "price",
+      "sac",
+      "uniform",
+      "bullet",
+      "single_payment",
+      "payoff",
+      "effective_cost",
+      "scenario_compare"
+    ],
+    "tax": [
+      "br_inss",
+      "br_irrf",
+      "br_irpf",
+      "br_payroll",
+      "br_investment_tax",
+      "br_iof",
+      "br_icms",
+      "br_ibs_cbs",
+      "scenario_compare"
+    ],
+    "business": [
+      "price",
+      "margins",
+      "break_even",
+      "ratios",
+      "ebitda",
+      "cycle",
+      "plan",
+      "scenario_compare"
+    ],
+    "statistics": [
+      "descriptive",
+      "relationship",
+      "regression",
+      "mean_test",
+      "difference_test",
+      "proportion_test",
+      "chi_square",
+      "chi_square_independence",
+      "anova",
+      "rank_test",
+      "sign_test"
+    ],
+    "probability": [
+      "distribution",
+      "events"
+    ],
+    "simulation": [
+      "monte_carlo"
+    ],
+    "optimization": [
+      "bisection",
+      "newton",
+      "secant",
+      "hybrid",
+      "minimize_univariate",
+      "maximize_univariate",
+      "gradient_descent",
+      "bfgs",
+      "nelder_mead",
+      "linear_program"
+    ],
+    "physics-engineering": [
+      "ohm",
+      "uniform_motion",
+      "accelerated_motion",
+      "force",
+      "work",
+      "energy",
+      "power",
+      "momentum",
+      "impulse",
+      "circular_motion",
+      "gravitation",
+      "electrical_power",
+      "electrical_energy",
+      "resistors_series",
+      "resistors_parallel",
+      "capacitance",
+      "inductance",
+      "rlc_series",
+      "temperature",
+      "heat",
+      "heat_conduction",
+      "ideal_gas",
+      "pressure",
+      "thermodynamic_work",
+      "efficiency",
+      "density",
+      "hydrostatic_pressure",
+      "buoyancy",
+      "flow_rate",
+      "continuity",
+      "bernoulli",
+      "stress_strain",
+      "elasticity",
+      "torque",
+      "wave"
+    ],
+    "graph-lab": [
+      "explicit",
+      "parametric",
+      "polar",
+      "implicit",
+      "surface",
+      "space_curve"
+    ],
+    "data-lab": [
+      "dataset"
+    ]
+  }
+}

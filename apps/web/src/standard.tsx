@@ -4,6 +4,7 @@ import { changeSign, edit, redo, spliceExpression, undo } from './editor';
 import type { Editor } from './editor';
 import type { Combine, EngineStatus, Evaluate, Evaluation } from './engine';
 import type { CalculationProof } from './calculation-proof';
+import { enterCalculation } from './update-policy';
 import { withExpressionLocale } from './calculation-proof';
 import { Icon } from './icons';
 import { LOCALES } from './i18n';
@@ -59,6 +60,7 @@ function referenceIds(input: string): string[] {
 
 function errorMessage(code: string, messages: Messages) {
   switch (code) {
+    case 'update_required': return messages.update.blockedHelp;
     case 'division_by_zero': return messages.divisionByZero;
     case 'domain_error': return messages.domainError;
     case 'unsupported_exponent': return messages.unsupportedOperation;
@@ -267,6 +269,8 @@ export default function Standard({ locale, messages: m, evaluate, combine, engin
   async function run(kind: Operation['kind'], work: (signal: AbortSignal, isCurrent: () => boolean) => Promise<void>) {
     if (operation.current || !acceptsWork) return;
     const current = { kind, controller: new AbortController() };
+    const release = enterCalculation(current.controller.signal, true);
+    if (!release) { setError('update_required'); return; }
     const isCurrent = () => operation.current === current;
     operation.current = current;
     setBusy(kind);
@@ -277,6 +281,7 @@ export default function Standard({ locale, messages: m, evaluate, combine, engin
     } catch {
       if (isCurrent()) setError('engine_unavailable');
     } finally {
+      release();
       if (isCurrent()) {
         operation.current = null;
         setBusy(null);

@@ -1,4 +1,5 @@
 import type { AdaptivePolicy } from './adaptive';
+import { enterCalculation } from './update-policy.ts';
 
 type WorkPolicy = Pick<AdaptivePolicy, 'pendingJobs'>;
 
@@ -20,7 +21,7 @@ export type ModuleWorkResult<T> =
   | { status: 'cancelled' | 'deferred' | 'queue_full' | 'failed' | 'timed_out' };
 
 type Refusal = Exclude<ModuleWorkResult<never>['status'], 'completed'>;
-type TaskOptions = { kind?: ModuleTaskClass; timeoutMs?: number; signal?: AbortSignal };
+type TaskOptions = { kind?: ModuleTaskClass; timeoutMs?: number; signal?: AbortSignal; groupSignal?: AbortSignal };
 type Job = {
   kind: ModuleTaskClass;
   admittedAt: number;
@@ -116,6 +117,8 @@ export function createModuleWork(signal: AbortSignal, initialPolicy: WorkPolicy)
       const maxWait = options.timeoutMs !== undefined && Number.isFinite(options.timeoutMs)
         ? Math.min(rule.limitMs, Math.max(1, options.timeoutMs)) : rule.deadlineMs;
 
+      const releaseOperation = enterCalculation(options.groupSignal ?? options.signal);
+      if (!releaseOperation) return Promise.resolve({ status: 'deferred' });
       return new Promise((resolve) => {
         let finished = false;
         let worker: ModuleWorker | undefined;
@@ -132,6 +135,7 @@ export function createModuleWork(signal: AbortSignal, initialPolicy: WorkPolicy)
         }
 
         function release(result: ModuleWorkResult<TResult>) {
+          releaseOperation?.();
           try {
             if (worker) {
               worker.onmessage = null;

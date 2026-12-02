@@ -1,4 +1,31 @@
 {
+  "update": {
+    "title": "更新",
+    "check": "检查更新",
+    "install": "安装更新",
+    "cancel": "取消下载",
+    "saved": "我已保存工作",
+    "blockedHelp": "请在安装前导出打开的文档。更新后即可开始新的计算。",
+    "webReady": "网页更新已准备就绪。请导出打开的文档，关闭所有 DARS 窗口，然后重新打开应用。",
+    "offlineHelp": "退出离线模式后即可检查更新。",
+    "network": "更新检查会连接 GitHub 上的 DARS 官方分发地址。文档和计算保留在此设备上。",
+    "trustUnavailable": "此候选版本没有生产签名密钥。您可以继续计算。",
+    "busy": "安装前可先完成当前计算。",
+    "initializing": "正在启动",
+    "checking": "正在检查更新",
+    "current": "尚未确认更新",
+    "available": "有可用更新",
+    "mandatory": "必须安装已验证的更新",
+    "downloading": "正在下载",
+    "verifying": "正在验证",
+    "installing": "正在安装",
+    "restarting": "正在重启",
+    "recovery": "需要恢复",
+    "temporaryFailure": "检查失败，请稍后重试。",
+    "offline": "离线",
+    "incompatible": "更新渠道不兼容",
+    "blocked": "已暂停新计算"
+  },
   "science": {
     "modules": {
       "statistics": {

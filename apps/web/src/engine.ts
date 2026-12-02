@@ -1,4 +1,5 @@
 import type { CalculationProof } from './calculation-proof';
+import { enterCalculation } from './update-policy.ts';
 
 export type Evaluation =
   | { ok: true; exact: string | null; approximate: string; value: string; proof?: CalculationProof }
@@ -227,9 +228,11 @@ export function startEngine(setStatus: (status: EngineStatus) => void, dependenc
     if (signal?.aborted) return Promise.resolve(CANCELLED);
     if (closed || status === 'unavailable') return Promise.resolve(UNAVAILABLE);
     if (queue.length + Number(Boolean(active)) >= policy.pendingJobs) return Promise.resolve(BUSY);
+    const release = enterCalculation(signal);
+    if (!release) return Promise.resolve({ ok: false, code: 'update_required' });
 
     return new Promise((resolve) => {
-      const job: Job = { request: { ...operation, id: ++nextId }, resolve };
+      const job: Job = { request: { ...operation, id: ++nextId }, resolve(result) { release(); resolve(result); } };
       if (signal) {
         const abort = () => {
           if (active === job) {
