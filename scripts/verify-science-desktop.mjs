@@ -7,11 +7,16 @@ import {runWindowsToolBenchmark} from '../benchmarks/windows-tool.mjs';
 const [baseline,candidate,receiptPath,outputArg]=process.argv.slice(2);
 assert(outputArg,'Pass baseline executable, reviewed candidate executable, verified candidate receipt, and output directory.');
 const receipt=JSON.parse(await readFile(receiptPath));
-assert(['0.5.0','0.5.1','0.6.0','0.6.1'].includes(receipt.exe_version));
+const baselines = {
+  '0.5.0': '../evidence/objective-04/revision-01/windows-artifact.json',
+  '0.5.1': '../evidence/objective-05/integrated-audit/windows-artifact.json',
+  '0.6.0': '../evidence/objective-05/revision-01/windows-artifact.json',
+  '0.6.1': '../evidence/objective-06/integrated-audit/windows-artifact.json',
+  '0.6.2': '../evidence/objective-06/revision-01/windows-artifact.json',
+};
+assert(Object.hasOwn(baselines,receipt.exe_version));
 const productivity=receipt.exe_version.startsWith('0.6.');
-const baseReceiptPath=receipt.exe_version==='0.6.1' ? '../evidence/objective-06/integrated-audit/windows-artifact.json' : productivity ? '../evidence/objective-05/revision-01/windows-artifact.json' : receipt.exe_version==='0.5.1'
-  ? '../evidence/objective-05/integrated-audit/windows-artifact.json'
-  : '../evidence/objective-04/revision-01/windows-artifact.json';
+const baseReceiptPath=baselines[receipt.exe_version];
 const baseReceipt=JSON.parse(await readFile(new URL(baseReceiptPath,import.meta.url)));
 const hash=data=>createHash('sha256').update(data).digest('hex');
 assert.equal(hash(await readFile(baseline)),baseReceipt.exe_sha256);
@@ -110,7 +115,7 @@ for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
       data.standardTimesMs=[];
       for(let i=0;i<12;i++){data.standardTimesMs.push(await calculateStandard({expression:(7+i)+'*3',expected:String((7+i)*3)}));}
       await sample('standard_idle','visible',6);
-      if(receipt.exe_version==='0.6.1') {
+      if(receipt.exe_version==='0.6.1'||receipt.exe_version==='0.6.2') {
         const {verifyProductivity}=await import('./verify-productivity-windows.mjs');
         const workspaceOut=join(out,label+'-productivity');
         await mkdir(workspaceOut,{recursive:true});
@@ -206,6 +211,11 @@ for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
           data.productivity=await verifyProductivity(page,expect,out);
           const { verifyIntelligenceLocal }=await import('./verify-intelligence-windows.mjs');
           data.intelligenceLocal=await verifyIntelligenceLocal(page,expect,out);
+        }
+        if(receipt.exe_version==='0.6.2'){
+          const {runDimensionalCases}=await import('./verify-flow-dimensions-ui.mjs');
+          await menu.selectOption('automation-studio');
+          data.dimensionalCases=await runDimensionalCases(page,false);
         }
         await session.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
         await session.detach();

@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/changelog.md)
 
+## 0.6.2 · Objective 06 dimensional correction
+
+The independent assessment rated 0.6.1 at 92/100 and made approval conditional on compound-unit algebra. Powers, products and quotients now check each unit exponent. Rust remains responsible for the numerical result.
+
 ## 0.6.1 · Objective 06 corrective revision
 
 The independent review of 0.6.0 scored 88/100 and requested corrections to cross-engine value semantics and verification of local inference availability. Owner approval of Objective 06 is pending.

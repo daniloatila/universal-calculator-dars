@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md)
 
+## 0.6.2 · Correção dimensional do Objetivo 06
+
+A revisão independente da 0.6.1 atribuiu 92/100 e condicionou a aprovação à álgebra das unidades compostas. A validação de potências, produtos e divisões passa a considerar cada expoente da unidade. O Rust continua responsável pelo resultado numérico.
+
 ## 0.6.1 · Revisão corretiva do Objetivo 06
 
 A auditoria independente da 0.6.0 atribuiu 88/100 e solicitou correção da semântica de valores entre motores e verificação das condições de inferência local. A aprovação do Objetivo 06 está pendente.

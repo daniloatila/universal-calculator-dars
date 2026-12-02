@@ -118,3 +118,79 @@ test('historical transfer metadata has a bounded structural validator and opaque
   assert.equal(code.kind,'opaque');assert.throws(()=>arithmeticPlan(code,'*',literalValue('2')),/semantic_mismatch/u);
   assert.throws(()=>literalValue('1'.repeat(10000)),/domain|limit/u);
 });
+
+// The expected numbers and exponents below come from hand reductions over
+// integers. Each accepted row obtains a Calculation Proof from the Rust CLI.
+type DimensionalExample = [string, string, string, string, string, string, string];
+const examples: DimensionalExample[] = [
+  ['5','m/s','^','2','1','m^2/s^2','25'],
+  ['6','m','/','2','m/s','s','3'],
+  ['2','m','*','3','m','m^2','6'],
+  ['10','m^2','/','2','m','m','5'],
+  ['2','kg','*','3','m/s^2','kg*m/s^2','6'],
+  ['12','m/s','/','3','m/s','1','4'],
+  ['4','m','*','2','s','m*s','8'],
+  ['1','m','+','20','cm','cm','120'],
+  ['3','kg*m/s','*','4','m/s','m^2*kg/s^2','12'],
+  ['18','kg*m^2/s^3','/','3','m^2/s^2','kg/s','6'],
+  ['2','m^2/s^3','^','3','1','m^6/s^9','8'],
+  ['2','m^2/s','^','-2','1','s^2/m^4','1/4'],
+  ['2','m/s','^','0','1','1','1'],
+  ['1','1','/','2','m/s','s/m','1/2'],
+  ['2','delta_degC','/','4','s','delta_degC/s','1/2'],
+  ['12','cm/s','/','3','cm/s','1','4'],
+  ['2','m','*','3','cm','cm*m','6'],
+];
+for (const [a,ua,op,b,ub,target,expected] of examples) {
+  test(`dimensional Rust proof: (${a} ${ua}) ${op} (${b} ${ub}) = ${expected} ${target}`,()=>{
+    const left=literalValue(a,ua,'left'), right=literalValue(b,ub,'right');
+    const plan=arithmeticPlan(left,op,right,target);
+    const proof=standard(plan.expression);
+    const result=arithmeticValue(left,op,right,proof,'result',target);
+    assert.equal(proof.result,expected);
+    assert.equal(result.canonical,expected);
+    assert.equal(result.unit,target);
+    if (target==='1') assert.equal(result.kind,'scalar');
+    assert.deepEqual(result.provenance.parents,['left','right']);
+  });
+}
+
+test('dimensional preflight rejects false targets, incompatible scales, currencies and affine temperatures',()=>{
+  const invalid: [string,string,string,string,string,string][]=[
+    ['5','m/s','^','2','1','m/s^2'],
+    ['6','m','/','2','m/s','1/s'],
+    ['1','m','+','1','s','m'],
+    ['110','BRL','+','110','USD','BRL'],
+    ['2','cm/s','*','4','s','m'],
+    ['1','cm','/','1','m','1'],
+    ['2','m/s','^','1/2','1','m/s'],
+    ['2','m/s','^','2','s','m^2/s^2'],
+    ['2','m^13/s','^','2','1','m^26/s^2'],
+    ['2','degC','*','2','s','degC*s'],
+    ['2','K','^','0','1','1'],
+    ['2','degC','+','2','delta_degC','degC'],
+    ['2','delta_degC','+','2','degC','delta_degC'],
+  ];
+  for (const [a,ua,op,b,ub,target] of invalid)
+    assert.throws(()=>arithmeticPlan(literalValue(a,ua),op,literalValue(b,ub),target),
+      /unit|semantic_mismatch/u,`(${a} ${ua}) ${op} (${b} ${ub}) -> ${target}`);
+  assert.throws(()=>compareValues(literalValue('1','cm/m'),'eq',literalValue('1','1')),/unit/u);
+  for (const malformed of ['m s','m.s','m///s','m/(s*s)','m·s','m^25','m^999','foo'.repeat(22),'1^99',
+    'a*b*c*d*e*f*g*h*i*j*k*l*m*n*o*p*q','degC/degC','K*s','BRL/USD','USD^0']) {
+    assert.throws(()=>literalValue('1',malformed),/unit/u,malformed);
+    assert.throws(()=>arithmeticPlan(literalValue('2','m'),'/',literalValue('2','m'),malformed),/unit/u,malformed);
+  }
+});
+
+test('equivalent reordered and canceled units survive subsequent arithmetic and comparison',()=>{
+  const force=combine(literalValue('2','kg'),'*',literalValue('3','m/s^2'),'m*kg/s^2');
+  const reordered=literalValue('6','kg*m/s^2');
+  assert.equal(compareValues(force,'eq',reordered),'true');
+  const sum=combine(force,'+',reordered);
+  assert.equal(sum.canonical,'12');
+  assert.equal(sum.unit,'m*kg/s^2');
+  const ratio=combine(force,'/',reordered,'1');
+  assert.equal(ratio.dimension,'dimensionless');
+  assert.equal(compareValues(ratio,'eq',literalValue('1')),'true');
+  assert.equal(compareValues(literalValue('1','s*m/m'),'eq',literalValue('1','s')),'true');
+});

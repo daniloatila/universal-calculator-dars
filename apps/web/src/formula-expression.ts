@@ -14,27 +14,43 @@ function merge(left: Dimensions, right: Dimensions, factor: number): Dimensions 
   const result = new Map(left);
   for (const [unit, exponent] of right) {
     const power = (result.get(unit) ?? 0) + factor * exponent;
-    if (!Number.isInteger(power) || Math.abs(power) > 24 || result.size > 16) fail('unit');
+    if (!Number.isInteger(power) || Math.abs(power) > 24) fail('unit');
     if (power) result.set(unit, power); else result.delete(unit);
   }
+  if (result.size > 16) fail('unit');
   return result;
 }
 function powerUnit(units: Dimensions, factor: number) { return merge(new Map(), units, factor); }
 function same(left: Dimensions, right: Dimensions) {
   return left.size === right.size && [...left].every(([key, power]) => right.get(key) === power);
 }
-function unitDimensions(unit: string): Dimensions {
+const temperatureUnits: Record<string,string> = { K:'delta_K',degC:'delta_degC',degF:'delta_degF',degR:'delta_degR' };
+const currencies = new Set('BRL USD EUR GBP JPY CHF CAD AUD CNY INR MXN AED SAR CLP KRW KWD BHD JOD'.split(' '));
+export const isCurrencyUnit = (unit: string) => currencies.has(unit);
+export function unitDimensions(unit: string): Dimensions {
   if (unit === '1') return new Map();
-  if (typeof unit !== 'string' || unit.length > 64 || !/^(?:1|[A-Za-z][A-Za-z0-9_]{0,15})(?:\^-?\d{1,2})?(?:[*/][A-Za-z][A-Za-z0-9_]{0,15}(?:\^-?\d{1,2})?)*$/u.test(unit)) fail('unit');
+  if (typeof unit !== 'string' || unit.length > 64 || !/^(?:1|[A-Za-z][A-Za-z0-9_]{0,15}(?:\^-?\d{1,2})?)(?:[*/][A-Za-z][A-Za-z0-9_]{0,15}(?:\^-?\d{1,2})?)*$/u.test(unit)) fail('unit');
   let value: Dimensions = new Map();
   for (const m of unit.matchAll(/([*/]?)([A-Za-z][A-Za-z0-9_]*|1)(?:\^(-?\d+))?/gu)) {
     const name = m[2]!;
+    // Offsets and currency exchanges require a separate operation. Disallow
+    // them inside declared composite units, including factors that cancel.
+    if (unit !== name && (Object.hasOwn(temperatureUnits,name) || isCurrencyUnit(name))) fail('unit');
     if (name !== '1') value = merge(value, new Map([[name, Number(m[3] ?? 1)]]), m[1] === '/' ? -1 : 1);
   }
   return value;
 }
 export function compatibleUnits(left: string, right: string) { return same(unitDimensions(left), unitDimensions(right)); }
-const temperatureUnits: Record<string,string> = { K:'delta_K',degC:'delta_degC',degF:'delta_degF',degR:'delta_degR' };
+
+// A unit symbol identifies its scale. Parse each operand separately before
+// composing its exponents, just as compileFormula does for expression nodes.
+export function matchesProductUnit(left: string, op: '*'|'/', right: string, target: string) {
+  const product = merge(unitDimensions(left), unitDimensions(right), op === '*' ? 1 : -1);
+  return same(product, unitDimensions(target));
+}
+export function matchesPowerUnit(base: string, exponent: number, target: string) {
+  return same(powerUnit(unitDimensions(base), exponent), unitDimensions(target));
+}
 function absoluteTemperature(units:Dimensions) {
   if (units.size===1) for (const [name,power] of units) {
     if (power===1 && Object.hasOwn(temperatureUnits,name)) return name;

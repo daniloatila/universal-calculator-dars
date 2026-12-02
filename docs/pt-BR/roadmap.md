@@ -40,3 +40,5 @@ Os 25 módulos e o gateway opcional passaram pela verificação técnica do cód
 A auditoria independente da 0.6.0 atribuiu 88/100 e solicitou correção da semântica de valores entre motores e verificação das condições de inferência local. A aprovação do Objetivo 06 está pendente.
 
 A revisão 0.6.1 reproduziu e corrigiu a perda de moeda e de precisão nos cálculos encadeados. A regressão inclui os 261 casos de navegador da 0.6.0 e o executável de revisão em Windows físico. A inferência com modelo treinado aguarda um provedor local disponível e autorizado. O estado READY_FOR_REVIEW passa a valer após quatro jobs aprovados no commit desta entrega. A aprovação do Objetivo 06 cabe ao proprietário. [Relatório da 0.6.1](../../evidence/objective-06/revision-01/REPORT.pt-BR.md)
+
+A auditoria independente atribuiu 92/100 à 0.6.1. A aprovação do Objetivo 06 aguarda a revisão dimensional 0.6.2. A inferência com modelo treinado continua em BLOCKED_EXTERNAL_DEPENDENCY. Antes da 1.0.0, validar uma inferência com um modelo local disponível e autorizado e vincular a proposta revisada a uma Calculation Proof do Rust.

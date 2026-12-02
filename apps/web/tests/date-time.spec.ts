@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { observeExportNetwork } from './fixtures/export-network';
 import { parseCalculationProofFile } from '../src/calculation-proof';
 import ar from '../src/locales/ar.json' with { type: 'json' };
 import en from '../src/locales/en.json' with { type: 'json' };
@@ -155,11 +156,8 @@ test('Date & Time resolves repeated local times and rejects skipped local times 
   }
 });
 
-test('Date & Time exports bundled time-zone provenance with exact offsets and DST flags', async ({ page, context }, testInfo) => {
-  const requests: string[] = [];
-  context.on('request', (request) => {
-    if (!request.url().startsWith('http://127.0.0.1:4174/')) requests.push(request.url());
-  });
+test('Date & Time exports bundled time-zone provenance with exact offsets and DST flags', async ({ page, baseURL }, testInfo) => {
+  const network = observeExportNetwork(page, baseURL!);
   await page.goto('/');
   await openWorkspace(page);
   await operation(page, 'timezone').click();
@@ -193,11 +191,11 @@ test('Date & Time exports bundled time-zone provenance with exact offsets and DS
   await expect(panel.getByText(pt.dateTime.proof.methods.iana_bundled_timezone_conversion, { exact: true })).toBeVisible();
   await panel.getByTestId('proof-import-file').setInputFiles({ name: 'date-time-proof.json', mimeType: 'application/json', buffer: bytes });
   await expect(panel.getByText('iana_bundled_timezone_conversion', { exact: true })).toBeVisible();
-  expect(requests).toEqual([]);
+  expect(network.externalRequests).toEqual([]);
   await testInfo.attach('date-time-zone-proof', {
     contentType: 'application/json', body: JSON.stringify({
       method: proof?.method, result: proof?.result, tzdbVersion: proof?.variables.tzdb_version,
-      tzdbFormat: proof?.variables.tzdb_format, options: proof?.options, externalRequests: [],
+      tzdbFormat: proof?.variables.tzdb_format, options: proof?.options, ...network,
     }),
   });
 });

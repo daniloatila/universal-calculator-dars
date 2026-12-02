@@ -2,14 +2,15 @@ param(
     [Parameter(Mandatory)][ValidateRange(1, [long]::MaxValue)][long] $ArtifactId,
     [Parameter(Mandatory)][ValidateRange(1, [long]::MaxValue)][long] $RunId,
     [Parameter(Mandatory)][ValidatePattern('^[a-f0-9]{40}$')][string] $Commit,
-    [ValidateSet('0.5.0','0.5.1','0.6.0','0.6.1')][string] $Version = '0.5.0'
+    [ValidateSet('0.5.0','0.5.1','0.6.0','0.6.1','0.6.2')][string] $Version = '0.5.0',
+    [ValidateRange(1, [int]::MaxValue)][int] $RunAttempt
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repository = 'daniloatila/universal-calculator-dars'
-$objective = if ($Version -in @('0.6.0','0.6.1')) { 'objective-06' } else { 'objective-05' }
-$branch = if ($Version -in @('0.6.0','0.6.1')) { 'codex/objective-06-productivity-automation-ai' } else { 'codex/objective-05-science-engineering-data' }
+$objective = if ($Version.StartsWith('0.6.')) { 'objective-06' } else { 'objective-05' }
+$branch = if ($objective -eq 'objective-06') { 'codex/objective-06-productivity-automation-ai' } else { 'codex/objective-05-science-engineering-data' }
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $api = "repos/$repository/actions"
 $artifactPath = "$api/artifacts/$ArtifactId"
@@ -31,8 +32,10 @@ function Get-ExeMachine([string] $Path) {
     } finally { $reader.Dispose() }
 }
 
-$run = Read-GitHubJson "$api/runs/$runId"
-$jobs = Read-GitHubJson "$api/runs/$runId/jobs?per_page=100"
+$runPath = "$api/runs/$RunId"
+if ($PSBoundParameters.ContainsKey('RunAttempt')) { $runPath += "/attempts/$RunAttempt" }
+$run = Read-GitHubJson $runPath
+$jobs = Read-GitHubJson "$runPath/jobs?per_page=100"
 $windows = @($jobs.jobs | Where-Object { $_.name -ceq 'verify (windows-latest)' })
 $artifact = Read-GitHubJson $artifactPath
 if ($run.id -ne $runId -or $run.head_sha -cne $commit -or

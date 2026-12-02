@@ -31,6 +31,15 @@ const transferLabels={
   hi:['संस्करण 1 दस्तावेज़। चलाने पर इकाई और अनिश्चितता के वर्तमान नियम लागू होंगे।','ऐतिहासिक परिणाम','संस्करण 2 की प्रति तैयार करें','स्थानांतरित मान','निर्णय'],
   ar:['مستند الإصدار الأول. يطبّق التشغيل قواعد الوحدات وعدم اليقين الحالية.','النتائج التاريخية','إعداد نسخة بالإصدار الثاني','القيمة المنقولة','القرار'],
 };
+const dimensionalReview={
+  en:['Review compound-unit targets. New calculations use the 0.6.2 dimensional rules.','Prepare a new calculation'],
+  'pt-BR':['Revise as unidades compostas de destino. Novos cálculos usam as regras dimensionais da 0.6.2.','Preparar um novo cálculo'],
+  es:['Revise las unidades compuestas de destino. Los nuevos cálculos usan las reglas dimensionales de 0.6.2.','Preparar un cálculo nuevo'],
+  fr:['Vérifiez les unités composées de destination. Les nouveaux calculs utilisent les règles dimensionnelles de la version 0.6.2.','Préparer un nouveau calcul'],
+  'zh-CN':['请检查复合目标单位。新计算采用 0.6.2 版的量纲规则。','准备新的计算'],
+  hi:['यौगिक लक्ष्य इकाइयों की जाँच करें। नई गणनाएँ 0.6.2 के विमीय नियमों का उपयोग करती हैं।','नई गणना तैयार करें'],
+  ar:['راجِع الوحدات المركبة المستهدفة. تستخدم الحسابات الجديدة قواعد الأبعاد من الإصدار 0.6.2.','تحضير حساب جديد'],
+};
 const format=(v:unknown)=>JSON.stringify(v,null,2);
 const labels={
   en:['Flow','Finance','Business','Statistics','Science','Load example','Flow definition','Run','Cancel','Open flow','Save flow','Select local data','Results','Save proof','Ready','Running','Failed','Cancelled','Steps','Source file','Verified by the engine','Data distribution','The file is open for review. Run it when ready.'],
@@ -56,6 +65,7 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
     const [file,setFile]=useState<File>();
     const [receipt,setReceipt]=useState<FlowReceipt>();
     const [historic,setHistoric]=useState<ReturnType<typeof openFlowFile>['historic']>();
+    const priorProof=historic!==undefined && historic.version<3;
     const [status,setStatus]=useState(14);
     const [error,setError]=useState('');
     const [progress,setProgress]=useState('');
@@ -123,13 +133,14 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
         }}/></label></div>
       {file && <p>{t[19]} · <bdi>{file.name}</bdi></p>}
       {legacy && <p>{transferLabels[locale][0]}</p>}
-      {historic?.version===1 && <details><summary>{transferLabels[locale][1]}</summary>
+      {(!legacy && status===22 && !historic || historic?.version===2) && <p>{dimensionalReview[locale][0]}</p>}
+      {priorProof && <details><summary>{transferLabels[locale][1]}</summary>
         <pre dir="ltr">{format(historic.outputs)}</pre></details>}
-      {legacy && <button data-testid="flow-migrate" onClick={()=>{
+      {(legacy || priorProof) && <button data-testid="flow-migrate" onClick={()=>{
         try{change({...draft,text:format({...parseFlow(draft.text),version:2})});}
         catch{setError('invalid_input');setStatus(16);}
-      }}>{transferLabels[locale][2]}</button>}
-      <div className="flow-toolbar"><button data-testid="flow-run" disabled={status===15 || historic?.version===1} onClick={()=>void start()}>{t[7]}</button>
+      }}>{legacy?transferLabels[locale][2]:dimensionalReview[locale][1]}</button>}
+      <div className="flow-toolbar"><button data-testid="flow-run" disabled={status===15 || priorProof} onClick={()=>void start()}>{t[7]}</button>
         <button disabled={status!==15} onClick={()=>controller.current?.abort()}>{t[8]}</button>
         <button onClick={()=>{try{const flow=parseFlow(draft.text);download(flow.id+'.darsflow',format(flow));}
           catch{setError('invalid_input');setStatus(16);}}}>{t[10]}</button>

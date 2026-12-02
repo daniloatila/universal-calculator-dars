@@ -133,8 +133,11 @@ function resolve(v: Json, env: Map<string,Json>, source:string, reserve:(bytes:n
     return value===undefined ? invalid('invalid_reference') : value;
   }
   reserve(16+16*Object.keys(v).length);
-  const resolved=Object.fromEntries(Object.entries(v).map(([k,t])=>[k,resolve(t,env,source+'.'+k,reserve)]));
-  if (Object.keys(resolved).length===2 && typeof resolved.unit==='string' && Object.hasOwn(resolved,'value')) {
+  const quantityShape=Object.keys(v).length===2 && Object.hasOwn(v,'unit') && Object.hasOwn(v,'value');
+  const resolved=Object.fromEntries(Object.entries(v).map(([k,t])=>[
+    k,quantityShape && k==='unit' && typeof t==='string' ? t : resolve(t,env,source+'.'+k,reserve)
+  ]));
+  if (quantityShape && typeof resolved.unit==='string') {
     const transfer=quantity(resolved,source);
     return {value:protect(transfer.canonical,{transfer}),unit:transfer.unit};
   }
@@ -148,7 +151,7 @@ type Trace = {
   tolerance?:string; scalarPurpose?:string; dataInputs?:NonNullable<FlowAnnotation['origin']>[];
 };
 export const maxFlowFileBytes = 4 * 1024 * 1024;
-type Historic = Pick<FlowReceipt,'trace'|'outputs'|'sourceHashes'> & {version:1|2; values?:FlowReceipt['values']};
+type Historic = Pick<FlowReceipt,'trace'|'outputs'|'sourceHashes'> & {version:1|2|3; values?:FlowReceipt['values']};
 // Keep the original number tokens for validation before JSON can round them.
 function flowSource(text:string):string {
   let depth=0,start=-1,pending=false;
@@ -167,17 +170,17 @@ export function openFlowFile(text: string): {flow:AutomationFlow; historic?:Hist
   const v: unknown=JSON.parse(text);
   if (!obj(v) || v.format!=='dars-flow-proof') return {flow:parseFlow(text)};
   keys(v,['format','version','flow','status','trace','outputs','sourceHashes','elapsedMs','includesApproximation','limits','used','error','values','omittedTraceEntries']);
-  if((v.version!==1 && v.version!==2) || (v.version===2 && !obj(v.values)) || !obj(v.flow) || !Array.isArray(v.trace) || v.trace.length>241 || !obj(v.outputs) || !Array.isArray(v.sourceHashes) ||
+  if((v.version!==1 && v.version!==2 && v.version!==3) || (v.version!==1 && !obj(v.values)) || !obj(v.flow) || !Array.isArray(v.trace) || v.trace.length>241 || !obj(v.outputs) || !Array.isArray(v.sourceHashes) ||
     v.sourceHashes.length>240 || v.sourceHashes.some(h=>typeof h!=='string' || !/^[0-9a-f]{64}$/.test(h))) invalid();
   return {flow:parseFlow(flowSource(text)), historic:{version:v.version,values:v.values as unknown as FlowReceipt['values'], trace:v.trace as unknown as Trace[], outputs:v.outputs, sourceHashes:v.sourceHashes as string[]}};
 }
 export function matchesHistoric(current: FlowReceipt, historic: Historic) {
-  return historic.version===2 && current.status==='verified' &&
+  return historic.version===current.version && current.status==='verified' &&
     JSON.stringify([current.trace,current.outputs,current.sourceHashes,current.values])===
     JSON.stringify([historic.trace,historic.outputs,historic.sourceHashes,historic.values]);
 }
 export interface FlowReceipt {
-  format: 'dars-flow-proof'; version: 2; flow: AutomationFlow;
+  format: 'dars-flow-proof'; version: 3; flow: AutomationFlow;
   values:Record<string,FlowAnnotation>;
   status:'verified'|'failed'|'cancelled'; trace:Trace[]; outputs:ObjectValue; error?:string;
   sourceHashes:string[]; elapsedMs:number; omittedTraceEntries?:number;
@@ -191,7 +194,7 @@ export async function runFlow(flow:AutomationFlow,session:CapabilitySession,file
   if(doc.version===1 && migration!=='apply-v2-semantics')invalid('migration_required');
   const start=performance.now();
   const limits={iterations:64,operations:240,bytes:session.getBudget(),rows:200000,deadlineMs:60000};
-  const receipt:FlowReceipt={format:'dars-flow-proof',version:2,values:{},flow:doc,status:'failed',trace:[],outputs:{},sourceHashes:[],elapsedMs:0,
+  const receipt:FlowReceipt={format:'dars-flow-proof',version:3,values:{},flow:doc,status:'failed',trace:[],outputs:{},sourceHashes:[],elapsedMs:0,
     includesApproximation:false,limits,used:{operations:0,chargedBytes:0,rows:0}};
   const deadline=new AbortController();
   const cancel=()=>deadline.abort();

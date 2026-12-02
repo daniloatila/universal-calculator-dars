@@ -117,3 +117,58 @@ test('A version 1 saved flow shows its old outputs and requires a deliberate mig
   await page.getByTestId('flow-run').click();
   await expect(page.getByTestId('flow-results')).toContainText('"9"');
 });
+
+test('Compound velocity powers and distance divided by velocity require the correct target dimensions',async({page})=>{
+  await open(page);
+  const velocity={value:'5',unit:'m/s'}, distance={value:'6',unit:'m'}, slower={value:'2',unit:'m/s'};
+  const cases=[
+    {left:velocity,operator:'^',right:'2',unit:'m^2/s^2',value:'25'},
+    {left:velocity,operator:'^',right:'2',unit:'m/s^2',value:null},
+    {left:distance,operator:'/',right:slower,unit:'s',value:'3'},
+    {left:distance,operator:'/',right:slower,unit:'1/s',value:null},
+  ];
+  for(const {left,operator,right,unit,value} of cases){
+    const receipt=await run(page,[{...math('x',left,operator,right),unit}],['x']);
+    if(value===null){
+      expect(receipt.status).toBe('failed');
+      expect(receipt.error).toBe('unit');
+      expect(receipt.trace[0]?.proof).toBeUndefined();
+    }else{
+      expect(receipt.outputs.x).toEqual({value,unit});
+      expect(receipt.trace[0]?.proof).toMatchObject({module:'standard',result:value});
+      expect(receipt.values['/x/value']?.transfer).toMatchObject({canonical:value,unit});
+    }
+  }
+});
+
+test('A speed from a pinned formula retains its unit in references, branches and iterations',async({page})=>{
+  await open(page);
+  const velocity={id:'velocity',op:'formula',formula:'constant-speed',version:'1.0.0',
+    arguments:{distance:{value:'10',unit:'m'},time:{value:'2',unit:'s'}}};
+  const result=await run(page,[velocity,
+    {id:'choice',op:'choose',left:{value:'1',unit:'1'},compare:'gt',right:'0',result:'v',
+      then:[declare('v',ref('velocity'))],else:[declare('v',{value:'0',unit:'m/s'})]},
+    {id:'batch',op:'each',items:[ref('choice')],body:[{...math('squared',ref('item'),'^','2'),unit:'m^2/s^2'}],result:'squared'},
+  ],['choice','batch']);
+  expect(result.outputs).toEqual({choice:{value:'5',unit:'m/s'},batch:[{value:'25',unit:'m^2/s^2'}]});
+  expect(result.values['/choice/value']?.transfer?.unit).toBe('m/s');
+  expect(result.values['/batch/0/value']?.transfer?.unit).toBe('m^2/s^2');
+});
+
+test('A pre-correction v2 dimensional proof opens as history before the new rules are applied',async({page})=>{
+  await open(page);
+  const flow=doc([{...math('x',{value:'5',unit:'m/s'},'^','2'),unit:'m/s^2'}],['x']);
+  const historic={format:'dars-flow-proof',version:2,flow,values:{},trace:[],outputs:{x:{value:'25',unit:'m/s^2'}},sourceHashes:[]};
+  const picker=page.locator('[data-testid="automation-studio"] input[type=file]').first();
+  await picker.setInputFiles({name:'historical.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(historic))});
+  await expect(page.getByTestId('flow-run')).toBeDisabled();
+  await page.getByText('Historical outputs',{exact:true}).click();
+  await expect(page.locator('[data-testid="automation-studio"] details pre')).toContainText('m/s^2');
+  await page.getByTestId('flow-migrate').click();
+  await page.getByTestId('flow-run').click();
+  await expect(page.getByTestId('flow-status')).toContainText('Failed unit');
+  await picker.setInputFiles({name:'original.darsflow',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(flow))});
+  await expect(page.getByText('Review compound-unit targets. New calculations use the 0.6.2 dimensional rules.')).toBeVisible();
+  await expect(page.getByTestId('flow-results')).toHaveCount(0);
+  await expect(page.getByTestId('flow-run')).toBeEnabled();
+});

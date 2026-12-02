@@ -1,7 +1,7 @@
 import type { CalculationProof, FinanceTransferMetric } from './calculation-proof.ts';
 import { divide, fraction, intervalOp, minus, order, plus, render, times } from './transfer-rational.ts';
 import type { Fraction, Range } from './transfer-rational.ts';
-import { compatibleUnits } from './formula-expression.ts';
+import { compatibleUnits, isCurrencyUnit, matchesPowerUnit, matchesProductUnit, unitDimensions } from './formula-expression.ts';
 
 type Kind = 'scalar' | 'quantity' | 'money' | 'financial' | 'statistic' | 'opaque';
 type Origin = {
@@ -16,7 +16,6 @@ export type TransferValue = {
   context: Record<string,string>; required: string[]; provenance: Origin;
 };
 const financialModules = new Set(['financial','investment','business','loans','tax']);
-const supportedCurrencies = new Set('BRL USD EUR GBP JPY CHF CAD AUD CNY INR MXN AED SAR CLP KRW KWD BHD JOD'.split(' '));
 const unitPattern = /^[A-Za-z0-9°Δ_%][A-Za-z0-9°Δ_%.*^/ -]{0,63}$/u;
 const missing = new Set(['','null','unspecified','unknown']);
 const zero: Fraction = [0n,1n], one: Fraction = [1n,1n];
@@ -35,10 +34,21 @@ function sourceId(source:string) { return text(source,256) ? source : fail('inva
 function unitKind(unit:string):[Kind,string] {
   if (!unitPattern.test(unit)) fail('unit');
   if (unit==='1') return ['scalar','dimensionless'];
+  if (['K','degC','degF','degR','°C','°F','°R'].includes(unit)) return ['quantity','absolute_temperature'];
+  // These converter and percentage labels can be transported intact. They
+  // have no coefficient or affine transform in the compound-unit grammar.
+  if (unit==='L/100km' || unit==='%' || unit==='°') return ['quantity',unit];
+  if (!/^[A-Za-z][A-Za-z0-9_]{0,15}$/u.test(unit)) {
+    const factors=unitDimensions(unit);
+    if (!factors.size) return ['scalar','dimensionless'];
+    if (factors.size===1) {
+      const [symbol,power]=[...factors][0]!;
+      if (power===1) unit=symbol;
+    }
+  }
   if (Object.hasOwn(linearScales,unit)) return ['quantity',linearScales[unit]![0]];
-  if (['K','degC','degF','degR','°C','°F'].includes(unit)) return ['quantity','absolute_temperature'];
   // A financial proof supplies its currency explicitly. Standalone units only use the calculator's supported currencies.
-  if (supportedCurrencies.has(unit)) return ['money','currency'];
+  if (isCurrencyUnit(unit)) return ['money','currency'];
   return ['quantity',unit];
 }
 export function literalValue(value:string,unit='1',source='literal'):TransferValue {
@@ -169,9 +179,13 @@ export function hasSpecializedContext(v:TransferValue):boolean {
   return v.kind==='opaque'||v.kind==='financial'||v.kind==='statistic'||v.dimension==='absolute_temperature'||
     v.kind==='money' && Object.hasOwn(v.context,'semantic');
 }
+function sameUnit(left:string,right:string) {
+  return left===right || compatibleUnits(left,right);
+}
 function sameContext(left:TransferValue,right:TransferValue) {
   if (left.kind==='opaque'||right.kind==='opaque') fail('semantic_mismatch');
-  if (left.kind!==right.kind || left.dimension!==right.dimension) fail('unit');
+  if (left.kind!==right.kind || (left.dimension!==right.dimension &&
+    !(left.kind==='quantity' && left.dimension===left.unit && right.dimension===right.unit && sameUnit(left.unit,right.unit)))) fail('unit');
   const keys=new Set([...left.required,...right.required,...['semantic','currency','rate_nature','nature','periodicity'].filter(k=>
     Object.hasOwn(left.context,k) || Object.hasOwn(right.context,k))]);
   for (const key of keys) {
@@ -180,7 +194,7 @@ function sameContext(left:TransferValue,right:TransferValue) {
   }
 }
 function factor(unit:string,target:string):Fraction {
-  if (unit===target) return one;
+  if (sameUnit(unit,target)) return one;
   const from=Object.hasOwn(linearScales,unit)?linearScales[unit]:undefined;
   const to=Object.hasOwn(linearScales,target)?linearScales[target]:undefined;
   if (!from || !to || from[0]!==to[0]) fail('unit');
@@ -191,7 +205,7 @@ function scaledRange(q:TransferValue,scale:Fraction):Range|undefined {
   const r=bounds(q);
   return r && [times(r[0],scale),times(r[1],scale)];
 }
-const plain=(v:TransferValue)=>v.kind==='scalar' && v.unit==='1' && !Object.keys(v.context).length;
+const plain=(v:TransferValue)=>v.kind==='scalar' && sameUnit(v.unit,'1') && !Object.keys(v.context).length;
 function strictZero(v:TransferValue) {
   return plain(v) && v.provenance.kind==='literal' && v.exactness==='exact' && fraction(v.canonical)[0]===0n;
 }
@@ -199,7 +213,7 @@ function comparable(left:TransferValue,right:TransferValue) {
   if(left.kind==='opaque'||right.kind==='opaque') fail('semantic_mismatch');
   if (strictZero(left) || strictZero(right)) return;
   sameContext(left,right);
-  if (left.unit!==right.unit) fail('unit');
+  if (!sameUnit(left.unit,right.unit)) fail('unit');
 }
 export function compareValues(left:TransferValue,op:'lt'|'gt'|'eq',right:TransferValue,tolerance?:string):'true'|'false'|'indeterminate' {
   comparable(left,right);
@@ -223,25 +237,26 @@ function planned(left:TransferValue,op:string,right:TransferValue,target?:string
     sameContext(left,right);
     if(left.dimension==='absolute_temperature') fail('unit'); // Use Converter to express an explicit affine/difference operation.
     unit=target??left.unit;
-    if(left.unit!==right.unit && !target) fail('unit');
+    if(!target && !sameUnit(left.unit,right.unit)) fail('unit');
     a=factor(left.unit,unit);b=factor(right.unit,unit);template=left;
   } else if (plain(right) && (op==='*'||op==='/')) {
     unit=target??left.unit;a=factor(left.unit,unit);template=left;
   } else if (plain(left)&&op==='*') {
     unit=target??right.unit;b=factor(right.unit,unit);template=right;
   } else if (plain(left)&&plain(right)) {
-    if(target && target!=='1') fail('unit');
+    if(target!==undefined && !sameUnit(target,'1')) fail('unit');
+    unit=target??'1';
   } else {
     if(hasSpecializedContext(left)||hasSpecializedContext(right)||left.kind==='money'||right.kind==='money') fail('semantic_mismatch');
     if(!target) fail('unit');
     if (op==='^') {
-      if (!plain(right)||right.exactness!=='exact'||!/^\d{1,2}$/u.test(right.canonical) ||
-        !compatibleUnits(left.unit+'^'+right.canonical,target)) fail('unit');
-    } else if (!compatibleUnits(left.unit+op+right.unit,target)) fail('unit');
+      if (!plain(right)||right.exactness!=='exact'||!/^-?\d{1,2}$/u.test(right.canonical) ||
+        !matchesPowerUnit(left.unit,Number(right.canonical),target)) fail('unit');
+    } else if ((op!=='*' && op!=='/') || !matchesProductUnit(left.unit,op,right.unit,target)) fail('unit');
     unit=target;
   }
   if ((left.dimension==='absolute_temperature'||right.dimension==='absolute_temperature') && op!=='-') fail('unit');
-  if (!unitPattern.test(unit)) fail('unit');
+  unitKind(unit);
   const expression='('+scaled(left.canonical,a)+')'+op+'('+scaled(right.canonical,b)+')';
   return {a,b,template,unit,expression};
 }
@@ -313,7 +328,7 @@ function fxDate(value:string) {
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0,10)===value;
 }
 export function currencyConversionPlan(value:TransferValue,to:string,rate:string,referenceDate:string,rateSource:string) {
-  if (value.kind!=='money' || !supportedCurrencies.has(to) || to===value.unit || !fxDate(referenceDate) ||
+  if (value.kind!=='money' || !isCurrencyUnit(to) || to===value.unit || !fxDate(referenceDate) ||
     !text(rateSource,160) || order(fraction(rate),zero)<=0) fail('domain');
   return {expression:'('+value.canonical+')*('+render(fraction(rate))+')',unit:to};
 }

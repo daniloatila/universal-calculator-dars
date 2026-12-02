@@ -81,6 +81,15 @@ try{
         recovery:(await runFlow(minimal,small,undefined,lifetime.signal)).status};
       const retained=await runFlow({...expansive,inputs:{seed:'12345'}},small,undefined,lifetime.signal);
       checks.annotated_expansion={error:retained.error,worker_requests:calls,configured_bytes:small.getBudget()};
+      const metric=(value,unit)=>({value,unit});
+      for(const [label,left,operator,right,unit] of [
+        ['wrong_square_target',metric('5','m/s'),'^','2','m/s^2'],
+        ['wrong_division_target',metric('6','m'),'/',metric('2','m/s'),'1/s']
+      ]){
+        const prior=calls;
+        const outcome=await runFlow({...minimal,steps:[{id:'x',op:'arithmetic',left,operator,right,unit}]},small,undefined,lifetime.signal);
+        checks[label]={error:outcome.error,worker_requests:calls-prior};
+      }
       const dated={...minimal,steps:[
         {id:'table',op:'dataset',config:{format:'csv',types:{date:'date',value:'decimal'}}},
         {id:'calendar',op:'call',module:'date-time',operation:'calendar',input:{ref:'table.rows.0.date'}},
@@ -114,6 +123,8 @@ try{
   assert.equal(runs.modified_history,false);assert.equal(runs.cumulative_rows,'row_limit');
   assert.deepEqual(runs.request_expansion,{error:'resource_budget',worker_requests:0,configured_bytes:24576,recovery:'verified'});
   assert.deepEqual(runs.annotated_expansion,{error:'resource_budget',worker_requests:0,configured_bytes:24576});
+  assert.deepEqual(runs.wrong_square_target,{error:'unit',worker_requests:0});
+  assert.deepEqual(runs.wrong_division_target,{error:'unit',worker_requests:0});
   assert.equal(runs.cell_transfer.status,'verified');
   assert.equal(runs.cell_transfer.out.date,'2026-12-02');
   assert.equal(runs.cell_transfer.values['/x/date'].origin.type,'date');

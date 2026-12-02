@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { runWindowsToolBenchmark } from '../benchmarks/windows-tool.mjs';
 
 const [executable, expectedSha, output, version = '0.4.1'] = process.argv.slice(2);
-assert(executable && /^[0-9a-f]{64}$/u.test(expectedSha ?? '') && output && ['0.4.1','0.5.0','0.5.1','0.6.0','0.6.1'].includes(version),
+assert(executable && /^[0-9a-f]{64}$/u.test(expectedSha ?? '') && output && ['0.4.1','0.5.0','0.5.1','0.6.0','0.6.1','0.6.2'].includes(version),
   'Pass the Windows executable, its verified SHA-256, an output directory and supported review version.');
 const digest = createHash('sha256').update(await readFile(executable)).digest('hex');
 assert.equal(digest, expectedSha);

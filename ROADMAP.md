@@ -40,3 +40,5 @@ The audited code passed technical verification for 25 workspaces and the optiona
 The independent review of 0.6.0 scored 88/100 and requested corrections to cross-engine value semantics and verification of local inference availability. Owner approval of Objective 06 is pending.
 
 Revision 0.6.1 reproduced and corrected the loss of currency and precision in dependent calculations. The regression includes the 261 browser cases from 0.6.0 and the review executable on physical Windows. Trained-model inference awaits an available and authorized local provider. READY_FOR_REVIEW takes effect upon four successful jobs on this evidence commit. Objective 06 awaits the owner’s decision. [0.6.1 report](evidence/objective-06/revision-01/REPORT.md)
+
+The independent audit rated 0.6.1 at 92/100. Objective 06 approval awaits dimensional correction 0.6.2. Trained-model inference remains BLOCKED_EXTERNAL_DEPENDENCY. Before 1.0.0, validate an inference with an available, authorized local model and link its reviewed proposal to a Rust Calculation Proof.

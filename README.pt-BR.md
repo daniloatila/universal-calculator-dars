@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-O DARS é uma plataforma de computação local de Danilo Átila. O branch de revisão 0.6.1 reúne 25 ferramentas no Windows e no navegador. O Rust calcula os resultados, incluindo agregações racionais exatas e simulações reproduzíveis por semente. Cada registro identifica o método, as entradas e os limites aplicáveis. [Revisão do Data Lab](evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Objetivo 05](evidence/objective-05/REPORT.pt-BR.md)
+O DARS é uma plataforma de computação local de Danilo Átila. O branch de revisão 0.6.2 reúne 25 ferramentas no Windows e no navegador. O Rust calcula os resultados, incluindo agregações racionais exatas e simulações reproduzíveis por semente. Cada registro identifica o método, as entradas e os limites aplicáveis. [Revisão do Data Lab](evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Objetivo 05](evidence/objective-05/REPORT.pt-BR.md)
 
 Use a busca de ferramentas para encontrar o módulo pelo nome ou pela descrição. Na seção científica, escolha uma operação e carregue o exemplo para conferir o resultado e a prova de cálculo.
 
@@ -16,7 +16,7 @@ Use a busca de ferramentas para encontrar o módulo pelo nome ou pela descriçã
 
 A ferramenta ativa carrega seus próprios recursos matemáticos. Os registros de cálculo podem ser consultados e baixados localmente. A Standard funciona offline após a preparação da interface web, e as ferramentas avançadas ficam disponíveis offline quando seus recursos entram no cache. [Auditoria de idioma da 0.3.1](evidence/objective-03/revision-01/REPORT.pt-BR.md) · [Auditoria da 0.3.0](evidence/objective-03/REPORT.pt-BR.md) · [Registros de cálculo](evidence/objective-03/calculation-proof/contract.pt-BR.md)
 
-A 0.6.1 preserva a moeda e a precisão nos cálculos encadeados. Uma condição cujo resultado depende da faixa de incerteza admite o estado indeterminado. A versão 0.6.0 introduziu Math Notebook, Formula Studio e Automation Studio. Os três funcionam localmente com a IA desativada. O painel opcional DARS Intelligence para desktop consulta modelos no endereço de loopback selecionado. Consulte o [relatório de revisão](evidence/objective-06/revision-01/REPORT.pt-BR.md) e a [biblioteca de fórmulas](community/formulas/README.pt-BR.md).
+A 0.6.2 verifica as dimensões de potências, produtos e divisões de unidades compostas. A 0.6.1 preserva a moeda e a precisão nos cálculos encadeados. Uma condição cujo resultado depende da faixa de incerteza admite o estado indeterminado. A versão 0.6.0 introduziu Math Notebook, Formula Studio e Automation Studio. Os três funcionam localmente com a IA desativada. O painel opcional DARS Intelligence para desktop consulta modelos no endereço de loopback selecionado. Consulte o [relatório de revisão](evidence/objective-06/revision-01/REPORT.pt-BR.md) e a [biblioteca de fórmulas](community/formulas/README.pt-BR.md).
 
 ## Fundação
 

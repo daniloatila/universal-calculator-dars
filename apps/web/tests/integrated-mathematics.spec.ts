@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
+import { observeExportNetwork } from './fixtures/export-network';
 import { parseCalculationProofFile } from '../src/calculation-proof';
 import { proofLabels } from '../src/calculation-proof-labels';
 import { financeModules } from '../src/finance-modules';
@@ -124,12 +125,9 @@ test('Standard opens the shared Proof viewer offline on first use without loadin
   });
 });
 
-test('Standard exports localized originals and retained @ bindings and imports as inert text', async ({ page, context }, testInfo) => {
+test('Standard exports localized originals and retained @ bindings and imports as inert text', async ({ page, baseURL }, testInfo) => {
   await requireProbe(page);
-  const external: string[] = [];
-  context.on('request', (request) => {
-    if (!request.url().startsWith('http://127.0.0.1:4174/')) external.push(request.url());
-  });
+  const network = observeExportNetwork(page, baseURL!);
   await page.goto('/');
   await page.locator('details.settings summary').click();
   await page.locator('details.settings select').first().selectOption('pt-BR');
@@ -182,14 +180,14 @@ test('Standard exports localized originals and retained @ bindings and imports a
   await expect(page.getByTestId('result')).toContainText('2,828');
   expect((await probe(page)).calls).toBe(past.calls);
   expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(preferences);
-  expect(external).toEqual([]);
+  expect(network.externalRequests).toEqual([]);
   await panel.getByRole('button', { name: proofLabels['pt-BR'].dismiss, exact: true }).click();
   await expect(panel.getByText(proofLabels['pt-BR'].computed, { exact: true })).toBeVisible();
   await testInfo.attach('integrated-standard-proof', {
     contentType: 'application/json',
     body: JSON.stringify({ localizedOriginal: first.record.expression, replayInput: second.record.normalized,
       bindingIds: Object.keys(second.record.standard_bindings ?? {}), precision: second.record.precision,
-      errorBound: second.record.error_bound, importWorkerCalls: 0, persistedRecords: 0, externalRequests: [] }),
+      errorBound: second.record.error_bound, importWorkerCalls: 0, persistedRecords: 0, ...network }),
   });
 });
 
