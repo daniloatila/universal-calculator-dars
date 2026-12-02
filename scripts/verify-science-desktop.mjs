@@ -231,7 +231,7 @@ for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
         if(['0.6.2','0.9.0'].includes(receipt.exe_version)){
           const {runDimensionalCases}=await import('./verify-flow-dimensions-ui.mjs');
           await menu.selectOption('automation-studio');
-          data.dimensionalCases=await runDimensionalCases(page,false);
+          data.dimensionalCases=await runDimensionalCases(page,false,receipt.exe_version);
         }
         await session.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
         await session.detach();

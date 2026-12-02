@@ -16,6 +16,12 @@ PAIR = Path(os.environ.get("DARS_NSIS_REVIEW_PAIR", ARTIFACTS / "nsis-upgrade-pa
 assert PAIR.parent == ARTIFACTS and PAIR.name.startswith("nsis-upgrade-pair")
 HOME = ARTIFACTS / "updater-rehearsal"
 REGISTRY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\DARS Upgrade Review"
+HOSTED_MODE = os.environ.get("DARS_REVIEW_HOSTED_MODE", "")
+if HOSTED_MODE and (os.environ.get("GITHUB_ACTIONS") != "true" or HOSTED_MODE not in ("package-only","gui-diagnostic")):
+    raise ValueError("Hosted review modes require an actual GitHub Actions Windows job")
+
+class UnavailableCdp(RuntimeError):
+    """A live review process never advertised its WebView debugging port."""
 
 def digest(path):
     with path.open("rb") as source:
@@ -94,8 +100,11 @@ def review(stage):
     uninstall = install / "uninstall.exe"
     processes = []
     def launch(mode):
+        if HOSTED_MODE == "package-only":
+            return
         app = subprocess.Popen([str(binary)], env=env)
         observed = []
+        cdp_unavailable = False
         try:
             # Query only the children of this disposable app. No command lines are emitted.
             def observe_tree():
@@ -107,12 +116,30 @@ def review(stage):
                     "$ids+=$children} while ($children.Count); ConvertTo-Json -InputObject @($ids) -Compress",
                     DARS_REVIEW_PID=str(app.pid)))
                 return len(observed) > 1
-            wait_for(observe_tree,20)
-            subprocess.run(["node", str(ROOT / "scripts/distribution/probe-review-webview.mjs"), str(stage), mode], check=True, timeout=65)
+            if HOSTED_MODE == "gui-diagnostic":
+                observe_tree()
+            else:
+                wait_for(observe_tree,20)
+            probe = subprocess.run(["node", str(ROOT / "scripts/distribution/probe-review-webview.mjs"),
+                                    str(stage), mode],timeout=65)
+            if HOSTED_MODE == "gui-diagnostic" and probe.returncode == 72 and app.poll() is None:
+                cdp_unavailable = True
+                observe_tree()
+                raise UnavailableCdp("A live hosted process did not advertise a WebView debugging port")
+            probe.check_returncode()
+            if HOSTED_MODE == "gui-diagnostic":
+                observe_tree()
+                assert len(observed)>1, "Expected DARS and its WebView child on a successful GUI probe"
         finally:
             if app.poll() is None:
                 power("$p=Get-Process -Id $env:DARS_REVIEW_PID -ErrorAction SilentlyContinue; if($p){$null=$p.CloseMainWindow()}", DARS_REVIEW_PID=str(app.pid))
-                app.wait(timeout=20)
+                try:
+                    app.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    if not cdp_unavailable:
+                        raise
+                    app.terminate()
+                    app.wait(timeout=15)
             assert app.poll() is not None
             if observed:
                 def tree_exited():
@@ -158,7 +185,8 @@ def review(stage):
                      updated_setup_sha256=digest(next_setup), preserved_math_notebook_sha256=document_hash,
                      preserved_document_hashes=expected_documents,
                      unicode_install_path=True, uninstall=True,reinstallation=True, test_registry_absent=True,
-                     launches=[json.loads((stage / ("webview-"+mode+".json")).read_text()) for mode in ("before","after","reinstalled")],
+                     rehearsal_mode=HOSTED_MODE or "full", ui_tested=HOSTED_MODE != "package-only",
+                     launches=[] if HOSTED_MODE == "package-only" else [json.loads((stage / ("webview-"+mode+".json")).read_text()) for mode in ("before","after","reinstalled")],
                      processes=processes)
         (stage / "physical-upgrade.json").write_text(json.dumps(audit,indent=2)+"\n")
         print("Verified signed update, offline status, preservation, uninstall and reinstall:", stage.name)
@@ -173,4 +201,9 @@ if __name__ == "__main__":
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         stage = Path(tempfile.mkdtemp(prefix="run-",dir=HOME))
         print(stage.name, flush=True)
-        review(stage)
+        try:
+            review(stage)
+        except UnavailableCdp as failure:
+            assert not registered(), "Hosted GUI review cleanup failed"
+            print(f"DARS_REVIEW_CDP_UNAVAILABLE: {failure}", flush=True)
+            raise SystemExit(72)

@@ -6,7 +6,14 @@ const require = createRequire(new URL('../../apps/web/package.json', import.meta
 const { chromium } = require('@playwright/test');
 const [port, output] = process.argv.slice(2);
 assert(/^\d{1,5}$/.test(port));
-const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 30_000 });
+const endpoint = `http://127.0.0.1:${port}`;
+const until = Date.now() + 30_000;
+while (Date.now() < until) {
+  const reply = await fetch(endpoint + '/json/version', { signal: AbortSignal.timeout(1_000) }).catch(() => null);
+  if (reply?.ok) break;
+  await new Promise(resolve => setTimeout(resolve, 250));
+}
+const browser = await chromium.connectOverCDP(endpoint, { timeout: 10_000 });
 try {
   const pages = browser.contexts().flatMap(context => context.pages());
   const page = pages.find(p => {

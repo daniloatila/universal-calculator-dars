@@ -112,7 +112,8 @@ def macos(output):
                 child.wait(timeout=15)
         run("ditto", "-c", "-k", "--keepParent", app, Path(tmp) / "copied.zip")
     return {"dmg": ["read-only-mount", "copy", "bundle-identity", "launch-process", "exit"],
-            "architecture": arch, "os": text("sw_vers", "-productVersion"),
+            "architecture": arch, "host_architecture": text("uname", "-m"),
+            "os": text("sw_vers", "-productVersion"), "xcode": text("xcodebuild", "-version"),
             "gatekeeper_notarization": "not verified"}
 
 
@@ -157,6 +158,8 @@ def ios(output, app):
         raise RuntimeError("Unexpected simulator identifier")
     available = json.loads(text("xcrun", "simctl", "list", "devices", "available", "-j"))
     evidence = []
+    result = {"devices": evidence, "host_architecture": text("uname", "-m"),
+              "os": text("sw_vers", "-productVersion"), "xcode": text("xcodebuild", "-version")}
     for family in ("iPhone", "iPad"):
         found = [(runtime, dev) for runtime, devices in available["devices"].items()
                  if ".iOS-" in runtime for dev in devices if dev["name"].startswith(family)]
@@ -176,12 +179,12 @@ def ios(output, app):
             run("xcrun", "simctl", "uninstall", udid, identifier)
             evidence.append({"device": dev["name"], "runtime": runtime, "kind": "simulator",
                              "checks": ["install", "launch", "screenshot", "terminate", "uninstall"]})
-            (output / "smoke.json").write_text(json.dumps({"devices": evidence}, indent=2) + "\n",
+            (output / "smoke.json").write_text(json.dumps(result, indent=2) + "\n",
                                                 encoding="utf8")
             run(sys.executable, Path(__file__).with_name("safari.py"), output, family, udid)
         finally:
             run("xcrun", "simctl", "shutdown", udid)
-    return {"devices": evidence}
+    return result
 
 
 if __name__ == "__main__":

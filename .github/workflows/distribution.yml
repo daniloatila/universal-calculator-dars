@@ -51,7 +51,7 @@ jobs:
           - {runner: ubuntu-24.04, kind: linux, target: x86_64-unknown-linux-gnu}
           - {runner: ubuntu-24.04-arm, kind: linux, target: aarch64-unknown-linux-gnu}
           - {runner: macos-15-intel, kind: macos, target: x86_64-apple-darwin}
-          - {runner: macos-15, kind: macos, target: aarch64-apple-darwin}
+          - {runner: macos-latest, kind: macos, target: aarch64-apple-darwin}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 65
     steps:
@@ -91,11 +91,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/distribution/package.py windows-test x86_64-pc-windows-msvc artifacts/objective-07/nsis-upgrade-pair
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python scripts/distribution/updater-review-windows.py
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $receipt = @(Get-ChildItem -File -Path 'artifacts/objective-07/updater-rehearsal/run-*/physical-upgrade.json')
-          if ($receipt.Count -ne 1) { throw 'Expected one verified Windows upgrade receipt' }
-          Copy-Item -LiteralPath $receipt[0].FullName -Destination artifacts/native/hosted-upgrade.json
+          ./scripts/distribution/hosted-upgrade.ps1
       - if: ${{ !cancelled() && hashFiles('artifacts/native/*') != '' }}
         run: python scripts/distribution/package.py manifest ${{ matrix.target }} artifacts/native
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -106,7 +102,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  android:
+  android-build:
     needs: frontend
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -115,8 +111,33 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/candidate-assets
-      - name: Build and exercise the Android package on an emulator
+      - name: Build the review APK and AAB
         run: bash scripts/distribution/android.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-build-input
+          path: artifacts/native/
+          retention-days: 7
+          if-no-files-found: error
+
+  android:
+    needs: android-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.19.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-build-input
+          path: artifacts/native/
+      - run: npm ci --prefix apps/web --ignore-scripts
+      - name: Install the same APK and calculate in an Android emulator on a fresh runner
+        run: bash scripts/distribution/android-emulator.sh
       - if: ${{ !cancelled() && hashFiles('artifacts/native/*.apk') != '' }}
         run: python3 scripts/distribution/package.py manifest android-arm64-x86_64 artifacts/native
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -129,7 +150,7 @@ jobs:
 
   ios:
     needs: frontend
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

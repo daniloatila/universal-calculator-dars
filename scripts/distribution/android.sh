@@ -16,8 +16,6 @@ cli="$root/scripts/distribution/node_modules/@tauri-apps/cli/tauri.js"
 out="$root/artifacts/native"
 mkdir -p "$out"
 rustup target add aarch64-linux-android x86_64-linux-android
-npm ci --prefix apps/web --ignore-scripts
-sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator' 'platform-tools'
 (
   cd apps/desktop
   node "$cli" android init --ci --skip-targets-install
@@ -40,16 +38,4 @@ for extension in ("aab", "apk"):
     if len(paths) != 1: raise RuntimeError(f"Expected one {extension}: {paths}")
     copyfile(paths[0], Path(argv[1]) / f"dars-review-debug.{extension}")
 PY
-avdmanager create avd --force --name dars-review --package 'system-images;android-35;google_apis;x86_64' --device pixel <<<no
-if [[ -c /dev/kvm && ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
-emulator -avd dars-review -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/dars-emulator.log" 2>&1 &
-emulator_pid=$!
-trap 'adb emu kill >/dev/null 2>&1 || kill "$emulator_pid" 2>/dev/null || true' EXIT
-timeout 300 adb wait-for-device
-for _ in $(seq 1 150); do
-  if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]]; then break; fi
-  sleep 2
-done
-test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
-python3 scripts/distribution/smoke.py android "$out"
-python3 scripts/distribution/package.py manifest android-arm64-x86_64 "$out"
+(cd "$out" && sha256sum *.aab *.apk > SHA256SUMS)

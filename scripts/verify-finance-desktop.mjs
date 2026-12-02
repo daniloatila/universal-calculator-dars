@@ -12,7 +12,7 @@ const [baselineArgument, candidateArgument, expectedCandidateSha, outputArgument
   : candidateOnly ? [undefined, argumentsList[1], argumentsList[2], argumentsList[3]] : argumentsList;
 const candidateVersion = argumentsList[4] ?? (candidateOnly ? '0.5.0' : '0.4.0');
 const validCandidate = candidateArgument && /^[a-f0-9]{64}$/u.test(expectedCandidateSha ?? '') &&
-  /^(?:0\.4\.[01]|0\.5\.[01]|0\.6\.[012])$/u.test(candidateVersion);
+  /^(?:0\.4\.[01]|0\.5\.[01]|0\.6\.[012]|0\.9\.0)$/u.test(candidateVersion);
 assert(outputArgument && (baselineOnly ? baselineArgument && argumentsList.length === 3
   : validCandidate && [4,5].includes(argumentsList.length) && (candidateOnly || baselineArgument)),
   'Pass BASELINE_EXE CANDIDATE_EXE VERIFIED_SHA256 OUTPUT_JSON [VERSION], --baseline-only BASELINE_EXE OUTPUT_JSON, or --candidate-only CANDIDATE_EXE VERIFIED_SHA256 OUTPUT_JSON [VERSION].');

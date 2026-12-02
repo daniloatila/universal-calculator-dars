@@ -11,7 +11,7 @@ const cases = [
   {id:'incorrect_reciprocal', left:quantity('6','m'), operator:'/', right:quantity('2','m/s'), unit:'1/s', expected:null},
 ];
 
-export async function runDimensionalCases(page, before=false) {
+export async function runDimensionalCases(page, before=false, expectedEngineVersion=before?'0.6.1':'0.6.2') {
   const records={};
   for (const {id,left,operator,right,unit,expected} of cases) {
     const flow = {format:'dars-flow',version:2,id,inputs:{},steps:[{id:'result',op:'arithmetic',left,operator,right,unit}],outputs:['result']};
@@ -30,7 +30,7 @@ export async function runDimensionalCases(page, before=false) {
       assert.deepEqual(proof.outputs.result,{value:amount,unit});
       assert.equal(proof.values['/result/value'].transfer.unit,unit);
       assert.equal(proof.trace[0].proof.result,amount);
-      assert.equal(proof.trace[0].proof.engine_version,before?'0.6.1':'0.6.2');
+      assert.equal(proof.trace[0].proof.engine_version,expectedEngineVersion);
     } else {
       assert.equal(proof.error,'unit',id);
       assert.equal(proof.used.operations,1); // Counts the flow statement even if it rejects before dispatch.

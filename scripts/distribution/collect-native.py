@@ -16,7 +16,8 @@ TARGETS = {
     "x86_64-apple-darwin": "macos", "aarch64-apple-darwin": "macos",
     "android": "android", "ios-ipados": "ios-ipados",
 }
-SMOKES = ("smoke.json", "fedora-rpm.json", "hosted-upgrade.json", "android-webview.json", "safari-macOS.json",
+SMOKES = ("smoke.json", "fedora-rpm.json", "hosted-upgrade.json", "hosted-gui-upgrade.json",
+          "hosted-webview-availability.json", "emulator-startup.json", "android-webview.json", "safari-macOS.json",
           "safari-iPhone.json", "safari-iPad.json")
 
 
@@ -48,9 +49,9 @@ def collect(run_id, selected):
         manifest = json.loads((folder / "manifest.json").read_bytes())
         if manifest["source_commit"] != run["head_sha"] or int(manifest["github_run"]) != run_id:
             raise RuntimeError("Manifest's source/run differs from GitHub")
-        matches = [job for job in jobs if target in job["name"]
-                   or (target == "ios-ipados" and job["name"].split(" / ")[-1] == "ios")
-                   or (target == "android" and job["name"].split(" / ")[-1] == "android")]
+        mobile_job = {"ios-ipados": "ios", "android": "android"}.get(target)
+        matches = [job for job in jobs if (job["name"].split(" / ")[-1] == mobile_job
+                   if mobile_job else target in job["name"])]
         if len(matches) != 1:
             raise RuntimeError("Missing or ambiguous platform job")
         job = matches[0]
@@ -73,6 +74,13 @@ def collect(run_id, selected):
         }
         summary["inspected_binary_headers"] = json.loads(subprocess.check_output([
             sys.executable, str(Path(__file__).with_name("inspect-packages.py")), target, str(folder)]))
+        if target == "android":
+            builds = [j for j in jobs if j["name"].split(" / ")[-1] == "android-build"]
+            if builds:
+                if len(builds) != 1 or builds[0]["conclusion"] != "success":
+                    raise RuntimeError("No successful Android build supplying the tested binaries")
+                summary["build_job"] = builds[0]["html_url"]
+                summary["input_archive_digest_github"] = artifacts["android-build-input"]["digest"]
         if job["conclusion"] != "success":
             summary["failed_steps"] = [s["name"] for s in job["steps"] if s["conclusion"] == "failure"]
         output = PUBLIC / TARGETS[target]

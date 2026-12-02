@@ -11,14 +11,22 @@ assert(['before', 'after', 'reinstalled'].includes(mode));
 const profile = join(directory, 'isolated-webview');
 const deadline = Date.now() + 30_000;
 let browser;
+let announcedPort = false;
 while (!browser && Date.now() < deadline) {
   try {
     const value = (await readFile(join(profile, 'EBWebView', 'DevToolsActivePort'), 'utf8')).split(/\r?\n/)[0];
-    if (/^\d{1,5}$/.test(value)) browser = await chromium.connectOverCDP('http://127.0.0.1:' + Number(value), {timeout: 900});
+    if (/^\d{1,5}$/.test(value) && Number(value) > 0 && Number(value) <= 65535) {
+      announcedPort = true;
+      browser = await chromium.connectOverCDP('http://127.0.0.1:' + Number(value), {timeout: 900});
+    }
   } catch {}
   if (!browser) await delay(100);
 }
-assert(browser, 'The isolated packaged WebView did not start');
+if (!browser && !announcedPort && process.env.GITHUB_ACTIONS === 'true' && process.env.DARS_REVIEW_HOSTED_MODE === 'gui-diagnostic') {
+  console.error('DARS_REVIEW_CDP_UNAVAILABLE: no debugging port advertised within 30 seconds.');
+  process.exit(72);
+}
+assert(browser, 'The isolated packaged WebView did not accept the CDP connection');
 try {
   const [context] = browser.contexts();
   const page = context.pages()[0] || await context.waitForEvent('page');
