@@ -4,7 +4,9 @@
 
 ## Objetivo atual
 
-**Objetivo 06 · Produtividade, automação e IA · 0.6.2 · READY_FOR_REVIEW**
+**Objetivo 07 · Distribuição e atualizações · 0.9.0 · IN_PROGRESS**
+
+Em 02/12/2026, o proprietário aprovou a 0.6.2 com **95/100** após a auditoria independente e autorizou o Objetivo 07 na versão candidata 0.9.0. A aprovação abrange a correção dimensional e preserva as pendências de pré-lançamento. [0.6.2](../../evidence/objective-06/approval.json)
 
 Em 24/11/2026, o proprietário aprovou o Objetivo 01 após a avaliação independente de 95/100 e autorizou o Objetivo 02. A entrega 0.1.1 revisada é a referência comparativa. [Aprovação](../../evidence/objective-01/approval.json) · [Revisão 01](../../evidence/objective-01/revision-01/REPORT.md) · [Relatório do Objetivo 02](../../evidence/objective-02/REPORT.md)
 
@@ -43,8 +45,8 @@ A 0.6.2 corrigiu as unidades compostas. A entrada em READY_FOR_REVIEW exige quat
 | 03 · Matemática universal | 0.3.1 | APPROVED | [Aprovação](../../evidence/objective-03/approval.json) · [Revisão 01](../../evidence/objective-03/revision-01/REPORT.pt-BR.md) · [Auditoria histórica da 0.3.0](../../evidence/objective-03/REPORT.pt-BR.md) |
 | 04 · Finanças e negócios | 0.4.1 | APPROVED | [Revisão 01](../../evidence/objective-04/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-04/revision-01/acceptance.json) · [Relatório 0.4.0](../../evidence/objective-04/REPORT.pt-BR.md) |
 | 05 · Ciência, engenharia e dados | 0.5.1 | APPROVED | [Relatório](../../evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-05/revision-01/acceptance.json) |
-| 06 · Produtividade, automação e IA | 0.6.2 | READY_FOR_REVIEW | [0.6.2](../../evidence/objective-06/revision-02/REPORT.pt-BR.md) · [0.6.1](../../evidence/objective-06/revision-01/REPORT.pt-BR.md) · [0.6.0](../../evidence/objective-06/REPORT.pt-BR.md) |
-| 07 · Distribuição e atualizações | 0.9.0 | NOT_STARTED | `evidence/objective-07/` |
+| 06 · Produtividade, automação e IA | 0.6.2 | APPROVED | [95/100](../../evidence/objective-06/approval.json) · [0.6.2](../../evidence/objective-06/revision-02/REPORT.pt-BR.md) · [0.6.1](../../evidence/objective-06/revision-01/REPORT.pt-BR.md) · [0.6.0](../../evidence/objective-06/REPORT.pt-BR.md) |
+| 07 · Distribuição e atualizações | 0.9.0 | IN_PROGRESS | `evidence/objective-07/` |
 | 08 · Auditoria global e lançamento | 1.0.0 | NOT_STARTED | `evidence/objective-08/` |
 
 ## Revisão e retomada

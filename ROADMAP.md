@@ -44,3 +44,5 @@ Revision 0.6.1 reproduced and corrected the loss of currency and precision in de
 The independent audit rated 0.6.1 at 92/100. Objective 06 approval awaits dimensional correction 0.6.2. Trained-model inference remains BLOCKED_EXTERNAL_DEPENDENCY. Before 1.0.0, validate an inference with an available, authorized local model and link its reviewed proposal to a Rust Calculation Proof.
 
 Version 0.6.2 corrected compound units. READY_FOR_REVIEW takes effect after four successful jobs on this delivery commit. The owner’s decision is pending. [Dimensional review](evidence/objective-06/revision-02/REPORT.md)
+
+On 2026-12-02 the owner approved 0.6.2 at **95/100** following independent audit and authorized Objective 07 for the 0.9.0 development candidate. Approval covers the dimensional correction and retains the pre-release follow-ups. [0.6.2](evidence/objective-06/approval.json)

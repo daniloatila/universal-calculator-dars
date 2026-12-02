@@ -44,3 +44,5 @@ A revisão 0.6.1 reproduziu e corrigiu a perda de moeda e de precisão nos cálc
 A auditoria independente atribuiu 92/100 à 0.6.1. A aprovação do Objetivo 06 aguarda a revisão dimensional 0.6.2. A inferência com modelo treinado continua em BLOCKED_EXTERNAL_DEPENDENCY. Antes da 1.0.0, validar uma inferência com um modelo local disponível e autorizado e vincular a proposta revisada a uma Calculation Proof do Rust.
 
 A 0.6.2 corrigiu as unidades compostas. A entrada em READY_FOR_REVIEW exige quatro jobs aprovados no commit desta entrega. A decisão do proprietário continua pendente. [Revisão dimensional](../../evidence/objective-06/revision-02/REPORT.pt-BR.md)
+
+Em 02/12/2026, o proprietário aprovou a 0.6.2 com **95/100** após a auditoria independente e autorizou o Objetivo 07 na versão candidata 0.9.0. A aprovação abrange a correção dimensional e preserva as pendências de pré-lançamento. [0.6.2](../../evidence/objective-06/approval.json)
