@@ -1,0 +1,105 @@
+{
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45"
+  },
+  "method": "Installed Edge on physical Windows. The context-level request recorder accepts same-origin app HTTP(S) and attributes a small list of internal WebUI requests to the separate privileged downloads frame. Other requests, including unknown or worker-initiated foreign requests, are reported. Only scheme, authority and counts leave the raw run.",
+  "earlier_unattributed_run": "../revision-01/edge-first-run.json",
+  "original": {
+    "start_utc": "2026-12-02T15:37:16.391Z",
+    "passed": 3,
+    "failed": 0,
+    "observations": {
+      "date-time-zone-proof": {
+        "method": "iana_bundled_timezone_conversion",
+        "result": "local=2024-11-03T05:30:00; utc=2024-11-03T05:30:00Z; from_offset=-04:00; to_offset=+00:00; from_dst=true; to_dst=false; resolution=earlier",
+        "tzdbVersion": "2026f",
+        "tzdbFormat": "rearguard",
+        "options": {
+          "disambiguation": "earlier",
+          "from": "America/New_York",
+          "to": "UTC"
+        },
+        "externalRequests": [],
+        "browserUi": {
+          "edge://downloads-hub": 27,
+          "edge://fileicon": 1,
+          "edge://resources": 15
+        }
+      },
+      "intercepted_external_request_control": {
+        "observed": "https://export-observer.invalid",
+        "transport": "Intercepted and aborted locally before network transmission."
+      },
+      "integrated-standard-proof": {
+        "localizedOriginal": "0,5×2",
+        "replayInput": "(@1)*2",
+        "bindingIds": [
+          "1"
+        ],
+        "precision": 24,
+        "errorBound": "5e-24",
+        "importWorkerCalls": 0,
+        "persistedRecords": 0,
+        "externalRequests": [],
+        "browserUi": {
+          "edge://downloads-hub": 33,
+          "edge://fileicon": 2,
+          "edge://resources": 15
+        }
+      }
+    },
+    "raw_report_sha256": "6ad1a92f0f11903dbaf58880913cc3855a32ff5252b864d45ac2a14a22a37b6a",
+    "asset_set_sha256": "1cc76bae7026736c653ca6f5ecec117af4cb0947ddbe119a5cf2ab7ac8d563d9",
+    "product_source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d"
+  },
+  "candidate": {
+    "start_utc": "2026-12-02T15:57:59.994Z",
+    "passed": 3,
+    "failed": 0,
+    "observations": {
+      "date-time-zone-proof": {
+        "method": "iana_bundled_timezone_conversion",
+        "result": "local=2024-11-03T05:30:00; utc=2024-11-03T05:30:00Z; from_offset=-04:00; to_offset=+00:00; from_dst=true; to_dst=false; resolution=earlier",
+        "tzdbVersion": "2026f",
+        "tzdbFormat": "rearguard",
+        "options": {
+          "disambiguation": "earlier",
+          "from": "America/New_York",
+          "to": "UTC"
+        },
+        "externalRequests": [],
+        "browserUi": {
+          "edge://downloads-hub": 29,
+          "edge://fileicon": 1,
+          "edge://resources": 15
+        }
+      },
+      "intercepted_external_request_control": {
+        "observed": "https://export-observer.invalid",
+        "transport": "Intercepted and aborted locally before network transmission."
+      },
+      "integrated-standard-proof": {
+        "localizedOriginal": "0,5×2",
+        "replayInput": "(@1)*2",
+        "bindingIds": [
+          "1"
+        ],
+        "precision": 24,
+        "errorBound": "5e-24",
+        "importWorkerCalls": 0,
+        "persistedRecords": 0,
+        "externalRequests": [],
+        "browserUi": {
+          "edge://downloads-hub": 33,
+          "edge://fileicon": 2,
+          "edge://resources": 15
+        }
+      }
+    },
+    "raw_report_sha256": "3db703d57938fb60ebe1940776692577adf8f9fff4d6cbc83a13629e5369e0b2",
+    "asset_set_sha256": "325bf8fefa11f521ef21b7b2894c9962fcc11a166856d6e9deb78cd20393a9ab",
+    "product_source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40"
+  }
+}

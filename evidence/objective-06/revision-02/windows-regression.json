@@ -1,0 +1,230 @@
+{
+  "audited_source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "run_id": 46920654580,
+  "artifact_id": 15631056316,
+  "executable_sha256": "485c5af14b86b9cc4c6b347e8956d659e2b3ec08c9f5d18e42c0456671293828",
+  "webview2": "158.0.4370.45",
+  "passed": 17,
+  "failed": 0,
+  "modules": 25,
+  "module_ids": [
+    "standard",
+    "scientific",
+    "algebra",
+    "calculus",
+    "linear-algebra",
+    "geometry",
+    "discrete-mathematics",
+    "programmer",
+    "converter",
+    "date-time",
+    "financial",
+    "investment",
+    "loans",
+    "tax",
+    "business",
+    "statistics",
+    "probability",
+    "simulation",
+    "optimization",
+    "physics-engineering",
+    "graph-lab",
+    "data-lab",
+    "math-notebook",
+    "formula-studio",
+    "automation-studio"
+  ],
+  "packaged_wasm_matched": 22,
+  "offline_finance": 5,
+  "financial_cases": [
+    {
+      "module": "financial",
+      "operation": "irr",
+      "checked": {
+        "roots": [
+          "1/10",
+          "1/5"
+        ]
+      }
+    },
+    {
+      "module": "investment",
+      "operation": "project",
+      "checked": {
+        "finalBalance": "1367.25"
+      }
+    },
+    {
+      "module": "loans",
+      "operation": "sac",
+      "checked": {
+        "rows": 3,
+        "interest": "40.00",
+        "closingBalance": "0.00"
+      }
+    },
+    {
+      "module": "tax",
+      "operation": "br_irrf",
+      "checked": {
+        "withholding": "382.88",
+        "ruleVersion": "BR-2026.1"
+      }
+    },
+    {
+      "module": "business",
+      "operation": "price",
+      "checked": {
+        "price": "125.00",
+        "margin": "0.200000000000"
+      }
+    }
+  ],
+  "offline_science": 7,
+  "scientific_cases": [
+    {
+      "id": "statistics",
+      "cycle": 1,
+      "ms": 68.03889999999956,
+      "result_sha256": "5d42e35f89496f263eb4781e2363816ea46e8ca4c44a3b1196593d5c4bb6ede7"
+    },
+    {
+      "id": "probability",
+      "cycle": 1,
+      "ms": 56.996500000001106,
+      "result_sha256": "7b8bc1772eef90070489d22bc4e488ee7fa2232e3c2e8d6ad5746af0f92de87d"
+    },
+    {
+      "id": "simulation",
+      "cycle": 1,
+      "ms": 54.68239999999787,
+      "result_sha256": "cedf79d38e7483eb7d548f1faeebea904e84e6fb13392c87e6adc78857905b73"
+    },
+    {
+      "id": "optimization",
+      "cycle": 1,
+      "ms": 66.20599999999831,
+      "result_sha256": "297e35a1952475dc9ebb700484303658e385e8548e8ec9dd49c8bbfea5378fff"
+    },
+    {
+      "id": "physics-engineering",
+      "cycle": 1,
+      "ms": 49.96600000000035,
+      "result_sha256": "29a46047d65f5a4702b9a6365a313dfef98218aeb4c3e336009df445268ae4c6"
+    },
+    {
+      "id": "graph-lab",
+      "cycle": 1,
+      "ms": 48.73099999999977,
+      "result_sha256": "31f2b0d6c83a62f2ee8d51511e32b970eebdcc2cd1533f2f6c70c58332a86554"
+    },
+    {
+      "id": "data-lab",
+      "cycle": 1,
+      "ms": 117.6794000000009,
+      "result_sha256": "936e10cb9956fb1148b96eb62411ff30344ed7f5a66f7503c46cab6506e1d49c"
+    },
+    {
+      "id": "graph-lab",
+      "cycle": 2,
+      "ms": 48.500499999994645,
+      "result_sha256": "3525fc226505e810933c0821ad5dbdfe8b64b1694d130d208df5e3fcc08dce88"
+    },
+    {
+      "id": "data-lab",
+      "cycle": 2,
+      "ms": 102.96229999999923,
+      "result_sha256": "936e10cb9956fb1148b96eb62411ff30344ed7f5a66f7503c46cab6506e1d49c"
+    },
+    {
+      "id": "graph-lab",
+      "cycle": 3,
+      "ms": 68.03480000000854,
+      "result_sha256": "31f2b0d6c83a62f2ee8d51511e32b970eebdcc2cd1533f2f6c70c58332a86554"
+    },
+    {
+      "id": "data-lab",
+      "cycle": 3,
+      "ms": 102.89370000000054,
+      "result_sha256": "936e10cb9956fb1148b96eb62411ff30344ed7f5a66f7503c46cab6506e1d49c"
+    }
+  ],
+  "finance_comparator": {
+    "historical_import": true,
+    "retained_after_switch": true
+  },
+  "dimensional_proofs": "windows-dimensional-proofs.json",
+  "productivity": {
+    "notebook": {
+      "amount": "1126825030131969720661201/100000000000000000000",
+      "interest": "126825030131969720661201/100000000000000000000",
+      "initialMs": 848.1278999999922
+    },
+    "formula": {
+      "pin": "arithmetic-mean@1.0.0",
+      "exact": "1/2"
+    },
+    "automation": {
+      "flow": "finance",
+      "runMs": 219.88300000000163,
+      "result_sha256": "956f60a4812611683d8bd20d1f3ad08a98cbd80b255aaf2a835700ec73eac04a"
+    },
+    "intelligence": {
+      "provider_mode": "disabled",
+      "source": "built-in declarative proposal",
+      "verified_amount": "1126825030131969720661201/100000000000000000000"
+    },
+    "workers": {
+      "opened": 25,
+      "closed": 25,
+      "peak": 2
+    }
+  },
+  "native_synthetic_grant_controls": {
+    "provider": "synthetic compatible HTTP server on numeric loopback; real packaged WebView2 and native IPC",
+    "reviewEditsRevoked": [
+      "port",
+      "address",
+      "provider",
+      "body"
+    ],
+    "requestsBeforeFirstGrant": 0,
+    "simpleExpression": "5",
+    "compoundInterestExact": "1126825030131969720661201/100000000000000000000",
+    "explanationReceivedVerifiedAmount": true,
+    "explanationDisplayedAsUnverified": true,
+    "malformedProposalDeclined": true,
+    "panelClosureCancelledInflightSocket": true,
+    "closedPortReported": true,
+    "acceptedFixtureRequests": 5,
+    "inferenceDeadlineSelectedSeconds": 120,
+    "trainedModel": false
+  },
+  "workers": {
+    "science": {
+      "scope": "science module workers",
+      "opened": 13,
+      "closed": 13
+    },
+    "finance": {
+      "opened": 5,
+      "closed": 5,
+      "peak": 1
+    },
+    "productivity": {
+      "opened": 25,
+      "closed": 25,
+      "peak": 2
+    }
+  },
+  "observed_external_webview_http": 0,
+  "host_descendants_remaining": 0,
+  "raw_receipts_sha256": {
+    "paired-baseline": "cf66c2b86ca56ef4b980ec105e459c7fda88ecf43e3aa8ebb9a3f23a0fd654db",
+    "paired-candidate": "fc13479ef03f7f7d0b7e024390224e0a2aa541432c07b42eb494756e1ae4068a",
+    "historical": "ed64a2309b476cb10ac9d8d81f4f3828952c387c5eb55d4a3f80353daf1ceb5f",
+    "native-grants": "90739346986cce75443995399732c35c84e72f20e3bd05bcc55759def9750510",
+    "finance": "61f8283e94b4eda0fa50d5928251998549b391213e067f5defc2e136298f1ec0",
+    "comparator": "cdbfcaaa7f140b5a8f2ba72e2716a54f4a47840f2fa3e5f3458e0cce0c3b90fe"
+  }
+}

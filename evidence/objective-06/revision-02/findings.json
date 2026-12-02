@@ -1,0 +1,82 @@
+{
+  "version": "0.6.2",
+  "score_for_0_6_1": 92,
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "findings": [
+    {
+      "case": "Power of a compound velocity",
+      "baseline_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+      "corrected_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+      "value": "25",
+      "correct_unit": "m^2/s^2",
+      "incorrect_unit": "m/s^2",
+      "before": {
+        "correct_target": "unit",
+        "wrong_target": "verified"
+      },
+      "after": {
+        "correct_target": "verified",
+        "wrong_target": "unit"
+      },
+      "reproduction": [
+        "dimensions-before.json",
+        "dimensions-after.json"
+      ],
+      "cause": "The previous path concatenated unit expressions before parsing. The outer operation did not apply to all exponents of its operand.",
+      "correction": "Parse each operand into bounded exponent maps, combine them structurally, and verify the explicit target before dispatch to Rust.",
+      "limits": "Scale conversions are explicit and limited to supported units. A saved v2 proof remains historical."
+    },
+    {
+      "case": "Distance divided by velocity",
+      "baseline_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+      "corrected_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+      "value": "3",
+      "correct_unit": "s",
+      "incorrect_unit": "1/s",
+      "before": {
+        "correct_target": "unit",
+        "wrong_target": "verified"
+      },
+      "after": {
+        "correct_target": "verified",
+        "wrong_target": "unit"
+      },
+      "reproduction": [
+        "dimensions-before.json",
+        "dimensions-after.json"
+      ],
+      "cause": "The previous path concatenated unit expressions before parsing. The outer operation did not apply to all exponents of its operand.",
+      "correction": "Parse each operand into bounded exponent maps, combine them structurally, and verify the explicit target before dispatch to Rust.",
+      "limits": "Scale conversions are explicit and limited to supported units. A saved v2 proof remains historical."
+    },
+    {
+      "case": "Equivalent unit labels and Converter speed on a subsequent step",
+      "baseline_commit": "38b763bfbaaf5c1b86e530874d91f606834915a7",
+      "corrected_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+      "cause": "The transferred dimension could retain the prior display order. Converter speed also names a physical domain that a literal expresses only as a unit.",
+      "before": "Four additions or comparisons rejected physically matching values after the initial arithmetic or conversion succeeded.",
+      "correction": "Preserve domain and scale independently of the factor order; keep declared unit labels consistent across references and protect distinct physical domains.",
+      "after": "All six workflows completed on the final source, including the two additions and both comparisons.",
+      "limits": "Scale-changing products and automatic exchange remain outside this rule.",
+      "reproduction": [
+        "intermediate-chained-before.json",
+        "chained-after.json",
+        "dimensional-cases.json"
+      ]
+    },
+    {
+      "case": "Historical Formula Studio receipts with compound monetary or superseded affine units",
+      "baseline_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+      "corrected_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+      "cause": "A stored receipt may contain a unit accepted by the earlier compiler; validating its definition solely under current arithmetic rules hides its original proof.",
+      "before": "The 0.6.1 application exported real proofs of 5/2 USD/s and 20 degC^1.",
+      "correction": "Read bounded historical definitions and proofs without execution; separate inspection from replay eligibility. Preserve monetary rates in formulas and mark their generic transfer opaque.",
+      "after": "Both receipts opened without computing. An explicit replay produced a new Rust proof of 5/2 USD/s. The legacy affine case remained available for inspection.",
+      "limits": "Archived output is historical information. Obsolete affine grammar cannot authorize new calculations.",
+      "reproduction": [
+        "formula-history.json",
+        "compatibility.md"
+      ]
+    }
+  ]
+}

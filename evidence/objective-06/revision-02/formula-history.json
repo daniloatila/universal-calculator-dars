@@ -1,0 +1,58 @@
+{
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "asset_set_sha256": "325bf8fefa11f521ef21b7b2894c9962fcc11a166856d6e9deb78cd20393a9ab",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108"
+  },
+  "original_source": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+  "observations": [
+    {
+      "fixture": "../../../apps/web/tests/fixtures/formula-money-rate-061.json",
+      "fixture_sha256": "339123be6c08eeea4e2f24f091b79bf3be743db1b0e118e8d9a7c72ea5c523e8",
+      "stored_result": "5/2",
+      "stored_unit": "USD/s",
+      "stored_proof_unchanged": true,
+      "opened_without_computing": true,
+      "run_enabled": true,
+      "new_rust_proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "((10)/(4))",
+        "normalized": "((10)/(4))",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "5/2",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:5/2"
+      }
+    },
+    {
+      "fixture": "../../../apps/web/tests/fixtures/formula-temperature-061.json",
+      "fixture_sha256": "d46081cb1e6acba955f4fd0530d48621dc1941d7823e75f0d1d0e5fd34fc2d6a",
+      "stored_result": "20",
+      "stored_unit": "degC^1",
+      "stored_proof_unchanged": true,
+      "opened_without_computing": true,
+      "run_enabled": false
+    }
+  ],
+  "external_requests": 0
+}

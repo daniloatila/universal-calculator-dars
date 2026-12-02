@@ -1,0 +1,135 @@
+{
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "asset_set_sha256": "325bf8fefa11f521ef21b7b2894c9962fcc11a166856d6e9deb78cd20393a9ab",
+  "file_count": 111,
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108"
+  },
+  "playwright": {
+    "passed": 272,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "mapped_0_6_1": 267,
+    "new_cases": [
+      [
+        "automation-semantics.spec.ts",
+        "A pre-correction v2 dimensional proof opens as history before the new rules are applied"
+      ],
+      [
+        "automation-semantics.spec.ts",
+        "A speed from a pinned formula retains its unit in references, branches and iterations"
+      ],
+      [
+        "automation-semantics.spec.ts",
+        "Compound velocity powers and distance divided by velocity require the correct target dimensions"
+      ],
+      [
+        "export-network.spec.ts",
+        "Export network observer records a cross-origin application request even when its destination is intercepted"
+      ],
+      [
+        "formula-studio.spec.ts",
+        "0.6.1 formula receipts preserve the stored Rust proof and distinguish current replay eligibility"
+      ]
+    ],
+    "started_utc": "2026-12-02T15:57:28.420Z",
+    "duration_ms": 338514.437,
+    "report_sha256": "2cb33c221147ad7718a7cc189484c1b00e83d757860756e557b5367ee2f7ddf3"
+  },
+  "node": {
+    "passed": 122,
+    "mapped_0_6_1": 100,
+    "added": [
+      "a declared single-currency formula rate computes in Rust and remains opaque to generic value arithmetic",
+      "a re-labeled product or quotient retains its physical dimension on subsequent use",
+      "an engine physical domain survives addition of a compatible literal in either order",
+      "dimensional Rust proof: (1 1) / (2 m/s) = 1/2 s/m",
+      "dimensional Rust proof: (1 m) + (20 cm) = 120 cm",
+      "dimensional Rust proof: (10 m^2) / (2 m) = 5 m",
+      "dimensional Rust proof: (12 cm/s) / (3 cm/s) = 4 1",
+      "dimensional Rust proof: (12 m/s) / (3 m/s) = 4 1",
+      "dimensional Rust proof: (18 kg*m^2/s^3) / (3 m^2/s^2) = 6 kg/s",
+      "dimensional Rust proof: (2 delta_degC) / (4 s) = 1/2 delta_degC/s",
+      "dimensional Rust proof: (2 kg) * (3 m/s^2) = 6 kg*m/s^2",
+      "dimensional Rust proof: (2 m) * (3 cm) = 6 cm*m",
+      "dimensional Rust proof: (2 m) * (3 m) = 6 m^2",
+      "dimensional Rust proof: (2 m/s) ^ (0 1) = 1 1",
+      "dimensional Rust proof: (2 m^2/s) ^ (-2 1) = 1/4 s^2/m^4",
+      "dimensional Rust proof: (2 m^2/s^3) ^ (3 1) = 8 m^6/s^9",
+      "dimensional Rust proof: (3 kg*m/s) * (4 m/s) = 12 m^2*kg/s^2",
+      "dimensional Rust proof: (4 m) * (2 s) = 8 m*s",
+      "dimensional Rust proof: (5 m/s) ^ (2 1) = 25 m^2/s^2",
+      "dimensional Rust proof: (6 m) / (2 m/s) = 3 s",
+      "dimensional preflight rejects false targets, incompatible scales, currencies and affine temperatures",
+      "equivalent reordered and canceled units survive subsequent arithmetic and comparison"
+    ],
+    "log_sha256": "d95c3ba9ef46fd1806f96a2fb8237b2249783229b5b47b2425baec42c42c6c4e"
+  },
+  "standalone_offline": {
+    "results": [
+      {
+        "suite": "production-web-offline-and-lazy-locales",
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "suite": "production-finance-offline",
+        "modules": [
+          "financial",
+          "investment",
+          "loans",
+          "tax",
+          "business"
+        ],
+        "passed": 5,
+        "failed": 0
+      }
+    ]
+  },
+  "offline_science": {
+    "modules": [
+      "statistics",
+      "probability",
+      "simulation",
+      "optimization",
+      "physics-engineering",
+      "graph-lab",
+      "data-lab"
+    ],
+    "proofHashes": [
+      [
+        "statistics",
+        "cb5abebe24a20e674a8498558200851e44a20d4f8529d05433735cdd4539c9e8"
+      ],
+      [
+        "probability",
+        "c2b19f762a8a6381fe74639109b72b237b494cc1a56f9cfd641de2f101737d39"
+      ],
+      [
+        "simulation",
+        "2d664a8e0ec5571b16a737d945ea68bc9e446f659d5e4a9fe964cc35aa7b477b"
+      ],
+      [
+        "optimization",
+        "cec77dbc7bdb25a4f50cd733e0520d363dc3449ecd4cbefe6315781f8bd7c4b7"
+      ],
+      [
+        "physics-engineering",
+        "ad9695c7f4540d77a9140a8c9ac3b7f9aa400b7acf5346e1041a29fdbb9a1cbc"
+      ],
+      [
+        "graph-lab",
+        "b709307d5ad476b3df4f5b9b79949c639e1cde5865754106901cb73490c3bb57"
+      ],
+      [
+        "data-lab",
+        "8f945117faab94a5e4ac3d748fa41ac6a25450baf4c1a1d7eea7496b895f6f42"
+      ]
+    ],
+    "external": []
+  },
+  "language_proof_comparisons": 1050,
+  "additional_intelligence_pairs": 42
+}

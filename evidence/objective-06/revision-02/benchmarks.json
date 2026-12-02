@@ -1,0 +1,505 @@
+{
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108"
+  },
+  "versions": {
+    "0.6.1": {
+      "source_commit": "bec5cc65086d28dc9dada2f8c76aefb11fc79e0d",
+      "asset_set_sha256": "1cc76bae7026736c653ca6f5ecec117af4cb0947ddbe119a5cf2ab7ac8d563d9",
+      "external_requests": 0,
+      "cases": {
+        "rectangle": {
+          "samples": [
+            {
+              "ui_ms": 12.300000011920929,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.300000011920929,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.599999994039536,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 13.199999988079071,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 13.300000011920929,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 12.200000017881393,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.900000005960464,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 12.599999994039536,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.700000017881393,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 15.5,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 12,
+              "value": "12",
+              "unit": "m^2"
+            }
+          ],
+          "ui_ms": {
+            "median": 12.200000017881393,
+            "min": 11.300000011920929,
+            "max": 15.5
+          }
+        },
+        "velocity": {
+          "samples": [
+            {
+              "ui_ms": 11.399999976158142,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 11.800000011920929,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.5,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 11.100000023841858,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 13.700000017881393,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.099999994039536,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 11.5,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 11.699999988079071,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.300000011920929,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 10.800000011920929,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 10.799999982118607,
+              "value": "5",
+              "unit": "m/s"
+            }
+          ],
+          "ui_ms": {
+            "median": 11.699999988079071,
+            "min": 10.799999982118607,
+            "max": 13.700000017881393
+          }
+        },
+        "automation": {
+          "samples": [
+            {
+              "ui_ms": 37,
+              "execution_ms": 36.19999998807907,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 34.5,
+              "execution_ms": 34,
+              "charged_bytes": 36456,
+              "proof_bytes": 7813,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 38.30000001192093,
+              "execution_ms": 37.69999998807907,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 34.5,
+              "execution_ms": 34.099999994039536,
+              "charged_bytes": 36456,
+              "proof_bytes": 7829,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 36,
+              "execution_ms": 35.39999997615814,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 36.5,
+              "execution_ms": 35.900000005960464,
+              "charged_bytes": 36456,
+              "proof_bytes": 7829,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 38,
+              "execution_ms": 37.30000001192093,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 38.099999994039536,
+              "execution_ms": 37.400000005960464,
+              "charged_bytes": 36456,
+              "proof_bytes": 7829,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 35.19999998807907,
+              "execution_ms": 34.60000002384186,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 34.20000001788139,
+              "execution_ms": 33.69999998807907,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 35.400000005960464,
+              "execution_ms": 34.599999994039536,
+              "charged_bytes": 36456,
+              "proof_bytes": 7829,
+              "value": "100",
+              "unit": "m^2"
+            }
+          ],
+          "ui_ms": {
+            "median": 36,
+            "min": 34.20000001788139,
+            "max": 38.30000001192093
+          },
+          "execution_ms": {
+            "median": 35.39999997615814,
+            "min": 33.69999998807907,
+            "max": 37.69999998807907
+          },
+          "proof_bytes": {
+            "median": 7828,
+            "min": 7813,
+            "max": 7829
+          },
+          "charged_bytes": {
+            "median": 36456,
+            "min": 36456,
+            "max": 36456
+          }
+        }
+      }
+    },
+    "0.6.2": {
+      "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+      "asset_set_sha256": "325bf8fefa11f521ef21b7b2894c9962fcc11a166856d6e9deb78cd20393a9ab",
+      "external_requests": 0,
+      "cases": {
+        "rectangle": {
+          "samples": [
+            {
+              "ui_ms": 11.5,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.299999982118607,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.299999982118607,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.899999976158142,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 12.099999994039536,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 12.400000005960464,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.799999982118607,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 12.299999982118607,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 12.099999994039536,
+              "value": "12",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 11.300000011920929,
+              "value": "24",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 10.900000005960464,
+              "value": "12",
+              "unit": "m^2"
+            }
+          ],
+          "ui_ms": {
+            "median": 11.799999982118607,
+            "min": 10.900000005960464,
+            "max": 12.400000005960464
+          }
+        },
+        "velocity": {
+          "samples": [
+            {
+              "ui_ms": 12.599999994039536,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 11.199999988079071,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 11.599999994039536,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.599999994039536,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.199999988079071,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.099999994039536,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.5,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.5,
+              "value": "5",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 12.400000005960464,
+              "value": "7",
+              "unit": "m/s"
+            },
+            {
+              "ui_ms": 10.900000005960464,
+              "value": "5",
+              "unit": "m/s"
+            }
+          ],
+          "ui_ms": {
+            "median": 12.199999988079071,
+            "min": 10.900000005960464,
+            "max": 12.599999994039536
+          }
+        },
+        "automation": {
+          "samples": [
+            {
+              "ui_ms": 40.20000001788139,
+              "execution_ms": 39.099999994039536,
+              "charged_bytes": 36456,
+              "proof_bytes": 7829,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 37.099999994039536,
+              "execution_ms": 36.39999997615814,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 37.19999998807907,
+              "execution_ms": 36.69999998807907,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 40.69999998807907,
+              "execution_ms": 39.79999998211861,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 39.80000001192093,
+              "execution_ms": 39.099999994039536,
+              "charged_bytes": 36456,
+              "proof_bytes": 7829,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 39.19999998807907,
+              "execution_ms": 38.60000002384186,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 40.10000002384186,
+              "execution_ms": 39.5,
+              "charged_bytes": 36456,
+              "proof_bytes": 7815,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 37.400000005960464,
+              "execution_ms": 37,
+              "charged_bytes": 36456,
+              "proof_bytes": 7813,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 38.79999998211861,
+              "execution_ms": 38.20000001788139,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 36.599999994039536,
+              "execution_ms": 36.099999994039536,
+              "charged_bytes": 36456,
+              "proof_bytes": 7829,
+              "value": "196",
+              "unit": "m^2"
+            },
+            {
+              "ui_ms": 38.80000001192093,
+              "execution_ms": 38.19999998807907,
+              "charged_bytes": 36456,
+              "proof_bytes": 7828,
+              "value": "100",
+              "unit": "m^2"
+            }
+          ],
+          "ui_ms": {
+            "median": 38.80000001192093,
+            "min": 36.599999994039536,
+            "max": 40.69999998807907
+          },
+          "execution_ms": {
+            "median": 38.20000001788139,
+            "min": 36.099999994039536,
+            "max": 39.79999998211861
+          },
+          "proof_bytes": {
+            "median": 7828,
+            "min": 7813,
+            "max": 7829
+          },
+          "charged_bytes": {
+            "median": 36456,
+            "min": 36456,
+            "max": 36456
+          }
+        }
+      }
+    }
+  },
+  "method": "Two hash-verified production bundles on the same physical Windows system, isolated loopback origins and profiles in the same browser. One warm-up and 11 measured executions per workload and version. The version order alternates on each round. Every result and unit is compared to the independent arithmetic fixture. The automation also exports and checks its receipt.",
+  "timing": "ui_ms uses the page performance clock from the Run click to observation of the UI result. execution_ms is the Automation Studio execution clock from the exported receipt. Charged bytes are the cumulative budget counter. Proof bytes are the exported UTF-8 length.",
+  "limits": "Short paired sample. Browser and operating-system scheduling affect ranges. This measures the two formulas and one three-step flow only. The incremental physical RAM target, long-run retention and growth of intermediate values and proof files remain open. No model process participated."
+}

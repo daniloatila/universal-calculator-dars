@@ -1,0 +1,1347 @@
+{
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "asset_set_sha256": "325bf8fefa11f521ef21b7b2894c9962fcc11a166856d6e9deb78cd20393a9ab",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108"
+  },
+  "intermediate_source": "38b763bfbaaf5c1b86e530874d91f606834915a7",
+  "external_requests": 0,
+  "cases": {
+    "reordered_value": {
+      "intermediate_export_sha256": "be59ffc3090cf78ef8260ce3bcf6da7b0f08d750dd15b1817a1bf2ca8f9215e3",
+      "observed_status": "Flow completed",
+      "receipt_sha256": "77ccdbe9a8ad2b8e948a2d4e6ae025947f03c27e700acee5497592fe784bdbe5",
+      "receipt": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {
+          "/first/value": {
+            "transfer": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "3",
+              "display": "3",
+              "unit": "s*m",
+              "dimension": "s*m",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.left.value",
+                  "first.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        },
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "reordered",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "first",
+              "op": "arithmetic",
+              "left": {
+                "value": "1",
+                "unit": "m*s"
+              },
+              "operator": "+",
+              "right": {
+                "value": "2",
+                "unit": "s*m"
+              },
+              "unit": "s*m"
+            }
+          ],
+          "outputs": [
+            "first"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "first",
+            "op": "arithmetic",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(1)+(2)",
+              "normalized": "(1)+(2)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "3",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.6.2",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:3/1"
+            },
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "1",
+                "display": "1",
+                "unit": "m*s",
+                "dimension": "m*s",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "first.left.value",
+                  "parents": []
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "2",
+                "display": "2",
+                "unit": "s*m",
+                "dimension": "s*m",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "first.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "3",
+              "display": "3",
+              "unit": "s*m",
+              "dimension": "s*m",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.left.value",
+                  "first.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "first": {
+            "value": "3",
+            "unit": "s*m"
+          }
+        },
+        "sourceHashes": [],
+        "elapsedMs": 32.30000001192093,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 1,
+          "chargedBytes": 7470,
+          "rows": 0
+        }
+      }
+    },
+    "reordered_sum": {
+      "intermediate_export_sha256": "18f03bc234eb2630c8a3bd419572e4e056fb77776c3627ee14bf2cced59f8fa7",
+      "observed_status": "Flow completed",
+      "receipt_sha256": "41a2bc3fab12724f4dba257a00ca8c4269c3cdade2773cb0580617967f710010",
+      "receipt": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {
+          "/result/value": {
+            "transfer": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "4",
+              "display": "4",
+              "unit": "s*m",
+              "dimension": "s*m",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "first",
+                  "result.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        },
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "reordered",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "first",
+              "op": "arithmetic",
+              "left": {
+                "value": "1",
+                "unit": "m*s"
+              },
+              "operator": "+",
+              "right": {
+                "value": "2",
+                "unit": "s*m"
+              },
+              "unit": "s*m"
+            },
+            {
+              "id": "result",
+              "op": "arithmetic",
+              "left": {
+                "ref": "first"
+              },
+              "operator": "+",
+              "right": {
+                "value": "1",
+                "unit": "s*m"
+              },
+              "unit": "s*m"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "first",
+            "op": "arithmetic",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(1)+(2)",
+              "normalized": "(1)+(2)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "3",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.6.2",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:3/1"
+            },
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "1",
+                "display": "1",
+                "unit": "m*s",
+                "dimension": "m*s",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "first.left.value",
+                  "parents": []
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "2",
+                "display": "2",
+                "unit": "s*m",
+                "dimension": "s*m",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "first.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "3",
+              "display": "3",
+              "unit": "s*m",
+              "dimension": "s*m",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.left.value",
+                  "first.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          },
+          {
+            "step": "result",
+            "op": "arithmetic",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(3)+(1)",
+              "normalized": "(3)+(1)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "4",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.6.2",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:4/1"
+            },
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "3",
+                "display": "3",
+                "unit": "s*m",
+                "dimension": "s*m",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "derived",
+                  "source": "first",
+                  "parents": [
+                    "first.left.value",
+                    "first.right.value"
+                  ],
+                  "module": "standard",
+                  "operation": "evaluate",
+                  "algorithm": "standard/1",
+                  "engine": "0.6.2",
+                  "path": ""
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "1",
+                "display": "1",
+                "unit": "s*m",
+                "dimension": "s*m",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "4",
+              "display": "4",
+              "unit": "s*m",
+              "dimension": "s*m",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "first",
+                  "result.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "result": {
+            "value": "4",
+            "unit": "s*m"
+          }
+        },
+        "sourceHashes": [],
+        "elapsedMs": 51.599999994039536,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 2,
+          "chargedBytes": 13456,
+          "rows": 0
+        }
+      }
+    },
+    "reordered_compare": {
+      "intermediate_export_sha256": "242cda6fee8dd76fb160c0363ab5868907009a87966961f60432936784d6bf48",
+      "observed_status": "Flow completed",
+      "receipt_sha256": "7a089e84eac9ff0b3ce3a8f2dcb4b24c68bf326983670aa3fbf18f16925ba78f",
+      "receipt": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {},
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "reordered",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "first",
+              "op": "arithmetic",
+              "left": {
+                "value": "1",
+                "unit": "m*s"
+              },
+              "operator": "+",
+              "right": {
+                "value": "2",
+                "unit": "s*m"
+              },
+              "unit": "s*m"
+            },
+            {
+              "id": "result",
+              "op": "choose",
+              "left": {
+                "ref": "first"
+              },
+              "right": {
+                "value": "3",
+                "unit": "s*m"
+              },
+              "compare": "eq",
+              "then": [
+                {
+                  "id": "answer",
+                  "op": "let",
+                  "value": true
+                }
+              ],
+              "else": [
+                {
+                  "id": "answer",
+                  "op": "let",
+                  "value": false
+                }
+              ],
+              "result": "answer"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "first",
+            "op": "arithmetic",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(1)+(2)",
+              "normalized": "(1)+(2)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "3",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.6.2",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:3/1"
+            },
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "1",
+                "display": "1",
+                "unit": "m*s",
+                "dimension": "m*s",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "first.left.value",
+                  "parents": []
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "2",
+                "display": "2",
+                "unit": "s*m",
+                "dimension": "s*m",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "first.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "3",
+              "display": "3",
+              "unit": "s*m",
+              "dimension": "s*m",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.left.value",
+                  "first.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          },
+          {
+            "step": "result",
+            "op": "choose",
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "3",
+                "display": "3",
+                "unit": "s*m",
+                "dimension": "s*m",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "derived",
+                  "source": "first",
+                  "parents": [
+                    "first.left.value",
+                    "first.right.value"
+                  ],
+                  "module": "standard",
+                  "operation": "evaluate",
+                  "algorithm": "standard/1",
+                  "engine": "0.6.2",
+                  "path": ""
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "3",
+                "display": "3",
+                "unit": "s*m",
+                "dimension": "s*m",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "outcome": "true",
+            "relation": "eq",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(3)-(3)",
+              "normalized": "(3)-(3)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "0",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.6.2",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:0/1"
+            },
+            "branch": "then"
+          },
+          {
+            "step": "result.then.answer",
+            "op": "let"
+          }
+        ],
+        "outputs": {
+          "result": true
+        },
+        "sourceHashes": [],
+        "elapsedMs": 35,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 3,
+          "chargedBytes": 11301,
+          "rows": 0
+        }
+      }
+    },
+    "converted_value": {
+      "intermediate_export_sha256": "e926708553aab7b38213e1babe2dbfdc6dcbef44106dc30d3f0e1ae3ec694914",
+      "observed_status": "Flow completed",
+      "receipt_sha256": "8f1c2f6c960e0be933450978f9dfbb1d0eacdb543d216c79501b7f49f866f76d",
+      "receipt": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {
+          "/first": {
+            "transfer": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "10",
+              "display": "10",
+              "unit": "m/s",
+              "dimension": "speed",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.input"
+                ],
+                "module": "converter",
+                "operation": "convert",
+                "algorithm": "converter/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        },
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "converted",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "first",
+              "op": "call",
+              "module": "converter",
+              "operation": "convert",
+              "input": "36",
+              "options": {
+                "from": "km/h",
+                "to": "m/s"
+              }
+            }
+          ],
+          "outputs": [
+            "first"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "first",
+            "op": "call",
+            "proof": {
+              "algorithm_version": "converter/1",
+              "assumptions": [],
+              "constraints": [],
+              "domain": "speed",
+              "engine_version": "0.6.2",
+              "error_bound": null,
+              "exactness": "exact",
+              "expression": "36",
+              "formula": "y = x*s_from/s_to",
+              "method": "exact_linear_unit_ratio",
+              "module": "converter",
+              "normalized": "36",
+              "operation": "convert",
+              "options": {
+                "from": "km/h",
+                "to": "m/s"
+              },
+              "precision": null,
+              "references": [
+                "https://www.bipm.org/en/publications/si-brochure",
+                "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+              ],
+              "result": "10",
+              "rounding": null,
+              "schema": 1,
+              "tolerance": null,
+              "units": {
+                "from": "km/h",
+                "to": "m/s"
+              },
+              "variables": {
+                "value": "36"
+              }
+            },
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "10",
+              "display": "10",
+              "unit": "m/s",
+              "dimension": "speed",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.input"
+                ],
+                "module": "converter",
+                "operation": "convert",
+                "algorithm": "converter/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "first": "10"
+        },
+        "sourceHashes": [],
+        "elapsedMs": 33.19999998807907,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 1,
+          "chargedBytes": 7708,
+          "rows": 0
+        }
+      }
+    },
+    "converted_sum": {
+      "intermediate_export_sha256": "d82d8ec0d4c1d6079a88c140ad8b258aa994792216b7b546e0c717d630546a3c",
+      "observed_status": "Flow completed",
+      "receipt_sha256": "e8d37e94949bcfb24227c6f05a81b89733d601b0d65256d35c27b4150a25b6ef",
+      "receipt": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {
+          "/result/value": {
+            "transfer": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "11",
+              "display": "11",
+              "unit": "m/s",
+              "dimension": "speed",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "first",
+                  "result.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        },
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "converted",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "first",
+              "op": "call",
+              "module": "converter",
+              "operation": "convert",
+              "input": "36",
+              "options": {
+                "from": "km/h",
+                "to": "m/s"
+              }
+            },
+            {
+              "id": "result",
+              "op": "arithmetic",
+              "left": {
+                "ref": "first"
+              },
+              "operator": "+",
+              "right": {
+                "value": "1",
+                "unit": "m/s"
+              },
+              "unit": "m/s"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "first",
+            "op": "call",
+            "proof": {
+              "algorithm_version": "converter/1",
+              "assumptions": [],
+              "constraints": [],
+              "domain": "speed",
+              "engine_version": "0.6.2",
+              "error_bound": null,
+              "exactness": "exact",
+              "expression": "36",
+              "formula": "y = x*s_from/s_to",
+              "method": "exact_linear_unit_ratio",
+              "module": "converter",
+              "normalized": "36",
+              "operation": "convert",
+              "options": {
+                "from": "km/h",
+                "to": "m/s"
+              },
+              "precision": null,
+              "references": [
+                "https://www.bipm.org/en/publications/si-brochure",
+                "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+              ],
+              "result": "10",
+              "rounding": null,
+              "schema": 1,
+              "tolerance": null,
+              "units": {
+                "from": "km/h",
+                "to": "m/s"
+              },
+              "variables": {
+                "value": "36"
+              }
+            },
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "10",
+              "display": "10",
+              "unit": "m/s",
+              "dimension": "speed",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.input"
+                ],
+                "module": "converter",
+                "operation": "convert",
+                "algorithm": "converter/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          },
+          {
+            "step": "result",
+            "op": "arithmetic",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(10)+(1)",
+              "normalized": "(10)+(1)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "11",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.6.2",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:11/1"
+            },
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "10",
+                "display": "10",
+                "unit": "m/s",
+                "dimension": "speed",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "derived",
+                  "source": "first",
+                  "parents": [
+                    "first.input"
+                  ],
+                  "module": "converter",
+                  "operation": "convert",
+                  "algorithm": "converter/1",
+                  "engine": "0.6.2",
+                  "path": ""
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "1",
+                "display": "1",
+                "unit": "m/s",
+                "dimension": "m/s",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "11",
+              "display": "11",
+              "unit": "m/s",
+              "dimension": "speed",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "first",
+                  "result.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "result": {
+            "value": "11",
+            "unit": "m/s"
+          }
+        },
+        "sourceHashes": [],
+        "elapsedMs": 30.799999982118607,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 2,
+          "chargedBytes": 13824,
+          "rows": 0
+        }
+      }
+    },
+    "converted_compare": {
+      "intermediate_export_sha256": "9b9e417287d1381bffa921ee0fba3ad48908e2d38f250340f46ddeab5a5aafdf",
+      "observed_status": "Flow completed",
+      "receipt_sha256": "3467d9fd081152c6bfba83c0ab15128b1251bdb39267ace6074dc7ef0acd720b",
+      "receipt": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {},
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "converted",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "first",
+              "op": "call",
+              "module": "converter",
+              "operation": "convert",
+              "input": "36",
+              "options": {
+                "from": "km/h",
+                "to": "m/s"
+              }
+            },
+            {
+              "id": "result",
+              "op": "choose",
+              "left": {
+                "ref": "first"
+              },
+              "right": {
+                "value": "10",
+                "unit": "m/s"
+              },
+              "compare": "eq",
+              "then": [
+                {
+                  "id": "answer",
+                  "op": "let",
+                  "value": true
+                }
+              ],
+              "else": [
+                {
+                  "id": "answer",
+                  "op": "let",
+                  "value": false
+                }
+              ],
+              "result": "answer"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "first",
+            "op": "call",
+            "proof": {
+              "algorithm_version": "converter/1",
+              "assumptions": [],
+              "constraints": [],
+              "domain": "speed",
+              "engine_version": "0.6.2",
+              "error_bound": null,
+              "exactness": "exact",
+              "expression": "36",
+              "formula": "y = x*s_from/s_to",
+              "method": "exact_linear_unit_ratio",
+              "module": "converter",
+              "normalized": "36",
+              "operation": "convert",
+              "options": {
+                "from": "km/h",
+                "to": "m/s"
+              },
+              "precision": null,
+              "references": [
+                "https://www.bipm.org/en/publications/si-brochure",
+                "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+              ],
+              "result": "10",
+              "rounding": null,
+              "schema": 1,
+              "tolerance": null,
+              "units": {
+                "from": "km/h",
+                "to": "m/s"
+              },
+              "variables": {
+                "value": "36"
+              }
+            },
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "10",
+              "display": "10",
+              "unit": "m/s",
+              "dimension": "speed",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "first",
+                "parents": [
+                  "first.input"
+                ],
+                "module": "converter",
+                "operation": "convert",
+                "algorithm": "converter/1",
+                "engine": "0.6.2",
+                "path": ""
+              }
+            }
+          },
+          {
+            "step": "result",
+            "op": "choose",
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "10",
+                "display": "10",
+                "unit": "m/s",
+                "dimension": "speed",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "derived",
+                  "source": "first",
+                  "parents": [
+                    "first.input"
+                  ],
+                  "module": "converter",
+                  "operation": "convert",
+                  "algorithm": "converter/1",
+                  "engine": "0.6.2",
+                  "path": ""
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "10",
+                "display": "10",
+                "unit": "m/s",
+                "dimension": "m/s",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "outcome": "true",
+            "relation": "eq",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(10)-(10)",
+              "normalized": "(10)-(10)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "0",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.6.2",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:0/1"
+            },
+            "branch": "then"
+          },
+          {
+            "step": "result.then.answer",
+            "op": "let"
+          }
+        ],
+        "outputs": {
+          "result": true
+        },
+        "sourceHashes": [],
+        "elapsedMs": 27.599999994039536,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 3,
+          "chargedBytes": 11644,
+          "rows": 0
+        }
+      }
+    }
+  }
+}

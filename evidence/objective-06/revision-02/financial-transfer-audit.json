@@ -1,0 +1,789 @@
+{
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "release_cli_sha256": "fc3860400e2b1b19987a852b0ff95e091430e4664c07d557d7d7bd4c280702a2",
+  "fixtures_sha256": "9e34fdebba90a6dcee8c988462d2e524f49198aa8558749bb79dd06e11561b0e",
+  "source": "tests/verify-finance-comparison.py --requests",
+  "previous_comparisons": 84,
+  "unique_component_requests": 110,
+  "valid_recipes": 108,
+  "modules": {
+    "financial": 72,
+    "investment": 4,
+    "loans": 11,
+    "tax": 11,
+    "business": 10
+  },
+  "total_top_level_projections": 306,
+  "rejections": [
+    {
+      "module": "tax",
+      "operation": "br_irrf",
+      "error": "unsupported",
+      "request_sha256": "5577e4b8040c4755f1f3a9d8636103d64058a31ef63b2ede36aa702e830bdeba"
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "error": "invalid_input",
+      "request_sha256": "4caeb992e7fe4b26d1141a471d5805c633bf95314d9caf34ce2001bc5f700ecd"
+    }
+  ],
+  "checks": [
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "cd064035b784c2e93f7d103b12af609f76f1d6e8e555afa67f48c5f36169951d",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "a986c1579d1def16165eb22196fbc80984fb27df6c4d137e168c9b41be335e66",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "d8ea14befc3619772ada64922dcb8c3690eecd7e3662563737c3b672d010ead3",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "d09d413aa126bf1b26284bb192ece1ac92af4bad5e222a7b985885b64317408f",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "c398451c816d7d1f93cea8a820644f975d6a21e0877cec2e9226065aa5aa2f3d",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "d3169e9b86836e04e1dc9afd9d7b2ddda6003392f8f8d47471bde80474917a78",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "0f6d2650f26eb8f22f7cfc78e08b6aea6e209001db9664721f6cd798589440a8",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "fbabbed057cf49136b15e1f7b2b28cabdefe3a790e1f9224193e734f53a430f6",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "0466ca2ac36c2ab05781e0608da1a20a188d479240810da14255bf70885d983a",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "57b049e5478adcc4a9cc9e146b6a61d11188d3d088c5181a3cb7fb407f1e5fd5",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "03a513712588215abee8e178d241597899f7110695b2ac73c6e04f59a812ad71",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "5ada5881400ab2d4a6cda75b1dff677294e1681bb27a64286ed9a2abf823f313",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "c4ff9fdeb10bd0bf8bedbac351c9fd73e86f41a3492ba673c41d2ab93887547f",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "3c00bb2ced0bb9ca67b009051e848bf3f7e7ca3c71667f6411518904a68505b0",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "eaecced2e61411d6af9e1a65c82becc335d01c0e4f18bdd7f995f55954b60f2f",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "84df3392fb6a7f0dafd555623ec0e6fc048ce978a7de20a0b11a537e26c921d8",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "2ff2fd9510bdc10c28f7f916614da2da7be24dcd8cc7c7b88ddf7e00748a3f9d",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "3bfe14a4f826d075fdd5b861563d45a78e7920326aa12699707c207df6f2b4ba",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "f5db9332b9ae06aeee8cb6ef99bd97785f12b405c38f77896a6a713afebe81a7",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "2674570be2b9d14e20866ad4fb18842350659bb00e7e5539026165cb1a4b444d",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "0346270e7d45c9321ae7dacf3fe39461e791001609467af3c78a244e6a7b3c50",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "364201cc72458c3ca1212eed9958f925ebb4d54a952391238d4f1b3d9f2e3d9b",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "90a939dbe914d5f7259dbc3f4caad75daf7b01b2949925452c4d57004c7c7030",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "7c1092a6e961189065d84c25ca81d8b61179f9887b2c9d91ba0ad15203ebf2c1",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "16bb3dc8da9549a019f165e29c8701f70735aad3a203df3694a344dfb04f0108",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "5e62592928283cf4804d5654aa967d81dcebfeb8d211dfc8f5008f7c42bf15f9",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "d55e5b593e88e32dbe41341c808183a70b0c08029d5b450c9c50fde0d5e3bd34",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "a9294693c368f66aa1457feba9fe552ce1e1912231a701b4c72307d50b2fe1c1",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "7f6a755b08484107472a4e28caa0fd5eb81db21a15dc855acd69cc4149ca503b",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "ebb3a49397c63cf99f38d0856cc29d7db84d7e9ef06ccd80b52cfd944aa473c0",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "47ef80c31b95f0f8525e983cb82a1b4086467c2a10576018c12702ef7d228e3e",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "f290e3398b799d601cf25e620cd60b3ba848eb2ee718cd488de0a0c70696f0a4",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "6aca63482dffc38b72e0dc8e7d65004e4161de61375d7cfabe8b8f642db82710",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "44d3d796da70655d2d30247a213f5429225f702ada336529c758505bb44f04de",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "5285a210d94212df620e5f4709b884315560b2e3bce0a841d317452a65b916d5",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "7356e19ee92e31f048ca0161cbd2c46cfd9630e7ccdf008a7458594929d6ec9a",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "d5edcd97055e4293e503f6d3ccbe7afba4515403b629818b46d68745e48f7ac9",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "535cb6353a10bbe117e5b4707746762020af6864194dfbd0ac3200fb2c37c378",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "3bf19edfa32380b0516e592b1cce84911b92dd77340c04e8e273c23208818223",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "8955202ca76ac136d171c7cbd1b56360258500acba498440c6034f3c322c77c9",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "nominal_effective",
+      "request_sha256": "5ac1699b3804c082d6430cfcb373f75ce15e85541f32b2942ba835099a3b67b3",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "269cc86fbfdd0e522d6d9006c4dc10856cd30e6380687947efe4949d2dfa4dc6",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "5b863468c3e7c4ef11b35dea1ab10809246558faf3da14552f3ad1e3fca8a737",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "f778f027240e6479a038994adf48ab7aeb6e3f59fd5885bc94927970417eee83",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "fba6491e8f90ee29a27ff65c805d854f175f410f01862c4d741ede4d5737a496",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "equivalent_rate",
+      "request_sha256": "9c66aa66e9fede9a59288bd7961331b550d795e2b56be089e0cbbc209da69dcb",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "rate",
+      "request_sha256": "85e37cf8520138775952da20f7366caddfd42407f2d09944f0d1f3e05086bd01",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "mirr",
+      "request_sha256": "8578e3abca6077992927e77d56d6c213a8f44317f48dc24a2c37c4ecf7dafce9",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "mirr",
+      "request_sha256": "8df56beed58877c21fdc8f6a3bd29cf2317fdbc6905066f93330135ee40baf86",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "payback",
+      "request_sha256": "05f8a7c6b31496a54ec7ec20296213612b016dafa5af76a8bc590709e1172f7f",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "payback",
+      "request_sha256": "f73659282cc0fb21a67ab0f48d621899f144b9297db7524a04aa934b6c18c4f4",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "ac887138e079ab2b68645d7a7ad5a7c83953cd76d54576cf2adf296fcc133be3",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "aea0f57be19d6c63b196a9ca8357910191f1d74855d8c40e452bc04714a2bc57",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "af71ee6f332cefb3e533172772baad01a0f75025e2650d456312164c62b76ef0",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "498323a570285450a0cd134152b9322f572579c0b63b946198212b798595d6b1",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "5761decb5f7a0ad6614c10a3c57746de0ce29dd51c34f749034f7cfc32f7e70b",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "d3a29c50fbc6180f2b7bda776d57a5cdf9024a9aa3a4cf9ab8b8dad708faeffb",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "43607f1f518470c73fc593823f2ce3ed7d62d02f2f7f126c42b584fb23c5060d",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "simple_interest",
+      "request_sha256": "18c05e197e5ef3e5df289e70c5145411db01e262a90cc06f46db9b2ccd7719d1",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "investment",
+      "operation": "project",
+      "request_sha256": "0c3924fe5d193bd3fc6ee1828600db7c8a617f379508526a22566e601e2fb42a",
+      "metrics": 19,
+      "top_level_scalar_projections": 19
+    },
+    {
+      "module": "investment",
+      "operation": "project",
+      "request_sha256": "e97ec0bbf9cb0209b4ee6751eb1887d57e8dd6cfd8e305920252a648ddb694bb",
+      "metrics": 19,
+      "top_level_scalar_projections": 19
+    },
+    {
+      "module": "investment",
+      "operation": "project",
+      "request_sha256": "2de612013c1f90bd5e95298c666ba5b15393c457640f0631a7b7cdf795a497ee",
+      "metrics": 19,
+      "top_level_scalar_projections": 19
+    },
+    {
+      "module": "loans",
+      "operation": "price",
+      "request_sha256": "723068daaf9da41f415fe73f4d98f7b1ca873ad6c9837913f3d7e0670b9cb6f5",
+      "metrics": 12,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "loans",
+      "operation": "sac",
+      "request_sha256": "c461d92e8b4dcc6cbf0460992c76e946bbcd57d0abb8114bfdb41de496f2efa2",
+      "metrics": 12,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "tax",
+      "operation": "br_irrf",
+      "request_sha256": "7cfc88da3b36a89adcfb8bbc30e9c34dea06b40721d8ebadf01940632f4ad9ad",
+      "metrics": 8,
+      "top_level_scalar_projections": 8
+    },
+    {
+      "module": "tax",
+      "operation": "br_irrf",
+      "request_sha256": "dd97b432946fd8de2bd38584d02355587ae7ac6fc5005679426b61c77af938fa",
+      "metrics": 8,
+      "top_level_scalar_projections": 8
+    },
+    {
+      "module": "tax",
+      "operation": "br_icms",
+      "request_sha256": "aadbfaaf784010495abf1a05cab0a2bd94ea9af950fe92fc86dadf79cc9f9463",
+      "metrics": 4,
+      "top_level_scalar_projections": 4
+    },
+    {
+      "module": "business",
+      "operation": "ratios",
+      "request_sha256": "4039b776fd41bd716676ee4bd3ec9b3191b029df575b734b5d9abd217fbf308f",
+      "metrics": 8,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "business",
+      "operation": "ratios",
+      "request_sha256": "b2f1a2659eb5ef18a6b4e2a06998b96d7f042d07594c1b9d8b4ec4f824b2d10f",
+      "metrics": 8,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "business",
+      "operation": "price",
+      "request_sha256": "67f1449a32e2eb0bda626a5cd87532ec293e1f6f3911489ae22eddb3af33b995",
+      "metrics": 8,
+      "top_level_scalar_projections": 8
+    },
+    {
+      "module": "business",
+      "operation": "price",
+      "request_sha256": "c0b6944ef8acf859ad28cb18f706a8de0139e37968bf45c991a461bd795ebdf0",
+      "metrics": 8,
+      "top_level_scalar_projections": 8
+    },
+    {
+      "module": "loans",
+      "operation": "effective_cost",
+      "request_sha256": "b9f665532e9273715e0dd76bec6f7192b70180e9458e474217c909ec48f6aac1",
+      "metrics": 13,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "loans",
+      "operation": "effective_cost",
+      "request_sha256": "ddfc19527e99ac856ea495ccbc271ecd224fd8e102750ceab09565bafbd9c3ca",
+      "metrics": 13,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "loans",
+      "operation": "effective_cost",
+      "request_sha256": "12fa4f72a68b81d1fc5e034e1aacde40dfbcc9dc14bfde846a69116df9c179e3",
+      "metrics": 13,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "compound_interest",
+      "request_sha256": "b0c5803548b59a8450c8161114b85f9126ad5547118d7c79d826dc10796523f6",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "nominal_effective",
+      "request_sha256": "4572b83a407633d48abf609a90665d1943266b4f69d7190cf5449b0efccf6e8c",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "present_value",
+      "request_sha256": "6e067e56c0a6393e954fd06d696638a18a514f58020ae2d156b3f0fb47b78c64",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "future_value",
+      "request_sha256": "3e2b94c8e6dfe956ec0dc97a5343a2829a8bbf412e296a8feaa6b38b6f2f13fc",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "annuity_present_value",
+      "request_sha256": "f2c3174b3727a8ee9355be7d9cc96679935ce89ef3c4b14e49ce84f4abc3a9ed",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "annuity_future_value",
+      "request_sha256": "aa76d912bf0f4b025a1f5ea59cf2363f71b0c8e06326ea7ffa0332fd8e7bb791",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "annuity_payment",
+      "request_sha256": "6e6fbc3544119c487c29bd909a9a22b4b44d18abef1a9ae68ca5174b15e32d72",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "periods",
+      "request_sha256": "8aa23903f6945b6e42c4a6808acbb192711d08ef7a15db03f5b71c874e289c57",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "discount",
+      "request_sha256": "de035f03231df7c3d51cfecfddf7cab9dbdce2e0d93fe1a0221b77c915d632cf",
+      "metrics": 2,
+      "top_level_scalar_projections": 2
+    },
+    {
+      "module": "financial",
+      "operation": "npv",
+      "request_sha256": "b38ca6f7cc2b61abcda92320144b7dba84c771e4ed31523f831f3591699911e6",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "discounted_payback",
+      "request_sha256": "dc3f59d57c1ae1ea377ea623e446c43bb6f44cc7ecf392c7eae5561d5e5466e4",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "profitability_index",
+      "request_sha256": "c2d7f63ca9ac6054a4c1072f0ebf52a3e65008f62d882b5dc94f5828e32128c1",
+      "metrics": 1,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "financial",
+      "operation": "irr",
+      "request_sha256": "0b967f49b201dcca352520ea8ddd05579db728363d06bce70ce3b913855311f2",
+      "metrics": 0,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "investment",
+      "operation": "project",
+      "request_sha256": "999626b8049ab82c385a0de0ca66d184e5d84e33d0fd0d34bcff99a4ae5d230d",
+      "metrics": 19,
+      "top_level_scalar_projections": 19
+    },
+    {
+      "module": "loans",
+      "operation": "sac",
+      "request_sha256": "14c42359c4796d92d725c7d52199d2351a171870372a5c236c10d86a3310fd51",
+      "metrics": 12,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "loans",
+      "operation": "uniform",
+      "request_sha256": "09b02fbadeef567ae75c17299a7cb9a801ba848a65efe0c4b471858b14d085ae",
+      "metrics": 12,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "loans",
+      "operation": "bullet",
+      "request_sha256": "908e5298a5f46fbcd6a88437e0f7414fb0f1dbc4ffd1cda1c23ab257e5d469dc",
+      "metrics": 12,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "loans",
+      "operation": "single_payment",
+      "request_sha256": "c01c030840beb2111ddfe0d2291c76f231a1480ab2864bce977a0cb093407243",
+      "metrics": 12,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "loans",
+      "operation": "payoff",
+      "request_sha256": "139d6b17752791f4f1cb10594c577f5c6d6b0c13886da361e3f904d62deb9916",
+      "metrics": 12,
+      "top_level_scalar_projections": 0
+    },
+    {
+      "module": "loans",
+      "operation": "effective_cost",
+      "request_sha256": "81765e73acada36ddf6a892c922ed8dd318c7b105abf81af166665c5a4c268ea",
+      "metrics": 13,
+      "top_level_scalar_projections": 1
+    },
+    {
+      "module": "tax",
+      "operation": "br_irrf",
+      "request_sha256": "eaf4a661a45db332977c933c9fd40ba6f61ef5a86999eaa802089e6cc610f5df",
+      "metrics": 8,
+      "top_level_scalar_projections": 8
+    },
+    {
+      "module": "tax",
+      "operation": "br_inss",
+      "request_sha256": "a637f8df440eff9b49d830244a483b30ceab595e6d8287e068723828b57e2b26",
+      "metrics": 3,
+      "top_level_scalar_projections": 3
+    },
+    {
+      "module": "tax",
+      "operation": "br_irpf",
+      "request_sha256": "dbeae0e0844f85e7facc6add5793bfc8d89efe64c8d943b6cef7ee3ed23acbfd",
+      "metrics": 12,
+      "top_level_scalar_projections": 12
+    },
+    {
+      "module": "tax",
+      "operation": "br_payroll",
+      "request_sha256": "f465d370234cdcbf376d6ce0f6685c2bad84617ae79be91ec6038dc843f20944",
+      "metrics": 10,
+      "top_level_scalar_projections": 10
+    },
+    {
+      "module": "tax",
+      "operation": "br_investment_tax",
+      "request_sha256": "6ddc84b28bffd8792a75c960b7d371611aa6845c2fbe4d1d35295125f0801aa8",
+      "metrics": 11,
+      "top_level_scalar_projections": 11
+    },
+    {
+      "module": "tax",
+      "operation": "br_iof",
+      "request_sha256": "d123d774b413493557c225040db93c417b1d13e5ac7c81d95ddf3f472edb0570",
+      "metrics": 6,
+      "top_level_scalar_projections": 6
+    },
+    {
+      "module": "tax",
+      "operation": "br_icms",
+      "request_sha256": "b7ffb800581660ef6fb7e625ac4b3a5d8e47909d9358f1c7badead1fd5cdb632",
+      "metrics": 4,
+      "top_level_scalar_projections": 4
+    },
+    {
+      "module": "tax",
+      "operation": "br_ibs_cbs",
+      "request_sha256": "a4838810728da96e5a60eca9bd69b2ba293ac7df5b19a393693743d201a1e1bb",
+      "metrics": 9,
+      "top_level_scalar_projections": 8
+    },
+    {
+      "module": "business",
+      "operation": "margins",
+      "request_sha256": "6960521aa8a1a31fc428ed9ab08af140e10d51f1d9933e69d1c22f57f61de978",
+      "metrics": 12,
+      "top_level_scalar_projections": 12
+    },
+    {
+      "module": "business",
+      "operation": "break_even",
+      "request_sha256": "4711d13995e5e7360833ed858a1abcdf7ab71a85a202aca2d632c0ec7a756c67",
+      "metrics": 7,
+      "top_level_scalar_projections": 3
+    },
+    {
+      "module": "business",
+      "operation": "ratios",
+      "request_sha256": "567c127b49da3c76e44953f359185cc2f369bb7868dedbd862f380b03be2af6c",
+      "metrics": 8,
+      "top_level_scalar_projections": 8
+    },
+    {
+      "module": "business",
+      "operation": "ebitda",
+      "request_sha256": "7a3fea21f9339725b4b305fa556096d730a57dcda5a026b467348381d39cfb53",
+      "metrics": 8,
+      "top_level_scalar_projections": 6
+    },
+    {
+      "module": "business",
+      "operation": "cycle",
+      "request_sha256": "22cd7ed850349ee1dbc61ae62949245c4e5282550e946cbc07dde038963bb439",
+      "metrics": 5,
+      "top_level_scalar_projections": 5
+    },
+    {
+      "module": "business",
+      "operation": "plan",
+      "request_sha256": "f51f2f6f491b603b5928dc0b99b608fb5cbf86a0bdc9bf44e05bf0415abdb8a2",
+      "metrics": 10,
+      "top_level_scalar_projections": 10
+    }
+  ]
+}

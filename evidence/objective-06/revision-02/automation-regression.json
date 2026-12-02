@@ -1,0 +1,140 @@
+{
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "external_requests": 0,
+  "replayed_examples": {
+    "finance": {
+      "status": "verified",
+      "operations": 6,
+      "proofs": 5,
+      "historical_replay": true,
+      "bytes_charged": 257981
+    },
+    "business": {
+      "status": "verified",
+      "operations": 12,
+      "proofs": 9,
+      "historical_replay": true,
+      "bytes_charged": 219943
+    },
+    "statistics": {
+      "status": "verified",
+      "operations": 3,
+      "proofs": 1,
+      "historical_replay": true,
+      "bytes_charged": 204831
+    },
+    "science": {
+      "status": "verified",
+      "operations": 3,
+      "proofs": 2,
+      "historical_replay": true,
+      "bytes_charged": 505844
+    }
+  },
+  "controlled_checks": {
+    "legacy_requires_migration": true,
+    "unregistered": true,
+    "reference": true,
+    "cycle": true,
+    "unrestricted": true,
+    "iterations": "limit",
+    "cumulative": "resource_budget",
+    "cancel": "cancelled",
+    "recovery": "verified",
+    "formula": {
+      "output": {
+        "value": "1200",
+        "unit": "BRL"
+      },
+      "version": "1.0.0",
+      "tests": 3
+    },
+    "typed": {
+      "value": "5",
+      "unit": "m"
+    },
+    "bad_units": "unit",
+    "modified_history": false,
+    "cumulative_rows": "row_limit",
+    "request_expansion": {
+      "error": "resource_budget",
+      "worker_requests": 0,
+      "configured_bytes": 24576,
+      "recovery": "verified"
+    },
+    "annotated_expansion": {
+      "error": "resource_budget",
+      "worker_requests": 0,
+      "configured_bytes": 24576
+    },
+    "wrong_square_target": {
+      "error": "unit",
+      "worker_requests": 0
+    },
+    "wrong_division_target": {
+      "error": "unit",
+      "worker_requests": 0
+    },
+    "cell_transfer": {
+      "status": "verified",
+      "out": {
+        "date": "2026-12-02",
+        "value": "5/4"
+      },
+      "values": {
+        "/x/date": {
+          "origin": {
+            "kind": "data-lab-cell",
+            "source": "table.rows.0.date",
+            "hash": "bbdf535fb1d7a9528bce6419ea3f3db97f73f9f818017c612da0f8552d464a6f",
+            "row": 0,
+            "column": "date",
+            "type": "date",
+            "notation": "text_point",
+            "validity": "valid",
+            "source_type": "text",
+            "workbook": null,
+            "derivation": null
+          }
+        },
+        "/x/value": {
+          "transfer": {
+            "version": 1,
+            "kind": "scalar",
+            "canonical": "5/4",
+            "display": "5/4",
+            "unit": "1",
+            "dimension": "dimensionless",
+            "exactness": "exact",
+            "context": {},
+            "required": [],
+            "provenance": {
+              "kind": "literal",
+              "source": "table.rows.0.value",
+              "parents": []
+            }
+          },
+          "origin": {
+            "kind": "data-lab-cell",
+            "source": "table.rows.0.value",
+            "hash": "bbdf535fb1d7a9528bce6419ea3f3db97f73f9f818017c612da0f8552d464a6f",
+            "row": 0,
+            "column": "value",
+            "type": "decimal",
+            "notation": "text_point",
+            "validity": "valid",
+            "source_type": "text",
+            "workbook": null,
+            "derivation": null
+          }
+        }
+      },
+      "calendar": "2026-12-02"
+    },
+    "simulation_transfer": {
+      "status": "verified",
+      "approximate": "approximate"
+    },
+    "mixed_statistical_measures": "semantic_mismatch"
+  }
+}

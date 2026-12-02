@@ -1,0 +1,2265 @@
+{
+  "source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "cli_sha256": "fc3860400e2b1b19987a852b0ff95e091430e4664c07d557d7d7bd4c280702a2",
+  "test_source_sha256": "15827720e9c6a84f9d207d692a0d463b99307fe19122b85c86dd746ce602bfd8",
+  "node": "v24.22.3",
+  "targeted_tests_passed": 29,
+  "method": "Expected quantities are fixed in the hand-reduced test table. Every accepted arithmetic plan was independently checked against that table using a fresh Rust Standard record. Each invalid request stopped during planning.",
+  "verified": [
+    {
+      "test": "dimensional Rust proof: (5 m/s) ^ (2 1) = 25 m^2/s^2",
+      "expected": {
+        "value": "25",
+        "unit": "m^2/s^2"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "5",
+        "display": "5",
+        "unit": "m/s",
+        "dimension": "m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "^",
+      "right": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "2",
+        "display": "2",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "25",
+        "display": "25",
+        "unit": "m^2/s^2",
+        "dimension": "m^2/s^2",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(5)^(2)",
+        "normalized": "(5)^(2)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "25",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:25/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (6 m) / (2 m/s) = 3 s",
+      "expected": {
+        "value": "3",
+        "unit": "s"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "6",
+        "display": "6",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "/",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m/s",
+        "dimension": "m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "s",
+        "dimension": "time",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(6)/(2)",
+        "normalized": "(6)/(2)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "3",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:3/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (2 m) * (3 m) = 6 m^2",
+      "expected": {
+        "value": "6",
+        "unit": "m^2"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "*",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "6",
+        "display": "6",
+        "unit": "m^2",
+        "dimension": "m^2",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(2)*(3)",
+        "normalized": "(2)*(3)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "6",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:6/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (10 m^2) / (2 m) = 5 m",
+      "expected": {
+        "value": "5",
+        "unit": "m"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "10",
+        "display": "10",
+        "unit": "m^2",
+        "dimension": "m^2",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "/",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "5",
+        "display": "5",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(10)/(2)",
+        "normalized": "(10)/(2)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "5",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:5/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (2 kg) * (3 m/s^2) = 6 kg*m/s^2",
+      "expected": {
+        "value": "6",
+        "unit": "kg*m/s^2"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "kg",
+        "dimension": "mass",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "*",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "m/s^2",
+        "dimension": "m/s^2",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "6",
+        "display": "6",
+        "unit": "kg*m/s^2",
+        "dimension": "kg*m/s^2",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(2)*(3)",
+        "normalized": "(2)*(3)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "6",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:6/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (12 m/s) / (3 m/s) = 4 1",
+      "expected": {
+        "value": "4",
+        "unit": "1"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "12",
+        "display": "12",
+        "unit": "m/s",
+        "dimension": "m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "/",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "m/s",
+        "dimension": "m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "4",
+        "display": "4",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(12)/(3)",
+        "normalized": "(12)/(3)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "4",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:4/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (4 m) * (2 s) = 8 m*s",
+      "expected": {
+        "value": "8",
+        "unit": "m*s"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "4",
+        "display": "4",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "*",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "s",
+        "dimension": "time",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "8",
+        "display": "8",
+        "unit": "m*s",
+        "dimension": "m*s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(4)*(2)",
+        "normalized": "(4)*(2)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "8",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:8/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (1 m) + (20 cm) = 120 cm",
+      "expected": {
+        "value": "120",
+        "unit": "cm"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "1",
+        "display": "1",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "+",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "20",
+        "display": "20",
+        "unit": "cm",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "120",
+        "display": "120",
+        "unit": "cm",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "unit_conversion",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(100)+(20)",
+        "normalized": "(100)+(20)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "120",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:120/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (3 kg*m/s) * (4 m/s) = 12 m^2*kg/s^2",
+      "expected": {
+        "value": "12",
+        "unit": "m^2*kg/s^2"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "kg*m/s",
+        "dimension": "kg*m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "*",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "4",
+        "display": "4",
+        "unit": "m/s",
+        "dimension": "m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "12",
+        "display": "12",
+        "unit": "m^2*kg/s^2",
+        "dimension": "m^2*kg/s^2",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(3)*(4)",
+        "normalized": "(3)*(4)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "12",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:12/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (18 kg*m^2/s^3) / (3 m^2/s^2) = 6 kg/s",
+      "expected": {
+        "value": "6",
+        "unit": "kg/s"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "18",
+        "display": "18",
+        "unit": "kg*m^2/s^3",
+        "dimension": "kg*m^2/s^3",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "/",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "m^2/s^2",
+        "dimension": "m^2/s^2",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "6",
+        "display": "6",
+        "unit": "kg/s",
+        "dimension": "kg/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(18)/(3)",
+        "normalized": "(18)/(3)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "6",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:6/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (2 m^2/s^3) ^ (3 1) = 8 m^6/s^9",
+      "expected": {
+        "value": "8",
+        "unit": "m^6/s^9"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m^2/s^3",
+        "dimension": "m^2/s^3",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "^",
+      "right": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "3",
+        "display": "3",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "8",
+        "display": "8",
+        "unit": "m^6/s^9",
+        "dimension": "m^6/s^9",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(2)^(3)",
+        "normalized": "(2)^(3)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "8",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:8/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (2 m^2/s) ^ (-2 1) = 1/4 s^2/m^4",
+      "expected": {
+        "value": "1/4",
+        "unit": "s^2/m^4"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m^2/s",
+        "dimension": "m^2/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "^",
+      "right": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "-2",
+        "display": "-2",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "1/4",
+        "display": "1/4",
+        "unit": "s^2/m^4",
+        "dimension": "s^2/m^4",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(2)^(-2)",
+        "normalized": "(2)^(-2)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "1/4",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:1/4"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (2 m/s) ^ (0 1) = 1 1",
+      "expected": {
+        "value": "1",
+        "unit": "1"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m/s",
+        "dimension": "m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "^",
+      "right": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "0",
+        "display": "0",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "1",
+        "display": "1",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(2)^(0)",
+        "normalized": "(2)^(0)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "1",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:1/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (1 1) / (2 m/s) = 1/2 s/m",
+      "expected": {
+        "value": "1/2",
+        "unit": "s/m"
+      },
+      "left": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "1",
+        "display": "1",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "/",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m/s",
+        "dimension": "m/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "1/2",
+        "display": "1/2",
+        "unit": "s/m",
+        "dimension": "s/m",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(1)/(2)",
+        "normalized": "(1)/(2)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "1/2",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:1/2"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (2 delta_degC) / (4 s) = 1/2 delta_degC/s",
+      "expected": {
+        "value": "1/2",
+        "unit": "delta_degC/s"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "delta_degC",
+        "dimension": "temperature_difference",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "/",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "4",
+        "display": "4",
+        "unit": "s",
+        "dimension": "time",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "1/2",
+        "display": "1/2",
+        "unit": "delta_degC/s",
+        "dimension": "delta_degC/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(2)/(4)",
+        "normalized": "(2)/(4)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "1/2",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:1/2"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (12 cm/s) / (3 cm/s) = 4 1",
+      "expected": {
+        "value": "4",
+        "unit": "1"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "12",
+        "display": "12",
+        "unit": "cm/s",
+        "dimension": "cm/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "/",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "cm/s",
+        "dimension": "cm/s",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "scalar",
+        "canonical": "4",
+        "display": "4",
+        "unit": "1",
+        "dimension": "dimensionless",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(12)/(3)",
+        "normalized": "(12)/(3)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "4",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:4/1"
+      }
+    },
+    {
+      "test": "dimensional Rust proof: (2 m) * (3 cm) = 6 cm*m",
+      "expected": {
+        "value": "6",
+        "unit": "cm*m"
+      },
+      "left": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "2",
+        "display": "2",
+        "unit": "m",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "left",
+          "parents": []
+        }
+      },
+      "operator": "*",
+      "right": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "3",
+        "display": "3",
+        "unit": "cm",
+        "dimension": "length",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "literal",
+          "source": "right",
+          "parents": []
+        }
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "6",
+        "display": "6",
+        "unit": "cm*m",
+        "dimension": "cm*m",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "result",
+          "parents": [
+            "left",
+            "right"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      },
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(2)*(3)",
+        "normalized": "(2)*(3)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "6",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:6/1"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "left": {
+        "value": "5",
+        "unit": "m/s"
+      },
+      "operator": "^",
+      "right": {
+        "value": "2",
+        "unit": "1"
+      },
+      "requested_unit": "m/s^2",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "6",
+        "unit": "m"
+      },
+      "operator": "/",
+      "right": {
+        "value": "2",
+        "unit": "m/s"
+      },
+      "requested_unit": "1/s",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "1",
+        "unit": "m"
+      },
+      "operator": "+",
+      "right": {
+        "value": "1",
+        "unit": "s"
+      },
+      "requested_unit": "m",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "110",
+        "unit": "BRL"
+      },
+      "operator": "+",
+      "right": {
+        "value": "110",
+        "unit": "USD"
+      },
+      "requested_unit": "BRL",
+      "error": "semantic_mismatch"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "cm/s"
+      },
+      "operator": "*",
+      "right": {
+        "value": "4",
+        "unit": "s"
+      },
+      "requested_unit": "m",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "1",
+        "unit": "cm"
+      },
+      "operator": "/",
+      "right": {
+        "value": "1",
+        "unit": "m"
+      },
+      "requested_unit": "1",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "m/s"
+      },
+      "operator": "^",
+      "right": {
+        "value": "1/2",
+        "unit": "1"
+      },
+      "requested_unit": "m/s",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "m/s"
+      },
+      "operator": "^",
+      "right": {
+        "value": "2",
+        "unit": "s"
+      },
+      "requested_unit": "m^2/s^2",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "m^13/s"
+      },
+      "operator": "^",
+      "right": {
+        "value": "2",
+        "unit": "1"
+      },
+      "requested_unit": "m^26/s^2",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "degC"
+      },
+      "operator": "*",
+      "right": {
+        "value": "2",
+        "unit": "s"
+      },
+      "requested_unit": "degC*s",
+      "error": "semantic_mismatch"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "K"
+      },
+      "operator": "^",
+      "right": {
+        "value": "0",
+        "unit": "1"
+      },
+      "requested_unit": "1",
+      "error": "semantic_mismatch"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "degC"
+      },
+      "operator": "+",
+      "right": {
+        "value": "2",
+        "unit": "delta_degC"
+      },
+      "requested_unit": "degC",
+      "error": "unit"
+    },
+    {
+      "left": {
+        "value": "2",
+        "unit": "delta_degC"
+      },
+      "operator": "+",
+      "right": {
+        "value": "2",
+        "unit": "degC"
+      },
+      "requested_unit": "delta_degC",
+      "error": "unit"
+    }
+  ],
+  "chained": [
+    {
+      "from": "m*s",
+      "to": "s*m",
+      "first": {
+        "proof": {
+          "schema": 1,
+          "module": "standard",
+          "operation": "evaluate",
+          "expression": "(1)+(2)",
+          "normalized": "(1)+(2)",
+          "variables": {},
+          "units": {},
+          "options": {},
+          "domain": "real",
+          "method": "standard_rational_expression",
+          "formula": null,
+          "result": "3",
+          "exactness": "exact",
+          "precision": null,
+          "tolerance": null,
+          "rounding": null,
+          "error_bound": null,
+          "assumptions": [],
+          "constraints": [],
+          "references": [
+            "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+            "https://dlmf.nist.gov/3.1"
+          ],
+          "engine_version": "0.6.2",
+          "algorithm_version": "standard/1",
+          "standard_value": "q:3/1"
+        },
+        "result": {
+          "version": 1,
+          "kind": "quantity",
+          "canonical": "3",
+          "display": "3",
+          "unit": "s*m",
+          "dimension": "s*m",
+          "exactness": "exact",
+          "context": {},
+          "required": [],
+          "provenance": {
+            "kind": "derived",
+            "source": "sum",
+            "parents": [
+              "left",
+              "right"
+            ],
+            "module": "standard",
+            "operation": "evaluate",
+            "algorithm": "standard/1",
+            "engine": "0.6.2",
+            "path": ""
+          }
+        }
+      },
+      "second": {
+        "proof": {
+          "schema": 1,
+          "module": "standard",
+          "operation": "evaluate",
+          "expression": "(3)+(1)",
+          "normalized": "(3)+(1)",
+          "variables": {},
+          "units": {},
+          "options": {},
+          "domain": "real",
+          "method": "standard_rational_expression",
+          "formula": null,
+          "result": "4",
+          "exactness": "exact",
+          "precision": null,
+          "tolerance": null,
+          "rounding": null,
+          "error_bound": null,
+          "assumptions": [],
+          "constraints": [],
+          "references": [
+            "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+            "https://dlmf.nist.gov/3.1"
+          ],
+          "engine_version": "0.6.2",
+          "algorithm_version": "standard/1",
+          "standard_value": "q:4/1"
+        },
+        "result": {
+          "version": 1,
+          "kind": "quantity",
+          "canonical": "4",
+          "display": "4",
+          "unit": "s*m",
+          "dimension": "s*m",
+          "exactness": "exact",
+          "context": {},
+          "required": [],
+          "provenance": {
+            "kind": "derived",
+            "source": "incremented",
+            "parents": [
+              "sum",
+              "increment"
+            ],
+            "module": "standard",
+            "operation": "evaluate",
+            "algorithm": "standard/1",
+            "engine": "0.6.2",
+            "path": ""
+          }
+        }
+      },
+      "checkFirst": "true",
+      "checkSecond": "true"
+    },
+    {
+      "from": "m/s",
+      "to": "m*s^-1",
+      "first": {
+        "proof": {
+          "schema": 1,
+          "module": "standard",
+          "operation": "evaluate",
+          "expression": "(1)+(2)",
+          "normalized": "(1)+(2)",
+          "variables": {},
+          "units": {},
+          "options": {},
+          "domain": "real",
+          "method": "standard_rational_expression",
+          "formula": null,
+          "result": "3",
+          "exactness": "exact",
+          "precision": null,
+          "tolerance": null,
+          "rounding": null,
+          "error_bound": null,
+          "assumptions": [],
+          "constraints": [],
+          "references": [
+            "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+            "https://dlmf.nist.gov/3.1"
+          ],
+          "engine_version": "0.6.2",
+          "algorithm_version": "standard/1",
+          "standard_value": "q:3/1"
+        },
+        "result": {
+          "version": 1,
+          "kind": "quantity",
+          "canonical": "3",
+          "display": "3",
+          "unit": "m*s^-1",
+          "dimension": "m*s^-1",
+          "exactness": "exact",
+          "context": {},
+          "required": [],
+          "provenance": {
+            "kind": "derived",
+            "source": "sum",
+            "parents": [
+              "left",
+              "right"
+            ],
+            "module": "standard",
+            "operation": "evaluate",
+            "algorithm": "standard/1",
+            "engine": "0.6.2",
+            "path": ""
+          }
+        }
+      },
+      "second": {
+        "proof": {
+          "schema": 1,
+          "module": "standard",
+          "operation": "evaluate",
+          "expression": "(3)+(1)",
+          "normalized": "(3)+(1)",
+          "variables": {},
+          "units": {},
+          "options": {},
+          "domain": "real",
+          "method": "standard_rational_expression",
+          "formula": null,
+          "result": "4",
+          "exactness": "exact",
+          "precision": null,
+          "tolerance": null,
+          "rounding": null,
+          "error_bound": null,
+          "assumptions": [],
+          "constraints": [],
+          "references": [
+            "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+            "https://dlmf.nist.gov/3.1"
+          ],
+          "engine_version": "0.6.2",
+          "algorithm_version": "standard/1",
+          "standard_value": "q:4/1"
+        },
+        "result": {
+          "version": 1,
+          "kind": "quantity",
+          "canonical": "4",
+          "display": "4",
+          "unit": "m*s^-1",
+          "dimension": "m*s^-1",
+          "exactness": "exact",
+          "context": {},
+          "required": [],
+          "provenance": {
+            "kind": "derived",
+            "source": "incremented",
+            "parents": [
+              "sum",
+              "increment"
+            ],
+            "module": "standard",
+            "operation": "evaluate",
+            "algorithm": "standard/1",
+            "engine": "0.6.2",
+            "path": ""
+          }
+        }
+      },
+      "checkFirst": "true",
+      "checkSecond": "true"
+    },
+    {
+      "from": "s*m/m",
+      "to": "s",
+      "first": {
+        "proof": {
+          "schema": 1,
+          "module": "standard",
+          "operation": "evaluate",
+          "expression": "(1)+(2)",
+          "normalized": "(1)+(2)",
+          "variables": {},
+          "units": {},
+          "options": {},
+          "domain": "real",
+          "method": "standard_rational_expression",
+          "formula": null,
+          "result": "3",
+          "exactness": "exact",
+          "precision": null,
+          "tolerance": null,
+          "rounding": null,
+          "error_bound": null,
+          "assumptions": [],
+          "constraints": [],
+          "references": [
+            "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+            "https://dlmf.nist.gov/3.1"
+          ],
+          "engine_version": "0.6.2",
+          "algorithm_version": "standard/1",
+          "standard_value": "q:3/1"
+        },
+        "result": {
+          "version": 1,
+          "kind": "quantity",
+          "canonical": "3",
+          "display": "3",
+          "unit": "s",
+          "dimension": "time",
+          "exactness": "exact",
+          "context": {},
+          "required": [],
+          "provenance": {
+            "kind": "derived",
+            "source": "sum",
+            "parents": [
+              "left",
+              "right"
+            ],
+            "module": "standard",
+            "operation": "evaluate",
+            "algorithm": "standard/1",
+            "engine": "0.6.2",
+            "path": ""
+          }
+        }
+      },
+      "second": {
+        "proof": {
+          "schema": 1,
+          "module": "standard",
+          "operation": "evaluate",
+          "expression": "(3)+(1)",
+          "normalized": "(3)+(1)",
+          "variables": {},
+          "units": {},
+          "options": {},
+          "domain": "real",
+          "method": "standard_rational_expression",
+          "formula": null,
+          "result": "4",
+          "exactness": "exact",
+          "precision": null,
+          "tolerance": null,
+          "rounding": null,
+          "error_bound": null,
+          "assumptions": [],
+          "constraints": [],
+          "references": [
+            "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+            "https://dlmf.nist.gov/3.1"
+          ],
+          "engine_version": "0.6.2",
+          "algorithm_version": "standard/1",
+          "standard_value": "q:4/1"
+        },
+        "result": {
+          "version": 1,
+          "kind": "quantity",
+          "canonical": "4",
+          "display": "4",
+          "unit": "s",
+          "dimension": "time",
+          "exactness": "exact",
+          "context": {},
+          "required": [],
+          "provenance": {
+            "kind": "derived",
+            "source": "incremented",
+            "parents": [
+              "sum",
+              "increment"
+            ],
+            "module": "standard",
+            "operation": "evaluate",
+            "algorithm": "standard/1",
+            "engine": "0.6.2",
+            "path": ""
+          }
+        }
+      },
+      "checkFirst": "true",
+      "checkSecond": "true"
+    }
+  ],
+  "converter": {
+    "request": {
+      "module": "converter",
+      "schema": 1,
+      "operation": "convert",
+      "input": "36",
+      "options": {
+        "from": "km/h",
+        "to": "m/s"
+      }
+    },
+    "proof": {
+      "algorithm_version": "converter/1",
+      "assumptions": [],
+      "constraints": [],
+      "domain": "speed",
+      "engine_version": "0.6.2",
+      "error_bound": null,
+      "exactness": "exact",
+      "expression": "36",
+      "formula": "y = x*s_from/s_to",
+      "method": "exact_linear_unit_ratio",
+      "module": "converter",
+      "normalized": "36",
+      "operation": "convert",
+      "options": {
+        "from": "km/h",
+        "to": "m/s"
+      },
+      "precision": null,
+      "references": [
+        "https://www.bipm.org/en/publications/si-brochure",
+        "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+      ],
+      "result": "10",
+      "rounding": null,
+      "schema": 1,
+      "tolerance": null,
+      "units": {
+        "from": "km/h",
+        "to": "m/s"
+      },
+      "variables": {
+        "value": "36"
+      }
+    },
+    "speed": {
+      "version": 1,
+      "kind": "quantity",
+      "canonical": "10",
+      "display": "10",
+      "unit": "m/s",
+      "dimension": "speed",
+      "exactness": "exact",
+      "context": {},
+      "required": [],
+      "provenance": {
+        "kind": "engine",
+        "source": "speed",
+        "parents": [],
+        "module": "converter",
+        "operation": "convert",
+        "algorithm": "converter/1",
+        "engine": "0.6.2",
+        "path": ""
+      }
+    },
+    "comparison": "true",
+    "added": {
+      "proof": {
+        "schema": 1,
+        "module": "standard",
+        "operation": "evaluate",
+        "expression": "(10)+(10)",
+        "normalized": "(10)+(10)",
+        "variables": {},
+        "units": {},
+        "options": {},
+        "domain": "real",
+        "method": "standard_rational_expression",
+        "formula": null,
+        "result": "20",
+        "exactness": "exact",
+        "precision": null,
+        "tolerance": null,
+        "rounding": null,
+        "error_bound": null,
+        "assumptions": [],
+        "constraints": [],
+        "references": [
+          "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+          "https://dlmf.nist.gov/3.1"
+        ],
+        "engine_version": "0.6.2",
+        "algorithm_version": "standard/1",
+        "standard_value": "q:20/1"
+      },
+      "result": {
+        "version": 1,
+        "kind": "quantity",
+        "canonical": "20",
+        "display": "20",
+        "unit": "m*s^-1",
+        "dimension": "speed",
+        "exactness": "exact",
+        "context": {},
+        "required": [],
+        "provenance": {
+          "kind": "derived",
+          "source": "total",
+          "parents": [
+            "other speed",
+            "speed"
+          ],
+          "module": "standard",
+          "operation": "evaluate",
+          "algorithm": "standard/1",
+          "engine": "0.6.2",
+          "path": ""
+        }
+      }
+    }
+  },
+  "formula_rate": {
+    "expression": "((5)/(2))",
+    "proof": {
+      "schema": 1,
+      "module": "standard",
+      "operation": "evaluate",
+      "expression": "((5)/(2))",
+      "normalized": "((5)/(2))",
+      "variables": {},
+      "units": {},
+      "options": {},
+      "domain": "real",
+      "method": "standard_rational_expression",
+      "formula": null,
+      "result": "5/2",
+      "exactness": "exact",
+      "precision": null,
+      "tolerance": null,
+      "rounding": null,
+      "error_bound": null,
+      "assumptions": [],
+      "constraints": [],
+      "references": [
+        "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+        "https://dlmf.nist.gov/3.1"
+      ],
+      "engine_version": "0.6.2",
+      "algorithm_version": "standard/1",
+      "standard_value": "q:5/2"
+    },
+    "rate": {
+      "version": 1,
+      "kind": "opaque",
+      "canonical": "5/2",
+      "display": "5/2",
+      "unit": "USD/s",
+      "dimension": "USD/s",
+      "exactness": "exact",
+      "context": {},
+      "required": [],
+      "provenance": {
+        "kind": "engine",
+        "source": "price per second",
+        "parents": [],
+        "module": "standard",
+        "operation": "evaluate",
+        "algorithm": "standard/1",
+        "engine": "0.6.2",
+        "path": ""
+      }
+    },
+    "generic_product_error": "semantic_mismatch"
+  }
+}

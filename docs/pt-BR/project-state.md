@@ -4,7 +4,7 @@
 
 ## Objetivo atual
 
-**Objetivo 06 · Produtividade, automação e IA · 0.6.2 · IN_PROGRESS**
+**Objetivo 06 · Produtividade, automação e IA · 0.6.2 · READY_FOR_REVIEW**
 
 Em 24/11/2026, o proprietário aprovou o Objetivo 01 após a avaliação independente de 95/100 e autorizou o Objetivo 02. A entrega 0.1.1 revisada é a referência comparativa. [Aprovação](../../evidence/objective-01/approval.json) · [Revisão 01](../../evidence/objective-01/revision-01/REPORT.md) · [Relatório do Objetivo 02](../../evidence/objective-02/REPORT.md)
 
@@ -34,6 +34,8 @@ A revisão 0.6.1 reproduziu e corrigiu a perda de moeda e de precisão nos cálc
 
 A auditoria independente atribuiu 92/100 à 0.6.1. A aprovação do Objetivo 06 aguarda a revisão dimensional 0.6.2. A inferência com modelo treinado continua em BLOCKED_EXTERNAL_DEPENDENCY. Antes da 1.0.0, validar uma inferência com um modelo local disponível e autorizado e vincular a proposta revisada a uma Calculation Proof do Rust.
 
+A 0.6.2 corrigiu as unidades compostas. A entrada em READY_FOR_REVIEW exige quatro jobs aprovados no commit desta entrega. A decisão do proprietário continua pendente. [Revisão dimensional](../../evidence/objective-06/revision-02/REPORT.pt-BR.md)
+
 | Objetivo | Versão planejada | Estado | Evidências |
 | --- | --- | --- | --- |
 | 01 · Fundação | 0.1.1 | APPROVED | [Aprovação](../../evidence/objective-01/approval.json) · [Revisão 01](../../evidence/objective-01/revision-01/REPORT.md) |
@@ -41,7 +43,7 @@ A auditoria independente atribuiu 92/100 à 0.6.1. A aprovação do Objetivo 06 
 | 03 · Matemática universal | 0.3.1 | APPROVED | [Aprovação](../../evidence/objective-03/approval.json) · [Revisão 01](../../evidence/objective-03/revision-01/REPORT.pt-BR.md) · [Auditoria histórica da 0.3.0](../../evidence/objective-03/REPORT.pt-BR.md) |
 | 04 · Finanças e negócios | 0.4.1 | APPROVED | [Revisão 01](../../evidence/objective-04/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-04/revision-01/acceptance.json) · [Relatório 0.4.0](../../evidence/objective-04/REPORT.pt-BR.md) |
 | 05 · Ciência, engenharia e dados | 0.5.1 | APPROVED | [Relatório](../../evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-05/revision-01/acceptance.json) |
-| 06 · Produtividade, automação e IA | 0.6.2 | IN_PROGRESS | [0.6.1](../../evidence/objective-06/revision-01/REPORT.pt-BR.md) · [0.6.0](../../evidence/objective-06/REPORT.pt-BR.md) |
+| 06 · Produtividade, automação e IA | 0.6.2 | READY_FOR_REVIEW | [0.6.2](../../evidence/objective-06/revision-02/REPORT.pt-BR.md) · [0.6.1](../../evidence/objective-06/revision-01/REPORT.pt-BR.md) · [0.6.0](../../evidence/objective-06/REPORT.pt-BR.md) |
 | 07 · Distribuição e atualizações | 0.9.0 | NOT_STARTED | `evidence/objective-07/` |
 | 08 · Auditoria global e lançamento | 1.0.0 | NOT_STARTED | `evidence/objective-08/` |
 

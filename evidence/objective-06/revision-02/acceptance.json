@@ -1,0 +1,134 @@
+{
+  "objective": "06",
+  "version": "0.6.2",
+  "status": "READY_FOR_REVIEW",
+  "owner_approved": false,
+  "audited_source_commit": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+  "source_workflow": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46920654580",
+  "main_approval_commit": "281da8ef144577fde382683f1ec6439c1e0260c2",
+  "review_branch": "codex/objective-06-productivity-automation-ai",
+  "independent_assessment": {
+    "version": "0.6.1",
+    "score": 92,
+    "decision": "Approval conditional on dimensional correction"
+  },
+  "criteria": [
+    {
+      "criterion": "Two regressions reproduced and fixed",
+      "references": [
+        "dimensions-before.json",
+        "dimensions-after.json"
+      ]
+    },
+    {
+      "criterion": "Structural compound-unit arithmetic, cancelation, scale and temperature policy",
+      "references": [
+        "dimensional-contract.md",
+        "tests.json"
+      ]
+    },
+    {
+      "criterion": "Preserved numeric and financial contracts, provenance, workers and recovery",
+      "references": [
+        "financial-transfer-audit.json",
+        "automation-regression.json"
+      ]
+    },
+    {
+      "criterion": "Historical proofs remain inspectable; new calculation requires a deliberate action",
+      "references": [
+        "compatibility.md",
+        "browser.json"
+      ]
+    },
+    {
+      "criterion": "25 workspaces, seven languages, five profiles and dark navy default",
+      "references": [
+        "locale-transition-matrix.json",
+        "regression.json"
+      ]
+    },
+    {
+      "criterion": "Offline example sets and physical Windows runtime",
+      "references": [
+        "windows-regression.json",
+        "windows-artifact.json"
+      ]
+    },
+    {
+      "criterion": "Edge export observers and positive external-request control",
+      "references": [
+        "edge-exports.json"
+      ]
+    },
+    {
+      "criterion": "Formula and automation performance",
+      "references": [
+        "benchmarks.json"
+      ]
+    },
+    {
+      "criterion": "Trained-model inference formally deferred before 1.0.0",
+      "references": [
+        "../revision-01/intelligence-real-model.json",
+        "../../../ROADMAP.md"
+      ]
+    },
+    {
+      "criterion": "Scientific coverage and full mapped regression",
+      "references": [
+        "coverage.json",
+        "regression.json"
+      ]
+    },
+    {
+      "criterion": "Source and delivery push checks",
+      "references": [
+        "ci.json",
+        "manifest.json"
+      ]
+    }
+  ],
+  "delivery_gate": "Status takes effect only when all four push checks succeed on this evidence commit. The GitHub checks attached to the commit identify the final run. While pending, the revision is IN_PROGRESS.",
+  "approved_milestones": {
+    "01": {
+      "status": "APPROVED",
+      "score": 95,
+      "record": "../../objective-01/approval.json"
+    },
+    "02": {
+      "status": "APPROVED",
+      "score": 95,
+      "record": "../../objective-02/approval.json"
+    },
+    "03": {
+      "status": "APPROVED",
+      "score": 95,
+      "record": "../../objective-03/approval.json"
+    },
+    "04": {
+      "status": "APPROVED",
+      "score": 95,
+      "record": "../../objective-04/approval.json"
+    },
+    "05": {
+      "status": "APPROVED",
+      "score": 95,
+      "record": "../../objective-05/approval.json"
+    }
+  },
+  "objectives": {
+    "01-05": "APPROVED",
+    "06": "Owner decision pending",
+    "07": "NOT_STARTED",
+    "08": "NOT_STARTED"
+  },
+  "open": {
+    "local_trained_inference": "BLOCKED_EXTERNAL_DEPENDENCY; validate before 1.0.0 with an available authorized local model and Rust proof",
+    "resources": [
+      "Incremental physical RAM below 100 MB",
+      "Prolonged memory retention",
+      "Growth of proofs and intermediate values"
+    ]
+  }
+}
