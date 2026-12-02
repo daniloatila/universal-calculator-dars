@@ -9,6 +9,10 @@ on:
         description: Build and exercise the review packages on each native target
         type: boolean
         default: false
+      package_review_run:
+        description: Exercise existing Linux and Android packages from this candidate run
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -18,6 +22,75 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  android-runtime:
+    if: github.event_name == 'workflow_dispatch' && inputs.package_review_run != '' && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.19.0
+      - name: Restore the exact APK and AAB from their original hosted build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DARS_REVIEW_RUN: ${{ inputs.package_review_run }}
+        run: python3 scripts/distribution/fetch-review-package.py "$DARS_REVIEW_RUN" android artifacts/native
+      - run: npm ci --prefix apps/web --ignore-scripts
+      - run: bash scripts/distribution/android-emulator.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: rendered-android
+          path: |
+            artifacts/native/*.json
+            artifacts/native/*.png
+          if-no-files-found: warn
+          retention-days: 7
+  linux-render:
+    if: github.event_name == 'workflow_dispatch' && inputs.package_review_run != '' && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, target: x86_64-unknown-linux-gnu}
+          - {runner: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the original hosted package identity and published hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DARS_REVIEW_RUN: ${{ inputs.package_review_run }}
+        run: python3 scripts/distribution/fetch-review-package.py "$DARS_REVIEW_RUN" "${{ matrix.target }}" artifacts/linux-render
+      - name: Install display and text verification tools on the hosted machine
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libwebkit2gtk-4.1-0 libayatana-appindicator3-1 libfuse2t64 rpm xvfb xdotool desktop-file-utils imagemagick tesseract-ocr tesseract-ocr-eng
+      - name: Exercise the verified Linux binaries in the native display
+        env:
+          GDK_BACKEND: x11
+        run: dbus-run-session -- xvfb-run -a python3 scripts/distribution/smoke.py linux artifacts/linux-render
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: rendered-${{ matrix.target }}
+          path: |
+            artifacts/linux-render/*.json
+            artifacts/linux-render/*.png
+          if-no-files-found: warn
+          retention-days: 7
   distribution:
     if: github.event_name == 'workflow_dispatch' && inputs.distribution && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
     uses: ./.github/workflows/distribution.yml
@@ -27,6 +100,7 @@ jobs:
       id-token: write
       attestations: write
   verify:
+    if: github.event_name != 'workflow_dispatch' || inputs.package_review_run == ''
     strategy:
       fail-fast: false
       matrix:
@@ -211,6 +285,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   security:
+    if: github.event_name != 'workflow_dispatch' || inputs.package_review_run == ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

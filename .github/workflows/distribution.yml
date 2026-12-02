@@ -63,7 +63,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf libfuse2t64 rpm xvfb xdotool desktop-file-utils imagemagick
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf libfuse2t64 rpm xvfb xdotool desktop-file-utils imagemagick tesseract-ocr tesseract-ocr-eng
       - name: Build the locked installers
         run: python scripts/distribution/package.py ${{ matrix.kind }} ${{ matrix.target }} artifacts/native
         env:

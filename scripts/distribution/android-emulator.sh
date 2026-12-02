@@ -8,6 +8,9 @@ export ANDROID_SERIAL=emulator-5554
 export ANDROID_AVD_HOME="${RUNNER_TEMP:?}/dars-avd"
 mkdir -p "$ANDROID_AVD_HOME"
 image='system-images;android-35;google_apis;x86_64'
+# QEMU links libpulse at process startup even with emulated audio disabled.
+sudo apt-get update -qq
+sudo apt-get install -y libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libgl1
 sdkmanager "$image" 'emulator' 'platform-tools'
 avdmanager create avd --force --name dars-review --package "$image" --device pixel <<<no
 # Keep the isolated test disk within the space budget of a hosted runner.
@@ -16,7 +19,12 @@ echo 'disk.dataPartition.size=2G' >> "$ANDROID_AVD_HOME/dars-review.avd/config.i
 if [[ -c /dev/kvm && ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
 emu="$ANDROID_HOME/emulator/emulator"
 log="$RUNNER_TEMP/dars-emulator.log"
-"$emu" -version
+if ! "$emu" -version > "$log" 2>&1; then
+  cat "$log" >&2
+  echo '{"status":"emulator-loader-failed","api":35,"abi":"x86_64"}' > "$out/emulator-startup.json"
+  exit 1
+fi
+cat "$log"
 "$emu" -accel-check
 adb start-server
 free_mb="$(df -Pm "$ANDROID_AVD_HOME" | awk 'END {print $4}')"

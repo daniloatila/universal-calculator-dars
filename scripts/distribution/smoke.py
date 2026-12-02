@@ -29,24 +29,8 @@ def one(folder, pattern):
 
 
 def window(executable, screenshot):
-    child = subprocess.Popen([str(executable)])
-    try:
-        for _ in range(60):
-            if child.poll() is not None:
-                raise RuntimeError(f"App exited early: {child.returncode}")
-            # A native top-level X11 window is stronger evidence than a live process alone.
-            observed = subprocess.run(["xdotool", "search", "--onlyvisible", "--name",
-                                       "^Universal Calculator \\(DARS\\)$"],
-                                      capture_output=True, text=True)
-            if observed.returncode == 0:
-                time.sleep(2)
-                run("import", "-window", observed.stdout.splitlines()[0], screenshot)
-                return
-            time.sleep(0.5)
-        raise TimeoutError("No DARS window appeared")
-    finally:
-        child.terminate()
-        child.wait(timeout=20)
+    run(sys.executable, Path(__file__).with_name("linux-window.py"), executable, screenshot)
+    return json.loads(screenshot.with_suffix(".json").read_bytes())
 
 
 def linux(output):
@@ -64,7 +48,7 @@ def linux(output):
                     if s.startswith("/usr/bin/") and Path(s).is_file()]
         if len(binaries) != 1:
             raise RuntimeError("Unexpected installed binaries")
-        window(binaries[0], output / "installed-linux.png")
+        deb_ui = window(binaries[0], output / "installed-linux.png")
         desktop = [s for s in text("dpkg", "-L", name).splitlines() if s.endswith(".desktop")]
         if len(desktop) != 1:
             raise RuntimeError("No single desktop entry")
@@ -77,9 +61,10 @@ def linux(output):
     image.chmod(0o755)
     with tempfile.TemporaryDirectory() as tmp:
         run(image, "--appimage-extract", cwd=tmp, stdout=subprocess.DEVNULL)
-        window(Path(tmp) / "squashfs-root/AppRun", output / "appimage-linux.png")
-    return {"deb": ["install", "native-window", "desktop-entry", "uninstall"],
-            "rpm": ["metadata"], "appimage": ["extract", "native-window"],
+        appimage_ui = window(Path(tmp) / "squashfs-root/AppRun", output / "appimage-linux.png")
+    return {"deb": ["install", "native-window", "calculate-6-times-7", "desktop-entry", "uninstall"],
+            "rpm": ["metadata"], "appimage": ["extract", "native-window", "calculate-6-times-7"],
+            "rendered": {"deb": deb_ui, "appimage": appimage_ui},
             "distribution": Path("/etc/os-release").read_text().split("PRETTY_NAME=")[1].splitlines()[0].strip('"')}
 
 
