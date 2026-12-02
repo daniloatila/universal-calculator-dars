@@ -15,6 +15,15 @@ import './formula-studio.css';
 
 export type FormulaState = { source: string; expression: LocalizedDraft; inputs: Record<string,LocalizedDraft>; historical?:ReturnType<typeof openFormulaRun> };
 const historyLabel:Record<Locale,string>={en:'Historical result', 'pt-BR':'Resultado histórico',es:'Resultado histórico',fr:'Résultat historique','zh-CN':'历史结果',ar:'النتيجة السابقة',hi:'ऐतिहासिक परिणाम'};
+const archivalUnitsLabel:Record<Locale,string>={
+  en:'This proof uses historical unit rules. A new calculation requires units supported by the current version.',
+  'pt-BR':'Esta prova usa regras históricas de unidades. Um novo cálculo exige unidades aceitas pela versão atual.',
+  es:'Esta prueba usa reglas históricas de unidades. Un nuevo cálculo requiere unidades admitidas por la versión actual.',
+  fr:'Cette preuve utilise des règles historiques. Un nouveau calcul exige des unités prises en charge par la version actuelle.',
+  'zh-CN':'此证明使用旧版单位规则。新计算需要使用当前版本支持的单位。',
+  ar:'يستخدم هذا الإثبات قواعد وحدات سابقة. يتطلب الحساب الجديد وحدات يدعمها الإصدار الحالي.',
+  hi:'यह प्रमाण पुराने इकाई नियमों का उपयोग करता है। नई गणना के लिए वर्तमान संस्करण द्वारा समर्थित इकाइयाँ आवश्यक हैं।',
+};
 const sourceRequired:Record<Locale,string>={en:'Recalculate transferred inputs in the source notebook or flow.', 'pt-BR':'Recalcule as entradas transferidas no caderno ou fluxo de origem.',es:'Recalcule las entradas transferidas en el cuaderno o flujo de origen.',fr:'Recalculez les entrées dans le carnet ou le flux source.','zh-CN':'请在原笔记本或流程中重新计算传入值。',ar:'أعد حساب المدخلات المنقولة في الدفتر أو التدفق الأصلي.',hi:'स्थानांतरित इनपुट को मूल नोटबुक या फ़्लो में दोबारा गणना करें।'};
 const format=(value:unknown)=>JSON.stringify(value,null,2);
 function openDefinition(def:FormulaDefinition,locale:Locale):FormulaState {
@@ -56,6 +65,8 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
     const pins=useMemo(()=>formulaLibrary.list(),[listVersion]);
     function change(next:FormulaState) {
       tick.current++; active.current?.abort(); active.current=undefined;
+      if(next.historical?.archivalUnits && next.historical===draft.historical && next.source!==draft.source)
+        next={...next,historical:undefined};
       setBusy(false);setChecks(undefined);setResult(undefined);setError('');retained=next;setDraft(next);
     }
     function patch(key:string,value:string) {
@@ -183,13 +194,15 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
             <InputNotation origin={d?.locale} locale={locale} messages={messages} id={'formula-notation-'+p.name}/></label>;
         })}</div></fieldset>}
         <div className="formula-tools">
-          <button type="button" onClick={()=>void perform(true)} disabled={busy||!definition} data-testid="formula-verify">{t.verify}</button>
-          <button type="button" className="formula-run" onClick={()=>void perform(false)} disabled={busy||!definition||draft.historical?.standalone===false} data-testid="formula-run">{t.run}</button>
+          <button type="button" onClick={()=>void perform(true)} disabled={busy||!definition||draft.historical?.archivalUnits} data-testid="formula-verify">{t.verify}</button>
+          <button type="button" className="formula-run" onClick={()=>void perform(false)} disabled={busy||!definition||draft.historical?.standalone===false||draft.historical?.archivalUnits} data-testid="formula-run">{t.run}</button>
           {busy&&<button type="button" onClick={()=>{tick.current++;active.current?.abort();setBusy(false);setError('cancelled');}}>{t.cancel}</button>}
         </div>
-        {draft.historical && <p data-testid="formula-historical">{historyLabel[locale]} · <bdi>{draft.historical.storedResult}</bdi>
-          {!draft.historical.standalone && <> · {sourceRequired[locale]}</>}</p>}
-        {(!definition||error)&&<p role="alert">{t.failure}. {t.hint} <bdi>{error||'schema'}</bdi></p>}
+        {draft.historical && <><p data-testid="formula-historical">{historyLabel[locale]} · <bdi>{draft.historical.storedResult} {draft.historical.definition.unit}</bdi>
+          {draft.historical.archivalUnits ? <> · {archivalUnitsLabel[locale]}</> : !draft.historical.standalone && <> · {sourceRequired[locale]}</>}</p>
+          <details><summary>{proofLabels[locale].title}</summary>
+            <pre dir="ltr" data-testid="formula-historical-proof">{format(draft.historical.storedProof)}</pre></details></>}
+        {((!definition&&!draft.historical?.archivalUnits)||error)&&<p role="alert">{t.failure}. {t.hint} <bdi>{error||'schema'}</bdi></p>}
         {checks&&<details><summary>{t.tests} ({checks.length})</summary><ul>{checks.map(row=><li key={row.name}>{row.name} · <bdi>{row.observed} {row.unit}</bdi></li>)}</ul></details>}
         {result&&<section className="formula-output" aria-label={t.result}>
           <strong data-testid="formula-result" data-value={result.value} data-unit={result.unit}><bdi>{result.value} {result.unit==='1'?'':result.unit}</bdi></strong>

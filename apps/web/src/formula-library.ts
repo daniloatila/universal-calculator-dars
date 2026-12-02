@@ -1,7 +1,7 @@
 import { hasUniqueKeys, parseCalculationProof } from './calculation-proof.ts';
 import type { CalculationProof } from './calculation-proof.ts';
 import { compileFormula, compatibleUnits, fail, FormulaError } from './formula-expression.ts';
-import { formulaBytes, validateFormula, validateFormulaInputs } from './formula-definition.ts';
+import { formulaBytes, readStoredFormula, validateFormula, validateFormulaInputs } from './formula-definition.ts';
 import type { FormulaDefinition, FormulaInputs, FormulaParameter } from './formula-definition.ts';
 import type { LocalizedDraft } from './locale-format.ts';
 import { dependentValue, derivedValue, hasSpecializedContext, isTransferValue, literalValue, type TransferValue } from './transfer-value.ts';
@@ -36,7 +36,9 @@ export function openFormulaRun(text:string) {
     if (++nodes>256 || depth>8 || !raw || typeof raw!=='object' || Array.isArray(raw)) fail('schema');
     const r=raw as Record<string,unknown>;
     if(r.schema!==1 || r.kind!=='dars-formula-run' || !Array.isArray(r.dependencies) || !Array.isArray(r.tests)) fail('schema');
-    const definition=validateFormula(r.definition), inputs=validateFormulaInputs(r.inputs);
+    const stored=readStoredFormula(r.definition,r.inputs);
+    const {definition,inputs}=stored;
+    let archivalUnits=stored.archivalUnits;
     const proof=parseCalculationProof(r.proof);
     if(!proof || proof.module!=='standard' || proof.operation!=='evaluate') fail('schema');
     const types=r.input_values;
@@ -52,14 +54,15 @@ export function openFormulaRun(text:string) {
     }
     if(r.dependencies.length!==definition.dependencies.length) fail('reference');
     for(const [i,child] of r.dependencies.entries()) {
-      const imported=visit(child,depth+1).definition,link=definition.dependencies[i]!;
-      if(imported.id!==link.id || imported.version!==link.version) fail('reference');
+      const imported=visit(child,depth+1),link=definition.dependencies[i]!;
+      if(imported.definition.id!==link.id || imported.definition.version!==link.version) fail('reference');
+      archivalUnits ||= imported.archivalUnits;
     }
     const key=pin(definition.id,definition.version),earlier=definitions.get(key);
     if(earlier && JSON.stringify(earlier)!==JSON.stringify(definition)) fail('version_conflict');
     definitions.set(key,definition);
     if(definitions.size>32) fail('complexity');
-    return {definition,inputs,storedResult:proof.result,standalone};
+    return {definition,inputs,storedResult:proof.result,storedProof:proof,standalone,archivalUnits};
   }
   const root=visit(JSON.parse(text),0);
   return {...root,definitions:[...definitions.values()]};

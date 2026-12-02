@@ -20,6 +20,32 @@ test('a 0.6.0 formula run opens as history and reproduces only after a user acti
   const replay=await run(page,'en','3/2');
   expect(replay.result_value.exactness).toBe('exact');
 });
+test('0.6.1 formula receipts preserve the stored Rust proof and distinguish current replay eligibility',async({page})=>{
+  await open(page);
+  const file=page.getByTestId('formula-file');
+  const oldRate=await readFile('tests/fixtures/formula-money-rate-061.json');
+  const oldTemperature=await readFile('tests/fixtures/formula-temperature-061.json');
+  for(const [name,bytes,result] of [['rate',oldRate,'5/2 USD/s'],['temperature',oldTemperature,'20 degC^1']] as const){
+    const original=JSON.parse(bytes.toString('utf8'));
+    await file.setInputFiles({name:name+'.formula-run.json',mimeType:'application/json',buffer:bytes});
+    await expect(page.getByTestId('formula-historical')).toContainText(result);
+    await expect(page.getByTestId('formula-result')).toHaveCount(0);
+    expect(JSON.parse((await page.getByTestId('formula-historical-proof').textContent())!)).toEqual(original.proof);
+    if(name==='rate'){
+      const replay=await run(page,'en','5/2');
+      expect(replay.result_value.unit).toBe('USD/s');
+      expect(replay.proof.engine_version).toBe('0.6.2');
+    }else{
+      await expect(page.getByTestId('formula-historical')).toContainText('historical unit rules');
+      await expect(page.getByTestId('formula-run')).toBeDisabled();
+      await expect(page.getByTestId('formula-verify')).toBeDisabled();
+      const invalid=structuredClone(original);
+      invalid.definition.unit='degC^99';
+      await file.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(invalid))});
+      await expect(page.getByRole('alert')).toContainText('unit');
+    }
+  }
+});
 async function language(page:Page,locale:Locale) {
   const settings=page.locator('details.settings');
   await settings.locator('summary').click();await settings.locator('select').first().selectOption(locale);

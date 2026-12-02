@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { arithmeticPlan, arithmeticValue, compareValues, convertedCurrency, currencyConversionPlan, dependentValue,
   derivedValue, isTransferValue, literalValue, proofLeafText, proofValue } from '../src/transfer-value.ts';
 import { fraction, order } from '../src/transfer-rational.ts';
+import { compileFormula } from '../src/formula-expression.ts';
 import { parseCalculationProof, parseCalculationProofFile, serializeCalculationProof } from '../src/calculation-proof.ts';
 import type { CalculationProof } from '../src/calculation-proof.ts';
 import type { TransferValue } from '../src/transfer-value.ts';
@@ -193,4 +194,55 @@ test('equivalent reordered and canceled units survive subsequent arithmetic and 
   assert.equal(ratio.dimension,'dimensionless');
   assert.equal(compareValues(ratio,'eq',literalValue('1')),'true');
   assert.equal(compareValues(literalValue('1','s*m/m'),'eq',literalValue('1','s')),'true');
+});
+
+test('a re-labeled product or quotient retains its physical dimension on subsequent use',()=>{
+  for (const [source,target] of [['m*s','s*m'],['m/s','m*s^-1'],['s*m/m','s']] as const) {
+    const first=combine(literalValue('1',source),'+',literalValue('2',target),target);
+    assert.equal(first.unit,target);
+    assert.equal(first.dimension,literalValue('3',target).dimension);
+    assert.equal(compareValues(first,'eq',literalValue('3',target)),'true');
+    const next=combine(first,'+',literalValue('1',target));
+    assert.equal(next.canonical,'4');
+    assert.equal(compareValues(next,'eq',literalValue('4',source)),'true');
+  }
+  const converted=combine(literalValue('1','m'),'+',literalValue('20','cm'),'cm*s/s');
+  assert.equal(converted.canonical,'120');
+  assert.equal(converted.dimension,'length');
+  assert.equal(compareValues(converted,'eq',literalValue('120','cm')),'true');
+  assert.throws(()=>compareValues(converted,'eq',literalValue('120','m')),/unit/u);
+});
+
+test('an engine physical domain survives addition of a compatible literal in either order',()=>{
+  const speed=read(engine('converter','convert','36',{from:'km/h',to:'m/s'}));
+  const literal=literalValue('10','m*s^-1');
+  assert.equal(speed.canonical,'10');
+  assert.equal(speed.dimension,'speed');
+  assert.equal(compareValues(speed,'eq',literal),'true');
+  for (const [left,right] of [[speed,literal],[literal,speed]] as const) {
+    const sum=combine(left,'+',right,'m*s^-1');
+    assert.equal(sum.canonical,'20');
+    assert.equal(sum.dimension,'speed');
+    assert.equal(compareValues(sum,'eq',literalValue('20','m/s')),'true');
+  }
+  const work={...literalValue('1','N*m'),dimension:'energy'};
+  const torque={...literalValue('1','m*N'),dimension:'torque'};
+  assert.throws(()=>compareValues(work,'eq',torque),/unit/u);
+  assert.throws(()=>arithmeticPlan(work,'+',torque,'N*m'),/unit/u);
+});
+
+test('a declared single-currency formula rate computes in Rust and remains opaque to generic value arithmetic',()=>{
+  const bindings=new Map([['cost',{value:'5',unit:'USD'}],['duration',{value:'2',unit:'s'}]]);
+  const expression=compileFormula('cost/duration',bindings,'USD/s');
+  const proof=standard(expression);
+  const rate=derivedValue(proof,[],'USD/s','unit-price');
+  assert.equal(rate.canonical,'5/2');
+  assert.equal(rate.kind,'opaque');
+  assert.equal(rate.unit,'USD/s');
+  assert.throws(()=>arithmeticPlan(rate,'*',literalValue('2','s'),'USD'),/semantic_mismatch/u);
+  assert.throws(()=>arithmeticPlan(literalValue('5','USD'),'*',literalValue('1'),'USD*s/s'),/semantic_mismatch/u);
+  assert.throws(()=>compareValues(rate,'eq',literalValue('5/2','USD/s')),/semantic_mismatch/u);
+  assert.throws(()=>compileFormula('cost/duration',bindings,'EUR/s'),/unit/u);
+  for (const unit of ['USD/BRL','USD/USD','USD^0','USD/BRL*BRL'])
+    assert.throws(()=>literalValue('1',unit),/unit/u);
 });

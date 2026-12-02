@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kind": "dars-formula-run",
+  "definition": {
+    "schema": 1,
+    "kind": "dars-formula",
+    "id": "review-temperature-identity",
+    "version": "1.0.0",
+    "name": "Historical temperature identity",
+    "description": "Legacy spelling of the same absolute scale with exponent one.",
+    "category": "physics",
+    "expression": "temperature",
+    "domain": "Absolute Celsius temperature.",
+    "unit": "degC^1",
+    "author": "DARS contributors",
+    "license": "Apache-2.0",
+    "parameters": [
+      {
+        "name": "temperature",
+        "type": "decimal",
+        "unit": "degC",
+        "default": "20"
+      }
+    ],
+    "dependencies": [],
+    "references": [
+      "A first power preserves the input value in this identity."
+    ],
+    "tests": [
+      {
+        "name": "Twenty degrees Celsius",
+        "inputs": {},
+        "expected": "20",
+        "unit": "degC^1"
+      }
+    ]
+  },
+  "inputs": {
+    "temperature": {
+      "value": "20",
+      "unit": "degC"
+    }
+  },
+  "input_values": {
+    "temperature": {
+      "version": 1,
+      "kind": "quantity",
+      "canonical": "20",
+      "display": "20",
+      "unit": "degC",
+      "dimension": "absolute_temperature",
+      "exactness": "exact",
+      "context": {},
+      "required": [],
+      "provenance": {
+        "kind": "literal",
+        "source": "temperature",
+        "parents": []
+      }
+    }
+  },
+  "result_value": {
+    "version": 1,
+    "kind": "quantity",
+    "canonical": "20",
+    "display": "20",
+    "unit": "degC^1",
+    "dimension": "degC^1",
+    "exactness": "exact",
+    "context": {},
+    "required": [],
+    "provenance": {
+      "kind": "derived",
+      "source": "review-temperature-identity@1.0.0",
+      "parents": [
+        "temperature"
+      ],
+      "module": "standard",
+      "operation": "evaluate",
+      "algorithm": "standard/1",
+      "engine": "0.6.1",
+      "path": ""
+    }
+  },
+  "tests": [
+    {
+      "name": "Twenty degrees Celsius",
+      "observed": "20",
+      "unit": "degC^1",
+      "exactness": "exact"
+    }
+  ],
+  "proof": {
+    "schema": 1,
+    "module": "standard",
+    "operation": "evaluate",
+    "expression": "(20)",
+    "normalized": "(20)",
+    "variables": {},
+    "units": {},
+    "options": {},
+    "domain": "real",
+    "method": "standard_rational_expression",
+    "formula": null,
+    "result": "20",
+    "exactness": "exact",
+    "precision": null,
+    "tolerance": null,
+    "rounding": null,
+    "error_bound": null,
+    "assumptions": [],
+    "constraints": [],
+    "references": [
+      "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+      "https://dlmf.nist.gov/3.1"
+    ],
+    "engine_version": "0.6.1",
+    "algorithm_version": "standard/1",
+    "standard_value": "q:20/1"
+  },
+  "dependencies": [],
+  "source_notation": {
+    "expression": {
+      "text": "temperature",
+      "locale": "en"
+    },
+    "inputs": {
+      "temperature": {
+        "text": "20",
+        "locale": "en"
+      }
+    }
+  }
+}

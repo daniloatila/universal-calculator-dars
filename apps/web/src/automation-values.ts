@@ -1,5 +1,5 @@
 import type { CalculationProof } from './calculation-proof';
-import { dependentValue, literalValue, proofValue } from './transfer-value';
+import { dependentValue, literalValue, proofValue, sameUnit } from './transfer-value';
 import type { TransferValue } from './transfer-value';
 
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -41,7 +41,7 @@ export function quantity(value:Json, source:string):TransferValue {
       const transfer=inner.annotation.transfer;
       if(transfer?.kind==='scalar' && transfer.provenance.kind==='literal' && transfer.exactness==='exact' && !Object.keys(transfer.context).length)
         return literalValue(transfer.display,value.unit,transfer.provenance.source);
-      if(!transfer || transfer.unit!==value.unit) throw new Error('semantic_mismatch');
+      if(!transfer || !sameUnit(transfer.unit,value.unit)) throw new Error('semantic_mismatch');
       return transfer;
     }
     if(numericToken(value.value)) return literalValue(String(value.value),value.unit,source);

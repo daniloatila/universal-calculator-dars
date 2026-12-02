@@ -10,14 +10,14 @@ export const scalar = (value: unknown): value is string => typeof value === 'str
   /^-?(?:\d+(?:\.\d+)?|\d+\/[1-9]\d*)$/u.test(value);
 
 type Dimensions = Map<string, number>;
-function merge(left: Dimensions, right: Dimensions, factor: number): Dimensions {
+function merge(left: Dimensions, right: Dimensions, factor: number, maxFactors = 16): Dimensions {
   const result = new Map(left);
   for (const [unit, exponent] of right) {
     const power = (result.get(unit) ?? 0) + factor * exponent;
     if (!Number.isInteger(power) || Math.abs(power) > 24) fail('unit');
     if (power) result.set(unit, power); else result.delete(unit);
   }
-  if (result.size > 16) fail('unit');
+  if (result.size > maxFactors) fail('unit');
   return result;
 }
 function powerUnit(units: Dimensions, factor: number) { return merge(new Map(), units, factor); }
@@ -27,18 +27,36 @@ function same(left: Dimensions, right: Dimensions) {
 const temperatureUnits: Record<string,string> = { K:'delta_K',degC:'delta_degC',degF:'delta_degF',degR:'delta_degR' };
 const currencies = new Set('BRL USD EUR GBP JPY CHF CAD AUD CNY INR MXN AED SAR CLP KRW KWD BHD JOD'.split(' '));
 export const isCurrencyUnit = (unit: string) => currencies.has(unit);
-export function unitDimensions(unit: string): Dimensions {
+function readDimensions(unit: string, historical: boolean): Dimensions {
   if (unit === '1') return new Map();
-  if (typeof unit !== 'string' || unit.length > 64 || !/^(?:1|[A-Za-z][A-Za-z0-9_]{0,15}(?:\^-?\d{1,2})?)(?:[*/][A-Za-z][A-Za-z0-9_]{0,15}(?:\^-?\d{1,2})?)*$/u.test(unit)) fail('unit');
+  if (typeof unit !== 'string' || unit.length > 64 || !/^(?:1|[A-Za-z][A-Za-z0-9_]{0,15})(?:\^-?\d{1,2})?(?:[*/][A-Za-z][A-Za-z0-9_]{0,15}(?:\^-?\d{1,2})?)*$/u.test(unit)) fail('unit');
   let value: Dimensions = new Map();
+  let currency: string|undefined;
   for (const m of unit.matchAll(/([*/]?)([A-Za-z][A-Za-z0-9_]*|1)(?:\^(-?\d+))?/gu)) {
     const name = m[2]!;
-    // Offsets and currency exchanges require a separate operation. Disallow
-    // them inside declared composite units, including factors that cancel.
-    if (unit !== name && (Object.hasOwn(temperatureUnits,name) || isCurrencyUnit(name))) fail('unit');
-    if (name !== '1') value = merge(value, new Map([[name, Number(m[3] ?? 1)]]), m[1] === '/' ? -1 : 1);
+    if (!historical && unit !== name && Object.hasOwn(temperatureUnits,name)) fail('unit');
+    if (!historical && isCurrencyUnit(name)) {
+      // A user formula may declare a monetary rate, e.g. USD/s. It cannot
+      // define a cross-currency conversion or hide its currency in the label.
+      if ((currency && currency!==name) || Number(m[3]??1)===0) fail('unit');
+      currency=name;
+    }
+    if (name === '1') {
+      if (!historical && m[3]!==undefined) fail('unit');
+      continue;
+    }
+    // 0.6.1 checked the distinct-factor limit before insertion. It could
+    // therefore store a seventeenth factor at the very end of a label.
+    if (historical && value.size > 16) fail('unit');
+    value = merge(value, new Map([[name, Number(m[3] ?? 1)]]), m[1] === '/' ? -1 : 1, historical ? 17 : 16);
   }
+  if (currency && !value.has(currency)) fail('unit');
   return value;
+}
+export function unitDimensions(unit: string): Dimensions { return readDimensions(unit,false); }
+/** Syntax check for inert 0.6.1 receipts. No dimensional map is exposed for calculation. */
+export function historicalUnitSyntax(unit: string): boolean {
+  try { readDimensions(unit,true); return true; } catch { return false; }
 }
 export function compatibleUnits(left: string, right: string) { return same(unitDimensions(left), unitDimensions(right)); }
 

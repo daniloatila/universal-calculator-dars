@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "dars-formula-run",
+  "definition": {
+    "schema": 1,
+    "kind": "dars-formula",
+    "id": "review-money-rate",
+    "version": "1.0.0",
+    "name": "Amount per second",
+    "description": "Synthetic historical proof for a currency per unit of elapsed time.",
+    "category": "finance",
+    "expression": "amount / time",
+    "domain": "Positive time.",
+    "unit": "USD/s",
+    "author": "DARS contributors",
+    "license": "Apache-2.0",
+    "parameters": [
+      {
+        "name": "amount",
+        "type": "decimal",
+        "unit": "USD",
+        "default": "10"
+      },
+      {
+        "name": "time",
+        "type": "decimal",
+        "unit": "s",
+        "default": "4",
+        "min": "1"
+      }
+    ],
+    "dependencies": [],
+    "references": [
+      "Independent fixture: 10 divided by 4 equals 5/2."
+    ],
+    "tests": [
+      {
+        "name": "Ten dollars over four seconds",
+        "inputs": {},
+        "expected": "5/2",
+        "unit": "USD/s"
+      }
+    ]
+  },
+  "inputs": {
+    "amount": {
+      "value": "10",
+      "unit": "USD"
+    },
+    "time": {
+      "value": "4",
+      "unit": "s"
+    }
+  },
+  "input_values": {
+    "amount": {
+      "version": 1,
+      "kind": "money",
+      "canonical": "10",
+      "display": "10",
+      "unit": "USD",
+      "dimension": "currency",
+      "exactness": "exact",
+      "context": {
+        "currency": "USD"
+      },
+      "required": [],
+      "provenance": {
+        "kind": "literal",
+        "source": "amount",
+        "parents": []
+      }
+    },
+    "time": {
+      "version": 1,
+      "kind": "quantity",
+      "canonical": "4",
+      "display": "4",
+      "unit": "s",
+      "dimension": "time",
+      "exactness": "exact",
+      "context": {},
+      "required": [],
+      "provenance": {
+        "kind": "literal",
+        "source": "time",
+        "parents": []
+      }
+    }
+  },
+  "result_value": {
+    "version": 1,
+    "kind": "quantity",
+    "canonical": "5/2",
+    "display": "5/2",
+    "unit": "USD/s",
+    "dimension": "USD/s",
+    "exactness": "exact",
+    "context": {},
+    "required": [],
+    "provenance": {
+      "kind": "derived",
+      "source": "review-money-rate@1.0.0",
+      "parents": [
+        "amount",
+        "time"
+      ],
+      "module": "standard",
+      "operation": "evaluate",
+      "algorithm": "standard/1",
+      "engine": "0.6.1",
+      "path": ""
+    }
+  },
+  "tests": [
+    {
+      "name": "Ten dollars over four seconds",
+      "observed": "5/2",
+      "unit": "USD/s",
+      "exactness": "exact"
+    }
+  ],
+  "proof": {
+    "schema": 1,
+    "module": "standard",
+    "operation": "evaluate",
+    "expression": "((10)/(4))",
+    "normalized": "((10)/(4))",
+    "variables": {},
+    "units": {},
+    "options": {},
+    "domain": "real",
+    "method": "standard_rational_expression",
+    "formula": null,
+    "result": "5/2",
+    "exactness": "exact",
+    "precision": null,
+    "tolerance": null,
+    "rounding": null,
+    "error_bound": null,
+    "assumptions": [],
+    "constraints": [],
+    "references": [
+      "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+      "https://dlmf.nist.gov/3.1"
+    ],
+    "engine_version": "0.6.1",
+    "algorithm_version": "standard/1",
+    "standard_value": "q:5/2"
+  },
+  "dependencies": [],
+  "source_notation": {
+    "expression": {
+      "text": "amount / time",
+      "locale": "en"
+    },
+    "inputs": {
+      "amount": {
+        "text": "10",
+        "locale": "en"
+      },
+      "time": {
+        "text": "4",
+        "locale": "en"
+      }
+    }
+  }
+}

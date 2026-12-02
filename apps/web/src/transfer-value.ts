@@ -31,6 +31,11 @@ function text(value:unknown,limit:number):value is string {
 }
 function rec(value:unknown): value is Record<string,unknown> { return value!==null && typeof value==='object' && !Array.isArray(value); }
 function sourceId(source:string) { return text(source,256) ? source : fail('invalid_reference'); }
+function singleFactor(factors: Map<string,number>): string|undefined {
+  if (factors.size === 1) {
+    for (const [symbol,power] of factors) if (power === 1) return symbol;
+  }
+}
 function unitKind(unit:string):[Kind,string] {
   if (!unitPattern.test(unit)) fail('unit');
   if (unit==='1') return ['scalar','dimensionless'];
@@ -40,11 +45,11 @@ function unitKind(unit:string):[Kind,string] {
   if (unit==='L/100km' || unit==='%' || unit==='°') return ['quantity',unit];
   if (!/^[A-Za-z][A-Za-z0-9_]{0,15}$/u.test(unit)) {
     const factors=unitDimensions(unit);
+    // Formula Studio can verify a user-defined price or monetary rate. Its
+    // unit alone does not declare the financial semantics for generic flows.
+    for (const symbol of factors.keys()) if (isCurrencyUnit(symbol)) return ['opaque',unit];
     if (!factors.size) return ['scalar','dimensionless'];
-    if (factors.size===1) {
-      const [symbol,power]=[...factors][0]!;
-      if (power===1) unit=symbol;
-    }
+    unit=singleFactor(factors)??unit;
   }
   if (Object.hasOwn(linearScales,unit)) return ['quantity',linearScales[unit]![0]];
   // A financial proof supplies its currency explicitly. Standalone units only use the calculator's supported currencies.
@@ -179,13 +184,19 @@ export function hasSpecializedContext(v:TransferValue):boolean {
   return v.kind==='opaque'||v.kind==='financial'||v.kind==='statistic'||v.dimension==='absolute_temperature'||
     v.kind==='money' && Object.hasOwn(v.context,'semantic');
 }
-function sameUnit(left:string,right:string) {
+export function sameUnit(left:string,right:string) {
   return left===right || compatibleUnits(left,right);
+}
+// An engine can supply a physical meaning beyond the unit, such as speed.
+// Keep that meaning when the other operand carries only its declared unit.
+function physicalDomain(value:TransferValue) {
+  if (value.kind==='quantity' && value.dimension!==unitKind(value.unit)[1]) return value.dimension;
 }
 function sameContext(left:TransferValue,right:TransferValue) {
   if (left.kind==='opaque'||right.kind==='opaque') fail('semantic_mismatch');
-  if (left.kind!==right.kind || (left.dimension!==right.dimension &&
-    !(left.kind==='quantity' && left.dimension===left.unit && right.dimension===right.unit && sameUnit(left.unit,right.unit)))) fail('unit');
+  if (left.kind!==right.kind) fail('unit');
+  if (left.dimension!==right.dimension && (left.kind!=='quantity' || !sameUnit(left.unit,right.unit) ||
+    (physicalDomain(left) && physicalDomain(right)))) fail('unit');
   const keys=new Set([...left.required,...right.required,...['semantic','currency','rate_nature','nature','periodicity'].filter(k=>
     Object.hasOwn(left.context,k) || Object.hasOwn(right.context,k))]);
   for (const key of keys) {
@@ -193,10 +204,13 @@ function sameContext(left:TransferValue,right:TransferValue) {
     if (a===undefined || b===undefined || missing.has(a) || missing.has(b) || a!==b) fail('semantic_mismatch');
   }
 }
+function linearScale(unit:string) {
+  const symbol=/[*/^]/u.test(unit) ? singleFactor(unitDimensions(unit)) : unit;
+  return symbol && Object.hasOwn(linearScales,symbol) ? linearScales[symbol] : undefined;
+}
 function factor(unit:string,target:string):Fraction {
   if (sameUnit(unit,target)) return one;
-  const from=Object.hasOwn(linearScales,unit)?linearScales[unit]:undefined;
-  const to=Object.hasOwn(linearScales,target)?linearScales[target]:undefined;
+  const from=linearScale(unit),to=linearScale(target);
   if (!from || !to || from[0]!==to[0]) fail('unit');
   return divide(fraction(from[1]),fraction(to[1]));
 }
@@ -238,7 +252,8 @@ function planned(left:TransferValue,op:string,right:TransferValue,target?:string
     if(left.dimension==='absolute_temperature') fail('unit'); // Use Converter to express an explicit affine/difference operation.
     unit=target??left.unit;
     if(!target && !sameUnit(left.unit,right.unit)) fail('unit');
-    a=factor(left.unit,unit);b=factor(right.unit,unit);template=left;
+    a=factor(left.unit,unit);b=factor(right.unit,unit);
+    template=left.dimension!==right.dimension && physicalDomain(right) ? right : left;
   } else if (plain(right) && (op==='*'||op==='/')) {
     unit=target??left.unit;a=factor(left.unit,unit);template=left;
   } else if (plain(left)&&op==='*') {
@@ -256,7 +271,7 @@ function planned(left:TransferValue,op:string,right:TransferValue,target?:string
     unit=target;
   }
   if ((left.dimension==='absolute_temperature'||right.dimension==='absolute_temperature') && op!=='-') fail('unit');
-  unitKind(unit);
+  if (unitKind(unit)[0]==='opaque') fail('semantic_mismatch');
   const expression='('+scaled(left.canonical,a)+')'+op+'('+scaled(right.canonical,b)+')';
   return {a,b,template,unit,expression};
 }
@@ -270,7 +285,9 @@ function sources(inputs:readonly TransferValue[]):string[] {
   return ids;
 }
 function withTag(result:TransferValue,template:TransferValue,unit=template.unit) {
-  result.kind=template.kind;result.dimension=template.dimension;result.unit=unit;
+  result.kind=template.kind; result.unit=unit;
+  result.dimension=template.kind==='quantity' && unit!==template.unit
+    ? physicalDomain(template)??unitKind(unit)[1] : template.dimension;
   result.context={...template.context};result.required=[...template.required];
 }
 export function arithmeticValue(left:TransferValue,op:string,right:TransferValue,proof:CalculationProof,source:string,targetUnit?:string):TransferValue {
