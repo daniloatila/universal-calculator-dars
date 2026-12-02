@@ -215,6 +215,15 @@ jobs:
           for suite in financial-loans investment-business tax finance-comparison; do
             python3 -B "tests/verify-$suite.py" target/llvm-cov-target/release/dars
           done
+          if [[ "$GITHUB_REF" == refs/heads/codex/objective-07-distribution-updates ]]; then
+            # The existing transfer verifier resolves its CLI and fixtures from the working directory.
+            replay=$(mktemp -d "$PWD/target/finance-transfer-XXXXXX")
+            mkdir -p "$replay/target/release"
+            ln -s "$PWD/target/llvm-cov-target/release/dars" "$replay/target/release/dars"
+            ln -s "$PWD/tests" "$replay/tests"
+            (cd "$replay" && node --experimental-strip-types "$GITHUB_WORKSPACE/evidence/objective-06/revision-01/verify-finance-transfers.mjs") > "$RUNNER_TEMP/dars-finance-transfers.json"
+            jq '{unique_component_requests,valid_recipes,total_top_level_projections}' "$RUNNER_TEMP/dars-finance-transfers.json"
+          fi
           cargo llvm-cov report --release --json --output-path "$RUNNER_TEMP/dars-finance-coverage.json"
           python3 -B tests/summarize-finance-coverage.py "$RUNNER_TEMP/dars-finance-coverage.json"
       - name: Browser verification (Linux)

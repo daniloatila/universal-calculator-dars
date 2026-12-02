@@ -19,6 +19,9 @@ rustup target add aarch64-linux-android x86_64-linux-android
 (
   cd apps/desktop
   node "$cli" android init --ci --skip-targets-install
+  activity=gen/android/app/src/main/java/io/github/daniloatila/dars/MainActivity.kt
+  grep -Fxq 'package io.github.daniloatila.dars' "$activity"
+  cp mobile/android/MainActivity.kt "$activity"
   (
     cd gen/android/gradle/wrapper
     printf '%s  gradle-wrapper.jar\n' '497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7' | sha256sum -c -

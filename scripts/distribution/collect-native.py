@@ -17,7 +17,8 @@ TARGETS = {
     "android": "android", "ios-ipados": "ios-ipados",
 }
 SMOKES = ("smoke.json", "fedora-rpm.json", "hosted-upgrade.json", "hosted-gui-upgrade.json",
-          "hosted-webview-availability.json", "emulator-startup.json", "android-webview.json", "safari-macOS.json",
+          "hosted-webview-availability.json", "emulator-startup.json", "android-webview.json", "android-insets.json",
+          "android-insets-diagnostic.json", "safari-macOS.json",
           "safari-iPhone.json", "safari-iPad.json")
 
 

@@ -116,6 +116,7 @@ def android(output):
         if not pid.isdigit():
             raise RuntimeError("No live Android process")
         run("node", Path(__file__).with_name("android-webview.mjs"), output / "android-webview.json", timeout=90)
+        run("/usr/bin/python3", Path(__file__).with_name("android-insets.py"), output, timeout=130)
         with (output / "android-emulator.png").open("wb") as screenshot:
             run("adb", "exec-out", "screencap", "-p", stdout=screenshot)
         run("adb", "shell", "input", "keyevent", "KEYCODE_HOME")
@@ -126,7 +127,8 @@ def android(output):
         api = text("adb", "shell", "getprop", "ro.build.version.sdk")
     finally:
         run("adb", "uninstall", IDENTIFIER)
-    return {"apk": ["install", "launch", "calculate-6-times-7", "home", "resume", "uninstall"], "device": "emulator",
+    return {"apk": ["install", "launch", "calculate-6-times-7", "system-bar-clearance-and-contrast",
+                    "show-keyboard-resize-dismiss-and-restore", "home", "resume", "uninstall"], "device": "emulator",
             "api": api, "abi": abi, "aab": ["packaged"]}
 
 

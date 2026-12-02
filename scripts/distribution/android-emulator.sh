@@ -10,7 +10,7 @@ mkdir -p "$ANDROID_AVD_HOME"
 image='system-images;android-35;google_apis;x86_64'
 # QEMU links libpulse at process startup even with emulated audio disabled.
 sudo apt-get update -qq
-sudo apt-get install -y libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libgl1
+sudo apt-get install -y libpulse0 libxkbcommon-x11-0 libxcb-cursor0 libgl1 python3-pil
 sdkmanager "$image" 'emulator' 'platform-tools'
 avdmanager create avd --force --name dars-review --package "$image" --device pixel <<<no
 # Keep the isolated test disk within the space budget of a hosted runner.
