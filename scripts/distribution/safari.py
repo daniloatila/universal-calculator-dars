@@ -86,17 +86,35 @@ def check(output, family="macOS", udid=None):
             find = lambda css: request(path + "/element", "POST", {"using": "css selector", "value": css})[ELEMENT]
             def read_value(css, prop):
                 return request(f"{path}/element/{find(css)}/{prop}")
+            def script(source, *args):
+                return request(path + "/execute/sync", "POST", {"script": source, "args": list(args)})
+            def visible_button(css):
+                button = {ELEMENT: eventual(lambda: find(css), 35)}
+                script("arguments[0].scrollIntoView({block:'center',inline:'center',behavior:'instant'})", button)
+                eventual(lambda: script("""
+                    const button = arguments[0], rect = button.getBoundingClientRect();
+                    const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+                    return !button.disabled && button.contains(hit);
+                """, button), 12)
+                return button
             expression = 'input[name="expression"]'
             result = '[data-testid="result"]'
             stage = "wait-for-expression"
             eventual(lambda: find(expression), 45)
-            facts["input_method"] = "visible-calculator-keypad"
+            facts["input_method"] = "visible-keypad-dom-activation" if udid else "visible-calculator-keypad"
             facts["keypad_readback"] = []
-            for label, expected in (("6", "6"), ("Multiply", "6*"), ("7", "6*7"), ("Calculate", None)):
+            keys = (("6", "6"), ("Multiply", "6*"), ("7", "6*7"), ("Calculate", None))
+            def selector(label, expected):
+                return f'.keypad button[aria-label="{label}"]' if expected else '.keypad button.key-equals:not(:disabled)'
+            for label, expected in keys:
                 stage = "click-" + label
-                css = f'.keypad button[aria-label="{label}"]' if expected else '.keypad button.key-equals:not(:disabled)'
-                button = eventual(lambda: find(css), 35)
-                request(f"{path}/element/{button}/click", "POST", {})
+                css = selector(label, expected)
+                if udid:
+                    # Exercise the public button handler and actual Rust result, independently of driver touch delivery.
+                    script("arguments[0].click()", visible_button(css))
+                else:
+                    button = eventual(lambda: find(css), 35)
+                    request(f"{path}/element/{button}/click", "POST", {})
                 if expected:
                     stage = "read-input-after-" + label
                     eventual(lambda: read_value(expression, "property/value") == expected, 12)
@@ -106,9 +124,40 @@ def check(output, family="macOS", udid=None):
                      and read_value(result, "attribute/data-canonical") == "42", 35)
             facts["rendered_result"] = facts["canonical_result"] = "42"
             stage = "capture-screenshot"
+            if udid:
+                script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})", {ELEMENT: find(result)})
             (output / f"safari-{family}.png").write_bytes(base64.b64decode(request(path + "/screenshot"), validate=True))
             facts.update(status="passed", checks=["open-local-production-app", "calculate-6-times-7",
                                                   "observe-result-42", "capture-screenshot"])
+            if udid:
+                touch = {"method": "webdriver-single-finger-tap", "keypad_readback": []}
+                facts["touch"] = touch
+                try:
+                    script("arguments[0].click()", visible_button('.keypad button.key-clear'))
+                    eventual(lambda: read_value(expression, "property/value") == "", 12)
+                    for label, expected in keys:
+                        touch["stage"] = "tap-" + label
+                        button = visible_button(selector(label, expected))
+                        script("""
+                          window.darsReviewTrustedClick = false;
+                          arguments[0].addEventListener('click', event => {
+                            window.darsReviewTrustedClick = event.isTrusted;
+                          }, {once:true});
+                        """, button)
+                        request(path + "/actions", "POST", {"actions": [{
+                            "type": "pointer", "id": "finger", "parameters": {"pointerType": "touch"},
+                            "actions": [{"type": "pointerMove", "duration": 0, "x": 0, "y": 0, "origin": button},
+                                        {"type": "pointerDown", "button": 0}, {"type": "pause", "duration": 50},
+                                        {"type": "pointerUp", "button": 0}]}]})
+                        eventual(lambda: script("return window.darsReviewTrustedClick === true"), 10)
+                        if expected:
+                            eventual(lambda: read_value(expression, "property/value") == expected, 12)
+                            touch["keypad_readback"].append(expected)
+                    eventual(lambda: read_value(result, "text").strip() == "42"
+                             and read_value(result, "attribute/data-canonical") == "42", 35)
+                    touch.update(status="passed", rendered_result="42", canonical_result="42")
+                except (HTTPError, URLError, TimeoutError, ValueError) as err:
+                    touch.update(status="unconfirmed", reason=type(err).__name__)
             return facts
         except (HTTPError, URLError, TimeoutError, ValueError) as err:
             facts.update(status="failed", stage=stage, reason=type(err).__name__)
