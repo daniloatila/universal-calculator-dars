@@ -256,5 +256,24 @@
     "Loopback uses a test-only address and ephemeral signing root. Neither appears in the packaged application.",
     "Actual power failure inside NSIS, physical ARM64 install, production signer and trusted OS policy acceptance remain unverified.",
     "Current user / administrator control of the entire application, trust store or all local state is outside the threat model."
-  ]
+  ],
+  "verification": {
+    "candidate_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "rust_suites_passed": 11,
+    "failed": 0,
+    "rehearsal_evidence": "physical-upgrade.json",
+    "test_names": [
+      "updater::transport::tests::redirects_are_confined",
+      "updater::tests::unavailable_space_and_name_resolution",
+      "updater::tests::creation_guard_denies_replacement_of_verified_bytes",
+      "updater::tests::replay_downgrade_rotation_and_revocation",
+      "updater::tests::distinct_signatures_and_target_identity",
+      "updater::tests::size_hash_atomic_persistence_and_process_lock",
+      "updater::tests::signed_check_restart_offline_and_version_confirmation",
+      "updater::tests::failed_installer_keeps_data_and_lock",
+      "updater::tests::current_optional_and_persisted_key_recovery",
+      "updater::tests::concurrent_cancel_and_refused_connection",
+      "updater::tests::unsuccessful_transfers_never_create_a_block"
+    ]
+  }
 }

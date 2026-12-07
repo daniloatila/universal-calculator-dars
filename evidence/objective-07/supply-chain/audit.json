@@ -1,9 +1,11 @@
 {
+  "date": "2026-12-07",
+  "source": "b7dcb5d545bbae3af2bd1aa4933b237d3975c118",
   "cargo_audit": "0.23.0",
   "database": {
-    "advisory-count": 1596,
-    "last-commit": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
-    "last-updated": "2026-12-02T10:17:49+01:00"
+    "advisory-count": 1626,
+    "last-commit": "c3bc49d6e15567a54597cb9be2abb292001b7f6e",
+    "last-updated": "2026-12-07T10:18:22+01:00"
   },
   "corrected_vulnerabilities": 0,
   "yanked": 0,
@@ -48,5 +50,70 @@
     "high": 0,
     "critical": 0,
     "total": 0
+  },
+  "previous_audit": {
+    "source": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+    "receipt": "https://github.com/daniloatila/universal-calculator-dars/blob/a87a9098e21ac258eb5f77ec834a222ced262c41/evidence/objective-07/supply-chain/audit.json",
+    "database": {
+      "advisory-count": 1596,
+      "last-commit": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+      "last-updated": "2026-12-02T10:17:49+01:00"
+    }
+  },
+  "resumed_check": {
+    "old_source": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+    "old_version": "1.0.154",
+    "old_exit_code": 1,
+    "findings": [
+      {
+        "id": "RUSTSEC-2026-0649",
+        "package": "serde_json",
+        "title": "Deserializing RawValue from Map skips JSON validation",
+        "patched": [
+          ">=1.0.157"
+        ],
+        "reference": "https://github.com/rustsec/advisory-db/blob/c3bc49d6e15567a54597cb9be2abb292001b7f6e/crates/serde_json/RUSTSEC-2026-0649.md"
+      },
+      {
+        "id": "RUSTSEC-2026-0650",
+        "package": "serde_json",
+        "title": "Parsing Value from untrusted input can overflow stack",
+        "patched": [
+          ">=1.0.157"
+        ],
+        "reference": "https://github.com/rustsec/advisory-db/blob/c3bc49d6e15567a54597cb9be2abb292001b7f6e/crates/serde_json/RUSTSEC-2026-0650.md"
+      }
+    ],
+    "corrected_version": "1.0.157",
+    "local_cargo_audit_deny_yanked_exit": 0,
+    "cargo_targeted_tests": {
+      "command": "cargo test --locked -p dars-core -p dars-cli",
+      "passed": 21,
+      "failed": 0
+    },
+    "inputs_sha256": {
+      "Cargo.lock": "e73fc56880ba6951ff8567111442d002648cdf309b73834c9b9c91e44988c6dc",
+      "apps/desktop/Cargo.toml": "424bf109c951b14dd8e736a45a381a1dfd1e62c8ead620bea24ad6f3c821f463",
+      "apps/web/package-lock.json": "b22c12e42225637eabba204de2823d34d433a0502e844e48be6c4ca4cd758bc4",
+      "scripts/distribution/package-lock.json": "69b8a407ff2cdaaf5ade4c4079087ab3065ca7f47e9983e6d9f448b05a5f995f",
+      "evidence/objective-07/sbom/components.cdx.json": "588f690c0c9562868daf8654677cd093a53f9f37f7976251bf9e17fe71d270fb"
+    },
+    "sbom": {
+      "components": 562,
+      "edges": 1558,
+      "format": "CycloneDX 1.6"
+    },
+    "hosted": {
+      "failed": {
+        "source": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802640/job/146672346851",
+        "conclusion": "failure"
+      },
+      "corrected": {
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675073581",
+        "conclusion": "success"
+      }
+    }
   }
 }

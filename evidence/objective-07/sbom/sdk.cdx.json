@@ -1,0 +1,604 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "@dars-calculator/sdk",
+      "version": "0.9.0",
+      "bom-ref": "pkg:npm/%40dars-calculator/sdk@0.9.0",
+      "purl": "pkg:npm/%40dars-calculator/sdk@0.9.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a31c2b18de92f2ae60bed779857a138f149f3aafb483422df6456d91a2c18731"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:cargo/dars-tool-wasm@0.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "dars-tool-wasm",
+      "type": "library",
+      "version": "0.9.0"
+    },
+    {
+      "bom-ref": "pkg:cargo/dars-wasm@0.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "dars-wasm",
+      "type": "library",
+      "version": "0.9.0"
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:index.js",
+      "name": "index.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7926904baa21f61f06a92c88cb51a579ba2aa7a8e4cd74e6098b5c444757299d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/capability-standard-worker-KgeP_5Zo.js",
+      "name": "assets/capability-standard-worker-KgeP_5Zo.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5415078b5b990f775273a2e446d899e52fad6dcd2aaa4a1a65d82e73fe9b1771"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-9iE4I1e_.wasm",
+      "name": "assets/dars_tool_wasm_bg-9iE4I1e_.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0515eb48d6b3f6020af6d025282b8aa4ad0343d2d48f1fc7da90c048823b4946"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-B3nB72Wz.wasm",
+      "name": "assets/dars_tool_wasm_bg-B3nB72Wz.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9bdc7cadf1f65870223f22db6bdbc4887bb40c7dd4c67066d3d829d13a8d45e8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-B4xXg-5p.wasm",
+      "name": "assets/dars_tool_wasm_bg-B4xXg-5p.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1752be1eb4536c72a7d8f47bb46934a25c914b72af1f5cae7e64e8b3cac3b267"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-BEjiK_CE.wasm",
+      "name": "assets/dars_tool_wasm_bg-BEjiK_CE.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "514bd2d6d44d283ad226cc69d25ff2146c95c16a162c77bc271e95f9fe56fe32"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-BFUb4cf6.wasm",
+      "name": "assets/dars_tool_wasm_bg-BFUb4cf6.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81265f6a92154b5edc89f9e99dc8ffa49a260ed90fdb820b3109bac76e4646b0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-BQAGoiUq.wasm",
+      "name": "assets/dars_tool_wasm_bg-BQAGoiUq.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e18076a3d7612e49478fd0ab661484bddb8f3802c95f7cb49c3127db16b9a990"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-BVu63uNN.wasm",
+      "name": "assets/dars_tool_wasm_bg-BVu63uNN.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1b71f566b2e6de4f005d14c0231801316e911d940768fea872debb5359a2eb1c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-BW_wo42f.wasm",
+      "name": "assets/dars_tool_wasm_bg-BW_wo42f.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d64d0a6333f1401e58ab40d2dbb2b9e33c6afa8a1b7b92938b02a773a01e7b09"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-BhP02YbX.wasm",
+      "name": "assets/dars_tool_wasm_bg-BhP02YbX.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ce8836ff4f717219c977d487e601ed3ad31dacfca961893ed355d0e3ecf4ac7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-BqJjcQeV.wasm",
+      "name": "assets/dars_tool_wasm_bg-BqJjcQeV.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cbcb13700bf56f075cd522f1201e35fe78655a3d1193fcac03d3a57f21f15e7f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-C2SQfE7o.wasm",
+      "name": "assets/dars_tool_wasm_bg-C2SQfE7o.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f7f8772f9eb4e7c193608f924cab9d7f0de4e26a54a86937e37c2e988288a88"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-C3o6nQBM.wasm",
+      "name": "assets/dars_tool_wasm_bg-C3o6nQBM.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d10320753fc124100ed216c2c891f2ec7f4e0bc12bb2dfe0ac2d53d512d6646c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-CB3-Qfi3.wasm",
+      "name": "assets/dars_tool_wasm_bg-CB3-Qfi3.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6347d91ef50fa5cd19d76e14cc9c3cd97856ffc7d65f8e2f490ce9b6d4f0994f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-CPLtbF2P.wasm",
+      "name": "assets/dars_tool_wasm_bg-CPLtbF2P.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "652b03c2256ec7669dc4faf9ea9b3fec48fa86fede209a1704db0e1dd9aea430"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-CUFutgYv.wasm",
+      "name": "assets/dars_tool_wasm_bg-CUFutgYv.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f11ce663bf8999300dbcd88eab06c9ea0b9a28b246daff1eee190665f810ed49"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-CpopbNoK.wasm",
+      "name": "assets/dars_tool_wasm_bg-CpopbNoK.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3f76c5ea70237f377bf8058cc1fbe4ef7286326e5b290cfba52906f53a3585f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-Csn5Oypn.wasm",
+      "name": "assets/dars_tool_wasm_bg-Csn5Oypn.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e445efd94a7572b62596e91f6929542c464c0379aaf98609a75ebc9e6f7d2bab"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-D2gaoEFx.wasm",
+      "name": "assets/dars_tool_wasm_bg-D2gaoEFx.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1db7bbe65642695529fbd18676334759368fcab1348080921758d8fd80b265e6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-DL4f2zXK.wasm",
+      "name": "assets/dars_tool_wasm_bg-DL4f2zXK.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9d7a63c991aa864b08b94150d2135c2d45c45ae20cf26b03907f0b7d3a56e91"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-DLBQC--2.wasm",
+      "name": "assets/dars_tool_wasm_bg-DLBQC--2.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "614a8a023df50ee6d9635c1987b0cd38647023aef4c13d8900a91df8c4d33b1a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_tool_wasm_bg-Qdo7vqWn.wasm",
+      "name": "assets/dars_tool_wasm_bg-Qdo7vqWn.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f2f8243b14877eb34a3830d4aba0fecc54d649e823886dfda7df510d087f453"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/dars_wasm_bg-CESaDDgO.wasm",
+      "name": "assets/dars_wasm_bg-CESaDDgO.wasm",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6b0a00adf945b344521487f0d4d61b3b31a77a4a59ac1ef0b5c594c9e764ad2d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/data-lab-worker-CDEbr7_2.js",
+      "name": "assets/data-lab-worker-CDEbr7_2.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79f058e73664a820799ee1e6989330752f65b879bf7b77d065c585d064f9a986"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-algebra-worker-eqpt9rtI.js",
+      "name": "assets/tool-algebra-worker-eqpt9rtI.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "411a5ae274e5b95acc8df577cb58cb2c3ac81dcdafa2d7f2105fb6d034596043"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-business-worker-DI8X0r2n.js",
+      "name": "assets/tool-business-worker-DI8X0r2n.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5684e4f30d9af9e707b8bdbcebb8df870fee69c7fdac76efd6692b90ad845e8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-calculus-worker-C6cNE5OD.js",
+      "name": "assets/tool-calculus-worker-C6cNE5OD.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33bf97a7c275f9ce0e36de51cdf43eb92a2d3a2202a026b147e9d52b97b7d93d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-converter-worker-CRsWRqY4.js",
+      "name": "assets/tool-converter-worker-CRsWRqY4.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "24fc4d0ee417f28fdb56cebd9c6c9681e17b6acc55322d174b780ea7a7860169"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-date-time-worker-DntjbnKX.js",
+      "name": "assets/tool-date-time-worker-DntjbnKX.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a1283eb16dc48c73802bdf253ed333d44593ef05a4a12f4476e1ff22b5591c7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-discrete-worker-DeZUW-u_.js",
+      "name": "assets/tool-discrete-worker-DeZUW-u_.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1a41ef6367c42ed5111526d627b2f8e7dce60918f8d6965a1c385f2eba02fc8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-financial-worker-Myq-1xYw.js",
+      "name": "assets/tool-financial-worker-Myq-1xYw.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b85a3d9cf47ccadb45b407cf2625115d7d6213b3d007e4f9b2975bc56ba18fb"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-geometry-worker-D3aQjMPo.js",
+      "name": "assets/tool-geometry-worker-D3aQjMPo.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c9ef83b69f51bb335852e77134666c3518eb178cac25b50db267e3b9e1860e9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-graph-lab-worker-CEXhJGP7.js",
+      "name": "assets/tool-graph-lab-worker-CEXhJGP7.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8bbbf739af3d6e0e18ab06212dd0eac0c6a692566535196cf1c0f21f7d4302ba"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-investment-worker-B9EZ2FjX.js",
+      "name": "assets/tool-investment-worker-B9EZ2FjX.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a23c08d32b14e23a2fb678d05f7ec708e1ea3f7b16410509f86339c04be0daf"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-linear-algebra-worker-BKgx8Y6d.js",
+      "name": "assets/tool-linear-algebra-worker-BKgx8Y6d.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ad5694db13ae1470a70cf994b100016a93efa050823e9a048ecd34750a43d7f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-loans-worker-BNM4L6e2.js",
+      "name": "assets/tool-loans-worker-BNM4L6e2.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b185d85d3e45259ab070598ede183b0cc6df3083add30ab42c7d110d3187d860"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-optimization-worker-CmTsm9IB.js",
+      "name": "assets/tool-optimization-worker-CmTsm9IB.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "813741baa7955c97cf92530e0e6f20e213cead7f9281d0e7cbc31dda0da2afbc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-physics-engineering-worker-CW3wM0Ox.js",
+      "name": "assets/tool-physics-engineering-worker-CW3wM0Ox.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "346ce59fbe8c0b740e94022205d998313368fe182de6445d727917b5b98a387b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-probability-worker-CbfaTprT.js",
+      "name": "assets/tool-probability-worker-CbfaTprT.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0704dffa71fcd2ddcc9315d5b5e44646045bcc988d25b89d7cb0e8bb46d2c4a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-programmer-worker-L8Kj_iir.js",
+      "name": "assets/tool-programmer-worker-L8Kj_iir.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "249f01b7e8de600ed32575b83f20f4db4a9418c6e4fc51f28797a66a61f94ea3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-scientific-worker-Bm6qMGnq.js",
+      "name": "assets/tool-scientific-worker-Bm6qMGnq.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dfed20bb49787d3dd1cf23bb5f9ac39759739de2391aaf4a844aed9458fb40e7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-simulation-worker-CVBxIWL9.js",
+      "name": "assets/tool-simulation-worker-CVBxIWL9.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3ede65e387a86da2ecb1b3a4547ff9a9e920a595d1f0e83dfe30d1c3919d6aa3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-statistics-worker-DkXumFOk.js",
+      "name": "assets/tool-statistics-worker-DkXumFOk.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e786472725c8d50c505aedbb60415192356df0f54ddf236f0af6b15f8f60d09"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "sdk-file:assets/tool-tax-worker-Cjzl0uoY.js",
+      "name": "assets/tool-tax-worker-Cjzl0uoY.js",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08aca25e824d78285c9ab5de346781d025c594821e2b073e310e5b7033edec7a"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/%40dars-calculator/sdk@0.9.0",
+      "dependsOn": [
+        "pkg:cargo/dars-tool-wasm@0.9.0",
+        "pkg:cargo/dars-wasm@0.9.0",
+        "sdk-file:index.js",
+        "sdk-file:assets/capability-standard-worker-KgeP_5Zo.js",
+        "sdk-file:assets/dars_tool_wasm_bg-9iE4I1e_.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-B3nB72Wz.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-B4xXg-5p.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-BEjiK_CE.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-BFUb4cf6.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-BQAGoiUq.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-BVu63uNN.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-BW_wo42f.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-BhP02YbX.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-BqJjcQeV.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-C2SQfE7o.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-C3o6nQBM.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-CB3-Qfi3.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-CPLtbF2P.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-CUFutgYv.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-CpopbNoK.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-Csn5Oypn.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-D2gaoEFx.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-DL4f2zXK.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-DLBQC--2.wasm",
+        "sdk-file:assets/dars_tool_wasm_bg-Qdo7vqWn.wasm",
+        "sdk-file:assets/dars_wasm_bg-CESaDDgO.wasm",
+        "sdk-file:assets/data-lab-worker-CDEbr7_2.js",
+        "sdk-file:assets/tool-algebra-worker-eqpt9rtI.js",
+        "sdk-file:assets/tool-business-worker-DI8X0r2n.js",
+        "sdk-file:assets/tool-calculus-worker-C6cNE5OD.js",
+        "sdk-file:assets/tool-converter-worker-CRsWRqY4.js",
+        "sdk-file:assets/tool-date-time-worker-DntjbnKX.js",
+        "sdk-file:assets/tool-discrete-worker-DeZUW-u_.js",
+        "sdk-file:assets/tool-financial-worker-Myq-1xYw.js",
+        "sdk-file:assets/tool-geometry-worker-D3aQjMPo.js",
+        "sdk-file:assets/tool-graph-lab-worker-CEXhJGP7.js",
+        "sdk-file:assets/tool-investment-worker-B9EZ2FjX.js",
+        "sdk-file:assets/tool-linear-algebra-worker-BKgx8Y6d.js",
+        "sdk-file:assets/tool-loans-worker-BNM4L6e2.js",
+        "sdk-file:assets/tool-optimization-worker-CmTsm9IB.js",
+        "sdk-file:assets/tool-physics-engineering-worker-CW3wM0Ox.js",
+        "sdk-file:assets/tool-probability-worker-CbfaTprT.js",
+        "sdk-file:assets/tool-programmer-worker-L8Kj_iir.js",
+        "sdk-file:assets/tool-scientific-worker-Bm6qMGnq.js",
+        "sdk-file:assets/tool-simulation-worker-CVBxIWL9.js",
+        "sdk-file:assets/tool-statistics-worker-DkXumFOk.js",
+        "sdk-file:assets/tool-tax-worker-Cjzl0uoY.js"
+      ]
+    }
+  ]
+}

@@ -1,24 +1,29 @@
 {
+  "source": "b7dcb5d545bbae3af2bd1aa4933b237d3975c118",
+  "verification_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "revision_difference": [
+    "scripts/distribution/smoke.py"
+  ],
   "packages": [
     {
       "file": "dars-core-0.9.0.crate",
-      "bytes": 23874,
-      "sha256": "b43d24d104f4b86da4f21b708424eed3389d38754069c921df0e23c52953beec",
+      "bytes": 23863,
+      "sha256": "0f8b7f20a086f8d5511148bfea8cb07ce8c870b0ecaad1019602c0af162f049e",
       "entries": 16,
       "license": "Apache-2.0"
     },
     {
       "file": "dars-universal-0.9.0.crate",
-      "bytes": 277479,
-      "sha256": "ea85ab2892aba1bd914efaaead1e2449fc22fcf725dfa4445bda5a50bdbc63e2",
+      "bytes": 277472,
+      "sha256": "127312dc99df0d2f84a884ad680956217030fae30e1128e54bb4d219cc95892e",
       "entries": 82,
       "license": "Apache-2.0"
     },
     {
       "file": "dars-calculator-sdk-0.9.0.tgz",
-      "bytes": 4731514,
-      "sha256": "27c86977feba627f067ec4399decf13ce6b1111020e43b66b4a5c859c71d2854",
-      "entries": 52,
+      "bytes": 4780995,
+      "sha256": "a31c2b18de92f2ae60bed779857a138f149f3aafb483422df6456d91a2c18731",
+      "entries": 55,
       "license": "Apache-2.0"
     }
   ],
@@ -34,8 +39,31 @@
     "browser": "158.0.8127.108",
     "initialWasm": 0,
     "loadedWasm": 3,
-    "externalRequests": 0
+    "externalRequests": 0,
+    "packageSha256": "a31c2b18de92f2ae60bed779857a138f149f3aafb483422df6456d91a2c18731",
+    "offlineNpmInstall": true,
+    "independentNativeHost": {
+      "value": "15/2",
+      "updaterCalls": 0
+    },
+    "vite": {
+      "version": "8.3.8",
+      "development": {
+        "result": "27021597764222980/3",
+        "wasm": 1,
+        "externalRequests": 0
+      },
+      "production": {
+        "result": "27021597764222980/3",
+        "wasm": 1,
+        "externalRequests": 0
+      },
+      "emittedAndVerifiedFiles": 45,
+      "engines": 22,
+      "modifiedEngineRejected": true
+    }
   },
   "rust_example_result": "27021597764222980/3",
-  "published_to_registry": false
+  "published_to_registry": false,
+  "previous_receipt": "verification-before-serde-refresh.json"
 }

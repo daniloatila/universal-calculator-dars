@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "candidate": true,
+  "checkout_commit": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+  "source_commit": null,
+  "hosted_checkout": false,
+  "working_tree_changed": true,
+  "target": "x86_64-pc-windows-msvc",
+  "github_run": null,
+  "files": [
+    {
+      "name": "dars-upgrade-review-0.8.99-setup.exe",
+      "bytes": 4310444,
+      "sha256": "ba8f859a3ee2fa0138d4d374c4c58b8627ab63dff9de0cd9a791ba256915f1ab"
+    },
+    {
+      "name": "dars-upgrade-review-0.9.0-setup.exe",
+      "bytes": 4307708,
+      "sha256": "2c65af4544abba3d7b3634d21109a77129bd241d1752d6f536a6c14b5567abc8"
+    }
+  ],
+  "note": "Local Windows rehearsal used the isolated product identity and two review versions. The packaging tool marks a dirty overall checkout. Independent pre/post checks bind the native, web, Rust and Windows-harness inputs to the source revision. Changes outside those inputs are listed separately. Executable hashes identify exactly the physical distribution tested.",
+  "input_git_blobs": {
+    "Cargo.lock": "8686d7b63f6e953d925d487885f072cb62eb150a",
+    "apps/desktop/Cargo.toml": "e43674cbf72ba33995253bc750fff573f3037f88",
+    "apps/desktop/build.rs": "e9e0f5fca1f5b5565472fe655a7a187415d36f28",
+    "apps/desktop/src/main.rs": "d18af2e276d3fa7f8324da62e3a71b7a90f7c572",
+    "apps/desktop/src/lib.rs": "4ae48b868bea22e3b0569651fbc3f2c7cdb61a1f",
+    "apps/desktop/src/updater.rs": "6f5bc0fb95de34f803b34c13315d76aadbad4064",
+    "apps/desktop/tauri.conf.json": "997b253e9101757d4238f98b3f58509421ec0684",
+    "apps/desktop/capabilities/updates.json": "c87a16dcc3034738d7ad752c41a2df1e3acaae5e",
+    "scripts/distribution/package.py": "12b4669afbe72ed51fad8f50b95cef77f9537de8",
+    "scripts/distribution/probe-review-webview.mjs": "75825222bc4d49894a6bec249de6d75e5b514d85",
+    "scripts/distribution/updater-review-windows.py": "c07c4f4a7dfcf05ec6c9c7e8f8cbac158864c7be",
+    "apps/desktop/src/updater/policy.rs": "5a533fb1b4c6e3bbaa496835ee0988dadbf7d2ba",
+    "apps/desktop/src/updater/storage.rs": "8947c25bcc92746c8c5657c1ede11cd124b528ea",
+    "apps/desktop/src/updater/tests.rs": "7507797f27bc21429f567451a48d5c9329e73f7c",
+    "apps/desktop/src/updater/transport.rs": "4556cb9ff282546bc307564540c0f026732352c2",
+    "apps/desktop/src/updater/trust.json": "babc8fc83926396943095b734b7bfdc34d963a23"
+  },
+  "web_dist_readback": {
+    "files": 114,
+    "digest_method": "sha256 of UTF-8, sorted relative path, tab, sha256, LF for each file",
+    "sha256": "001cfc0111d08db7bd57d2f5323fe5896bdeeac81faeb1f8e3e2e0151c52fff0"
+  },
+  "source_verification": {
+    "source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+    "tracked_scopes": [
+      "apps/desktop",
+      "apps/web",
+      "crates",
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml",
+      "scripts/distribution/package.py",
+      "scripts/distribution/probe-review-webview.mjs",
+      "scripts/distribution/updater-review-windows.py"
+    ],
+    "scope_paths": 337,
+    "scope_git_tree_sha256": "17122d20516e1e7581449f7515d39b986579c9d234e4a14b1bc444b591a8dd67",
+    "missing_or_changed_inputs": [],
+    "other_tracked_paths_changed_in_broader_audit": [
+      "scripts/distribution/android-webview.mjs"
+    ],
+    "current_checkout": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+    "web_generation_sha256": "e456f5a57faf9b84456a498108d3a305ebb33cadf3853f2a03dc79774ea86fd4",
+    "web_resource_count": 114,
+    "web_resource_set_sha256": "001cfc0111d08db7bd57d2f5323fe5896bdeeac81faeb1f8e3e2e0151c52fff0",
+    "packed_wasm": {
+      "assets/dars_tool_wasm_bg-B0XgIByo.wasm": "bbd917750dec5c22eaf87d2fd0ed2313b56fde4444c24ab0b4ef3f7a3ec57f75",
+      "assets/dars_tool_wasm_bg-BaQs0zWP.wasm": "cf0bd1dcb12b5bdce68c9edb4d5857442cf0a3746bd214c7a0f8813f56ef05cd",
+      "assets/dars_tool_wasm_bg-Br48ejp4.wasm": "829d812438084722ccf8b1670a9c842803b641ede7bd3ba040543534d72f4d07",
+      "assets/dars_tool_wasm_bg-BuZi6oRz.wasm": "a983efd744ef422ede4272e8c6855ec568a17bc874f1e3f84052c36afc188bc8",
+      "assets/dars_tool_wasm_bg-BYxFGBrg.wasm": "579cde68629b60f03c724d7d370999fa0f43478b1afdd53e8284455f1777e7fa",
+      "assets/dars_tool_wasm_bg-CB4YxLnw.wasm": "cc8d554ff19ef53c2a1a4540527312ea85664741d7844c140307888f2a93fe6d",
+      "assets/dars_tool_wasm_bg-CdV_a0Qo.wasm": "f66a428a5c60595ebeeb77baca87d029dcb642f89da9c7c9ed2599e80499640e",
+      "assets/dars_tool_wasm_bg-CKsAycyt.wasm": "44db31e6f7269bbb2ebcdf49cbb0a5317acbb38cc1f8946c5224d36e44116fd3",
+      "assets/dars_tool_wasm_bg-CLbq7dMH.wasm": "86bb0c719cda27cd86b36a0245bb56073bf2f8b0e2f1f3b53196afb8909be85a",
+      "assets/dars_tool_wasm_bg-CPWzjUdV.wasm": "a27229ff7c15a6ca6a67ef9ee956ed1d2a722f8bb778bdb7f7e6d37848c9dcdd",
+      "assets/dars_tool_wasm_bg-CqQziOS8.wasm": "462dd72e5f2e757faf512a6bccb191a15e0e1304436e6cfc1d188cdbdab3950f",
+      "assets/dars_tool_wasm_bg-Crf4BTI3.wasm": "5e9a2a0f1b375fc2b076e86dd276acd6fa5638d3e90622d853fc7d360f6904de",
+      "assets/dars_tool_wasm_bg-CRh3OIfQ.wasm": "230417935f341c18ac4672924285196cb0de169725c0daea27fb80e79c9304b5",
+      "assets/dars_tool_wasm_bg-cXtXFspA.wasm": "86ec17a7a222b51d2f6985ebc7e6522c1df25c50ccdd53b5037ffaf4b683fc64",
+      "assets/dars_tool_wasm_bg-CzTl9sHQ.wasm": "6d4ed095028327d2592c7c408b4bf3f4a2d971b0ea33772b64ad1a611cf4258a",
+      "assets/dars_tool_wasm_bg-DjKTH7ka.wasm": "ee52b9b15c9b0b0e5533641e6b3cb5c32bbf0faa92377019e29688873c4b4e43",
+      "assets/dars_tool_wasm_bg-DlcC8NqP.wasm": "2f9fa3dc5493c2862fc83c2cfc78fa5118a855314e578415d765f9f7bf84deb5",
+      "assets/dars_tool_wasm_bg-DwJZ_QSI.wasm": "877805c35c383ef328860908dd58c6e14835f1f5bd3c473be0595bac56b3bd0f",
+      "assets/dars_tool_wasm_bg-K_Cwv7Yx.wasm": "8cd87772d9eab96a1f10f1e7928ee56529b5d4c1b2b740c5bd871f8d1dd238a1",
+      "assets/dars_tool_wasm_bg-lKWOfK4t.wasm": "4f0d57c2ad2f8ff58caf0a2bb02a65466375af4b56f8c94ccb2f7f51147d5165",
+      "assets/dars_tool_wasm_bg-QImU36UA.wasm": "ec13ab0f7c220732d45b768639b9a6251a795e655c4d93cd7dad6da6b9988b45",
+      "assets/dars_wasm_bg-uY4bErwI.wasm": "262b49b67395a28052d10b19e86d6a69d4152c315658081753678b56d02af3d2"
+    },
+    "match_observed_before_and_after_rehearsal": true,
+    "pre_checkout": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+    "pre_other_changes": [
+      "scripts/distribution/android-webview.mjs"
+    ],
+    "scope_digest_method": "SHA-256 of git ls-tree -rz SOURCE -- <tracked_scopes>; no tracked changes and no extra non-ignored files in these scopes."
+  }
+}

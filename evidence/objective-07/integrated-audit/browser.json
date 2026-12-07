@@ -1,0 +1,98 @@
+{
+  "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "worker_sha256": "86c3ffacf329015cddeedab63cf3865091cd42395e3399a734672b5573a9d9b5",
+  "asset_set_sha256": "0923885eedfc74f8e6b882cf8dcfdaa8ac6248452943778a9c13c9612fd653db",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108"
+  },
+  "collection_checkout": "a67c5860514a673e77e902000549000d45c2dfa7",
+  "verified_source_paths": [
+    "apps/web",
+    "crates",
+    "Cargo.toml",
+    "Cargo.lock",
+    "rust-toolchain.toml",
+    "scripts/build-wasm.mjs",
+    "scripts/verify-automation-flows.mjs",
+    "tests"
+  ],
+  "playwright": {
+    "passed": 272,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "previous_suite_identities_matched": 272,
+    "raw_report_sha256": "9c7593e83b14cf4f2ab1f8f15121bbebf11299619f7adc3b9505ef8d3acb44b1",
+    "duration_ms": 532719.526
+  },
+  "locale_pairs": 42,
+  "locales": [
+    "ar",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "pt-BR",
+    "zh-CN"
+  ],
+  "compared_module_proofs": 1050,
+  "categories": {
+    "mathematics": 420,
+    "finance": 210,
+    "science": 294,
+    "productivity": 126
+  },
+  "additional_intelligence_language_pairs": 42,
+  "historical_flows": {
+    "finance": {
+      "status": "verified",
+      "operations": 6,
+      "proofs": 5,
+      "historical_replay": true,
+      "bytes_charged": 257981
+    },
+    "business": {
+      "status": "verified",
+      "operations": 12,
+      "proofs": 9,
+      "historical_replay": true,
+      "bytes_charged": 219943
+    },
+    "statistics": {
+      "status": "verified",
+      "operations": 3,
+      "proofs": 1,
+      "historical_replay": true,
+      "bytes_charged": 204831
+    },
+    "science": {
+      "status": "verified",
+      "operations": 3,
+      "proofs": 2,
+      "historical_replay": true,
+      "bytes_charged": 505844
+    }
+  },
+  "recovery": "verified",
+  "node_tests": 123,
+  "offline": [
+    {
+      "suite": "production-web-offline-and-lazy-locales",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "suite": "production-finance-offline",
+      "modules": [
+        "financial",
+        "investment",
+        "loans",
+        "tax",
+        "business"
+      ],
+      "passed": 5,
+      "failed": 0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "packages": [
+    {
+      "file": "dars-core-0.9.0.crate",
+      "bytes": 23863,
+      "sha256": "3b738802a42982dd9848beeff616326e977bf1843c6b8631e4c6ff2d2911eca1",
+      "entries": 16,
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "dars-universal-0.9.0.crate",
+      "bytes": 277474,
+      "sha256": "e574461fb280d0be326fb4d3151f71029caa8df06c8f6ae6e3a6cd00787533c3",
+      "entries": 82,
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "dars-calculator-sdk-0.9.0.tgz",
+      "bytes": 4739792,
+      "sha256": "6d058f59051bca37cdb8e2cd73822dcd0cbd0659b421b9f416cb3e9153cf6bb9",
+      "entries": 55,
+      "license": "Apache-2.0"
+    }
+  ],
+  "browser": {
+    "version": "0.9.0",
+    "operations": 191,
+    "exact": "27021597764222980/3",
+    "money": "{\"amount\":\"11268.25\",\"amount_exact\":\"1126825030131969720661201/100000000000000000000\",\"interest\":\"1268.25\",\"interest_exact\":\"126825030131969720661201/100000000000000000000\"}",
+    "rows": 1,
+    "cancelled": "cancelled",
+    "error": "division_by_zero",
+    "recovered": "13",
+    "browser": "158.0.8127.108",
+    "initialWasm": 0,
+    "loadedWasm": 3,
+    "externalRequests": 0,
+    "packageSha256": "6d058f59051bca37cdb8e2cd73822dcd0cbd0659b421b9f416cb3e9153cf6bb9",
+    "offlineNpmInstall": true,
+    "independentNativeHost": {
+      "value": "15/2",
+      "updaterCalls": 0
+    },
+    "vite": {
+      "version": "8.3.8",
+      "development": {
+        "result": "27021597764222980/3",
+        "wasm": 1,
+        "externalRequests": 0
+      },
+      "production": {
+        "result": "27021597764222980/3",
+        "wasm": 1,
+        "externalRequests": 0
+      },
+      "emittedAndVerifiedFiles": 45,
+      "engines": 22,
+      "modifiedEngineRejected": true
+    }
+  },
+  "rust_example_result": "27021597764222980/3",
+  "published_to_registry": false
+}
