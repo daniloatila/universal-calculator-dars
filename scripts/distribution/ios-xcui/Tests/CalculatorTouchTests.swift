@@ -2,6 +2,7 @@ import Foundation
 import XCTest
 
 final class CalculatorTouchTests: XCTestCase {
+    @MainActor
     private func exercise(_ app: XCUIApplication, surface: String) throws {
         continueAfterFailure = false
         app.activate()
@@ -47,10 +48,12 @@ final class CalculatorTouchTests: XCTestCase {
         print("DARS_XCUI_RESULT " + String(decoding: encoded, as: UTF8.self))
     }
 
+    @MainActor
     func testNativeKeypad() throws {
         try exercise(XCUIApplication(bundleIdentifier: "io.github.daniloatila.dars"), surface: "native")
     }
 
+    @MainActor
     func testSafariKeypad() throws {
         try exercise(XCUIApplication(bundleIdentifier: "com.apple.mobilesafari"), surface: "safari")
     }
