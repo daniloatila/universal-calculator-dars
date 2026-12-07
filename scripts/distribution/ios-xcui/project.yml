@@ -1,0 +1,25 @@
+name: DARSReview
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  GENERATE_INFOPLIST_FILE: YES
+  SWIFT_VERSION: "5.0"
+  TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  ReviewHost:
+    type: application
+    platform: iOS
+    sources: [Host]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.daniloatila.dars.reviewhost
+    scheme:
+      testTargets: [ReviewUITests]
+  ReviewUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: ReviewHost
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.daniloatila.dars.reviewtests

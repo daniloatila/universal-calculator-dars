@@ -144,7 +144,8 @@ def ios(output, app):
     failures = []
     ocr = Path(os.environ["RUNNER_TEMP"]) / "dars-ios-frame"
     run("xcrun", "--sdk", "macosx", "swiftc", Path(__file__).with_name("ios-frame.swift"), "-o", ocr)
-    for family in ("iPhone", "iPad"):
+    project = os.environ.get("DARS_IOS_XCUI")
+    for family in (("iPad", "iPhone") if project else ("iPhone", "iPad")):
         found = [(runtime, dev) for runtime, devices in available["devices"].items()
                  if ".iOS-" in runtime for dev in devices if dev["name"].startswith(family)]
         if not found:
@@ -200,6 +201,9 @@ def ios(output, app):
                                     str(output), family, udid], check=False)
             if probe.returncode:
                 failures.append(f"{family}: Safari probe exit {probe.returncode}")
+            if project:
+                subprocess.run([sys.executable, str(Path(__file__).with_name("ios-xcui.py")), str(output),
+                                family, udid, app, project, os.environ["DARS_SAFARI_DIST"]], check=True)
             subprocess.run(["xcrun", "simctl", "shutdown", udid], check=False)
             result["failures"] = failures
             (output / "smoke.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")

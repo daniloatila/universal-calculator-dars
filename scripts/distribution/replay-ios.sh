@@ -13,4 +13,8 @@ esac
 ditto -x -k "$stage/simulator/dars-simulator-app.zip" "$stage/application"
 apps=("$stage"/application/*.app)
 [[ ${#apps[@]} -eq 1 && -d "${apps[0]}" ]]
-DARS_SAFARI_DIST="$stage/frontend" python3 scripts/distribution/smoke.py ios "$out" "${apps[0]}"
+command -v xcodegen >/dev/null || brew install xcodegen
+cp -R scripts/distribution/ios-xcui "$stage/xcui"
+(cd "$stage/xcui" && xcodegen generate)
+DARS_IOS_XCUI="$stage/xcui/DARSReview.xcodeproj" DARS_SAFARI_DIST="$stage/frontend" \
+  python3 scripts/distribution/smoke.py ios "$out" "${apps[0]}"

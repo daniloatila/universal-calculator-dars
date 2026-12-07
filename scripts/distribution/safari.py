@@ -18,10 +18,10 @@ ROOT = Path(__file__).resolve().parents[2]
 ELEMENT = "element-6066-11e4-a52e-4f735466cecf"
 
 
-def request(address, method="GET", payload=None):
+def request(address, method="GET", payload=None, timeout=35):
     data = json.dumps(payload).encode() if payload is not None else None
     req = Request(address, data=data, method=method, headers={"Content-Type": "application/json"})
-    with urlopen(req, timeout=35) as reply:
+    with urlopen(req, timeout=timeout) as reply:
         return json.load(reply)["value"]
 
 
@@ -68,7 +68,8 @@ def check(output, family="macOS", udid=None):
                 caps.update({"safari:useSimulator": True, "safari:deviceUDID": udid})
             try:
                 eventual(lambda: request(api + "/status"), 10)
-                session = request(api + "/session", "POST", {"capabilities": {"alwaysMatch": caps}})
+                session = request(api + "/session", "POST", {"capabilities": {"alwaysMatch": caps}},
+                                  timeout=100 if udid else 35)
             except (HTTPError, URLError, TimeoutError) as err:
                 reason = type(err).__name__
                 if isinstance(err, HTTPError):
