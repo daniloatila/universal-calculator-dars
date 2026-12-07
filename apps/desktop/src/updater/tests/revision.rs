@@ -439,7 +439,11 @@ async fn native_timing() {
 #[tokio::test]
 #[ignore = "Launched by concurrent_processes_observe_new_floor over a private temporary journal"]
 async fn observer_process() {
-    let dir = std::env::var_os(CHILD).expect("missing observation directory");
+    // The normal CI suite includes ignored tests. Only the parent test supplies
+    // a journal and peer for this helper; it also verifies the child's result.
+    let Some(dir) = std::env::var_os(CHILD) else {
+        return;
+    };
     let dir = Path::new(&dir);
     let store = Store(dir.join("updater"));
     let pin = key(&std::env::var(PIN).unwrap()).unwrap();
