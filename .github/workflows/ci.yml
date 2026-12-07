@@ -17,6 +17,10 @@ on:
         description: Recheck iPhone and iPad with an existing simulator application and matching frontend
         type: string
         default: ''
+      ios_native_ipad_only:
+        description: Test the existing iPad simulator application in the foreground with XCTest
+        type: boolean
+        default: false
       package_review_run:
         description: Exercise existing Linux and Android packages from this candidate run
         type: string
@@ -45,6 +49,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DARS_IOS_REVIEW_RUN: ${{ inputs.ios_review_run }}
+          DARS_IOS_NATIVE_IPAD_ONLY: ${{ inputs.ios_native_ipad_only }}
         run: bash scripts/distribution/replay-ios.sh "$DARS_IOS_REVIEW_RUN"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() }}

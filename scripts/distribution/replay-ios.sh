@@ -16,5 +16,9 @@ apps=("$stage"/application/*.app)
 command -v xcodegen >/dev/null || brew install xcodegen
 cp -R scripts/distribution/ios-xcui "$stage/xcui"
 (cd "$stage/xcui" && xcodegen generate)
+if [[ ${DARS_IOS_NATIVE_IPAD_ONLY:-false} == true ]]; then
+  exec python3 scripts/distribution/ios-xcui.py "$out" native-ipad "${apps[0]}" \
+    "$stage/xcui/DARSReview.xcodeproj" "$stage/frontend"
+fi
 DARS_IOS_XCUI="$stage/xcui/DARSReview.xcodeproj" DARS_SAFARI_DIST="$stage/frontend" \
   python3 scripts/distribution/smoke.py ios "$out" "${apps[0]}"

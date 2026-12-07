@@ -5,7 +5,13 @@ final class CalculatorTouchTests: XCTestCase {
     @MainActor
     private func exercise(_ app: XCUIApplication, surface: String) throws {
         continueAfterFailure = false
-        app.activate()
+        if app.state != .runningForeground {
+            if surface == "native" {
+                app.launch()
+            } else {
+                app.activate()
+            }
+        }
         let view = app.webViews.firstMatch
         if surface == "safari" && !view.buttons["6"].waitForExistence(timeout: 5) {
             for label in ["Continue", "Start Browsing", "Get Started", "Not Now"] {
