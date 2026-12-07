@@ -160,8 +160,19 @@ def ios(output, app):
             run("xcrun", "simctl", "bootstatus", udid, "-b")
             run("xcrun", "simctl", "install", udid, app)
             record["checks"].append("install")
-            run("xcrun", "simctl", "launch", udid, identifier)
+            launch = text("xcrun", "simctl", "launch", udid, identifier)
+            app_pid = int(launch.splitlines()[-1].rsplit(":", 1)[-1].strip())
             record["checks"].append("launch")
+            time.sleep(3)
+            run("xcrun", "simctl", "launch", udid, "com.apple.Preferences")
+            record["checks"].append("background-via-system-settings")
+            time.sleep(3)
+            resumed = text("xcrun", "simctl", "launch", udid, identifier)
+            resumed_pid = int(resumed.splitlines()[-1].rsplit(":", 1)[-1].strip())
+            record["same_process_after_background"] = resumed_pid == app_pid
+            if resumed_pid != app_pid:
+                raise ValueError("The simulator relaunched the app in a new process")
+            record["checks"].append("return-to-foreground")
             screenshot = output / f"{family}-simulator.png"
             deadline = time.monotonic() + 100
             while True:
