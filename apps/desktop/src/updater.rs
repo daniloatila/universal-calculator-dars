@@ -11,6 +11,7 @@ use semver::Version;
 use serde::{Deserialize, Serialize};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::{path::PathBuf, sync::OnceLock};
 use storage::{Journal, Receipt, Store};
 use tauri::Manager;
 use tokio::sync::watch;
@@ -19,6 +20,7 @@ use tokio::sync::watch;
 pub struct UpdateManager {
     runtime: Mutex<Runtime>,
     mode_changes: tokio::sync::Mutex<()>,
+    data_dir: OnceLock<PathBuf>,
 }
 #[derive(Default)]
 struct Runtime {
@@ -290,6 +292,17 @@ impl Runtime {
 }
 
 impl UpdateManager {
+    // Every operation and revocation in this process must use the same application store.
+    // Cache only successful resolution, so a startup error can still recover on retry.
+    fn data_dir(&self, resolve: impl FnOnce() -> Result<PathBuf>) -> Result<&PathBuf> {
+        if let Some(path) = self.data_dir.get() {
+            return Ok(path);
+        }
+        match resolve() {
+            Ok(path) => Ok(self.data_dir.get_or_init(|| path)),
+            Err(error) => self.data_dir.get().ok_or(error),
+        }
+    }
     fn phase(&self, value: &'static str) {
         self.runtime.lock().unwrap_or_else(|p| p.into_inner()).phase = Some(value);
     }
@@ -664,7 +677,8 @@ pub async fn dars_update(
         Ok(pin) => pin,
         Err(e) => return Ok(snapshot(&target, "incompatible", Some(e))),
     };
-    let Ok(data) = app.path().app_local_data_dir() else {
+    let Ok(data) = manager.data_dir(|| app.path().app_local_data_dir().map_err(|_| "storageError"))
+    else {
         return Ok(snapshot(&target, "temporaryFailure", Some("storageError")));
     };
     let path = data

@@ -2,6 +2,73 @@ use super::*;
 use std::fs;
 use std::path::Path;
 
+#[tokio::test]
+async fn consent_and_revocation_keep_a_single_store_after_resolution() {
+    let manager = UpdateManager::default();
+    assert_eq!(
+        manager.data_dir(|| Err("storageError")).unwrap_err(),
+        "storageError"
+    );
+    let dir = TempDir::new().unwrap();
+    assert_eq!(
+        manager.data_dir(|| Ok(dir.path().to_owned())).unwrap(),
+        dir.path()
+    );
+    assert_eq!(
+        manager
+            .data_dir(|| panic!("must not re-resolve during a mode change"))
+            .unwrap(),
+        dir.path()
+    );
+    let store = Store(dir.path().join("updater"));
+    let feed = Feed::new();
+    let pin = feed.root.verifying_key();
+    let started = Arc::new(AtomicBool::default());
+    let closed = Arc::new(AtomicBool::default());
+    let site = Fixture::new(
+        Reply::ObserveDisconnect {
+            partial_length: None,
+            started: started.clone(),
+            closed: closed.clone(),
+        },
+        Reply::Missing,
+    );
+    let ctx = Context {
+        target: &feed.target,
+        root: &pin,
+        store: &store,
+        local_fixture: Some(site.addr),
+    };
+    let old = grant(&manager, &ctx).await;
+    let (check, ()) = tokio::join!(
+        manager.dispatch(&ctx, Action::Check, false, Some(old)),
+        async {
+            wait_for(|| started.load(Ordering::Acquire)).await;
+            fs::write(store.0.join("state-v1.json"), b"{").unwrap();
+            let status = manager
+                .dispatch(&ctx, Action::SetMode, true, None)
+                .await
+                .unwrap();
+            assert_eq!(
+                (status.state, status.reason, status.blocked),
+                ("temporaryFailure", Some("storageError"), false)
+            );
+            wait_for(|| closed.load(Ordering::Acquire)).await;
+        }
+    );
+    assert!(!check.unwrap().blocked && !store.transaction_active());
+    fs::write(store.0.join("state-v1.json"), b"{}").unwrap();
+    assert_eq!(
+        manager
+            .dispatch(&ctx, Action::Check, false, Some(old))
+            .await
+            .unwrap()
+            .state,
+        "offline"
+    );
+    assert_eq!(site.requests.lock().unwrap().len(), 1);
+}
+
 async fn wait_for(mut condition: impl FnMut() -> bool) {
     tokio::time::timeout(Duration::from_secs(12), async {
         while !condition() {

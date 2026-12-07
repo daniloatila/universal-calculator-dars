@@ -106,6 +106,7 @@ try {
   const other=stage==='before'?null:await open();
   if(other)await other.getByRole('textbox',{name:'Expression',exact:true}).fill('12345+');
   if(stage==='after'){
+    await ctx.setOffline(true);
     await page.evaluate(()=>{window.holdNextResult=true;});
     await input.fill('7*6');await input.press('Enter');
     await page.waitForFunction(()=>Boolean(window.releaseResult));
@@ -113,6 +114,11 @@ try {
   await offline.uncheck();
   await expect(offline).not.toBeChecked();
   const panel=page.getByTestId('update-panel');
+  if(stage==='after'){
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    assert.deepEqual(await call({action:'requests'}),[]);
+    await ctx.setOffline(false);
+  }
   if(stage==='before'){
     await page.clock.fastForward('06:01:00');
     await page.evaluate(()=>{window.dispatchEvent(new Event('online'));window.dispatchEvent(new Event('focus'));});
@@ -171,7 +177,7 @@ try {
     method:'Chromium, exact frontend assets and real Rust updater. Test-only stdio substitutes for Tauri IPC. Ephemeral Ed25519 delegation, loopback HTTP, temporary journal. No installer execution.',
     artifact:process.env.DARS_BROWSER_REVIEW_ASSET?'supplied review package':'inert signed fixture',fixture,
     initial_offline_requests:0,manual_update_clicks:0,automatic_discovery:stage!=='before',
-    clock:stage==='after'?'immediate':'6h01m virtual browser time',actions:log,
+    clock:stage==='after'?'immediate on restored connectivity after consent':'6h01m virtual browser time',actions:log,
     requests:requests.map(x=>x.split('\r\n')[0]),
     ...(stage==='before'?{requests_before_positive_control:0,positive_control_blocked:true}:{proof_export:'42',
       admitted_worker_result_delivered_after_block:stage==='after',draft_preserved:'12345+',

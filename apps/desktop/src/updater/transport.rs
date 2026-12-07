@@ -48,6 +48,7 @@ pub(super) fn client_builder() -> reqwest::ClientBuilder {
         .https_only(true)
         .redirect(reqwest::redirect::Policy::none())
         .user_agent("DARS-Updater/1")
+        .pool_max_idle_per_host(0)
         .connect_timeout(Duration::from_secs(8))
         .read_timeout(Duration::from_secs(15))
         .timeout(Duration::from_secs(120))
