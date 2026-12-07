@@ -1,0 +1,145 @@
+{
+  "replay_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587",
+  "replay_commit": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
+  "replay_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682742664",
+  "conclusion": "success",
+  "archive_id": 16067353764,
+  "archive_digest": "sha256:e5d55cb69bef5f4a6017e2676f742178f00aff4f0014cf5f946100531ee4098b",
+  "source": {
+    "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+    "run": "46953742937",
+    "artifacts": {
+      "frontend": {
+        "id": 15646390214,
+        "digest": "sha256:c6ea9d13fc3e9173273d33c1a234b3716e28676575ca888cf18f874b4ba91b49"
+      },
+      "ios-ipados": {
+        "id": 15649239124,
+        "digest": "sha256:6a38921f1f214179a61bb6d1440ecffbd4a3c8eda3a4f15f1a4b859df5a0b5b4"
+      }
+    },
+    "frontend_tar_sha256": "6ecaeddde460417f6183cb0ae0e55d757a94a745543bb816685479bb58a11597",
+    "manifest_target": "ios-arm64-simulator-and-device",
+    "simulator_package": {
+      "name": "dars-simulator-app.zip",
+      "bytes": 23302811,
+      "sha256": "3babdd0b264df7a883d7de192ab1d267b0127e7f00d034f7b9006f6766d48751"
+    },
+    "binary_headers": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "smoke": {
+    "devices": [
+      {
+        "device": "iPhone 16e",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+        "kind": "simulator",
+        "checks": [
+          "install",
+          "launch",
+          "background-via-system-settings",
+          "return-to-foreground",
+          "screenshot",
+          "read-calculator-labels-in-simulator-frame",
+          "terminate",
+          "uninstall"
+        ],
+        "same_process_after_background": true,
+        "rendered_labels": [
+          "standard",
+          "result",
+          "expression",
+          "decimal"
+        ]
+      },
+      {
+        "device": "iPad Air 11-inch (M3)",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+        "kind": "simulator",
+        "checks": [
+          "install",
+          "launch",
+          "background-via-system-settings",
+          "return-to-foreground",
+          "screenshot",
+          "read-calculator-labels-in-simulator-frame",
+          "terminate",
+          "uninstall"
+        ],
+        "same_process_after_background": true,
+        "rendered_labels": [
+          "standard",
+          "result",
+          "expression",
+          "decimal",
+          "history"
+        ]
+      }
+    ],
+    "host_architecture": "arm64",
+    "os": "26.7.2",
+    "xcode": "Xcode 26.6\nBuild version 17F113",
+    "failures": []
+  },
+  "safari": {
+    "safari-iPhone.json": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-keypad-dom-activation",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ],
+      "touch": {
+        "method": "webdriver-single-finger-tap",
+        "keypad_readback": [],
+        "stage": "tap-6",
+        "status": "unconfirmed",
+        "reason": "TimeoutError"
+      }
+    },
+    "safari-iPad.json": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
+      "status": "unavailable",
+      "reason": "Apple driver could not create session: TimeoutError"
+    }
+  },
+  "screenshots": {
+    "iPad-simulator.png": {
+      "sha256": "f1b7e83a3a79220af2ae6e5041a3a56dae0e5e3e88319630c186fdb1f399e0f1",
+      "width": 1640,
+      "height": 2360
+    },
+    "iPhone-simulator.png": {
+      "sha256": "7f9dd8c9ce602aa17fd6fa2c152406f6e87d13e54b02030a097cd4dac77d381f",
+      "width": 1170,
+      "height": 2532
+    },
+    "safari-iPhone.png": {
+      "sha256": "9df207c6221a08880f003c3cd2260216c89e0ba17e40dffeac300a6163150c62",
+      "width": 1170,
+      "height": 2532
+    }
+  }
+}

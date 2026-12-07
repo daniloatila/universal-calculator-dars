@@ -104,5 +104,25 @@
       "../linux/replay-47834740005-x86_64-unknown-linux-gnu.json"
     ],
     "conclusion": "The exact three candidate archives passed. Their native calculations produced 42. The Android receipt includes physical-pixel bar and keyboard geometry and contrast. Linux rendered checks exercised both native DEBs and extracted AppImages."
+  },
+  "canonical_apple_runner": {
+    "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "run": 47832592130,
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312428",
+    "annotations": "https://api.github.com/repos/daniloatila/universal-calculator-dars/check-runs/146676312428/annotations",
+    "runner": "macos-latest (Apple Silicon)",
+    "outcome": "cancelled by provider before any steps ran",
+    "observation": "The hosted runner could not be assigned after multiple attempts. GitHub's annotations identify limited macOS ARM capacity. This run produced no iOS or iPadOS archive.",
+    "attestation_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146705400265",
+    "alternate_native_packages": {
+      "run": 47834126992,
+      "source": "a67c5860514a673e77e902000549000d45c2dfa7",
+      "archive_id": 16069456935,
+      "receipt": "../ios-ipados/ios-ipados.json",
+      "source_difference_from_primary": [
+        "scripts/distribution/android-insets.py"
+      ],
+      "purpose": "The native build and dependency inputs match the primary source. The simulator ZIP and unsigned device IPA are the bytes from this separately identified workflow run."
+    }
   }
 }

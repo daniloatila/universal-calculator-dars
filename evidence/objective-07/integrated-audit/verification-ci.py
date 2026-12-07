@@ -12,6 +12,27 @@ BRANCH = "codex/objective-07-distribution-updates"
 def gh(path):
     return json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/{path}"], cwd=ROOT))
 
+def replayed_packages(run_id, source):
+    evidence = ROOT/"evidence/objective-07"
+    inputs = []
+    apple = evidence/f"ios-ipados/replay-{run_id}/source.json"
+    if apple.is_file():
+        item = json.loads(apple.read_bytes())
+        inputs.append({"target":"ios-ipados", "source":item["source"], "run":int(item["run"]),
+                       "receipt":apple.relative_to(evidence).as_posix()})
+    for group in ("android", "linux"):
+        for path in sorted((evidence/group).glob(f"replay-{run_id}-*.json")):
+            record = json.loads(path.read_bytes())
+            package = record.get("verified_original_packages")
+            if not isinstance(package,dict) or "archive_id" not in package:
+                continue
+            inputs.append({"target":package["target"], "source":package["source"],
+                           "run":int(package["run"].rstrip("/").split("/")[-1]),
+                           "receipt":path.relative_to(evidence).as_posix()})
+    for item in inputs:
+        item["exact_audited_source"] = item["source"] == source
+    return inputs
+
 def snapshot(run_id, source):
     info = gh(f"actions/runs/{run_id}")
     assert info["head_branch"] == BRANCH and info["head_repository"]["full_name"] == REPO
@@ -22,7 +43,7 @@ def snapshot(run_id, source):
     # These paths describe how the tests ran or how their results were presented.
     allowed = (".github/workflows/", "evidence/", "docs/", "scripts/distribution/")
     for change in changes:
-        if change in {"PROJECT_STATE.md", "ROADMAP.md", "README.md"}:
+        if change in {"PROJECT_STATE.md", "ROADMAP.md", "README.md", "README.pt-BR.md"}:
             continue
         # Only the Android package consumes this activity. Its new APK gets an independent receipt.
         if change == "apps/desktop/mobile/android/MainActivity.kt":
@@ -39,9 +60,21 @@ def snapshot(run_id, source):
     assert shared[0] == shared[1]
     shared_input_digest = hashlib.sha256(shared[0]).hexdigest()
     jobs = gh(f"actions/runs/{run_id}/attempts/{info['run_attempt']}/jobs?per_page=100")["jobs"]
+    capacity = []
+    for job in jobs:
+        if job["conclusion"] != "cancelled" or not any("macos" in label.lower() for label in job["labels"]):
+            continue
+        check = job["check_run_url"].rsplit("/", 1)[-1]
+        annotations = gh(f"check-runs/{check}/annotations")
+        messages = sorted({a["message"] for a in annotations
+                           if "capacity constraints" in a["message"] or "not acquired by Runner" in a["message"]})
+        if messages:
+            capacity.append({"job":job["html_url"],"name":job["name"],"provider_annotations":messages})
     return {
         "run":run_id, "url":info["html_url"], "head":info["head_sha"], "attempt":info["run_attempt"],
         "status":info["status"], "conclusion":info["conclusion"], "changed_paths_from_package_source":changes,
+        "replayed_package_inputs":replayed_packages(run_id, source),
+        "hosted_runner_capacity":capacity,
         "equivalent_common_inputs":{"paths":shared_paths,"tracked_entries":shared[0].count(b"\x00"),
                                     "method":"SHA-256 over raw git ls-tree -rz output for each revision",
                                     "sha256":shared_input_digest},

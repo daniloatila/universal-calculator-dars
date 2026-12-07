@@ -1,0 +1,82 @@
+{
+  "run": 47832592130,
+  "method": "Get-AuthenticodeSignature on physical Windows, files inspected without execution",
+  "products": [
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "archive_id": 16067490858,
+      "package": "dars-portable-x86_64-pc-windows-msvc.zip",
+      "package_sha256": "c6958371a82535ddda207bf36ac10808ca87232db3aa99f2c24a132e6ae8927f",
+      "executable_member": "dars-desktop.exe",
+      "executable_sha256": "7229807ad75a84ef87b9b024d03961d90eaa972bdb39637041a5fa4933d7c5ce",
+      "publisher": {
+        "status": "NotSigned",
+        "signature_type": "None",
+        "signer_thumbprint": null
+      }
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "archive_id": 16067490858,
+      "package": "Universal Calculator (DARS)_0.9.0_x64-setup.exe",
+      "package_sha256": "25c60cba48a4ca6ae63f7d328b5a71c2dbb9aae0af8678f43f198310fbc6ffab",
+      "publisher": {
+        "status": "NotSigned",
+        "signature_type": "None",
+        "signer_thumbprint": null
+      }
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "archive_id": 16067490858,
+      "package": "Universal Calculator (DARS)_0.9.0_x64_en-US.msi",
+      "package_sha256": "6f34ddc5b62a89af49ffe69eca1f0c7b29b65e022beec25974eaf48d20508fe1",
+      "publisher": {
+        "status": "NotSigned",
+        "signature_type": "None",
+        "signer_thumbprint": null
+      }
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "archive_id": 16064899425,
+      "package": "dars-portable-aarch64-pc-windows-msvc.zip",
+      "package_sha256": "88375a7420c51b62f676047bcc6ceb794752cde7e45d9c6ad84033bfae80c7e4",
+      "executable_member": "dars-desktop.exe",
+      "executable_sha256": "97eb9a1a607a5a03709d4d6a7a4cd3f2ac10dee7629c3b78de2d12242381a308",
+      "publisher": {
+        "status": "NotSigned",
+        "signature_type": "None",
+        "signer_thumbprint": null
+      }
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "archive_id": 16064899425,
+      "package": "Universal Calculator (DARS)_0.9.0_arm64-setup.exe",
+      "package_sha256": "6a01f4acf804697f9dee3accb77e8950d65b21a6e4df7b4bda2d2d285e32bdc0",
+      "publisher": {
+        "status": "NotSigned",
+        "signature_type": "None",
+        "signer_thumbprint": null
+      }
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "archive_id": 16064899425,
+      "package": "Universal Calculator (DARS)_0.9.0_arm64_en-US.msi",
+      "package_sha256": "b7ba4514b0e8822999bca3a382175dd4856a7e68827dbd9ec20bc5683e57cbe1",
+      "publisher": {
+        "status": "NotSigned",
+        "signature_type": "None",
+        "signer_thumbprint": null
+      }
+    }
+  ]
+}

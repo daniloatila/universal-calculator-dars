@@ -1,0 +1,42 @@
+{
+  "family": "iPhone",
+  "method": "Apple XCUITest accessibility and XCUIElement.tap",
+  "surfaces": {
+    "native": {
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "keys": [
+        "6",
+        "Multiply",
+        "7",
+        "Calculate"
+      ],
+      "accessibility_result": "42",
+      "surface": "native",
+      "status": "passed",
+      "screenshot": "xcui-iPhone-native.png"
+    },
+    "safari": {
+      "surface": "safari",
+      "keys": [
+        "6",
+        "Multiply",
+        "7",
+        "Calculate"
+      ],
+      "accessibility_result": "42",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "status": "passed",
+      "screenshot": "xcui-iPhone-safari.png"
+    }
+  },
+  "status": "passed",
+  "xcodebuild_exit": 0
+}

@@ -3,7 +3,9 @@
   "objective": "07",
   "version": "0.9.0",
   "status": "IN_PROGRESS",
-  "audited_source_commit": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
+  "audited_source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "single_distribution_run_passed": false,
+  "acceptance_basis": "Distribution and individual platform evidence",
   "desktop_web_regression_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
   "integrated_distribution_source": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
   "physical_chrome_and_format_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
@@ -141,7 +143,7 @@
     },
     {
       "id": "verify_available_installers",
-      "result": "blocked",
+      "result": "verified",
       "evidence": [
         "artifact-manifest.json",
         "platform-matrix.json"
@@ -258,7 +260,7 @@
     },
     {
       "id": "provenance",
-      "result": "blocked",
+      "result": "verified",
       "evidence": [
         "provenance/README.md",
         "artifact-manifest.json"
@@ -302,7 +304,8 @@
       "result": "blocked",
       "evidence": [
         "integrated-audit/source-ci.json",
-        "integrated-audit/verification-ci.json"
+        "integrated-audit/verification-ci.json",
+        "integrated-audit/cross-run.json"
       ]
     },
     {
@@ -324,8 +327,6 @@
   "verification_ci_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741",
   "external_or_open_criteria": [
     "compile_and_verify_available_targets",
-    "verify_available_installers",
-    "required_ci",
-    "provenance"
+    "required_ci"
   ]
 }

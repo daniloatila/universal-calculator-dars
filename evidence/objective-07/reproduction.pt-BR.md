@@ -23,3 +23,10 @@ gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f package_
 ~~~
 
 Para compilar WASM em dois checkouts ao mesmo tempo, configure CARGO_TARGET_DIR com um caminho absoluto diferente em cada um. Os módulos usam o mesmo nome de arquivo intermediário e opções de compilação diferentes no Cargo.
+
+O pacote Apple da candidata está na execução 47834126992. O reensaio restaura esse aplicativo de simulador e o frontend da mesma origem, confere os hashes e usa o XCTest da Apple para operar o teclado do app e o do Safari. O relatório declara a disponibilidade por família e por instrumento. Ao comparar resultados entre execuções, confira também os 20 arquivos no manifesto e as anotações de capacidade do GitHub.
+
+~~~shell
+gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f ios_review_run=47834126992 -f ios_intel=false
+python -B evidence/objective-07/integrated-audit/cross-run.py 50deaefb61cffbbd3b0a7f8369765798c5b0eda7 47832592130
+~~~

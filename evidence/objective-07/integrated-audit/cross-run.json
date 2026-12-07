@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "audited_product_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "verifier_sha256": "6883ff4e088ccbc5eeb60674dab3db57a3f86758be103712d34f09c070f79793",
+  "base_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+  "base_conclusion": "failure",
+  "base_jobs": [
+    {
+      "name": "security",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675073581",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify (ubuntu-latest)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074089",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / frontend",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074103",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify (windows-latest)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074142",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "verify (macos-latest)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074386",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "linux-render",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675075984",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "android-runtime",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675152181",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "ios-runtime",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675162008",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "distribution / android-build",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312338",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / ios",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312428",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "name": "distribution / desktop (macos-latest, macos, aarch64-apple-darwin)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312589",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / desktop (windows-2025, windows, x86_64-pc-windows-msvc)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312637",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / desktop (windows-11-arm, windows, aarch64-pc-windows-msvc)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312642",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / desktop (ubuntu-24.04, linux, x86_64-unknown-linux-gnu)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312646",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / desktop (ubuntu-24.04-arm, linux, aarch64-unknown-linux-gnu)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312650",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / desktop (macos-15-intel, macos, x86_64-apple-darwin)",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312652",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "distribution / android",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146680209821",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "distribution / attest",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146705400265",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Supplemental review evidence when runner capacity prevents a single complete matrix. Owner review remains required.",
+  "status": "pending",
+  "pending": [
+    "iPad_native_control"
+  ],
+  "criteria": {
+    "verify (ubuntu-latest)": {
+      "verified": true,
+      "jobs": [
+        "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074089"
+      ]
+    },
+    "verify (windows-latest)": {
+      "verified": true,
+      "jobs": [
+        "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074142"
+      ]
+    },
+    "verify (macos-latest)": {
+      "verified": true,
+      "jobs": [
+        "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074386"
+      ]
+    },
+    "security": {
+      "verified": true,
+      "jobs": [
+        "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675073581"
+      ]
+    },
+    "frontend": {
+      "verified": true,
+      "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+      "archive": "sha256:a3a28ff5f6704316dfc268caaeba89cd0baa49b0c96a162747ed7f212fdf4bd0",
+      "receipt": "web-pwa/public-demo.json"
+    },
+    "x86_64-pc-windows-msvc": {
+      "verified": true,
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "origin_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312637",
+      "origin_conclusion": "success",
+      "proofs": [
+        {
+          "mode": "origin",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312637",
+          "receipt": "windows/x86_64-pc-windows-msvc.json"
+        }
+      ]
+    },
+    "aarch64-pc-windows-msvc": {
+      "verified": true,
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "origin_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312642",
+      "origin_conclusion": "success",
+      "proofs": [
+        {
+          "mode": "origin",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312642",
+          "receipt": "windows/aarch64-pc-windows-msvc.json"
+        }
+      ]
+    },
+    "x86_64-unknown-linux-gnu": {
+      "verified": true,
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "origin_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312646",
+      "origin_conclusion": "success",
+      "proofs": [
+        {
+          "mode": "origin",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312646",
+          "receipt": "linux/x86_64-unknown-linux-gnu.json"
+        },
+        {
+          "mode": "same-package replay",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682540265",
+          "receipt": "linux/replay-47834740005-x86_64-unknown-linux-gnu.json"
+        }
+      ]
+    },
+    "aarch64-unknown-linux-gnu": {
+      "verified": true,
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "origin_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312650",
+      "origin_conclusion": "success",
+      "proofs": [
+        {
+          "mode": "origin",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312650",
+          "receipt": "linux/aarch64-unknown-linux-gnu.json"
+        },
+        {
+          "mode": "same-package replay",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682540799",
+          "receipt": "linux/replay-47834740005-aarch64-unknown-linux-gnu.json"
+        }
+      ]
+    },
+    "x86_64-apple-darwin": {
+      "verified": true,
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "origin_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312652",
+      "origin_conclusion": "success",
+      "proofs": [
+        {
+          "mode": "origin",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312652",
+          "receipt": "macos/x86_64-apple-darwin.json"
+        }
+      ]
+    },
+    "aarch64-apple-darwin": {
+      "verified": true,
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "origin_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312589",
+      "origin_conclusion": "success",
+      "proofs": [
+        {
+          "mode": "origin",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312589",
+          "receipt": "macos/aarch64-apple-darwin.json"
+        }
+      ]
+    },
+    "Android package build": {
+      "verified": true,
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312338",
+      "archive": "sha256:c780b4a576086a45e3eeb742192b568c700e8833e4ee9036772e825d7af5d77c"
+    },
+    "android": {
+      "verified": true,
+      "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "origin_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146680209821",
+      "origin_conclusion": "failure",
+      "proofs": [
+        {
+          "mode": "same-package replay",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682540697",
+          "receipt": "android/replay-47834740005-android.json"
+        }
+      ]
+    },
+    "iPhone_lifecycle": {
+      "verified": true,
+      "receipts": [
+        "ios-ipados/replay-47841943715/replay.json"
+      ]
+    },
+    "iPhone_native_control": {
+      "verified": true,
+      "receipts": [
+        "ios-ipados/replay-47841943715/replay.json"
+      ]
+    },
+    "iPhone_safari_result": {
+      "verified": true,
+      "receipts": [
+        "ios-ipados/replay-47841943715/replay.json"
+      ]
+    },
+    "iPad_lifecycle": {
+      "verified": true,
+      "receipts": [
+        "ios-ipados/replay-47841943715/replay.json"
+      ]
+    },
+    "iPad_native_control": {
+      "verified": false,
+      "receipts": []
+    },
+    "iPad_safari_result": {
+      "verified": true,
+      "receipts": [
+        "ios-ipados/replay-47841943715/replay.json"
+      ]
+    },
+    "Apple device and simulator packages": {
+      "verified": true,
+      "receipt": "ios-ipados/ios-ipados.json",
+      "source": "a67c5860514a673e77e902000549000d45c2dfa7"
+    },
+    "20 SLSA package subjects": {
+      "verified": true,
+      "verified_subjects": [
+        "aarch64-pc-windows-msvc/dars-portable-aarch64-pc-windows-msvc.zip",
+        "aarch64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_arm64-setup.exe",
+        "aarch64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_arm64_en-US.msi",
+        "x86_64-pc-windows-msvc/dars-portable-x86_64-pc-windows-msvc.zip",
+        "x86_64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_x64-setup.exe",
+        "x86_64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_x64_en-US.msi",
+        "aarch64-unknown-linux-gnu/Universal Calculator (DARS)-0.9.0-1.aarch64.rpm",
+        "aarch64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_aarch64.AppImage",
+        "aarch64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_arm64.deb",
+        "x86_64-unknown-linux-gnu/Universal Calculator (DARS)-0.9.0-1.x86_64.rpm",
+        "x86_64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_amd64.AppImage",
+        "x86_64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_amd64.deb",
+        "aarch64-apple-darwin/Universal Calculator (DARS)_0.9.0_aarch64.dmg",
+        "aarch64-apple-darwin/dars-app-aarch64-apple-darwin.zip",
+        "x86_64-apple-darwin/Universal Calculator (DARS)_0.9.0_x64.dmg",
+        "x86_64-apple-darwin/dars-app-x86_64-apple-darwin.zip",
+        "android/dars-review-debug.aab",
+        "android/dars-review-debug.apk",
+        "ios-ipados/dars-device-unsigned.ipa",
+        "ios-ipados/dars-simulator-app.zip"
+      ],
+      "missing_subjects": []
+    }
+  },
+  "apple_observations": [
+    {
+      "receipt": "ios-ipados/ios-ipados.json",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005638",
+      "reported_job_conclusion": "failure",
+      "package_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+      "eligible": false,
+      "insufficient": [
+        "successful originating iOS job"
+      ],
+      "devices": {
+        "iPhone": {
+          "lifecycle": true,
+          "native_control": false,
+          "safari_result": false,
+          "safari_method": null,
+          "webdriver_dom_result": false,
+          "webdriver_touch_status": null,
+          "xcuitest": {
+            "aggregate_status": null,
+            "xcodebuild_exit": null,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        },
+        "iPad": {
+          "lifecycle": true,
+          "native_control": false,
+          "safari_result": false,
+          "safari_method": null,
+          "webdriver_dom_result": false,
+          "webdriver_touch_status": null,
+          "xcuitest": {
+            "aggregate_status": null,
+            "xcodebuild_exit": null,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        }
+      }
+    },
+    {
+      "receipt": "ios-ipados/replay-47831802778/replay.json",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802778/job/146672352170",
+      "reported_job_conclusion": "failure",
+      "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "eligible": false,
+      "insufficient": [
+        "recorded simulator archive, frontend and product revision match the selected build",
+        "equivalent review harness and successful replay job"
+      ],
+      "devices": {
+        "iPhone": {
+          "lifecycle": false,
+          "native_control": false,
+          "safari_result": false,
+          "safari_method": null,
+          "webdriver_dom_result": false,
+          "webdriver_touch_status": null,
+          "xcuitest": {
+            "aggregate_status": null,
+            "xcodebuild_exit": null,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        },
+        "iPad": {
+          "lifecycle": false,
+          "native_control": false,
+          "safari_result": false,
+          "safari_method": null,
+          "webdriver_dom_result": false,
+          "webdriver_touch_status": null,
+          "xcuitest": {
+            "aggregate_status": null,
+            "xcodebuild_exit": null,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        }
+      }
+    },
+    {
+      "receipt": "ios-ipados/replay-47834795587/replay.json",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682742664",
+      "reported_job_conclusion": "success",
+      "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "eligible": false,
+      "insufficient": [
+        "recorded simulator archive, frontend and product revision match the selected build"
+      ],
+      "devices": {
+        "iPhone": {
+          "lifecycle": true,
+          "native_control": false,
+          "safari_result": true,
+          "safari_method": "visible-keypad-dom-activation",
+          "webdriver_dom_result": true,
+          "webdriver_touch_status": "unconfirmed",
+          "xcuitest": {
+            "aggregate_status": null,
+            "xcodebuild_exit": null,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        },
+        "iPad": {
+          "lifecycle": true,
+          "native_control": false,
+          "safari_result": false,
+          "safari_method": null,
+          "webdriver_dom_result": false,
+          "webdriver_touch_status": null,
+          "xcuitest": {
+            "aggregate_status": null,
+            "xcodebuild_exit": null,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        }
+      }
+    },
+    {
+      "receipt": "ios-ipados/replay-47841943715/replay.json",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715/job/146707617589",
+      "reported_job_conclusion": "success",
+      "package_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+      "eligible": true,
+      "insufficient": [],
+      "devices": {
+        "iPhone": {
+          "lifecycle": true,
+          "native_control": true,
+          "safari_result": true,
+          "safari_method": "XCUITest tap",
+          "webdriver_dom_result": true,
+          "webdriver_touch_status": "unconfirmed",
+          "xcuitest": {
+            "aggregate_status": "passed",
+            "xcodebuild_exit": 0,
+            "native_tap_confirmed": true,
+            "safari_tap_confirmed": true
+          },
+          "safari_touch": true
+        },
+        "iPad": {
+          "lifecycle": true,
+          "native_control": false,
+          "safari_result": true,
+          "safari_method": "XCUITest tap",
+          "webdriver_dom_result": true,
+          "webdriver_touch_status": "unconfirmed",
+          "xcuitest": {
+            "aggregate_status": "failed",
+            "xcodebuild_exit": 65,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": true
+          },
+          "safari_touch": true
+        }
+      }
+    }
+  ],
+  "receipt_sha256": {
+    "android/android.json": "dfa774b2f0fb45c11f4e306e57ffdfbf07b948f58d761c98e5624ef5701d40b3",
+    "android/replay-46956769619-android.json": "c113220cea9de8fb170c6743127ae741940b74c86ea642f46707d68d80533e69",
+    "android/replay-46958148722-android.json": "9d5627bd7eb38c75908511f6e3693375cceb189541122d6d728f348165cf5dd5",
+    "android/replay-47831802668-android.json": "7fe602d3327253d78ac1bac77bc56b523bcddc40829336a3a67a238d56ae7fbe",
+    "android/replay-47833210586-android.json": "2ee1572da347af416ddb2e84313d4b947a02514eb9ab251c242689ce1dbf96be",
+    "android/replay-47834740005-android.json": "8cc7b36a79cf5251604ca206a7542b405d9305805e6446b17c95c24a68e1493f",
+    "artifact-manifest.json": "6c11658bbc88b9efb3cc7364454f56dd5e569da6f948b7df5481550819994407",
+    "ios-ipados/ios-ipados.json": "5d6d85b6506a6eca9874f67ec969d0a1d3ee9d3214648204731ed15632381d0c",
+    "ios-ipados/replay-47831802778/replay.json": "a71ef5ccf2c8bb549b55ec7d138748915b95a76a5982ff10ea10915070ed1ee3",
+    "ios-ipados/replay-47831802778/safari-iPad.json": "25b562d3dfef118fe0fce5d5ea74a7e1f1e326e8ff1815ca8508873981d99062",
+    "ios-ipados/replay-47831802778/safari-iPhone.json": "ffd40c980f21ea984fab6660d556e60e6117b3f3ab8b03dd799de68c2339bfe6",
+    "ios-ipados/replay-47831802778/smoke.json": "db6ad83aa7e2134a190d113beefc4a47d3f260602ae4546471a2e573a546a29c",
+    "ios-ipados/replay-47831802778/source.json": "e148a7ece11ec108b9287bedff852e73589520585d5603c87d8d31a51333d964",
+    "ios-ipados/replay-47834795587/replay.json": "4684908be10a8bfee4deada05e6cac8ceac1ab5284737f37637666c3d714e9a8",
+    "ios-ipados/replay-47834795587/safari-iPad.json": "5f1da63ecf1df4edcccc1ee113b34c18cff754353cc49ba0ddf7961e6b9348cb",
+    "ios-ipados/replay-47834795587/safari-iPhone.json": "c4d56402832e148dabe7597f91867a4afaa389d51b4c61f8f4b183f14a16a057",
+    "ios-ipados/replay-47834795587/smoke.json": "95c393e10a6c3b3de125af80282021bb6599e4c163268450fc38431af4d549ec",
+    "ios-ipados/replay-47834795587/source.json": "e148a7ece11ec108b9287bedff852e73589520585d5603c87d8d31a51333d964",
+    "ios-ipados/replay-47841943715/replay.json": "21d4609207958ec04be1d6a60acbb19bda7600ca31000b9813cfbb918e5c6cd7",
+    "ios-ipados/replay-47841943715/safari-iPad.json": "f18997035bedc1e587d6f2f12b6914421556a3feaa02938fffe56b7f2364d4c1",
+    "ios-ipados/replay-47841943715/safari-iPhone.json": "c4d56402832e148dabe7597f91867a4afaa389d51b4c61f8f4b183f14a16a057",
+    "ios-ipados/replay-47841943715/smoke.json": "9c3dc65b0c1b9d1d821a7cbfa68d543198a4b8e45290e9b77983fa112bb57450",
+    "ios-ipados/replay-47841943715/source.json": "660a94d0b1d5d590c97c0d0d419359925a1ac6340a4898b4260b61583077e5f8",
+    "ios-ipados/replay-47841943715/xcui-iPad.json": "3bf3913e5fa3f1a24c2d3a807275a4b289441c8427b5d8741573a5a9d747537c",
+    "ios-ipados/replay-47841943715/xcui-iPhone.json": "fa582f4293702767c1a768af92ff21202cf93ea9d8802b2587e79bcd5645a850",
+    "linux/aarch64-unknown-linux-gnu.json": "2abdd013c39dd71f78137c929f3405dc0fb7d45d267adedd57d3ec1e47da6575",
+    "linux/replay-46956769619-aarch64-unknown-linux-gnu.json": "a5fbe23f212cfa71e67b95a869b385977873db7ecdcc6c71c0231f4087c25551",
+    "linux/replay-46956769619-x86_64-unknown-linux-gnu.json": "1e78c0e5640cb8286b33f6bd8c21c44d361278ae49bff90b388c43c58a53f022",
+    "linux/replay-47831802668-aarch64-unknown-linux-gnu.json": "a2e07e34183c3ceaf4425ef0f97a2bac1309a17b309fa2fcf8f4709a0a2c447e",
+    "linux/replay-47831802668-x86_64-unknown-linux-gnu.json": "f6a25283d634378cf97822c6a920b82d9c1f6f8ec9120e8befb56125436f9510",
+    "linux/replay-47834740005-aarch64-unknown-linux-gnu.json": "f4c06b9bd806ba159de99b9980871ed8e9db668b3d14c32af5e87e47b7c7984d",
+    "linux/replay-47834740005-x86_64-unknown-linux-gnu.json": "b65006fe7acfc431e962f3dd97cf69e61f691cd3e9d52cac52d6280fc99c91a5",
+    "linux/x86_64-unknown-linux-gnu.json": "18f14cdbb81d65c369c39416ac333c4aca66aee4ba137862592a30bc3ffa61ff",
+    "macos/aarch64-apple-darwin.json": "0dc004efe21b2dc8a6610595f12796a7a66d91b083ebc423b59563789eba12ed",
+    "macos/x86_64-apple-darwin.json": "1517d58b550acc86c8ad5793214fb09f7d5e87ac649546aa6988ec65e39d5059",
+    "provenance/native-47832592130.json": "5b91ed6ba5bb3bbb22553234bb65aaa17e85c525ac589a2ce9180ddde3eb13b0",
+    "provenance/native-47834126992-ios-ipados.json": "ed8b2cf066db895924c41679b3b2a6fb82f52fc0c834a7cff8a85ec509b8d0c5",
+    "web-pwa/public-demo.json": "243ed3d1038721af009632e5ef42402078b45703b3cc9bb409a10c67ce1c23d2",
+    "web-pwa/public-publish.json": "2eec76819767ed205cd53d003e58c136b8e57bf6d50604ad7b3677dc4b45997e",
+    "windows/aarch64-pc-windows-msvc.json": "a49f4c13e0c4a4cf7662ac8748799f5acc41ec290a621de844cc1bd08d3db42d",
+    "windows/x86_64-pc-windows-msvc.json": "ed0003c68d07680f0b5eb37e2c35ea2f37d759907bf03dfe7b6e1d466076c865"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "family": "iPad",
+  "method": "Apple XCUITest accessibility and XCUIElement.tap",
+  "surfaces": {
+    "safari": {
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "accessibility_result": "42",
+      "keys": [
+        "6",
+        "Multiply",
+        "7",
+        "Calculate"
+      ],
+      "surface": "safari",
+      "status": "passed",
+      "screenshot": "xcui-iPad-safari.png"
+    }
+  },
+  "status": "failed",
+  "xcodebuild_exit": 65
+}

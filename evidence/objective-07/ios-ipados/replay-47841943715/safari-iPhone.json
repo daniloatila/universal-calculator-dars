@@ -1,0 +1,28 @@
+{
+  "browser": "Safari",
+  "environment": "iPhone",
+  "kind": "simulator",
+  "version": "26.2",
+  "input_method": "visible-keypad-dom-activation",
+  "keypad_readback": [
+    "6",
+    "6*",
+    "6*7"
+  ],
+  "rendered_result": "42",
+  "canonical_result": "42",
+  "status": "passed",
+  "checks": [
+    "open-local-production-app",
+    "calculate-6-times-7",
+    "observe-result-42",
+    "capture-screenshot"
+  ],
+  "touch": {
+    "method": "webdriver-single-finger-tap",
+    "keypad_readback": [],
+    "stage": "tap-6",
+    "status": "unconfirmed",
+    "reason": "TimeoutError"
+  }
+}

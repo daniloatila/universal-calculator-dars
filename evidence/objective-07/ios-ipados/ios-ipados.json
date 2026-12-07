@@ -1,43 +1,53 @@
 {
   "schema": 1,
   "target": "ios-ipados",
-  "commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
-  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
-  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143745516471",
+  "commit": "a67c5860514a673e77e902000549000d45c2dfa7",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005638",
   "conclusion": "failure",
-  "artifact_id": 15649239124,
-  "archive_digest_github": "sha256:6a38921f1f214179a61bb6d1440ecffbd4a3c8eda3a4f15f1a4b859df5a0b5b4",
-  "artifact_manifest_sha256": "8ce13fe96219edd73c378a161f642ed5e9029dccf3506bda20be683f61e2de7a",
+  "artifact_id": 16069456935,
+  "archive_digest_github": "sha256:d7b75d66584072f1b6cbf0e77499afd163651a33aa7776db915641dfe9d458b4",
+  "artifact_manifest_sha256": "4a5f87daed48798e04d059f4b453c8e880e4ace1560534c72605012cf4f20df0",
   "files": [
     {
       "name": "dars-device-unsigned.ipa",
-      "bytes": 7413281,
-      "sha256": "d83e367a5331b7d16a78a865e78c6d6a61858c028c25d8cd7782b42ab1088460"
+      "bytes": 7463079,
+      "sha256": "2c81aace26901359bf4dc0937c98000710148ec59eaea942dbdfffe5538321e0"
     },
     {
       "name": "dars-simulator-app.zip",
-      "bytes": 23302811,
-      "sha256": "3babdd0b264df7a883d7de192ab1d267b0127e7f00d034f7b9006f6766d48751"
+      "bytes": 23338560,
+      "sha256": "e3f7b233ab626c028da1b40e2a0b3ebd5c78e419075430947497c40651842fa8"
     },
     {
       "name": "iPad-simulator.png",
-      "bytes": 262906,
-      "sha256": "8a2f69896934b6a591c63ca772c87db5f2e12ec1850e8ff6a1c05adc0867ed31"
+      "bytes": 264655,
+      "sha256": "af46a9e79ae6769248fb74d8087d37f6d6cee74545e2dfb43b0d2e71f4ae3345"
     },
     {
       "name": "iPhone-simulator.png",
-      "bytes": 66165,
-      "sha256": "8578e723c2e38f2303e965f868e9ba360f9feeaabe5530e80ec75f0d41bde553"
+      "bytes": 194998,
+      "sha256": "756f41b3198e5988f683b3d9a27306ca70a22b90cc90e1dbb47a3404e8dce9fe"
+    },
+    {
+      "name": "safari-iPad.json",
+      "bytes": 175,
+      "sha256": "4cac11f1971c712d4af7a920dbb5419eb69c5ef4ccd4dcc4a58ca42f4e004408"
     },
     {
       "name": "safari-iPhone.json",
-      "bytes": 158,
-      "sha256": "e0ea1c21a282965f00b6252185ad9a6808c270fd6330da37ba9ea55bb1a73627"
+      "bytes": 332,
+      "sha256": "ffd40c980f21ea984fab6660d556e60e6117b3f3ab8b03dd799de68c2339bfe6"
+    },
+    {
+      "name": "safari-iPhone.png",
+      "bytes": 252731,
+      "sha256": "6fbe9302b7bbcc280c2d419fe31774def99eabf47d22e6e5072cede500a8a521"
     },
     {
       "name": "smoke.json",
-      "bytes": 650,
-      "sha256": "c2704f5662c62873a6e16ce2036ca646faa2f56a9c3572ab6c284adc6fe1e5e6"
+      "bytes": 1296,
+      "sha256": "baff3cc9b33da23d9e7cc604adf93601a3a4fdce9b643ccf4ee7210a2c5165ce"
     }
   ],
   "smoke": {
@@ -50,9 +60,19 @@
           "checks": [
             "install",
             "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
             "screenshot",
+            "read-calculator-labels-in-simulator-frame",
             "terminate",
             "uninstall"
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
           ]
         },
         {
@@ -62,22 +82,50 @@
           "checks": [
             "install",
             "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
             "screenshot",
+            "read-calculator-labels-in-simulator-frame",
             "terminate",
             "uninstall"
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
           ]
         }
       ],
       "host_architecture": "arm64",
       "os": "26.7.2",
-      "xcode": "Xcode 26.6\nBuild version 17F113"
+      "xcode": "Xcode 26.6\nBuild version 17F113",
+      "failures": [
+        "iPhone: Safari probe exit 1"
+      ]
     },
     "safari-iPhone.json": {
       "browser": "Safari",
       "environment": "iPhone",
       "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-calculator-keypad",
+      "keypad_readback": [],
+      "status": "failed",
+      "stage": "read-input-after-6",
+      "reason": "TimeoutError",
+      "observed_input": "",
+      "observed_result": "0",
+      "observed_canonical": null
+    },
+    "safari-iPad.json": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
       "status": "unavailable",
-      "reason": "Apple driver enablement: TimeoutExpired"
+      "reason": "Apple driver could not create session: session not created"
     }
   },
   "inspected_binary_headers": {

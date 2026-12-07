@@ -1,0 +1,32 @@
+{
+  "source": "e467101260980beeb3f5f5840e4ba5529a8ca7d1",
+  "checked_date": "2026-12-07",
+  "audited_lockfile_sha256": "ac80ae5809f1c98b92f82139d16c27a4472fd737c38ba508ec6cba2fef979ab0",
+  "database": {
+    "advisory-count": 1626,
+    "last-commit": null,
+    "last-updated": null
+  },
+  "exit_code": 1,
+  "advisories": [
+    {
+      "package": "serde_json",
+      "version": "1.0.154",
+      "id": "RUSTSEC-2026-0649",
+      "patched": [
+        ">=1.0.157"
+      ]
+    },
+    {
+      "package": "serde_json",
+      "version": "1.0.154",
+      "id": "RUSTSEC-2026-0650",
+      "patched": [
+        ">=1.0.157"
+      ]
+    }
+  ],
+  "manifest_constraint": "=1.0.154",
+  "source_manifest": "apps/desktop/Cargo.toml",
+  "scope": "Read-only audit of the immutable main lockfile. The candidate patch changes the direct dependency constraint and the lockfile on the review branch."
+}

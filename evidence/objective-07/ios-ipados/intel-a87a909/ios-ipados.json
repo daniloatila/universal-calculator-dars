@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "target": "ios-ipados",
+  "commit": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802640",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802640/job/146673932874",
+  "conclusion": "failure",
+  "artifact_id": 16069486191,
+  "archive_digest_github": "sha256:415ee4d0ab0bab00e6a156074b4cf48b82319a7c430814c5b05b278747eefd97",
+  "artifact_manifest_sha256": "9cad2a0db495689e71907a3992e482997d4f31593455ea33bf873d4c0e4289d7",
+  "files": [
+    {
+      "name": "dars-device-unsigned.ipa",
+      "bytes": 7412858,
+      "sha256": "2477d0867b6f5cd5143cc149c8183dfe429e3f02b6130adef61bc77220200d52"
+    },
+    {
+      "name": "dars-simulator-app.zip",
+      "bytes": 21648729,
+      "sha256": "646a74a4cb78d27a53277fa33524fe99202dcb96a871f3cee1b6c95143c76b27"
+    },
+    {
+      "name": "iPad-simulator.png",
+      "bytes": 263079,
+      "sha256": "6e6d9422f3adb206aa000d48aa89e4af42b4820ab2ea58fad1b542f2debaed6b"
+    },
+    {
+      "name": "iPhone-simulator.png",
+      "bytes": 93859,
+      "sha256": "c81837fd0ec0473703261b166c563635abaf9a2fe79832bd5bb29c73ae1138c6"
+    },
+    {
+      "name": "safari-iPad.json",
+      "bytes": 330,
+      "sha256": "25b562d3dfef118fe0fce5d5ea74a7e1f1e326e8ff1815ca8508873981d99062"
+    },
+    {
+      "name": "safari-iPad.png",
+      "bytes": 259653,
+      "sha256": "b12526b584143390189d48cfa764e8187a53e5a8593a2125622d82791f6e311c"
+    },
+    {
+      "name": "safari-iPhone.json",
+      "bytes": 170,
+      "sha256": "1c76ac3ec9086f0b3ec6030a9953e648c6c72c638b3e461549a1d3f38ff7430e"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 1072,
+      "sha256": "19698ce5382e28e506558714eda4484178c688e51feb2028ff6cf4cbfdae6ba3"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "devices": [
+        {
+          "device": "iPhone SE (3rd generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
+        },
+        {
+          "device": "iPad (10th generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
+          ]
+        }
+      ],
+      "host_architecture": "x86_64",
+      "os": "15.7.9",
+      "xcode": "Xcode 16.4\nBuild version 16F6",
+      "failures": [
+        "iPad: Safari probe exit 1"
+      ]
+    },
+    "safari-iPhone.json": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "status": "unavailable",
+      "reason": "Apple driver could not create session: TimeoutError"
+    },
+    "safari-iPad.json": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-calculator-keypad",
+      "keypad_readback": [],
+      "status": "failed",
+      "stage": "read-input-after-6",
+      "reason": "TimeoutError",
+      "observed_input": "",
+      "observed_result": "0",
+      "observed_canonical": null
+    }
+  },
+  "inspected_binary_headers": {
+    "simulator": {
+      "architecture": "x86_64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    },
+    "device": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": [
+        "iPhoneOS"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "failed_steps": [
+    "Build unsigned device IPA and exercise iPhone and iPad simulators"
+  ]
+}

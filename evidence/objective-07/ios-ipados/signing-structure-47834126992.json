@@ -1,0 +1,57 @@
+{
+  "run": 47834126992,
+  "source": "a67c5860514a673e77e902000549000d45c2dfa7",
+  "packages": [
+    {
+      "name": "dars-device-unsigned.ipa",
+      "sha256": "2c81aace26901359bf4dc0937c98000710148ec59eaea942dbdfffe5538321e0",
+      "bundle_identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "minimum_os_version": "17.0",
+      "device_families": [
+        1,
+        2
+      ],
+      "system_usage_descriptions": [],
+      "app_transport_security_override_present": false,
+      "exported_document_types": [],
+      "file_sharing_enabled": false,
+      "platforms": [
+        "iPhoneOS"
+      ],
+      "embedded_mobileprovision": false,
+      "bundle_code_resources": false,
+      "lc_code_signature": false,
+      "signature_slots": []
+    },
+    {
+      "name": "dars-simulator-app.zip",
+      "sha256": "e3f7b233ab626c028da1b40e2a0b3ebd5c78e419075430947497c40651842fa8",
+      "bundle_identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "minimum_os_version": "17.0",
+      "device_families": [
+        1,
+        2
+      ],
+      "system_usage_descriptions": [],
+      "app_transport_security_override_present": false,
+      "exported_document_types": [],
+      "file_sharing_enabled": false,
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "embedded_mobileprovision": false,
+      "bundle_code_resources": false,
+      "lc_code_signature": true,
+      "signature_slots": [
+        {
+          "slot": 0,
+          "code_directory_flags": "0x20002",
+          "ad_hoc": true
+        }
+      ]
+    }
+  ],
+  "scope": "Archive and Mach-O signature structure; physical device trust and installation require separate tests."
+}

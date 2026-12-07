@@ -63,6 +63,7 @@ def main():
     parser.add_argument("source")
     parser.add_argument("run", type=int)
     parser.add_argument("--archive-revision", action="store_true", help="Keep this additional run next to the package-source receipts")
+    parser.add_argument("--jobs-only", action="store_true", help="Refresh the workflow status without replacing the regression receipt")
     args=parser.parse_args()
     suffix="-"+args.source[:7] if args.archive_revision else ""
     run=json.loads(gh("run","view",args.run,"--json","databaseId,headSha,url,attempt,status,conclusion,jobs"))
@@ -73,6 +74,8 @@ def main():
     save("source-ci.json", {"source":args.source,"run":args.run,"url":run["url"],"attempt":run["attempt"],"status":run["status"],"conclusion":run["conclusion"],"jobs":public_jobs},suffix)
     for job in base:
         assert job in jobs,job
+    if args.jobs_only:
+        return
     assert jobs[base[0]]["conclusion"]=="success","The Ubuntu job must complete successfully before exporting its regression results"
     raw=completed_job_log(run,jobs[base[0]])
     (PRIVATE/f"{args.run}-ubuntu.log").write_text(raw,encoding="utf8")

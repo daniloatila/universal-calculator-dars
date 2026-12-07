@@ -23,3 +23,10 @@ gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f package_
 ~~~
 
 Give simultaneous WASM builds in different checkouts separate Cargo target directories. The per-tool Rust builds use the same intermediate filename with different Cargo features. Set CARGO_TARGET_DIR to a distinct absolute path for each checkout.
+
+The candidate Apple package comes from run 47834126992. The replay restores the simulator application and frontend from that run, verifies their hashes and uses Apple XCTest to operate the app and Safari keypads. Results record availability per device family and instrument. To compare results across runs, also review all 20 package subjects and the GitHub runner-capacity annotations.
+
+~~~shell
+gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f ios_review_run=47834126992 -f ios_intel=false
+python -B evidence/objective-07/integrated-audit/cross-run.py 50deaefb61cffbbd3b0a7f8369765798c5b0eda7 47832592130
+~~~

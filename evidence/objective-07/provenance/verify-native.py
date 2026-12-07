@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
@@ -23,6 +24,12 @@ def github(endpoint):
 run = github("")
 archives = github("/artifacts?per_page=100")["artifacts"]
 folders = [a["name"] for a in archives if a["name"].startswith("candidate-") and a["name"] != "candidate-frontend"]
+selected = sorted(set(sys.argv[2:]))
+if selected:
+    allowed = runpy.run_path(str(ROOT / "scripts/distribution/collect-native.py"))["TARGETS"]
+    if any(name not in allowed or "candidate-" + name not in folders for name in selected):
+        raise ValueError("Selected native targets must have archives in this run")
+    folders = ["candidate-" + name for name in selected]
 files = []
 for folder in sorted(folders):
     manifest = json.loads((BASE / folder / "manifest.json").read_bytes())
@@ -67,7 +74,8 @@ report = {"schema": 1, "run": RUN, "source": run["head_sha"], "repository": REPO
           "signer_workflow": SIGNER, "oidc_issuer": ISSUER, "predicate_type": PREDICATE,
           "github_hosted_only": True, "cli_version": subprocess.check_output(["gh", "--version"], text=True).splitlines()[0],
           "native_archives": sorted(folders), "verified_packages": rows}
-destination = Path(__file__).with_name(f"native-{RUN}.json")
+suffix = "-" + "-and-".join(selected) if selected else ""
+destination = Path(__file__).with_name(f"native-{RUN}{suffix}.json")
 if destination.exists():
     previous = json.loads(destination.read_bytes())
     if previous["source"] != report["source"]:
@@ -83,6 +91,6 @@ if destination.exists():
     report["previous_readback"] = destination.name
     report["verified_packages"] = additions
     report["native_archives"] = sorted({r["artifact"].split("/")[0] for r in additions})
-    destination = destination.with_name(f"native-{RUN}-attempt-{run['run_attempt']}-additional.json")
+    destination = destination.with_name(f"native-{RUN}{suffix}-attempt-{run['run_attempt']}-additional.json")
 destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
-print(f"Verified {len(rows)} native package attestations from {len(folders)} archives.")
+print(f"Verified native package attestations: {len(rows)}. Native archives: {len(folders)}.")

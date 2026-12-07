@@ -36,7 +36,8 @@
       ],
       "evidence": [
         "windows/x86_64-pc-windows-msvc.json",
-        "updater/physical-upgrade.json"
+        "updater/physical-upgrade.json",
+        "windows/authenticode-47832592130.json"
       ],
       "limits": [
         "Portable ZIP runtime and MSI lifecycle have separate evidence.",
@@ -50,6 +51,11 @@
           "architecture": "x86_64",
           "contains_license": true
         }
+      },
+      "authenticode": {
+        "dars-portable-x86_64-pc-windows-msvc.zip": "NotSigned",
+        "Universal Calculator (DARS)_0.9.0_x64-setup.exe": "NotSigned",
+        "Universal Calculator (DARS)_0.9.0_x64_en-US.msi": "NotSigned"
       },
       "hosted_webview": {
         "session_id": 2,
@@ -86,7 +92,8 @@
         "active Smart App Control test environment"
       ],
       "evidence": [
-        "windows/aarch64-pc-windows-msvc.json"
+        "windows/aarch64-pc-windows-msvc.json",
+        "windows/authenticode-47832592130.json"
       ],
       "limits": [
         "Portable ZIP runtime and MSI lifecycle have separate evidence."
@@ -99,6 +106,11 @@
           "architecture": "aarch64",
           "contains_license": true
         }
+      },
+      "authenticode": {
+        "dars-portable-aarch64-pc-windows-msvc.zip": "NotSigned",
+        "Universal Calculator (DARS)_0.9.0_arm64-setup.exe": "NotSigned",
+        "Universal Calculator (DARS)_0.9.0_arm64_en-US.msi": "NotSigned"
       }
     },
     {
@@ -284,9 +296,9 @@
         "macos/x86_64-apple-darwin.json"
       ],
       "limits": [],
-      "candidate_artifact_id": 15646202066,
+      "candidate_artifact_id": 16066718212,
       "blocked_by_external_dependency": true,
-      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
       "verified_binary_headers": {
         "app_bundle": {
           "architecture": "x86_64",
@@ -567,12 +579,12 @@
       "external_dependencies": [],
       "evidence": [
         "ios-ipados/ios-ipados.json",
-        "ios-ipados/replay-47831802778/replay.json"
+        "ios-ipados/replay-47841943715/replay.json"
       ],
       "limits": [],
-      "candidate_artifact_id": 15649239124,
+      "candidate_artifact_id": 16069456935,
       "blocked_by_external_dependency": false,
-      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "source_commit": "a67c5860514a673e77e902000549000d45c2dfa7",
       "verified_binary_headers": {
         "simulator": {
           "architecture": "aarch64",
@@ -596,6 +608,8 @@
       "native_lifecycle": [
         "install",
         "launch",
+        "background-via-system-settings",
+        "return-to-foreground",
         "screenshot",
         "read-calculator-labels-in-simulator-frame",
         "terminate",
@@ -608,6 +622,46 @@
         "result",
         "expression",
         "decimal"
+      ],
+      "other_simulator_packages": [
+        {
+          "receipt": "ios-ipados/arm64-c168/ios-ipados.json",
+          "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "archive_id": 15649239124,
+          "architecture": "aarch64",
+          "device": "iPhone 16e",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": []
+        },
+        {
+          "receipt": "ios-ipados/intel-a87a909/ios-ipados.json",
+          "package_source": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+          "archive_id": 16069486191,
+          "architecture": "x86_64",
+          "device": "iPhone SE (3rd generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
+        }
       ],
       "simulator_replays": [
         {
@@ -631,8 +685,75 @@
             "expression",
             "decimal"
           ]
+        },
+        {
+          "receipt": "ios-ipados/replay-47834795587/replay.json",
+          "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "package_archive_id": 15649239124,
+          "architecture": "aarch64 simulator",
+          "device": "iPhone 16e",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
+        },
+        {
+          "receipt": "ios-ipados/replay-47841943715/replay.json",
+          "package_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+          "package_archive_id": 16069456935,
+          "architecture": "aarch64 simulator",
+          "device": "iPhone 16e",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
         }
-      ]
+      ],
+      "simulator_touch": {
+        "status": "passed",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "ios-ipados/replay-47841943715/replay.json",
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "accessibility_result": "42",
+        "surface": "native",
+        "screenshot": "xcui-iPhone-native.png"
+      }
     },
     {
       "target": "iOS device",
@@ -660,9 +781,9 @@
         "ios-ipados/ios-ipados.json"
       ],
       "limits": [],
-      "candidate_artifact_id": 15649239124,
+      "candidate_artifact_id": 16069456935,
       "blocked_by_external_dependency": true,
-      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "source_commit": "a67c5860514a673e77e902000549000d45c2dfa7",
       "verified_binary_headers": {
         "simulator": {
           "architecture": "aarch64",
@@ -705,12 +826,12 @@
       "external_dependencies": [],
       "evidence": [
         "ios-ipados/ios-ipados.json",
-        "ios-ipados/replay-47831802778/replay.json"
+        "ios-ipados/replay-47841943715/replay.json"
       ],
       "limits": [],
-      "candidate_artifact_id": 15649239124,
+      "candidate_artifact_id": 16069456935,
       "blocked_by_external_dependency": false,
-      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "source_commit": "a67c5860514a673e77e902000549000d45c2dfa7",
       "verified_binary_headers": {
         "simulator": {
           "architecture": "aarch64",
@@ -734,6 +855,8 @@
       "native_lifecycle": [
         "install",
         "launch",
+        "background-via-system-settings",
+        "return-to-foreground",
         "screenshot",
         "read-calculator-labels-in-simulator-frame",
         "terminate",
@@ -747,6 +870,47 @@
         "expression",
         "decimal",
         "history"
+      ],
+      "other_simulator_packages": [
+        {
+          "receipt": "ios-ipados/arm64-c168/ios-ipados.json",
+          "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "archive_id": 15649239124,
+          "architecture": "aarch64",
+          "device": "iPad Air 11-inch (M3)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": []
+        },
+        {
+          "receipt": "ios-ipados/intel-a87a909/ios-ipados.json",
+          "package_source": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+          "archive_id": 16069486191,
+          "architecture": "x86_64",
+          "device": "iPad (10th generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
+          ]
+        }
       ],
       "simulator_replays": [
         {
@@ -771,8 +935,64 @@
             "decimal",
             "history"
           ]
+        },
+        {
+          "receipt": "ios-ipados/replay-47834795587/replay.json",
+          "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "package_archive_id": 15649239124,
+          "architecture": "aarch64 simulator",
+          "device": "iPad Air 11-inch (M3)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
+          ]
+        },
+        {
+          "receipt": "ios-ipados/replay-47841943715/replay.json",
+          "package_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+          "package_archive_id": 16069456935,
+          "architecture": "aarch64 simulator",
+          "device": "iPad Air 11-inch (M3)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
+          ]
         }
-      ]
+      ],
+      "simulator_touch": {
+        "status": "unconfirmed",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "ios-ipados/replay-47841943715/replay.json",
+        "family_xcodebuild_exit": 65
+      }
     },
     {
       "target": "iPadOS device",
@@ -800,9 +1020,9 @@
         "ios-ipados/ios-ipados.json"
       ],
       "limits": [],
-      "candidate_artifact_id": 15649239124,
+      "candidate_artifact_id": 16069456935,
       "blocked_by_external_dependency": true,
-      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "source_commit": "a67c5860514a673e77e902000549000d45c2dfa7",
       "verified_binary_headers": {
         "simulator": {
           "architecture": "aarch64",
@@ -979,9 +1199,9 @@
       "update_owner": "browser / site deployment",
       "environment": "Apple simulator browser",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
-      "tested": false,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
       "installation_verified": false,
       "update_verified": false,
       "distributed": false,
@@ -989,14 +1209,14 @@
       "external_dependencies": [],
       "evidence": [
         "ios-ipados/ios-ipados.json",
-        "ios-ipados/replay-47831802778/replay.json"
+        "ios-ipados/replay-47841943715/replay.json"
       ],
       "limits": [
-        "Apple driver enablement: TimeoutExpired"
+        "TimeoutError"
       ],
       "browser_version": "26.2",
       "blocked_by_external_dependency": false,
-      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "source_commit": "a67c5860514a673e77e902000549000d45c2dfa7",
       "verified_binary_headers": {
         "simulator": {
           "architecture": "aarch64",
@@ -1037,9 +1257,104 @@
             "observed_result": "0",
             "observed_canonical": null
           }
+        },
+        {
+          "receipt": "ios-ipados/replay-47834795587/replay.json",
+          "frontend_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "frontend_archive_id": 15646390214,
+          "architecture": "aarch64 simulator",
+          "readback": {
+            "browser": "Safari",
+            "environment": "iPhone",
+            "kind": "simulator",
+            "version": "26.2",
+            "input_method": "visible-keypad-dom-activation",
+            "keypad_readback": [
+              "6",
+              "6*",
+              "6*7"
+            ],
+            "rendered_result": "42",
+            "canonical_result": "42",
+            "status": "passed",
+            "checks": [
+              "open-local-production-app",
+              "calculate-6-times-7",
+              "observe-result-42",
+              "capture-screenshot"
+            ],
+            "touch": {
+              "method": "webdriver-single-finger-tap",
+              "keypad_readback": [],
+              "stage": "tap-6",
+              "status": "unconfirmed",
+              "reason": "TimeoutError"
+            }
+          }
+        },
+        {
+          "receipt": "ios-ipados/replay-47841943715/replay.json",
+          "frontend_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+          "frontend_archive_id": 16065914001,
+          "architecture": "aarch64 simulator",
+          "readback": {
+            "browser": "Safari",
+            "environment": "iPhone",
+            "kind": "simulator",
+            "version": "26.2",
+            "input_method": "visible-keypad-dom-activation",
+            "keypad_readback": [
+              "6",
+              "6*",
+              "6*7"
+            ],
+            "rendered_result": "42",
+            "canonical_result": "42",
+            "status": "passed",
+            "checks": [
+              "open-local-production-app",
+              "calculate-6-times-7",
+              "observe-result-42",
+              "capture-screenshot"
+            ],
+            "touch": {
+              "method": "webdriver-single-finger-tap",
+              "keypad_readback": [],
+              "stage": "tap-6",
+              "status": "unconfirmed",
+              "reason": "TimeoutError"
+            }
+          }
         }
       ],
-      "latest_replay_status": "failed"
+      "verified_on_other_build": {
+        "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+        "evidence": "ios-ipados/replay-47834795587/replay.json",
+        "architecture": "aarch64 simulator",
+        "input_method": "visible-keypad-dom-activation",
+        "browser_version": "26.2",
+        "rendered_result": "42"
+      },
+      "latest_replay_status": "passed",
+      "simulator_touch": {
+        "status": "passed",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "ios-ipados/replay-47841943715/replay.json",
+        "surface": "safari",
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "accessibility_result": "42",
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "screenshot": "xcui-iPhone-safari.png"
+      }
     },
     {
       "target": "Safari iPad",
@@ -1052,19 +1367,44 @@
       "update_owner": "browser / site deployment",
       "environment": "Apple simulator browser",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
-      "tested": false,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
       "installation_verified": false,
       "update_verified": false,
       "distributed": false,
       "officially_supported": false,
       "external_dependencies": [],
       "evidence": [
-        "ios-ipados/replay-47831802778/replay.json"
+        "ios-ipados/ios-ipados.json",
+        "ios-ipados/replay-47841943715/replay.json"
       ],
-      "limits": [],
+      "limits": [
+        "Apple driver could not create session: session not created"
+      ],
+      "browser_version": "26.2",
       "blocked_by_external_dependency": false,
+      "source_commit": "a67c5860514a673e77e902000549000d45c2dfa7",
+      "verified_binary_headers": {
+        "simulator": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneSimulator"
+          ],
+          "deployment_floor": "17.0"
+        },
+        "device": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneOS"
+          ],
+          "deployment_floor": "17.0"
+        }
+      },
       "simulator_replays": [
         {
           "receipt": "ios-ipados/replay-47831802778/replay.json",
@@ -1085,11 +1425,75 @@
             "observed_result": "0",
             "observed_canonical": null
           }
+        },
+        {
+          "receipt": "ios-ipados/replay-47834795587/replay.json",
+          "frontend_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "frontend_archive_id": 15646390214,
+          "architecture": "aarch64 simulator",
+          "readback": {
+            "browser": "Safari",
+            "environment": "iPad",
+            "kind": "simulator",
+            "status": "unavailable",
+            "reason": "Apple driver could not create session: TimeoutError"
+          }
+        },
+        {
+          "receipt": "ios-ipados/replay-47841943715/replay.json",
+          "frontend_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+          "frontend_archive_id": 16065914001,
+          "architecture": "aarch64 simulator",
+          "readback": {
+            "browser": "Safari",
+            "environment": "iPad",
+            "kind": "simulator",
+            "version": "26.2",
+            "input_method": "visible-keypad-dom-activation",
+            "keypad_readback": [
+              "6",
+              "6*",
+              "6*7"
+            ],
+            "rendered_result": "42",
+            "canonical_result": "42",
+            "status": "passed",
+            "checks": [
+              "open-local-production-app",
+              "calculate-6-times-7",
+              "observe-result-42",
+              "capture-screenshot"
+            ],
+            "touch": {
+              "method": "webdriver-single-finger-tap",
+              "keypad_readback": [],
+              "stage": "tap-6",
+              "status": "unconfirmed",
+              "reason": "TimeoutError"
+            }
+          }
         }
       ],
-      "latest_replay_status": "failed",
-      "browser_version": "26.2",
-      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49"
+      "latest_replay_status": "passed",
+      "simulator_touch": {
+        "status": "passed",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "ios-ipados/replay-47841943715/replay.json",
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "accessibility_result": "42",
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "surface": "safari",
+        "screenshot": "xcui-iPad-safari.png"
+      }
     },
     {
       "target": "PWA",

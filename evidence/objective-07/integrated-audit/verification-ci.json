@@ -5,11 +5,30 @@
     "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741",
     "head": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
     "attempt": 1,
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "failure",
     "changed_paths_from_package_source": [
       "scripts/distribution/android-insets.py",
       "scripts/distribution/safari.py"
+    ],
+    "replayed_package_inputs": [],
+    "hosted_runner_capacity": [
+      {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686499960",
+        "name": "distribution / ios",
+        "provider_annotations": [
+          "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "The job was not acquired by Runner of type hosted even after multiple attempts"
+        ]
+      },
+      {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500205",
+        "name": "distribution / desktop (macos-latest, macos, aarch64-apple-darwin)",
+        "provider_annotations": [
+          "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "The job was not acquired by Runner of type hosted even after multiple attempts"
+        ]
+      }
     ],
     "equivalent_common_inputs": {
       "paths": [
@@ -41,8 +60,8 @@
       {
         "name": "verify (macos-latest)",
         "id": 146684475478,
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684475478"
       },
       {
@@ -55,15 +74,15 @@
       {
         "name": "verify (ubuntu-latest)",
         "id": 146684476024,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684476024"
       },
       {
         "name": "verify (windows-latest)",
         "id": 146684476137,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684476137"
       },
       {
@@ -97,58 +116,72 @@
       {
         "name": "distribution / ios",
         "id": 146686499960,
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "cancelled",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686499960"
       },
       {
         "name": "distribution / desktop (ubuntu-24.04, linux, x86_64-unknown-linux-gnu)",
         "id": 146686500110,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500110"
       },
       {
         "name": "distribution / desktop (windows-11-arm, windows, aarch64-pc-windows-msvc)",
         "id": 146686500112,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500112"
       },
       {
         "name": "distribution / desktop (windows-2025, windows, x86_64-pc-windows-msvc)",
         "id": 146686500118,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500118"
       },
       {
         "name": "distribution / android-build",
         "id": 146686500126,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500126"
       },
       {
         "name": "distribution / desktop (macos-latest, macos, aarch64-apple-darwin)",
         "id": 146686500205,
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "cancelled",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500205"
       },
       {
         "name": "distribution / desktop (ubuntu-24.04-arm, linux, aarch64-unknown-linux-gnu)",
         "id": 146686500276,
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500276"
       },
       {
         "name": "distribution / desktop (macos-15-intel, macos, x86_64-apple-darwin)",
         "id": 146686500401,
-        "status": "queued",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500401"
+      },
+      {
+        "name": "distribution / android",
+        "id": 146690093717,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146690093717"
+      },
+      {
+        "name": "distribution / attest",
+        "id": 146716041825,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146716041825"
       }
     ]
   },
@@ -158,11 +191,13 @@
       "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992",
       "head": "a67c5860514a673e77e902000549000d45c2dfa7",
       "attempt": 1,
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "changed_paths_from_package_source": [
         "scripts/distribution/android-insets.py"
       ],
+      "replayed_package_inputs": [],
+      "hosted_runner_capacity": [],
       "equivalent_common_inputs": {
         "paths": [
           "Cargo.toml",
@@ -200,22 +235,22 @@
         {
           "name": "verify (windows-latest)",
           "id": 146680393845,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680393845"
         },
         {
           "name": "verify (macos-latest)",
           "id": 146680393971,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680393971"
         },
         {
           "name": "verify (ubuntu-latest)",
           "id": 146680394011,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680394011"
         },
         {
@@ -249,8 +284,8 @@
         {
           "name": "distribution / ios",
           "id": 146682005638,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "failure",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005638"
         },
         {
@@ -284,15 +319,15 @@
         {
           "name": "distribution / desktop (windows-2025, windows, x86_64-pc-windows-msvc)",
           "id": 146682005958,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005958"
         },
         {
           "name": "distribution / desktop (macos-latest, macos, aarch64-apple-darwin)",
           "id": 146682005962,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005962"
         },
         {
@@ -308,6 +343,13 @@
           "status": "completed",
           "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146686059624"
+        },
+        {
+          "name": "distribution / attest",
+          "id": 146712541577,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146712541577"
         }
       ]
     },
@@ -316,9 +358,20 @@
       "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
       "head": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
       "attempt": 1,
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "changed_paths_from_package_source": [],
+      "replayed_package_inputs": [],
+      "hosted_runner_capacity": [
+        {
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312428",
+          "name": "distribution / ios",
+          "provider_annotations": [
+            "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+            "The job was not acquired by Runner of type hosted even after multiple attempts"
+          ]
+        }
+      ],
       "equivalent_common_inputs": {
         "paths": [
           "Cargo.toml",
@@ -377,8 +430,8 @@
         {
           "name": "verify (macos-latest)",
           "id": 146675074386,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074386"
         },
         {
@@ -412,8 +465,8 @@
         {
           "name": "distribution / ios",
           "id": 146676312428,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "cancelled",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312428"
         },
         {
@@ -454,8 +507,8 @@
         {
           "name": "distribution / desktop (macos-15-intel, macos, x86_64-apple-darwin)",
           "id": 146676312652,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312652"
         },
         {
@@ -464,6 +517,13 @@
           "status": "completed",
           "conclusion": "failure",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146680209821"
+        },
+        {
+          "name": "distribution / attest",
+          "id": 146705400265,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146705400265"
         }
       ]
     },
@@ -477,6 +537,30 @@
       "changed_paths_from_package_source": [
         "scripts/distribution/android-insets.py"
       ],
+      "replayed_package_inputs": [
+        {
+          "target": "android",
+          "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+          "run": 47832592130,
+          "receipt": "android/replay-47834740005-android.json",
+          "exact_audited_source": true
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+          "run": 47832592130,
+          "receipt": "linux/replay-47834740005-aarch64-unknown-linux-gnu.json",
+          "exact_audited_source": true
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+          "run": 47832592130,
+          "receipt": "linux/replay-47834740005-x86_64-unknown-linux-gnu.json",
+          "exact_audited_source": true
+        }
+      ],
+      "hosted_runner_capacity": [],
       "equivalent_common_inputs": {
         "paths": [
           "Cargo.toml",
@@ -560,12 +644,22 @@
       "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587",
       "head": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
       "attempt": 1,
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "changed_paths_from_package_source": [
         "scripts/distribution/android-insets.py",
         "scripts/distribution/safari.py"
       ],
+      "replayed_package_inputs": [
+        {
+          "target": "ios-ipados",
+          "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "run": 46953742937,
+          "receipt": "ios-ipados/replay-47834795587/source.json",
+          "exact_audited_source": false
+        }
+      ],
+      "hosted_runner_capacity": [],
       "equivalent_common_inputs": {
         "paths": [
           "Cargo.toml",
@@ -596,8 +690,8 @@
         {
           "name": "ios-runtime",
           "id": 146682742664,
-          "status": "queued",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682742664"
         },
         {
@@ -634,6 +728,308 @@
           "status": "completed",
           "conclusion": "skipped",
           "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682846246"
+        }
+      ]
+    },
+    {
+      "run": 47841943715,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715",
+      "head": "7909d355c0438c19aff8d9142a80e4814980560c",
+      "attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "changed_paths_from_package_source": [
+        ".github/workflows/ci.yml",
+        "README.md",
+        "README.pt-BR.md",
+        "docs/distribution.md",
+        "docs/pt-BR/distribution.md",
+        "evidence/objective-02/revision-02/memory-debt.md",
+        "evidence/objective-02/revision-02/memory-debt.pt-BR.md",
+        "evidence/objective-07/REPORT.md",
+        "evidence/objective-07/REPORT.pt-BR.md",
+        "evidence/objective-07/acceptance.json",
+        "evidence/objective-07/android/android-android-insets-failure.png",
+        "evidence/objective-07/android/android-android-system-bars.png",
+        "evidence/objective-07/android/android.json",
+        "evidence/objective-07/android/debug-payload-46948675318.json",
+        "evidence/objective-07/android/debug-payload-46953742937.json",
+        "evidence/objective-07/android/debug-payload-46960300311.json",
+        "evidence/objective-07/android/debug-payload-47832592130.json",
+        "evidence/objective-07/android/debug-signing-46953742937.json",
+        "evidence/objective-07/android/debug-signing-46960300311.json",
+        "evidence/objective-07/android/debug-signing-47832592130.json",
+        "evidence/objective-07/android/measure-debug-payload.py",
+        "evidence/objective-07/android/package-c168.json",
+        "evidence/objective-07/android/replay-46956769619-android.json",
+        "evidence/objective-07/android/replay-46958148722-android-android-emulator.png",
+        "evidence/objective-07/android/replay-46958148722-android.json",
+        "evidence/objective-07/android/replay-47831802668-android-android-insets-failure.png",
+        "evidence/objective-07/android/replay-47831802668-android-android-system-bars.png",
+        "evidence/objective-07/android/replay-47831802668-android.json",
+        "evidence/objective-07/android/replay-47833210586-android-android-emulator.png",
+        "evidence/objective-07/android/replay-47833210586-android-android-keyboard.png",
+        "evidence/objective-07/android/replay-47833210586-android-android-system-bars.png",
+        "evidence/objective-07/android/replay-47833210586-android.json",
+        "evidence/objective-07/android/replay-47834740005-android-android-emulator.png",
+        "evidence/objective-07/android/replay-47834740005-android-android-keyboard.png",
+        "evidence/objective-07/android/replay-47834740005-android-android-system-bars.png",
+        "evidence/objective-07/android/replay-47834740005-android.json",
+        "evidence/objective-07/android/run-46960300311/android-android-insets-failure.png",
+        "evidence/objective-07/android/run-46960300311/android.json",
+        "evidence/objective-07/android/verify-debug-signatures.py",
+        "evidence/objective-07/artifact-manifest.json",
+        "evidence/objective-07/benchmarks.json",
+        "evidence/objective-07/changes.md",
+        "evidence/objective-07/changes.pt-BR.md",
+        "evidence/objective-07/cli/verification-d8e2edc.json",
+        "evidence/objective-07/cli/verification.json",
+        "evidence/objective-07/integrated-audit/benchmarks.py",
+        "evidence/objective-07/integrated-audit/browser-d8e2edc.json",
+        "evidence/objective-07/integrated-audit/browser-receipt.py",
+        "evidence/objective-07/integrated-audit/browser.json",
+        "evidence/objective-07/integrated-audit/collect.py",
+        "evidence/objective-07/integrated-audit/current-formats-d8e2edc.json",
+        "evidence/objective-07/integrated-audit/current-formats.json",
+        "evidence/objective-07/integrated-audit/current-formats.py",
+        "evidence/objective-07/integrated-audit/finance-coverage-comparison.json",
+        "evidence/objective-07/integrated-audit/open-criteria.json",
+        "evidence/objective-07/integrated-audit/regression-107939e.json",
+        "evidence/objective-07/integrated-audit/regression-a87a909.json",
+        "evidence/objective-07/integrated-audit/regression-c1685da.json",
+        "evidence/objective-07/integrated-audit/regression-d8e2edc.json",
+        "evidence/objective-07/integrated-audit/regression.json",
+        "evidence/objective-07/integrated-audit/source-ci-107939e.json",
+        "evidence/objective-07/integrated-audit/source-ci-a87a909.json",
+        "evidence/objective-07/integrated-audit/source-ci-c1685da.json",
+        "evidence/objective-07/integrated-audit/source-ci-d8e2edc.json",
+        "evidence/objective-07/integrated-audit/source-ci.json",
+        "evidence/objective-07/integrated-audit/verification-ci-before-serde.json",
+        "evidence/objective-07/integrated-audit/verification-ci.json",
+        "evidence/objective-07/integrated-audit/verification-ci.py",
+        "evidence/objective-07/ios-ipados/README.md",
+        "evidence/objective-07/ios-ipados/README.pt-BR.md",
+        "evidence/objective-07/ios-ipados/arm64-c168/ios-ipados-iPad-simulator.png",
+        "evidence/objective-07/ios-ipados/arm64-c168/ios-ipados-iPhone-simulator.png",
+        "evidence/objective-07/ios-ipados/arm64-c168/ios-ipados.json",
+        "evidence/objective-07/ios-ipados/collect-replay.py",
+        "evidence/objective-07/ios-ipados/ios-ipados-iPad-simulator.png",
+        "evidence/objective-07/ios-ipados/ios-ipados-iPhone-simulator.png",
+        "evidence/objective-07/ios-ipados/ios-ipados.json",
+        "evidence/objective-07/ios-ipados/replay-47831802778/iPad-simulator.png",
+        "evidence/objective-07/ios-ipados/replay-47831802778/iPhone-simulator.png",
+        "evidence/objective-07/ios-ipados/replay-47831802778/replay.json",
+        "evidence/objective-07/ios-ipados/replay-47831802778/safari-iPad.json",
+        "evidence/objective-07/ios-ipados/replay-47831802778/safari-iPad.png",
+        "evidence/objective-07/ios-ipados/replay-47831802778/safari-iPhone.json",
+        "evidence/objective-07/ios-ipados/replay-47831802778/safari-iPhone.png",
+        "evidence/objective-07/ios-ipados/replay-47831802778/smoke.json",
+        "evidence/objective-07/ios-ipados/replay-47831802778/source.json",
+        "evidence/objective-07/ios-ipados/signing-structure-46953742937.json",
+        "evidence/objective-07/ios-ipados/signing-structure.py",
+        "evidence/objective-07/linux/aarch64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/aarch64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/aarch64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/aarch64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/aarch64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/replay-46956769619-aarch64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/replay-46956769619-aarch64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/replay-46956769619-aarch64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/replay-46956769619-aarch64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/replay-46956769619-aarch64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/replay-46956769619-x86_64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/replay-46956769619-x86_64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/replay-46956769619-x86_64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/replay-46956769619-x86_64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/replay-46956769619-x86_64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/replay-47831802668-aarch64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/replay-47831802668-aarch64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/replay-47831802668-aarch64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/replay-47831802668-aarch64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/replay-47831802668-aarch64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/replay-47831802668-x86_64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/replay-47831802668-x86_64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/replay-47831802668-x86_64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/replay-47831802668-x86_64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/replay-47831802668-x86_64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/replay-47834740005-aarch64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/replay-47834740005-aarch64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/replay-47834740005-aarch64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/replay-47834740005-aarch64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/replay-47834740005-aarch64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/replay-47834740005-x86_64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/replay-47834740005-x86_64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/replay-47834740005-x86_64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/replay-47834740005-x86_64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/replay-47834740005-x86_64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/run-46953742937/aarch64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/run-46953742937/aarch64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/run-46953742937/aarch64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/run-46953742937/x86_64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/run-46953742937/x86_64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/run-46953742937/x86_64-unknown-linux-gnu.json",
+        "evidence/objective-07/linux/x86_64-unknown-linux-gnu-appimage-linux-screen.png",
+        "evidence/objective-07/linux/x86_64-unknown-linux-gnu-appimage-linux.png",
+        "evidence/objective-07/linux/x86_64-unknown-linux-gnu-installed-linux-screen.png",
+        "evidence/objective-07/linux/x86_64-unknown-linux-gnu-installed-linux.png",
+        "evidence/objective-07/linux/x86_64-unknown-linux-gnu.json",
+        "evidence/objective-07/macos/aarch64-apple-darwin-safari-macOS.png",
+        "evidence/objective-07/macos/aarch64-apple-darwin.json",
+        "evidence/objective-07/macos/run-46953742937/aarch64-apple-darwin-safari-macOS.png",
+        "evidence/objective-07/macos/run-46953742937/aarch64-apple-darwin.json",
+        "evidence/objective-07/macos/run-46953742937/x86_64-apple-darwin.json",
+        "evidence/objective-07/macos/safari-visual.json",
+        "evidence/objective-07/macos/x86_64-apple-darwin.json",
+        "evidence/objective-07/memory-debt.md",
+        "evidence/objective-07/memory-debt.pt-BR.md",
+        "evidence/objective-07/platform-audit/README.md",
+        "evidence/objective-07/platform-audit/README.pt-BR.md",
+        "evidence/objective-07/platform-audit/collect-replay.py",
+        "evidence/objective-07/platform-audit/finalize-matrix.py",
+        "evidence/objective-07/platform-audit/governance.json",
+        "evidence/objective-07/platform-audit/runner-corrections.json",
+        "evidence/objective-07/platform-matrix.json",
+        "evidence/objective-07/provenance/README.md",
+        "evidence/objective-07/provenance/README.pt-BR.md",
+        "evidence/objective-07/provenance/build-comparison.json",
+        "evidence/objective-07/provenance/inventory.py",
+        "evidence/objective-07/provenance/native-46948675318.json",
+        "evidence/objective-07/provenance/native-46953742937-attempt-2-additional.json",
+        "evidence/objective-07/provenance/native-46953742937.json",
+        "evidence/objective-07/provenance/restore-native.py",
+        "evidence/objective-07/provenance/verify-native.py",
+        "evidence/objective-07/provenance/windows-runtime-revisions.json",
+        "evidence/objective-07/regression.md",
+        "evidence/objective-07/regression.pt-BR.md",
+        "evidence/objective-07/reproduction.md",
+        "evidence/objective-07/reproduction.pt-BR.md",
+        "evidence/objective-07/sbom/sdk-inventory.py",
+        "evidence/objective-07/sbom/sdk.cdx.json",
+        "evidence/objective-07/sdk/verification-before-serde-refresh.json",
+        "evidence/objective-07/sdk/verification.json",
+        "evidence/objective-07/signing/status.json",
+        "evidence/objective-07/supply-chain/README.md",
+        "evidence/objective-07/supply-chain/README.pt-BR.md",
+        "evidence/objective-07/supply-chain/audit.json",
+        "evidence/objective-07/tests-c1685da.json",
+        "evidence/objective-07/tests.json",
+        "evidence/objective-07/updater/README.md",
+        "evidence/objective-07/updater/README.pt-BR.md",
+        "evidence/objective-07/updater/physical-provenance.json",
+        "evidence/objective-07/updater/physical-upgrade.json",
+        "evidence/objective-07/updater/run-d8e2edc/physical-provenance.json",
+        "evidence/objective-07/updater/run-d8e2edc/physical-upgrade.json",
+        "evidence/objective-07/updater/run-d8e2edc/updated-dars.png",
+        "evidence/objective-07/updater/tests.json",
+        "evidence/objective-07/web-pwa/README.md",
+        "evidence/objective-07/web-pwa/README.pt-BR.md",
+        "evidence/objective-07/web-pwa/chrome.json",
+        "evidence/objective-07/web-pwa/firefox.json",
+        "evidence/objective-07/web-pwa/msedge.json",
+        "evidence/objective-07/web-pwa/public-demo.json",
+        "evidence/objective-07/web-pwa/public-demo.png",
+        "evidence/objective-07/web-pwa/public-publish.json",
+        "evidence/objective-07/web-pwa/published-artifact-chrome.json",
+        "evidence/objective-07/web-pwa/run-46953742937/public-demo.json",
+        "evidence/objective-07/web-pwa/run-46953742937/public-demo.png",
+        "evidence/objective-07/web-pwa/run-46953742937/public-publish.json",
+        "evidence/objective-07/web-pwa/run-46953742937/published-artifact-chrome.json",
+        "evidence/objective-07/web-pwa/webkit.json",
+        "evidence/objective-07/windows/aarch64-pc-windows-msvc.json",
+        "evidence/objective-07/windows/hosted-executable.json",
+        "evidence/objective-07/windows/measurement-provenance.json",
+        "evidence/objective-07/windows/physical-benchmark.json",
+        "evidence/objective-07/windows/physical-regression.json",
+        "evidence/objective-07/windows/run-46948675318/hosted-executable.json",
+        "evidence/objective-07/windows/run-46948675318/measurement-provenance.json",
+        "evidence/objective-07/windows/run-46948675318/physical-benchmark.json",
+        "evidence/objective-07/windows/run-46948675318/physical-regression.json",
+        "evidence/objective-07/windows/run-46953742937/aarch64-pc-windows-msvc.json",
+        "evidence/objective-07/windows/run-46953742937/hosted-executable.json",
+        "evidence/objective-07/windows/run-46953742937/measurement-provenance.json",
+        "evidence/objective-07/windows/run-46953742937/physical-benchmark.json",
+        "evidence/objective-07/windows/run-46953742937/physical-regression.json",
+        "evidence/objective-07/windows/run-46953742937/x86_64-pc-windows-msvc.json",
+        "evidence/objective-07/windows/x86_64-pc-windows-msvc.json",
+        "scripts/distribution/android-insets.py",
+        "scripts/distribution/ios-xcui.py",
+        "scripts/distribution/ios-xcui/Host/AppDelegate.swift",
+        "scripts/distribution/ios-xcui/Tests/CalculatorTouchTests.swift",
+        "scripts/distribution/ios-xcui/project.yml",
+        "scripts/distribution/replay-ios.sh",
+        "scripts/distribution/safari.py",
+        "scripts/distribution/smoke.py"
+      ],
+      "replayed_package_inputs": [],
+      "hosted_runner_capacity": [],
+      "equivalent_common_inputs": {
+        "paths": [
+          "Cargo.toml",
+          "Cargo.lock",
+          "rust-toolchain.toml",
+          "crates",
+          "apps/web",
+          "apps/desktop/src",
+          "apps/desktop/tauri.conf.json",
+          "apps/desktop/Cargo.toml",
+          "apps/desktop/capabilities",
+          "schemas",
+          "sdk",
+          "tests",
+          "community",
+          ".github/actions/candidate-assets",
+          "scripts/build-wasm.mjs",
+          "scripts/build-sdk.mjs",
+          "scripts/distribution/package.py",
+          "scripts/distribution/package.json",
+          "scripts/distribution/package-lock.json"
+        ],
+        "tracked_entries": 411,
+        "method": "SHA-256 over raw git ls-tree -rz output for each revision",
+        "sha256": "90adea5475c646a525544cbcc5b5798c7005f1be8985b64709f7ffbac9bf89f6"
+      },
+      "jobs": [
+        {
+          "name": "ios-runtime",
+          "id": 146707617589,
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715/job/146707617589"
+        },
+        {
+          "name": "verify",
+          "id": 146707620445,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715/job/146707620445"
+        },
+        {
+          "name": "distribution",
+          "id": 146707620617,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715/job/146707620617"
+        },
+        {
+          "name": "android-runtime",
+          "id": 146707620755,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715/job/146707620755"
+        },
+        {
+          "name": "security",
+          "id": 146707620980,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715/job/146707620980"
+        },
+        {
+          "name": "linux-render",
+          "id": 146707621383,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47841943715/job/146707621383"
         }
       ]
     }

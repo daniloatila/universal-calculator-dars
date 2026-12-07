@@ -34,7 +34,8 @@ def collect(run_id):
         raise ValueError("Invalid replay archive")
     families = ("iPhone", "iPad")
     allowed = {"source.json", "smoke.json"} | {
-        name for family in families for name in (f"{family}-simulator.png", f"safari-{family}.png", f"safari-{family}.json")
+        name for family in families for name in (f"{family}-simulator.png", f"safari-{family}.png",
+            f"safari-{family}.json", f"xcui-{family}.json", f"xcui-{family}-native.png", f"xcui-{family}-safari.png")
     }
     images, receipts, payloads = {}, {}, {}
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
@@ -62,7 +63,23 @@ def collect(run_id):
             raise ValueError("Original package archive identity mismatch")
     smoke = receipts.get("smoke.json", {})
     browsers = {k: v for k, v in receipts.items() if k.startswith("safari-")}
+    isolated = receipts.get("xcui-iPad.json", {}).get("scope") == "isolated native iPad"
+    if isolated and (set(receipts) != {"source.json", "xcui-iPad.json"}
+                     or set(images) - {"xcui-iPad-native.png"}):
+        raise ValueError("Unexpected files for isolated iPad native replay")
+    if isolated and job["conclusion"] == "success" and (receipts["xcui-iPad.json"]["status"] != "passed"
+            or set(receipts["xcui-iPad.json"]["surfaces"]) != {"native"}):
+        raise ValueError("Successful isolated iPad job lacks its native result")
     for family in families:
+        xcui = receipts.get(f"xcui-{family}.json")
+        if xcui:
+            if xcui["family"] != family or set(xcui["surfaces"]) - {"native", "safari"}:
+                raise ValueError(f"Unexpected XCTest family or surface for {family}")
+            for surface, proof in xcui["surfaces"].items():
+                if (proof["keypad_readback"] != ["6", "6*", "6*7"] or proof["accessibility_result"] != "42"
+                        or proof["keys"] != ["6", "Multiply", "7", "Calculate"] or proof["surface"] != surface
+                        or proof["screenshot"] != f"xcui-{family}-{surface}.png" or proof["screenshot"] not in images):
+                    raise ValueError(f"Incomplete XCTest touch evidence for {family} {surface}")
         browser = browsers.get(f"safari-{family}.json", {})
         if browser.get("status") == "passed":
             if (browser.get("environment") != family or browser.get("kind") != "simulator"
@@ -75,7 +92,7 @@ def collect(run_id):
                     or touch.get("rendered_result") != "42" or touch.get("canonical_result") != "42"):
                 raise ValueError(f"Safari touch result for {family} lacks its supporting checks")
         native = [d for d in smoke.get("devices", []) if d["device"].startswith(family)]
-        if job["conclusion"] == "success":
+        if job["conclusion"] == "success" and not isolated:
             if (len(native) != 1 or not {"install", "launch", "terminate", "uninstall", "read-calculator-labels-in-simulator-frame"}
                     .issubset(native[0]["checks"]) or len(native[0]["rendered_labels"]) < 2
                     or f"{family}-simulator.png" not in images):
@@ -83,6 +100,9 @@ def collect(run_id):
     report = {"replay_run": run["html_url"], "replay_commit": run["head_sha"], "replay_job": job["html_url"],
               "conclusion": job["conclusion"], "archive_id": artifact["id"], "archive_digest": artifact["digest"],
               "source": source, "smoke": smoke, "safari": browsers, "screenshots": images}
+    gestures = {k: v for k, v in receipts.items() if k.startswith("xcui-")}
+    if gestures:
+        report["xcui"] = gestures
     destination = Path(__file__).resolve().parent / f"replay-{run_id}"
     destination.mkdir(exist_ok=True)
     for name, content in payloads.items():

@@ -19,6 +19,18 @@ for record in rows:
         record["source_commit"] = receipt["commit"]
         record["verified_binary_headers"] = receipt["inspected_binary_headers"]
         smokes = receipt["smoke"]
+        if receipt_path.startswith("windows/"):
+            run_id = receipt["run"].rsplit("/", 1)[-1]
+            signing_path = f"windows/authenticode-{run_id}.json"
+            inspected = read(signing_path)
+            if inspected:
+                packages = {p["name"]:p["sha256"] for p in receipt["files"]}
+                signed = [p for p in inspected["products"] if p["target"] == receipt["target"]]
+                assert len(signed) == 3 and all(p["source"] == receipt["commit"]
+                    and p["archive_id"] == receipt["artifact_id"] and packages[p["package"]] == p["package_sha256"]
+                    for p in signed)
+                record["authenticode"] = {p["package"]:p["publisher"]["status"] for p in signed}
+                record["evidence"].append(signing_path)
         if receipt["target"] == "ios-ipados" and "simulator" in record["environment"]:
             simulator = receipt["inspected_binary_headers"].get("simulator")
             if simulator:
@@ -93,6 +105,23 @@ apple = read("ios-ipados/ios-ipados.json")
 if apple:
     apple_rows = {r["target"]: r for r in rows}
     source_files = {item["name"]: item for item in apple["files"]}
+    for path in sorted((ROOT/"ios-ipados").glob("*/ios-ipados.json")):
+        archived = read(path.relative_to(ROOT))
+        if archived["artifact_id"] == apple["artifact_id"]:
+            continue
+        header = archived["inspected_binary_headers"].get("simulator", {})
+        if header.get("platforms") != ["iPhoneSimulator"]:
+            continue
+        for device in archived["smoke"].get("smoke.json", {}).get("devices", []):
+            family = device["device"].split()[0]
+            target = {"iPhone": "iOS simulator", "iPad": "iPadOS simulator"}.get(family)
+            if target and "launch" in device["checks"]:
+                record = apple_rows[target]
+                record.setdefault("other_simulator_packages", []).append({
+                    "receipt": path.relative_to(ROOT).as_posix(), "package_source": archived["commit"],
+                    "archive_id": archived["artifact_id"], "architecture": header["architecture"],
+                    "device": device["device"], "runtime": device["runtime"],
+                    "observed_checks": device["checks"], "visible_labels": device.get("rendered_labels", [])})
     for path in sorted((ROOT/"ios-ipados").glob("replay-*/replay.json")):
         replay = read(path.relative_to(ROOT))
         origin = replay["source"]
@@ -116,7 +145,7 @@ if apple:
                     record.update(native_lifecycle=device["checks"], simulated_device=device["device"],
                                   simulator_runtime=device["runtime"], visible_labels=device["rendered_labels"])
                     record["evidence"].append(details["receipt"])
-            browser = replay["safari"].get("safari-"+family+".json", {})
+            browser = replay.get("safari", {}).get("safari-"+family+".json", {})
             if browser:
                 record = apple_rows["Safari "+family]
                 details = {"receipt":path.relative_to(ROOT).as_posix(),"frontend_source":origin["source"],
@@ -129,6 +158,29 @@ if apple:
                     record["evidence"].append(details["receipt"])
                     if browser["status"] == "passed":
                         record.update(tested=True,compiled=True,packaged=True)
+                elif browser["status"] == "passed":
+                    record["verified_on_other_build"] = {"source": origin["source"], "evidence": details["receipt"],
+                         "architecture": arch, "input_method": browser.get("input_method"),
+                         "browser_version": browser.get("version"), "rendered_result": browser.get("rendered_result")}
+            touch = replay.get("xcui", {}).get("xcui-"+family+".json")
+            if same_package and touch:
+                for surface, target in (("native", platform+" simulator"), ("safari", "Safari "+family)):
+                    if touch.get("scope") == "isolated native iPad" and surface != "native":
+                        continue
+                    record = apple_rows[target]
+                    receipt_path = path.relative_to(ROOT).as_posix()
+                    if receipt_path not in record["evidence"]:
+                        record["evidence"].append(receipt_path)
+                    evidence = touch["surfaces"].get(surface)
+                    if evidence and evidence.get("status") == "passed":
+                        assert evidence["keypad_readback"] == ["6", "6*", "6*7"] and evidence["accessibility_result"] == "42"
+                        record["simulator_touch"] = {
+                            "status": "passed", "method": touch["method"],
+                            "receipt": receipt_path, **evidence}
+                    elif record.get("simulator_touch", {}).get("status") != "passed":
+                        record["simulator_touch"] = {
+                            "status": "unconfirmed", "method": touch["method"],
+                            "receipt": receipt_path, "family_xcodebuild_exit": touch.get("xcodebuild_exit")}
 
 publication = read("web-pwa/public-publish.json")
 probe = read("web-pwa/public-demo.json")
