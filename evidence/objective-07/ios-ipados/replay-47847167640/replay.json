@@ -1,0 +1,75 @@
+{
+  "replay_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47847167640",
+  "replay_commit": "ac7008f92bc6c4e3562645e36e2381adbb471212",
+  "replay_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47847167640/job/146725915447",
+  "conclusion": "success",
+  "archive_id": 16073165783,
+  "archive_digest": "sha256:6eabe59b0d099ee203052284d89c964198913dfac1994faf0c0a2c0584a6a034",
+  "source": {
+    "source": "a67c5860514a673e77e902000549000d45c2dfa7",
+    "run": "47834126992",
+    "artifacts": {
+      "frontend": {
+        "id": 16065914001,
+        "digest": "sha256:f1eb1829edb43427cc33630bb168a18a44529f4611893952895f2391d631ed11"
+      },
+      "ios-ipados": {
+        "id": 16069456935,
+        "digest": "sha256:d7b75d66584072f1b6cbf0e77499afd163651a33aa7776db915641dfe9d458b4"
+      }
+    },
+    "frontend_tar_sha256": "0bc9b5b38929385cbf3ba9c3445a18b06ab799c367e82de24916cf6249afce5d",
+    "manifest_target": "ios-simulator-and-arm64-device",
+    "simulator_package": {
+      "name": "dars-simulator-app.zip",
+      "bytes": 23338560,
+      "sha256": "e3f7b233ab626c028da1b40e2a0b3ebd5c78e419075430947497c40651842fa8"
+    },
+    "binary_headers": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "smoke": {},
+  "safari": {},
+  "screenshots": {
+    "xcui-iPad-native.png": {
+      "sha256": "04feabde4dbdc646f9003107a7277a8f638ac740f708645540bd83c0896f50a3",
+      "width": 1640,
+      "height": 2360
+    }
+  },
+  "xcui": {
+    "xcui-iPad.json": {
+      "family": "iPad",
+      "method": "Apple XCUITest accessibility and XCUIElement.tap",
+      "surfaces": {
+        "native": {
+          "surface": "native",
+          "keypad_readback": [
+            "6",
+            "6*",
+            "6*7"
+          ],
+          "keys": [
+            "6",
+            "Multiply",
+            "7",
+            "Calculate"
+          ],
+          "accessibility_result": "42",
+          "status": "passed",
+          "screenshot": "xcui-iPad-native.png"
+        }
+      },
+      "status": "passed",
+      "scope": "isolated native iPad",
+      "xcodebuild_exit": 0
+    }
+  }
+}

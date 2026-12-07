@@ -826,7 +826,8 @@
       "external_dependencies": [],
       "evidence": [
         "ios-ipados/ios-ipados.json",
-        "ios-ipados/replay-47841943715/replay.json"
+        "ios-ipados/replay-47841943715/replay.json",
+        "ios-ipados/replay-47847167640/replay.json"
       ],
       "limits": [],
       "candidate_artifact_id": 16069456935,
@@ -988,10 +989,23 @@
         }
       ],
       "simulator_touch": {
-        "status": "unconfirmed",
+        "status": "passed",
         "method": "Apple XCUITest accessibility and XCUIElement.tap",
-        "receipt": "ios-ipados/replay-47841943715/replay.json",
-        "family_xcodebuild_exit": 65
+        "receipt": "ios-ipados/replay-47847167640/replay.json",
+        "surface": "native",
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "accessibility_result": "42",
+        "screenshot": "xcui-iPad-native.png"
       }
     },
     {

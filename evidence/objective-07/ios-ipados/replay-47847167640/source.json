@@ -1,0 +1,30 @@
+{
+  "source": "a67c5860514a673e77e902000549000d45c2dfa7",
+  "run": "47834126992",
+  "artifacts": {
+    "frontend": {
+      "id": 16065914001,
+      "digest": "sha256:f1eb1829edb43427cc33630bb168a18a44529f4611893952895f2391d631ed11"
+    },
+    "ios-ipados": {
+      "id": 16069456935,
+      "digest": "sha256:d7b75d66584072f1b6cbf0e77499afd163651a33aa7776db915641dfe9d458b4"
+    }
+  },
+  "frontend_tar_sha256": "0bc9b5b38929385cbf3ba9c3445a18b06ab799c367e82de24916cf6249afce5d",
+  "manifest_target": "ios-simulator-and-arm64-device",
+  "simulator_package": {
+    "name": "dars-simulator-app.zip",
+    "bytes": 23338560,
+    "sha256": "e3f7b233ab626c028da1b40e2a0b3ebd5c78e419075430947497c40651842fa8"
+  },
+  "binary_headers": {
+    "architecture": "aarch64",
+    "identifier": "io.github.daniloatila.dars",
+    "version": "0.9.0",
+    "platforms": [
+      "iPhoneSimulator"
+    ],
+    "deployment_floor": "17.0"
+  }
+}

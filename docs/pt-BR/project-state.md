@@ -4,7 +4,9 @@
 
 ## Objetivo atual
 
-**Objetivo 07 · Distribuição e atualizações · 0.9.0 · IN_PROGRESS**
+**Objetivo 07 · Distribuição e atualizações · 0.9.0 · READY_FOR_REVIEW**
+
+A versão candidata tem estado **READY_FOR_REVIEW**. O registro de aceitação identifica os critérios demonstrados, os limites de assinatura e hardware e o commit auditado. Objetivos 01 a 06 aprovados com 95/100. O Objetivo 08 permanece em NOT_STARTED. [0.9.0](../../evidence/objective-07/REPORT.pt-BR.md) · [CI](../../evidence/objective-07/integrated-audit/source-ci.json)
 
 Em 02/12/2026, o proprietário aprovou a 0.6.2 com **95/100** após a auditoria independente e autorizou o Objetivo 07 na versão candidata 0.9.0. A aprovação abrange a correção dimensional e preserva as pendências de pré-lançamento. [0.6.2](../../evidence/objective-06/approval.json)
 
@@ -36,7 +38,7 @@ A revisão 0.6.1 reproduziu e corrigiu a perda de moeda e de precisão nos cálc
 
 A auditoria independente atribuiu 92/100 à 0.6.1. A aprovação do Objetivo 06 aguarda a revisão dimensional 0.6.2. A inferência com modelo treinado continua em BLOCKED_EXTERNAL_DEPENDENCY. Antes da 1.0.0, validar uma inferência com um modelo local disponível e autorizado e vincular a proposta revisada a uma Calculation Proof do Rust.
 
-A 0.6.2 corrigiu as unidades compostas. A entrada em READY_FOR_REVIEW exige quatro jobs aprovados no commit desta entrega. A decisão do proprietário continua pendente. [Revisão dimensional](../../evidence/objective-06/revision-02/REPORT.pt-BR.md)
+A 0.6.2 corrigiu as unidades compostas. Os quatro jobs da entrega passaram e o proprietário aprovou o Objetivo 06 com 95/100. [Revisão dimensional](../../evidence/objective-06/revision-02/REPORT.pt-BR.md)
 
 | Objetivo | Versão planejada | Estado | Evidências |
 | --- | --- | --- | --- |
@@ -46,7 +48,7 @@ A 0.6.2 corrigiu as unidades compostas. A entrada em READY_FOR_REVIEW exige quat
 | 04 · Finanças e negócios | 0.4.1 | APPROVED | [Revisão 01](../../evidence/objective-04/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-04/revision-01/acceptance.json) · [Relatório 0.4.0](../../evidence/objective-04/REPORT.pt-BR.md) |
 | 05 · Ciência, engenharia e dados | 0.5.1 | APPROVED | [Relatório](../../evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-05/revision-01/acceptance.json) |
 | 06 · Produtividade, automação e IA | 0.6.2 | APPROVED | [95/100](../../evidence/objective-06/approval.json) · [0.6.2](../../evidence/objective-06/revision-02/REPORT.pt-BR.md) · [0.6.1](../../evidence/objective-06/revision-01/REPORT.pt-BR.md) · [0.6.0](../../evidence/objective-06/REPORT.pt-BR.md) |
-| 07 · Distribuição e atualizações | 0.9.0 | IN_PROGRESS | `evidence/objective-07/` |
+| 07 · Distribuição e atualizações | 0.9.0 | READY_FOR_REVIEW | [0.9.0](../../evidence/objective-07/REPORT.pt-BR.md) |
 | 08 · Auditoria global e lançamento | 1.0.0 | NOT_STARTED | `evidence/objective-08/` |
 
 ## Revisão e retomada

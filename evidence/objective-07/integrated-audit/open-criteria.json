@@ -1,12 +1,1 @@
-[
-  {
-    "pt": "No simulador de iPad, o app instalou, abriu, retomou a mesma sessão, exibiu os controles e desinstalou. O XCTest reproduziu 6 × 7 = 42 por toque no Safari deste iPad e no app nativo do iPhone. A primeira tentativa de ativação do app nativo do iPad pelo XCTest excedeu o prazo. O teste isolado usa o mesmo ZIP de simulador.",
-    "en": "On iPad the app installed, launched, resumed its original process, rendered controls and uninstalled. XCTest tapped 6 × 7 = 42 in iPad Safari and the native iPhone app. The first XCTest activation of the native iPad app timed out. The isolated test uses the same simulator ZIP.",
-    "evidence": "ios-ipados/README.md"
-  },
-  {
-    "pt": "Os quatro jobs de base passaram. O GitHub cancelou dois jobs da matriz integrada depois de várias tentativas de atribuir um Mac ARM. A revisão por arquivo verificou os 20 pacotes com atestação. A primeira tentativa da matriz e os reensaios têm estados próprios.",
-    "en": "All four base CI checks passed. GitHub cancelled two integrated matrix jobs after multiple attempts to allocate an ARM Mac. All 20 selected packages have verified attestations. The original matrix attempt and the replays retain separate conclusions.",
-    "evidence": "integrated-audit/cross-run.json"
-  }
-]
+[]

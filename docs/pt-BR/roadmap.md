@@ -46,3 +46,7 @@ A auditoria independente atribuiu 92/100 à 0.6.1. A aprovação do Objetivo 06 
 A 0.6.2 corrigiu as unidades compostas. A entrada em READY_FOR_REVIEW exige quatro jobs aprovados no commit desta entrega. A decisão do proprietário continua pendente. [Revisão dimensional](../../evidence/objective-06/revision-02/REPORT.pt-BR.md)
 
 Em 02/12/2026, o proprietário aprovou a 0.6.2 com **95/100** após a auditoria independente e autorizou o Objetivo 07 na versão candidata 0.9.0. A aprovação abrange a correção dimensional e preserva as pendências de pré-lançamento. [0.6.2](../../evidence/objective-06/approval.json)
+
+## Revisão da distribuição 0.9.0
+
+A versão candidata tem estado **READY_FOR_REVIEW**. O registro de aceitação identifica os critérios demonstrados, os limites de assinatura e hardware e o commit auditado. Objetivos 01 a 06 aprovados com 95/100. O Objetivo 08 permanece em NOT_STARTED. [0.9.0](../../evidence/objective-07/REPORT.pt-BR.md) · [CI](../../evidence/objective-07/integrated-audit/source-ci.json)

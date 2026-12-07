@@ -33,8 +33,11 @@ def replayed_packages(run_id, source):
         item["exact_audited_source"] = item["source"] == source
     return inputs
 
-def snapshot(run_id, source):
-    info = gh(f"actions/runs/{run_id}")
+def snapshot(run_id, source, attempt=None):
+    path = f"actions/runs/{run_id}"
+    info = gh(f"{path}/attempts/{attempt}" if attempt else path)
+    if attempt and info["run_attempt"] != attempt:
+        raise ValueError("GitHub returned a different workflow attempt")
     assert info["head_branch"] == BRANCH and info["head_repository"]["full_name"] == REPO
     assert info["path"].split("@")[0] == ".github/workflows/ci.yml"
     changes = subprocess.check_output(
@@ -86,8 +89,9 @@ def main():
     parser.add_argument("package_source")
     parser.add_argument("distribution_run", type=int)
     parser.add_argument("replay_runs", nargs="*", type=int)
+    parser.add_argument("--distribution-attempt", type=int, help="Select a completed attempt when a later rerun is in progress")
     args = parser.parse_args()
-    distribution = snapshot(args.distribution_run, args.package_source)
+    distribution = snapshot(args.distribution_run, args.package_source, args.distribution_attempt)
     receipt = {
         "audited_package_source":args.package_source,
         "distribution":distribution,

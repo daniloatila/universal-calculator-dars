@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "audited_product_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
-  "verifier_sha256": "6883ff4e088ccbc5eeb60674dab3db57a3f86758be103712d34f09c070f79793",
+  "verifier_sha256": "ee8ac36970171f28cb359430ae73c77494598fda08ace8367b44571868501c84",
   "base_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
   "base_conclusion": "failure",
   "base_jobs": [
@@ -115,10 +115,8 @@
     }
   ],
   "scope": "Supplemental review evidence when runner capacity prevents a single complete matrix. Owner review remains required.",
-  "status": "pending",
-  "pending": [
-    "iPad_native_control"
-  ],
+  "status": "evidence_for_review",
+  "pending": [],
   "criteria": {
     "verify (ubuntu-latest)": {
       "verified": true,
@@ -281,8 +279,10 @@
       ]
     },
     "iPad_native_control": {
-      "verified": false,
-      "receipts": []
+      "verified": true,
+      "receipts": [
+        "ios-ipados/replay-47847167640/replay.json"
+      ]
     },
     "iPad_safari_result": {
       "verified": true,
@@ -489,6 +489,46 @@
           "safari_touch": true
         }
       }
+    },
+    {
+      "receipt": "ios-ipados/replay-47847167640/replay.json",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47847167640/job/146725915447",
+      "reported_job_conclusion": "success",
+      "package_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+      "eligible": true,
+      "insufficient": [],
+      "devices": {
+        "iPhone": {
+          "lifecycle": false,
+          "native_control": false,
+          "safari_result": false,
+          "safari_method": null,
+          "webdriver_dom_result": false,
+          "webdriver_touch_status": null,
+          "xcuitest": {
+            "aggregate_status": null,
+            "xcodebuild_exit": null,
+            "native_tap_confirmed": false,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        },
+        "iPad": {
+          "lifecycle": false,
+          "native_control": true,
+          "safari_result": false,
+          "safari_method": null,
+          "webdriver_dom_result": false,
+          "webdriver_touch_status": null,
+          "xcuitest": {
+            "aggregate_status": "passed",
+            "xcodebuild_exit": 0,
+            "native_tap_confirmed": true,
+            "safari_tap_confirmed": false
+          },
+          "safari_touch": false
+        }
+      }
     }
   ],
   "receipt_sha256": {
@@ -499,7 +539,7 @@
     "android/replay-47833210586-android.json": "2ee1572da347af416ddb2e84313d4b947a02514eb9ab251c242689ce1dbf96be",
     "android/replay-47834740005-android.json": "8cc7b36a79cf5251604ca206a7542b405d9305805e6446b17c95c24a68e1493f",
     "artifact-manifest.json": "6c11658bbc88b9efb3cc7364454f56dd5e569da6f948b7df5481550819994407",
-    "ios-ipados/ios-ipados.json": "5d6d85b6506a6eca9874f67ec969d0a1d3ee9d3214648204731ed15632381d0c",
+    "ios-ipados/ios-ipados.json": "9d956b5083febf935413d8ccbb7949a91300952ba3401185ed117fda8b20064e",
     "ios-ipados/replay-47831802778/replay.json": "a71ef5ccf2c8bb549b55ec7d138748915b95a76a5982ff10ea10915070ed1ee3",
     "ios-ipados/replay-47831802778/safari-iPad.json": "25b562d3dfef118fe0fce5d5ea74a7e1f1e326e8ff1815ca8508873981d99062",
     "ios-ipados/replay-47831802778/safari-iPhone.json": "ffd40c980f21ea984fab6660d556e60e6117b3f3ab8b03dd799de68c2339bfe6",
@@ -517,6 +557,9 @@
     "ios-ipados/replay-47841943715/source.json": "660a94d0b1d5d590c97c0d0d419359925a1ac6340a4898b4260b61583077e5f8",
     "ios-ipados/replay-47841943715/xcui-iPad.json": "3bf3913e5fa3f1a24c2d3a807275a4b289441c8427b5d8741573a5a9d747537c",
     "ios-ipados/replay-47841943715/xcui-iPhone.json": "fa582f4293702767c1a768af92ff21202cf93ea9d8802b2587e79bcd5645a850",
+    "ios-ipados/replay-47847167640/replay.json": "a2948cb0fb865824a1c2331999f74f0ff06a9f7fa4cb290bb5f2d592dd8221e0",
+    "ios-ipados/replay-47847167640/source.json": "660a94d0b1d5d590c97c0d0d419359925a1ac6340a4898b4260b61583077e5f8",
+    "ios-ipados/replay-47847167640/xcui-iPad.json": "c05f78f91f128a94bbb24da0539b99dfb6847d87c9e57d1502cdace2e55a6101",
     "linux/aarch64-unknown-linux-gnu.json": "2abdd013c39dd71f78137c929f3405dc0fb7d45d267adedd57d3ec1e47da6575",
     "linux/replay-46956769619-aarch64-unknown-linux-gnu.json": "a5fbe23f212cfa71e67b95a869b385977873db7ecdcc6c71c0231f4087c25551",
     "linux/replay-46956769619-x86_64-unknown-linux-gnu.json": "1e78c0e5640cb8286b33f6bd8c21c44d361278ae49bff90b388c43c58a53f022",
@@ -526,7 +569,7 @@
     "linux/replay-47834740005-x86_64-unknown-linux-gnu.json": "b65006fe7acfc431e962f3dd97cf69e61f691cd3e9d52cac52d6280fc99c91a5",
     "linux/x86_64-unknown-linux-gnu.json": "18f14cdbb81d65c369c39416ac333c4aca66aee4ba137862592a30bc3ffa61ff",
     "macos/aarch64-apple-darwin.json": "0dc004efe21b2dc8a6610595f12796a7a66d91b083ebc423b59563789eba12ed",
-    "macos/x86_64-apple-darwin.json": "1517d58b550acc86c8ad5793214fb09f7d5e87ac649546aa6988ec65e39d5059",
+    "macos/x86_64-apple-darwin.json": "ba993f5d3e57bee4af6f08edbbd3d02c347246c68d459c0ef30433250143f38e",
     "provenance/native-47832592130.json": "5b91ed6ba5bb3bbb22553234bb65aaa17e85c525ac589a2ce9180ddde3eb13b0",
     "provenance/native-47834126992-ios-ipados.json": "ed8b2cf066db895924c41679b3b2a6fb82f52fc0c834a7cff8a85ec509b8d0c5",
     "web-pwa/public-demo.json": "243ed3d1038721af009632e5ef42402078b45703b3cc9bb409a10c67ce1c23d2",

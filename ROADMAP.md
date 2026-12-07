@@ -46,3 +46,7 @@ The independent audit rated 0.6.1 at 92/100. Objective 06 approval awaits dimens
 Version 0.6.2 corrected compound units. READY_FOR_REVIEW takes effect after four successful jobs on this delivery commit. The owner’s decision is pending. [Dimensional review](evidence/objective-06/revision-02/REPORT.md)
 
 On 2026-12-02 the owner approved 0.6.2 at **95/100** following independent audit and authorized Objective 07 for the 0.9.0 development candidate. Approval covers the dimensional correction and retains the pre-release follow-ups. [0.6.2](evidence/objective-06/approval.json)
+
+## Distribution candidate 0.9.0
+
+The 0.9.0 candidate is **READY_FOR_REVIEW**. Its acceptance record lists demonstrated criteria, signing and hardware limits, and the audited source. Objectives 01 through 06 are approved at 95/100. Objective 08 remains NOT_STARTED. [0.9.0](evidence/objective-07/REPORT.md) · [CI](evidence/objective-07/integrated-audit/source-ci.json)

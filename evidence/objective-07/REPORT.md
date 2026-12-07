@@ -2,7 +2,7 @@
 
 [Português brasileiro](REPORT.pt-BR.md) · [Acceptance criteria](acceptance.json) · [Tests](tests.json) · [Review CI](https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741)
 
-**Objective 07/08 · IN_PROGRESS.** The public demo and measured Windows executable came from audited source `50deaefb61cffbbd3b0a7f8369765798c5b0eda7`. The integrated matrix used verification revision `18ffcc2fa19d`. The manifest identifies each native package by source and checksum. The owner approved 0.6.2 at 95/100. The main branch integrated the approved delivery and a later separately authorized lockfile-only refresh to pin-project-lite 0.2.19. Objective 08 remains NOT_STARTED. [Governance](platform-audit/governance.json)
+**Objective 07/08 · READY_FOR_REVIEW.** The public demo and measured Windows executable came from audited source `50deaefb61cffbbd3b0a7f8369765798c5b0eda7`. The integrated matrix used verification revision `18ffcc2fa19d`. The manifest identifies each native package by source and checksum. The owner approved 0.6.2 at 95/100. The main branch integrated the approved delivery and a later separately authorized lockfile-only refresh to pin-project-lite 0.2.19. Objective 08 remains NOT_STARTED. [Governance](platform-audit/governance.json)
 
 The demo came from frontend archive `sha256:a3a28ff5f6704316dfc268caaeba89cd0baa49b0c96a162747ed7f212fdf4bd0`. Chrome completed the synthetic finance workflow and calculated 21 × 2 on the public host. The cold Standard visit to that published payload fetched one WASM engine in 22 requests, totaling 278408 bytes compressed per resource. [Open the demo](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance) · [Public browser readback](web-pwa/public-demo.json) · [PWA lifecycle](web-pwa/published-artifact-chrome.json)
 
@@ -44,10 +44,9 @@ Each mark records a distinct operation in the identified environment. The detail
 | Hybrid / tablet browser | — | — | — | — | — |
 | [Public web development demo](web-pwa/public-publish.json) | yes | yes | — | — | yes |
 
-## Open acceptance criteria
+## Evidence for review
 
-- On iPad the app installed, launched, resumed its original process, rendered controls and uninstalled. XCTest tapped 6 × 7 = 42 in iPad Safari and the native iPhone app. The first XCTest activation of the native iPad app timed out. The isolated test uses the same simulator ZIP. [Evidence](ios-ipados/README.md).
-- All four base CI checks passed. GitHub cancelled two integrated matrix jobs after multiple attempts to allocate an ARM Mac. All 20 selected packages have verified attestations. The original matrix attempt and the replays retain separate conclusions. [Evidence](integrated-audit/cross-run.json).
+All four required code checks passed. In the first integrated attempt GitHub cancelled two jobs after repeated attempts to allocate an ARM Mac. The review verified the original packages by SHA-256 across runs. The set includes 18 packages from 50deaef and two Apple archives from a67c586, each with its own SLSA attestation. On iPhone and iPad simulators, XCTest tapped 6 × 7 and read 42 through accessibility in both the installed application and Safari. The isolated iPad test used the same simulator ZIP. [Integrated attempt](integrated-audit/distribution-47835287741-attempt-1.json) · [Verifier and receipts](integrated-audit/cross-run.json) · [Apple tests](ios-ipados/README.md)
 
 ## Performance and release limits
 

@@ -1,0 +1,26 @@
+{
+  "family": "iPad",
+  "method": "Apple XCUITest accessibility and XCUIElement.tap",
+  "surfaces": {
+    "native": {
+      "surface": "native",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "keys": [
+        "6",
+        "Multiply",
+        "7",
+        "Calculate"
+      ],
+      "accessibility_result": "42",
+      "status": "passed",
+      "screenshot": "xcui-iPad-native.png"
+    }
+  },
+  "status": "passed",
+  "scope": "isolated native iPad",
+  "xcodebuild_exit": 0
+}

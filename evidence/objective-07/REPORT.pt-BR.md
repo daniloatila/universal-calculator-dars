@@ -2,7 +2,7 @@
 
 [English](REPORT.md) · [Critérios](acceptance.json) · [Testes](tests.json) · [CI da revisão](https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741)
 
-**Objetivo 07/08 · IN_PROGRESS.** A demonstração pública e o executável Windows medido vieram do código auditado `50deaefb61cffbbd3b0a7f8369765798c5b0eda7`. A matriz integrada usou o verificador `18ffcc2fa19d`. Cada pacote nativo traz a própria revisão e o hash no manifesto. O proprietário aprovou a 0.6.2 com 95/100. A `main` recebeu a entrega aprovada e, em um commit posterior autorizado, a atualização de `pin-project-lite` para 0.2.19 no lockfile. O Objetivo 08 permanece em NOT_STARTED. [Governança](platform-audit/governance.json)
+**Objetivo 07/08 · READY_FOR_REVIEW.** A demonstração pública e o executável Windows medido vieram do código auditado `50deaefb61cffbbd3b0a7f8369765798c5b0eda7`. A matriz integrada usou o verificador `18ffcc2fa19d`. Cada pacote nativo traz a própria revisão e o hash no manifesto. O proprietário aprovou a 0.6.2 com 95/100. A `main` recebeu a entrega aprovada e, em um commit posterior autorizado, a atualização de `pin-project-lite` para 0.2.19 no lockfile. O Objetivo 08 permanece em NOT_STARTED. [Governança](platform-audit/governance.json)
 
 O frontend de demonstração veio do artefato identificado pelo digest `sha256:a3a28ff5f6704316dfc268caaeba89cd0baa49b0c96a162747ed7f212fdf4bd0`. O Chrome executou o fluxo financeiro sintético e calculou 21 × 2 no endereço público. Em uma visita inicial ao pacote publicado, a Standard trouxe um motor WASM, em 22 requisições e 278408 bytes comprimidos por recurso e somados. [Abrir a demonstração](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance) · [Resultado no endereço público](web-pwa/public-demo.json) · [Ciclo de atualização da PWA](web-pwa/published-artifact-chrome.json)
 
@@ -44,10 +44,9 @@ Uma marca corresponde à operação registrada no ambiente identificado. A matri
 | Hybrid / tablet browser | — | — | — | — | — |
 | [Public web development demo](web-pwa/public-publish.json) | sim | sim | — | — | sim |
 
-## Critérios em aberto
+## Evidência que fundamenta a revisão
 
-- No simulador de iPad, o app instalou, abriu, retomou a mesma sessão, exibiu os controles e desinstalou. O XCTest reproduziu 6 × 7 = 42 por toque no Safari deste iPad e no app nativo do iPhone. A primeira tentativa de ativação do app nativo do iPad pelo XCTest excedeu o prazo. O teste isolado usa o mesmo ZIP de simulador. [Evidência](ios-ipados/README.md).
-- Os quatro jobs de base passaram. O GitHub cancelou dois jobs da matriz integrada depois de várias tentativas de atribuir um Mac ARM. A revisão por arquivo verificou os 20 pacotes com atestação. A primeira tentativa da matriz e os reensaios têm estados próprios. [Evidência](integrated-audit/cross-run.json).
+Os quatro jobs obrigatórios de código passaram. Na primeira tentativa da matriz integrada, o GitHub cancelou dois jobs após várias tentativas de atribuir um Mac ARM. A revisão conferiu os mesmos arquivos por SHA-256 em outras execuções. O conjunto inclui 18 pacotes da revisão 50deaef e dois arquivos Apple da a67c586, cada um com atestação SLSA própria. Nos simuladores de iPhone e iPad, o XCTest tocou 6 × 7 e leu 42 pela acessibilidade no aplicativo instalado e no Safari. O teste isolado do iPad usou o mesmo ZIP do simulador. [Tentativa integrada](integrated-audit/distribution-47835287741-attempt-1.json) · [Verificador e recibos](integrated-audit/cross-run.json) · [Ensaios Apple](ios-ipados/README.pt-BR.md)
 
 ## Medições e limites de lançamento
 

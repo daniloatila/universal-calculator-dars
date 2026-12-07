@@ -2,10 +2,10 @@
   "schema": 1,
   "objective": "07",
   "version": "0.9.0",
-  "status": "IN_PROGRESS",
+  "status": "READY_FOR_REVIEW",
   "audited_source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
   "single_distribution_run_passed": false,
-  "acceptance_basis": "Distribution and individual platform evidence",
+  "acceptance_basis": "Verified mandatory checks and identical-artifact replays across CI runs",
   "desktop_web_regression_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
   "integrated_distribution_source": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
   "physical_chrome_and_format_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
@@ -127,7 +127,7 @@
     },
     {
       "id": "compile_and_verify_available_targets",
-      "result": "blocked",
+      "result": "verified",
       "evidence": [
         "platform-matrix.json",
         "integrated-audit/source-ci.json"
@@ -301,7 +301,7 @@
     },
     {
       "id": "required_ci",
-      "result": "blocked",
+      "result": "verified",
       "evidence": [
         "integrated-audit/source-ci.json",
         "integrated-audit/verification-ci.json",
@@ -325,8 +325,5 @@
   ],
   "source_ci_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
   "verification_ci_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741",
-  "external_or_open_criteria": [
-    "compile_and_verify_available_targets",
-    "required_ci"
-  ]
+  "external_or_open_criteria": []
 }

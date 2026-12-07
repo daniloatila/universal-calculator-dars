@@ -46,6 +46,31 @@ class CrossRunTests(unittest.TestCase):
         self.assertFalse(CHECKS["equivalent"](SOURCE, "c1685da886a812a6c99e43708e478a227ba8fb49"))
         self.assertTrue(CHECKS["equivalent"](SOURCE, "a67c5860514a673e77e902000549000d45c2dfa7"))
 
+    def test_foreground_replay_can_credit_only_the_ipad_native_case(self):
+        commit = "ac7008f92bc6c4e3562645e36e2381adbb471212"
+        self.assertFalse(CHECKS["equivalent"](SOURCE, commit))
+        self.assertTrue(CHECKS["equivalent"](SOURCE, commit, isolated_ipad_replay=True))
+        directory = "ios-ipados/replay-47847167640"
+        frame = "xcui-iPad-native.png"
+        item = read(f"{directory}/replay.json")
+        self.assertEqual(
+            hashlib.sha256((EVIDENCE / directory / frame).read_bytes()).hexdigest(),
+            item["screenshots"][frame]["sha256"],
+        )
+        self.assertEqual(item["smoke"], {})
+        self.assertEqual(item["safari"], {})
+        self.assertEqual(item["source"], read("ios-ipados/replay-47841943715/source.json"))
+        details = item["xcui"]
+        receipt = details["xcui-iPad.json"]
+        self.assertEqual(receipt, read(f"{directory}/xcui-iPad.json"))
+        verified = CHECKS["apple_observations"]({}, details, "iPad", {frame})
+        self.assertTrue(verified["native_control"])
+        self.assertFalse(verified["lifecycle"])
+        self.assertFalse(verified["safari_result"])
+        self.assertFalse(CHECKS["apple_observations"]({}, details, "iPad")["native_control"])
+        receipt["status"], receipt["xcodebuild_exit"] = "failed", 65
+        self.assertFalse(CHECKS["apple_observations"]({}, details, "iPad", {frame})["native_control"])
+
     def test_safari_dom_and_native_labels_do_not_establish_touch(self):
         item = read("ios-ipados/replay-47834795587/replay.json")
         iphone = CHECKS["apple_observations"](item["smoke"], item["safari"], "iPhone")

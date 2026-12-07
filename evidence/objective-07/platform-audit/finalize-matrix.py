@@ -174,6 +174,8 @@ if apple:
                     evidence = touch["surfaces"].get(surface)
                     if evidence and evidence.get("status") == "passed":
                         assert evidence["keypad_readback"] == ["6", "6*", "6*7"] and evidence["accessibility_result"] == "42"
+                        assert evidence["surface"] == surface and evidence["screenshot"] == f"xcui-{family}-{surface}.png"
+                        assert evidence["screenshot"] in replay["screenshots"] and (path.parent / evidence["screenshot"]).is_file()
                         record["simulator_touch"] = {
                             "status": "passed", "method": touch["method"],
                             "receipt": receipt_path, **evidence}

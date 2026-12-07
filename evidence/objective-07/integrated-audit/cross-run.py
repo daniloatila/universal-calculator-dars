@@ -64,7 +64,7 @@ def run_number(url):
 
 
 @cache
-def equivalent(source, other):
+def equivalent(source, other, isolated_ipad_replay=False):
     if not all(re.fullmatch("[a-f0-9]{40}", rev) for rev in (source, other)):
         raise ValueError("Expected full Git object IDs")
     delta = subprocess.check_output(
@@ -90,6 +90,21 @@ def equivalent(source, other):
 
         def configuration(rev):
             data = subprocess.check_output(["git", "show", f"{rev}:{workflow_file}"], cwd=ROOT)
+            if isolated_ipad_replay:
+                # This input selects the foreground-only check inside the existing replay
+                # job. The package build, permissions and remaining job definitions must match.
+                data = data.replace(
+                    b"      ios_native_ipad_only:\n"
+                    b"        description: Test the existing iPad simulator application in the foreground with XCTest\n"
+                    b"        type: boolean\n        default: false\n      package_review_run:",
+                    b"      package_review_run:",
+                ).replace(
+                    b"          DARS_IOS_REVIEW_RUN: ${{ inputs.ios_review_run }}\n"
+                    b"          DARS_IOS_NATIVE_IPAD_ONLY: ${{ inputs.ios_native_ipad_only }}\n"
+                    b"        run: bash scripts/distribution/replay-ios.sh",
+                    b"          DARS_IOS_REVIEW_RUN: ${{ inputs.ios_review_run }}\n"
+                    b"        run: bash scripts/distribution/replay-ios.sh",
+                )
             return re.sub(rb"(?m)^( +timeout-minutes:) [0-9]+$", rb"\1 <duration>", data)
 
         if configuration(source) == configuration(other):
@@ -265,10 +280,20 @@ def apple_observations(smoke, details, family, verified_frames=frozenset()):
         p = xcui.get("surfaces", {}).get(surface, {})
         frame = f"xcui-{family}-{surface}.png"
         complete = xcui.get("status") == "passed" and xcui.get("xcodebuild_exit") == 0
+        if xcui.get("scope") == "isolated native iPad":
+            complete = (
+                complete
+                and family == "iPad"
+                and surface == "native"
+                and frame in verified_frames
+                and set(xcui.get("surfaces", {})) == {"native"}
+                and xcui.get("method") == "Apple XCUITest accessibility and XCUIElement.tap"
+            )
         # XCTest stops the individual case on its first failed assertion. A test-failure
         # exit for the pair can therefore coexist with one fully checked sibling case.
         partial = (
             xcui.get("method") == "Apple XCUITest accessibility and XCUIElement.tap"
+            and not xcui.get("scope")
             and xcui.get("status") == "failed"
             and xcui.get("xcodebuild_exit") == 65
             and "error" not in xcui
@@ -358,8 +383,19 @@ def apple(entry, source, origin, selected_ok):
         item = read(p)
         bind = item["source"]
         details = {**item.get("safari", {}), **item.get("xcui", {})}
+        isolated_ipad = details.get("xcui-iPad.json", {}).get("scope") == "isolated native iPad"
         # Keep the aggregate tied to the individual, sanitized runtime receipts and frames.
-        same = read(p.parent / "source.json") == bind and read(p.parent / "smoke.json") == item["smoke"]
+        same = read(p.parent / "source.json") == bind
+        if isolated_ipad:
+            same = (
+                same
+                and set(details) == {"xcui-iPad.json"}
+                and item["smoke"] == {}
+                and item["safari"] == {}
+                and not (p.parent / "smoke.json").exists()
+            )
+        else:
+            same = same and read(p.parent / "smoke.json") == item["smoke"]
         for name, proof in details.items():
             if not re.fullmatch(r"(?:safari|xcui)-(?:iPhone|iPad)\.json", name):
                 raise ValueError(f"Unexpected simulator receipt {name}")
@@ -397,7 +433,7 @@ def apple(entry, source, origin, selected_ok):
                 )
             ),
             "equivalent review harness and successful replay job": (
-                equivalent(source, item["replay_commit"])
+                equivalent(source, item["replay_commit"], isolated_ipad_replay=isolated_ipad)
                 and run_number(item["replay_run"]) == run_number(item["replay_job"])
                 and item["conclusion"] == "success"
                 and job(item["replay_job"], "ios-runtime", item["replay_commit"])

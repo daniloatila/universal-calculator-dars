@@ -4,7 +4,9 @@
 
 ## Current objective
 
-**Objective 07 · Distribution and updates · 0.9.0 · IN_PROGRESS**
+**Objective 07 · Distribution and updates · 0.9.0 · READY_FOR_REVIEW**
+
+The 0.9.0 candidate is **READY_FOR_REVIEW**. Its acceptance record lists demonstrated criteria, signing and hardware limits, and the audited source. Objectives 01 through 06 are approved at 95/100. Objective 08 remains NOT_STARTED. [0.9.0](evidence/objective-07/REPORT.md) · [CI](evidence/objective-07/integrated-audit/source-ci.json)
 
 On 2026-12-02 the owner approved 0.6.2 at **95/100** following independent audit and authorized Objective 07 for the 0.9.0 development candidate. Approval covers the dimensional correction and retains the pre-release follow-ups. [0.6.2](evidence/objective-06/approval.json)
 
@@ -36,7 +38,7 @@ Revision 0.6.1 reproduced and corrected the loss of currency and precision in de
 
 The independent audit rated 0.6.1 at 92/100. Objective 06 approval awaits dimensional correction 0.6.2. Trained-model inference remains BLOCKED_EXTERNAL_DEPENDENCY. Before 1.0.0, validate an inference with an available, authorized local model and link its reviewed proposal to a Rust Calculation Proof.
 
-Version 0.6.2 corrected compound units. READY_FOR_REVIEW takes effect after four successful jobs on this delivery commit. The owner’s decision is pending. [Dimensional review](evidence/objective-06/revision-02/REPORT.md)
+Version 0.6.2 corrected compound units. All four delivery checks passed and the owner approved Objective 06 at 95/100. [Dimensional review](evidence/objective-06/revision-02/REPORT.md)
 
 | Objective | Planned version | State | Evidence |
 | --- | --- | --- | --- |
@@ -46,7 +48,7 @@ Version 0.6.2 corrected compound units. READY_FOR_REVIEW takes effect after four
 | 04 · Finance and business | 0.4.1 | APPROVED | [Revision 01](evidence/objective-04/revision-01/REPORT.md) · [Acceptance](evidence/objective-04/revision-01/acceptance.json) · [0.4.0 report](evidence/objective-04/REPORT.md) |
 | 05 · Science, engineering and data | 0.5.1 | APPROVED | [Report](evidence/objective-05/revision-01/REPORT.md) · [Acceptance](evidence/objective-05/revision-01/acceptance.json) |
 | 06 · Productivity, automation and AI | 0.6.2 | APPROVED | [95/100](evidence/objective-06/approval.json) · [0.6.2](evidence/objective-06/revision-02/REPORT.md) · [0.6.1](evidence/objective-06/revision-01/REPORT.md) · [0.6.0](evidence/objective-06/REPORT.md) |
-| 07 · Distribution and updates | 0.9.0 | IN_PROGRESS | `evidence/objective-07/` |
+| 07 · Distribution and updates | 0.9.0 | READY_FOR_REVIEW | [0.9.0](evidence/objective-07/REPORT.md) |
 | 08 · Global audit and launch | 1.0.0 | NOT_STARTED | `evidence/objective-08/` |
 
 ## Reviewing and resuming
