@@ -1,0 +1,45 @@
+{
+  "run": 47832592130,
+  "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "profile": "debug",
+  "packages": [
+    {
+      "name": "dars-review-debug.aab",
+      "bytes": 95880737,
+      "sha256": "cdc67981ac4071898a4b0ec7f215b91e0500f8ce79a498cc4858b3c4c87a0955",
+      "libraries": [
+        {
+          "abi": "arm64-v8a",
+          "elf_bytes": 175297736,
+          "bytes_in_zip": 44639220,
+          "debug_section_bytes": 125203601
+        },
+        {
+          "abi": "x86_64",
+          "elf_bytes": 176057200,
+          "bytes_in_zip": 45147796,
+          "debug_section_bytes": 126557041
+        }
+      ]
+    },
+    {
+      "name": "dars-review-debug.apk",
+      "bytes": 358458407,
+      "sha256": "192f823b79f0230c019c16c4979ac4db05a8a6c2caa427b685682aefddff3b6b",
+      "libraries": [
+        {
+          "abi": "arm64-v8a",
+          "elf_bytes": 175297736,
+          "bytes_in_zip": 175297736,
+          "debug_section_bytes": 125203601
+        },
+        {
+          "abi": "x86_64",
+          "elf_bytes": 176057200,
+          "bytes_in_zip": 176057200,
+          "debug_section_bytes": 126557041
+        }
+      ]
+    }
+  ]
+}

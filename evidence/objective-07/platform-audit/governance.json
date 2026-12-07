@@ -40,6 +40,139 @@
       "proc-macro-error (unmaintained)",
       "glib (unsound)"
     ],
-    "ci_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948030413"
+    "ci_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523",
+    "remote_commit_readback": {
+      "files": [
+        {
+          "additions": 2,
+          "deletions": 2,
+          "filename": "Cargo.lock"
+        }
+      ],
+      "parents": [
+        "add9525c77ffd41af72f1217616bfa6441e9e840"
+      ],
+      "sha": "e467101260980beeb3f5f5840e4ba5529a8ca7d1"
+    },
+    "initial_manual_ci": {
+      "run": 46948030413,
+      "security": "success",
+      "conclusion": "cancelled",
+      "reason": "Superseded by the automatic push run for the same main commit."
+    },
+    "github_ci": {
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523",
+      "status": "completed",
+      "conclusion": "success",
+      "attempts": [
+        {
+          "attempt": 1,
+          "jobs": [
+            {
+              "id": 143705437563,
+              "name": "security",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143705437563"
+            },
+            {
+              "id": 143705438137,
+              "name": "verify (windows-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143705438137"
+            },
+            {
+              "id": 143705438210,
+              "name": "verify (macos-latest)",
+              "status": "completed",
+              "conclusion": "cancelled",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143705438210",
+              "diagnostic": [
+                "The job was not acquired by Runner of type hosted even after multiple attempts",
+                "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+              ]
+            },
+            {
+              "id": 143705438287,
+              "name": "verify (ubuntu-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143705438287"
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "jobs": [
+            {
+              "id": 143721757542,
+              "name": "verify (macos-latest)",
+              "status": "completed",
+              "conclusion": "cancelled",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143721757542",
+              "diagnostic": [
+                "The job was not acquired by Runner of type hosted even after multiple attempts",
+                "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+              ]
+            },
+            {
+              "id": 143721761421,
+              "name": "security",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143721761421"
+            },
+            {
+              "id": 143721832326,
+              "name": "verify (windows-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143721832326"
+            },
+            {
+              "id": 143721873650,
+              "name": "verify (ubuntu-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143721873650"
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "jobs": [
+            {
+              "id": 143735447480,
+              "name": "verify (macos-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143735447480"
+            },
+            {
+              "id": 143735450101,
+              "name": "verify (ubuntu-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143735450101"
+            },
+            {
+              "id": 143735451525,
+              "name": "verify (windows-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143735451525"
+            },
+            {
+              "id": 143735531298,
+              "name": "security",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46949096523/job/143735531298"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

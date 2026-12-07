@@ -1,33 +1,33 @@
 {
   "schema": 1,
   "target": "aarch64-pc-windows-msvc",
-  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
-  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
-  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616883",
+  "commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312642",
   "conclusion": "success",
-  "artifact_id": 15641995210,
-  "archive_digest_github": "sha256:dc392172d2910b32eb98cd7a4b0caa9a6f07172bb19a91596455a5871fa8fb2e",
-  "artifact_manifest_sha256": "11fdec5f1c91bcc31c3cc3e9bde8e4f6c70dedaed70968150bfc8422516d55e6",
+  "artifact_id": 16064899425,
+  "archive_digest_github": "sha256:ea10e5f5efb7b8730b3ac9a97948f6862fff92e55068dd3d8f08cd8477eabc7f",
+  "artifact_manifest_sha256": "5ff593e0f94b7428aab6e8ffade74d819de9a95aa1eeebce46a15d14f13228b8",
   "files": [
     {
       "name": "dars-portable-aarch64-pc-windows-msvc.zip",
-      "bytes": 8219635,
-      "sha256": "7afc128ad5f6df63138c82f40b075f34fe6b9f433e4df071a93491c331c60000"
+      "bytes": 8279361,
+      "sha256": "88375a7420c51b62f676047bcc6ceb794752cde7e45d9c6ad84033bfae80c7e4"
     },
     {
       "name": "smoke.json",
       "bytes": 375,
-      "sha256": "35a1f0a16062ebfec8ef495aaced2c38fcbd37fc9a537c64f175d0a405c1346f"
+      "sha256": "69cd4b673d38401b3201581fc37c1e45b9c2bc3af730d3d526bc98bd56d60b9f"
     },
     {
       "name": "Universal Calculator (DARS)_0.9.0_arm64-setup.exe",
-      "bytes": 4008112,
-      "sha256": "455ec39af73adb842963e7e46755795ce680e6edcd17dc34bf1f61409669fd6e"
+      "bytes": 4025637,
+      "sha256": "6a01f4acf804697f9dee3accb77e8950d65b21a6e4df7b4bda2d2d285e32bdc0"
     },
     {
       "name": "Universal Calculator (DARS)_0.9.0_arm64_en-US.msi",
-      "bytes": 8523776,
-      "sha256": "5baabdb7d37092790fe69956132c9818b2aebe81da9aee2c7827bcb58bd67fc0"
+      "bytes": 8572928,
+      "sha256": "b7ba4514b0e8822999bca3a382175dd4856a7e68827dbd9ec20bc5683e57cbe1"
     }
   ],
   "smoke": {
@@ -42,7 +42,7 @@
         "launch-process",
         "uninstall"
       ],
-      "installed_sha256": "4f278e73bd63c351d4b211953beaa7918e55d5ccdd2347f427564b2cbfa26665",
+      "installed_sha256": "5a46168411d0a9153952616cc2111b9e5f7b62ab6d1e6a4d95d85edf283c2d83",
       "msi": [
         "install",
         "repair",

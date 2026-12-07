@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318",
+  "followup_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "followup_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+  "observations": [
+    {
+      "target": "Android",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/job/143706074558",
+      "verified": "The debug APK and AAB contain native ARM64 and x86_64 libraries. Local extraction and ELF-header inspection verified this finding.",
+      "failure": "adb wait-for-device reached its 300-second deadline. The initial runner did not retain the emulator startup log. The precise reason for its failure to register is unknown.",
+      "change": "Pass the hashed packages to a fresh runner with a separate disk budget, explicit KVM acceleration, the current software GPU option and a bounded readiness check for the process, ADB, boot and package manager. Capture the emulator status and diagnostic categories."
+    },
+    {
+      "target": "Windows x64",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/job/143706074871",
+      "verified": "Current-user NSIS install, Unicode path, payload version, process launch, uninstall and the separate MSI install/repair/uninstall completed.",
+      "failure": "The additional WebView probe for the isolated signed-upgrade product could not open its debugging endpoint before the deadline.",
+      "change": "Exercise the authenticated installer and preservation checks independently, assess the host session and WebView2 prerequisite, and verify GUI assertions where the endpoint is available. The physical Windows receipt retains the interactive checks."
+    },
+    {
+      "target": "Apple Silicon macOS and iOS",
+      "jobs": [
+        "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/job/143706074951",
+        "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/job/143706074759"
+      ],
+      "failure": "Both macos-15 jobs ended cancelled without running any steps. GitHub check annotations report multiple unsuccessful runner acquisition attempts and macOS arm64 capacity constraints.",
+      "change": "Select the current macos-latest image for these native Arm jobs, record actual Xcode and OS versions and host architecture, and retain the Intel job separately."
+    },
+    {
+      "target": "iOS simulator on Intel macOS",
+      "source": "3a8b5991876a34dfb8ee73cecd3deb3b1aa31bbd",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46958148899/job/143739573507",
+      "verified": "Xcode listed both generic iOS destinations for SDK 18.5. Tauri's archive ran its Rust build phase in debug-iphoneos with the simulator CPU x86_64 excluded.",
+      "failure": "The build phase reported ARCHS: parameter null or not set. Xcode exited 65 before an installable simulator package was produced.",
+      "change": "Build the unsigned device archive independently. Start the official Tauri iOS build options session for Xcode, then specify the simulator SDK, destination, supported platform and host CPU explicitly. Check the bundle identity and simulator platform before exercising the package.",
+      "corrected_source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+      "corrected_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311/job/143747855160"
+    }
+  ],
+  "intermediate_distribution": {
+    "source": "3a8b5991876a34dfb8ee73cecd3deb3b1aa31bbd",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46958148899",
+    "failure_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46958148899/job/143739573507",
+    "failure": "On the hosted Intel Mac, Xcode selected Any iOS Device for the simulator archive, then rejected x86_64 in the iphoneos configuration. No simulator launch occurred in that job.",
+    "superseded": "The earlier run was cancelled after recording the iOS failure and dispatching the corrected complete matrix, freeing queued macOS jobs. Its independent completed package replays remain separately identified."
+  },
+  "corrected_distribution": {
+    "source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311",
+    "changes": [
+      "Select the iOS simulator SDK, destination and architecture explicitly. Build the device artifact separately.",
+      "Apply native Android system-bar, display cutout and IME insets. Check geometry and glyph contrast on the real emulator screen.",
+      "Include the existing finance transfer exercise in the instrumented objective-07 Linux job."
+    ]
+  },
+  "rendered_package_replays": [
+    {
+      "package_run": 46953742937,
+      "verification_run": 46956769619,
+      "targets": [
+        "Linux x64",
+        "Linux ARM64"
+      ],
+      "original_limitation": "The initial two-second screen capture from the x64 installed DEB was uniformly blank. Its process had created a window. The same-source AppImage and ARM64 DEB showed controls.",
+      "result": "Hash-bound replay of both DEBs and both AppImages accepted native keyboard input 6*7 and produced pixels reading 42 inside the Result panel on each architecture. Full-screen and cropped captures are retained."
+    },
+    {
+      "package_run": 46953742937,
+      "verification_run": 46956769619,
+      "targets": [
+        "Android emulator"
+      ],
+      "original_limitation": "The first Android runner lacked libpulse.so.0. A clean dependency-corrected emulator booted and launched the APK. The desktop Chromium driver then requested an unsupported browser context download operation.",
+      "verified_followup_run": 46958148722,
+      "result": "The Android-specific Playwright connection operated the same APK, verified 6*7=42, Home, resume and uninstall. The 1080 by 1920 framebuffer showed the result and an overlap between Android system chrome and the application header.",
+      "corrective_native_source": "107939e5225610e2750e829e5d01fb6b689ec8a7"
+    },
+    {
+      "package_run": 46960300311,
+      "verification_run": 47831802668,
+      "targets": [
+        "Android emulator"
+      ],
+      "package_source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+      "observed": "The API 35 emulator installed the APK, rendered 6*7=42, and opened the soft keyboard. The screen capture shows the Android status bar above the calculator. Android WindowManager placed the IME at physical y=1048. Chromium exposed a virtual accessibility WebView ending at y=1050 at device pixel ratio 2.625.",
+      "failure": "The test compared the virtual accessibility rectangle with a physical system-window edge and stopped before keyboard dismissal and uninstall were recorded.",
+      "change": "Measure the actual RustWebView in the native Activity view hierarchy. Keep virtual bounds as a separate observation. Require the native bottom to clear the IME strictly and recover the original bounds after dismissal.",
+      "receipt": "../android/replay-47831802668-android.json",
+      "verified_followup_run": 47833210586,
+      "verified_followup_receipt": "../android/replay-47833210586-android.json",
+      "verified_followup": "Native WebView y=63..1857, y=63..1048 with the keyboard beginning at y=1048, and y=63..1857 again after dismissal. Accessibility still reported y=1050 at the IME edge. Status and navigation glyph contrast measured 18.38:1 and 15.68:1. Install, 6*7=42, Home, resume and uninstall passed."
+    }
+  ],
+  "canonical_android_linux_replay": {
+    "product_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "package_run": 47832592130,
+    "harness_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+    "verification_run": 47834740005,
+    "android_receipt": "../android/replay-47834740005-android.json",
+    "linux_receipts": [
+      "../linux/replay-47834740005-aarch64-unknown-linux-gnu.json",
+      "../linux/replay-47834740005-x86_64-unknown-linux-gnu.json"
+    ],
+    "conclusion": "The exact three candidate archives passed. Their native calculations produced 42. The Android receipt includes physical-pixel bar and keyboard geometry and contrast. Linux rendered checks exercised both native DEBs and extracted AppImages."
+  }
+}

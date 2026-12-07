@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "run": 47832592130,
+  "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "environment": "review debug packages",
+  "certificate_sha256_both_packages": "1bfad153f32fffdcd7ce7cee10cda11bd417304cf286bd6d38f146834bd905b8",
+  "certificate_identity": "Android Debug",
+  "apk": {
+    "scheme_v2_verified": true,
+    "signer_count": 1,
+    "key_algorithm": "RSA",
+    "key_size_bits": 2048
+  },
+  "aab": {
+    "jar_content_verified_with_signer_errors": true,
+    "strict_exit": 4,
+    "untrusted_self_signed_certificate": true,
+    "timestamp_absent": true,
+    "jarfile_vs_stream_read_warnings": true
+  },
+  "production_signing": false,
+  "store_acceptance_tested": false
+}

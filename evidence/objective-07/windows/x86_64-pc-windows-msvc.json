@@ -1,33 +1,43 @@
 {
   "schema": 1,
   "target": "x86_64-pc-windows-msvc",
-  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
-  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
-  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616879",
+  "commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312637",
   "conclusion": "success",
-  "artifact_id": 15640304374,
-  "archive_digest_github": "sha256:d9e4a9a918fbbedc4c0b68889c50a5ad5b2431c7f68f2c512bc737899c0258a0",
-  "artifact_manifest_sha256": "86aaea2c50b983a829f32f67285b476717a384870eec088e03a83936e2fba52a",
+  "artifact_id": 16067490858,
+  "archive_digest_github": "sha256:c81335fe3ea1761f8151b656ead4395137ce1c1f17ce4e693fe8ffe8ad0acb7f",
+  "artifact_manifest_sha256": "903fcc5d1500ceac1f20b4e65d997f8e88ac9b98732a59108dbb65f5abe9ba92",
   "files": [
     {
       "name": "dars-portable-x86_64-pc-windows-msvc.zip",
-      "bytes": 8467374,
-      "sha256": "879c56b8defc238dfc5daf3577acd74733be6ff6419c7f78e72be133ce8feb4f"
+      "bytes": 8526443,
+      "sha256": "c6958371a82535ddda207bf36ac10808ca87232db3aa99f2c24a132e6ae8927f"
+    },
+    {
+      "name": "hosted-upgrade.json",
+      "bytes": 2114,
+      "sha256": "692c77b04e1858c30b41486cada74eb2241bee0ea38adbe7f2f1f2c8853c1fe9"
+    },
+    {
+      "name": "hosted-webview-availability.json",
+      "bytes": 229,
+      "sha256": "63a7a2cfe71c207e3ca4c95568f6228f0fbf1476e2132b5315d9a5292561099e"
     },
     {
       "name": "smoke.json",
       "bytes": 375,
-      "sha256": "85ee49aeee9edc3e768640e976f0d2f7626828cc233f5855925a4a3caa7a7bc2"
+      "sha256": "33f26e8cd1c1035b7c8678ae6a1c3b02d961acd39dbd232d3cbecfba1ccf6212"
     },
     {
       "name": "Universal Calculator (DARS)_0.9.0_x64-setup.exe",
-      "bytes": 4320854,
-      "sha256": "bddb0d22d1faebfba3c1d211d36ca8c5f93705cd096537e0da7b95e4e276ca65"
+      "bytes": 4334882,
+      "sha256": "25c60cba48a4ca6ae63f7d328b5a71c2dbb9aae0af8678f43f198310fbc6ffab"
     },
     {
       "name": "Universal Calculator (DARS)_0.9.0_x64_en-US.msi",
-      "bytes": 8765440,
-      "sha256": "2e8584d4364e7544058f596e46d43cd4a14ff7402200ddc8f9149f91a5e8fe1b"
+      "bytes": 8810496,
+      "sha256": "6f34ddc5b62a89af49ffe69eca1f0c7b29b65e022beec25974eaf48d20508fe1"
     }
   ],
   "smoke": {
@@ -42,12 +52,63 @@
         "launch-process",
         "uninstall"
       ],
-      "installed_sha256": "b57b812403a5a8680577a10f8376c10a9e39cda4e8e833e9eb3127729230b5d9",
+      "installed_sha256": "dc03a8a23f8252616df5665e5bc3e6671261c8b50e5f42aa3a7e7b795b8212dc",
       "msi": [
         "install",
         "repair",
         "uninstall"
       ]
+    },
+    "hosted-upgrade.json": {
+      "authenticated_installer": true,
+      "authenticated_mandatory": true,
+      "authenticated_manifest": true,
+      "installed_before": "0.8.99",
+      "installer_spawn": "restarting",
+      "local_only_http_gets": 4,
+      "loopback_benchmark_profile": "unoptimized Rust test; one check, including full installer verification and durable lock",
+      "loopback_signed_check_ms": 318.3165,
+      "offline_install": true,
+      "persisted_offline_lock": true,
+      "production_pin_used": false,
+      "recovered_interrupted_staging": true,
+      "synthetic_credential_cleaned": true,
+      "synthetic_credential_preserved": true,
+      "target": "0.9.0",
+      "schema": 1,
+      "environment": "hosted Windows, current user, isolated test product",
+      "previous_pe_version": "0.8.99",
+      "updated_pe_version": "0.9.0",
+      "previous_binary_sha256": "49cda8b3dbe31e8d60ab76dda54ad203d6b80f00d331d73b70893ee5757a4895",
+      "updated_binary_sha256": "400c95b6aed1a7d18ed29e37abdda0a8b68d86ff7f9d6a1cdfb536c118f1a0cb",
+      "previous_setup_sha256": "b71e71ce04c9436c253ff7c3cf169de6afa44b77a90944f50707840f5b8f308f",
+      "updated_setup_sha256": "ccde4c6add8bd0cde48fc0d304de25dc5e69614fb898793140c13ca910c9f8f4",
+      "preserved_math_notebook_sha256": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+      "preserved_document_hashes": {
+        "automation.json": "42bd940cd96c32592881b6d2b3dd793648a031e7b839f15dd07abec99fca483e",
+        "calculation-proof.json": "5cb3be169c858cc2021f24cf47b24c73d8944d39e931aec28fb6205a72d4160d",
+        "cálculos 演算.darsnb": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+        "formula.json": "42a5aa7cd207e38989e8f331b4dc1c21b16ea8a4d9c5fd50f1485e9b2d6c4a0c",
+        "historical-automation-proof-v2.json": "ebb5d925a82715f74bc045f5df1940d21c0851953e7f8675feabf4346317275c",
+        "pipeline.json": "9c3ebaa9ff8e320e70bb9358172f9d7a451f291b66eba46ba4b49964dcd83728"
+      },
+      "unicode_install_path": true,
+      "uninstall": true,
+      "reinstallation": true,
+      "test_registry_absent": true,
+      "rehearsal_mode": "package-only",
+      "ui_tested": false,
+      "launches": [],
+      "processes": []
+    },
+    "hosted-webview-availability.json": {
+      "session_id": 2,
+      "user_interactive": true,
+      "runtime_before": "158.0.4370.45",
+      "runtime_after": "158.0.4370.45",
+      "provisioned": false,
+      "ui_tested": false,
+      "status": "live-process-without-debug-endpoint"
     }
   },
   "inspected_binary_headers": {

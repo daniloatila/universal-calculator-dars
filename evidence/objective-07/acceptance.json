@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "objective": "07",
+  "version": "0.9.0",
+  "status": "IN_PROGRESS",
+  "audited_source_commit": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
+  "desktop_web_regression_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "integrated_distribution_source": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
+  "physical_chrome_and_format_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "product_paths_compared_for_equivalence": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "crates",
+    "apps",
+    "schemas",
+    "sdk",
+    "tests",
+    "community",
+    "scripts/build-wasm.mjs",
+    "scripts/build-sdk.mjs",
+    "scripts/cli-catalog.mjs"
+  ],
+  "owner_approval": false,
+  "review_branch": "codex/objective-07-distribution-updates",
+  "approved_previous": {
+    "01": 95,
+    "02": 95,
+    "03": 95,
+    "04": 95,
+    "05": 95,
+    "06": 95
+  },
+  "next_objective": {
+    "id": "08",
+    "state": "NOT_STARTED"
+  },
+  "stages": [
+    {
+      "order": 1,
+      "name": "Portability and dependencies",
+      "evidence": [
+        "platform-audit/README.md",
+        "platform-matrix.json",
+        "supply-chain/audit.json"
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Native packaging and lifecycle",
+      "evidence": [
+        "platform-matrix.json",
+        "artifact-manifest.json",
+        "windows/",
+        "linux/",
+        "macos/",
+        "android/",
+        "ios-ipados/"
+      ]
+    },
+    {
+      "order": 3,
+      "name": "Distribution security and signing",
+      "evidence": [
+        "signing/status.json",
+        "signing-policy.md",
+        "key-recovery.md",
+        "provenance/"
+      ]
+    },
+    {
+      "order": 4,
+      "name": "DARS Update Manager",
+      "evidence": [
+        "updater/tests.json",
+        "update-contract.md",
+        "updater/physical-upgrade.json",
+        "web-pwa/native-ui.json"
+      ]
+    },
+    {
+      "order": 5,
+      "name": "CLI and SDK",
+      "evidence": [
+        "cli/verification.json",
+        "sdk/verification.json",
+        "sbom/sdk.cdx.json"
+      ]
+    },
+    {
+      "order": 6,
+      "name": "Web, PWA and public demo",
+      "evidence": [
+        "web-pwa/public-demo.json",
+        "web-pwa/published-artifact-chrome.json"
+      ]
+    },
+    {
+      "order": 7,
+      "name": "Installation, recovery and preservation",
+      "evidence": [
+        "compatibility.md",
+        "windows/",
+        "updater/physical-provenance.json"
+      ]
+    },
+    {
+      "order": 8,
+      "name": "Integrated audit",
+      "evidence": [
+        "tests.json",
+        "integrated-audit/source-ci.json",
+        "benchmarks.json",
+        "regression.md"
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "retain_25_workspaces_seven_locales_five_profiles",
+      "result": "verified",
+      "evidence": [
+        "integrated-audit/browser.json",
+        "tests.json"
+      ]
+    },
+    {
+      "id": "compile_and_verify_available_targets",
+      "result": "blocked",
+      "evidence": [
+        "platform-matrix.json",
+        "integrated-audit/source-ci.json"
+      ]
+    },
+    {
+      "id": "distinguish_build_execution_distribution",
+      "result": "verified",
+      "evidence": [
+        "platform-matrix.json",
+        "platform-audit/README.md"
+      ]
+    },
+    {
+      "id": "verify_available_installers",
+      "result": "blocked",
+      "evidence": [
+        "artifact-manifest.json",
+        "platform-matrix.json"
+      ]
+    },
+    {
+      "id": "authenticated_real_upgrade_in_isolation",
+      "result": "verified",
+      "evidence": [
+        "updater/physical-upgrade.json",
+        "updater/physical-provenance.json"
+      ]
+    },
+    {
+      "id": "authenticate_metadata_and_artifact_bytes",
+      "result": "verified",
+      "evidence": [
+        "updater/tests.json",
+        "update-contract.md"
+      ]
+    },
+    {
+      "id": "reject_tampering_and_downgrades",
+      "result": "verified",
+      "evidence": [
+        "updater/tests.json"
+      ]
+    },
+    {
+      "id": "recover_interrupted_updates",
+      "result": "verified",
+      "evidence": [
+        "updater/physical-upgrade.json",
+        "updater/tests.json"
+      ]
+    },
+    {
+      "id": "preserve_data_and_credentials",
+      "result": "verified",
+      "evidence": [
+        "compatibility.md",
+        "updater/physical-upgrade.json"
+      ]
+    },
+    {
+      "id": "work_offline",
+      "result": "verified",
+      "evidence": [
+        "web-pwa/published-artifact-chrome.json",
+        "updater/physical-upgrade.json"
+      ]
+    },
+    {
+      "id": "network_failure_does_not_create_lock",
+      "result": "verified",
+      "evidence": [
+        "updater/tests.json"
+      ]
+    },
+    {
+      "id": "mandatory_policy_allows_export",
+      "result": "verified",
+      "evidence": [
+        "web-pwa/native-ui.json",
+        "updater/tests.json"
+      ]
+    },
+    {
+      "id": "separate_stable_and_experimental_channels",
+      "result": "verified",
+      "evidence": [
+        "update-contract.md",
+        "signing/status.json"
+      ]
+    },
+    {
+      "id": "cli_and_structured_replay",
+      "result": "verified",
+      "evidence": [
+        "cli/verification.json",
+        "integrated-audit/regression.json"
+      ]
+    },
+    {
+      "id": "local_sdk_and_developer_packages",
+      "result": "verified",
+      "evidence": [
+        "sdk/verification.json",
+        "sbom/sdk.cdx.json"
+      ]
+    },
+    {
+      "id": "public_development_demo",
+      "result": "verified",
+      "evidence": [
+        "web-pwa/public-demo.json"
+      ]
+    },
+    {
+      "id": "coherent_pwa_updates",
+      "result": "verified",
+      "evidence": [
+        "web-pwa/published-artifact-chrome.json"
+      ]
+    },
+    {
+      "id": "sbom_and_supply_chain",
+      "result": "verified",
+      "evidence": [
+        "sbom/components.cdx.json",
+        "sbom/sdk.cdx.json",
+        "supply-chain/audit.json"
+      ]
+    },
+    {
+      "id": "provenance",
+      "result": "blocked",
+      "evidence": [
+        "provenance/README.md",
+        "artifact-manifest.json"
+      ]
+    },
+    {
+      "id": "signing_and_key_policy",
+      "result": "verified",
+      "evidence": [
+        "signing-policy.md",
+        "key-recovery.md"
+      ]
+    },
+    {
+      "id": "security_and_privacy",
+      "result": "verified",
+      "evidence": [
+        "threat-model.md",
+        "security.md",
+        "privacy.md"
+      ]
+    },
+    {
+      "id": "previous_regression_and_coverage",
+      "result": "verified",
+      "evidence": [
+        "regression.md",
+        "integrated-audit/regression.json"
+      ]
+    },
+    {
+      "id": "publish_benchmarks_and_memory_debt",
+      "result": "verified",
+      "evidence": [
+        "benchmarks.json",
+        "memory-debt.md"
+      ]
+    },
+    {
+      "id": "required_ci",
+      "result": "blocked",
+      "evidence": [
+        "integrated-audit/source-ci.json",
+        "integrated-audit/verification-ci.json"
+      ]
+    },
+    {
+      "id": "publish_source_and_evidence_on_review_branch",
+      "result": "verified",
+      "evidence": [
+        "REPORT.md",
+        "provenance/README.md"
+      ]
+    }
+  ],
+  "limitations": [
+    "Production update roots require owner-controlled custody and public provisioning.",
+    "Authenticode, active Smart App Control and Apple Developer ID/notarization require external credentials or a suitable device.",
+    "Store enrollment, physical mobile/ChromeOS device and extended memory target await independent validation.",
+    "Real trained model inference, commercial credentials, acoustic input/output and direct AI limits remain pre-1.0 work."
+  ],
+  "source_ci_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+  "verification_ci_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741",
+  "external_or_open_criteria": [
+    "compile_and_verify_available_targets",
+    "verify_available_installers",
+    "required_ci",
+    "provenance"
+  ]
+}

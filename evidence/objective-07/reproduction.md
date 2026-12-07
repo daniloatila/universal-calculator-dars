@@ -10,3 +10,16 @@
 6. Run `python scripts/distribution/sbom.py evidence/objective-07/sbom/components.cdx.json --check`. Inspect the source-bound GitHub run, native package manifests, OS code-signing results and attestations individually. The demo publisher accepts only the exact repository, review branch, successful frontend job and matching Actions archive digest. Without the --publish option it only prepares and verifies the tree.
 
 Browser, runner and tool versions affect timings and package bytes. Rebuilding from the same commit alone does not establish byte-level reproducibility.
+
+The browser receipt collector reads a completed local Playwright JSON report, Node log, offline checks and four-flow proof replay from the ignored Objective 07 staging area. The source CI collector reads the selected GitHub run. The format oracle retains the 0.6.2 dimensional expectations and updates only the required engine version. The Windows pair wrapper requires the exact source, run, artifact ID and verified previous executable. [Local browser](integrated-audit/browser-receipt.py) · [Hosted suites](integrated-audit/collect.py) · [Format oracle](integrated-audit/current-formats.py) · [Windows pair](../../scripts/distribution/physical-windows.ps1)
+
+## Original packages and hosted test replays
+
+The acceptance record identifies the source of the reviewed packages. The corrected CI probes are in a later commit on the same branch. Use the first command for a full matrix on the review branch. The second retrieves the APK, AAB and Linux packages from their original run, verifies the archive and individual package hashes and repeats the UI checks. Actions artifact retention limits apply. [CI by revision](integrated-audit/verification-ci.json)
+
+~~~shell
+gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f distribution=true -f ios_intel=false
+gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f package_review_run=47832592130
+~~~
+
+Give simultaneous WASM builds in different checkouts separate Cargo target directories. The per-tool Rust builds use the same intermediate filename with different Cargo features. Set CARGO_TARGET_DIR to a distinct absolute path for each checkout.

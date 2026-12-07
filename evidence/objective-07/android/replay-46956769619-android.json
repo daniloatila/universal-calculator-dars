@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "review_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46956769619",
+  "harness_commit": "7b6f4831c4c011e1e086cfd5031b82739e40bfef",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46956769619/job/143733163484",
+  "conclusion": "failure",
+  "archive_id": 15645743301,
+  "archive_sha256": "sha256:d063254b1f026159db83b35f31e37aeb35cb6933d44d4e0fc33ce923cb20ec0d",
+  "verified_original_packages": {
+    "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+    "target": "android",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143723686487",
+    "archive_id": 15646577878,
+    "archive_digest": "sha256:6a8b7918332a66a730005947cadc0e73797bf585956540d2e9479d0fc2df8e81",
+    "packages": [
+      {
+        "name": "dars-review-debug.aab",
+        "bytes": 95773136,
+        "sha256": "778c3e1c4daa36f86c659f22a157dfda4657bb172a907271ed98a276cff54322"
+      },
+      {
+        "name": "dars-review-debug.apk",
+        "bytes": 357954447,
+        "sha256": "3da08a2bd8eebb7042ce0ee6422de57806d28e7ecbae4b14f8f5aa980f21026e"
+      }
+    ]
+  },
+  "results": {
+    "emulator-startup.json": {
+      "status": "ready",
+      "api": 35,
+      "abi": "x86_64",
+      "renderer": "software",
+      "acceleration": "kvm",
+      "elapsed_seconds": 35,
+      "starting_free_mib": 81326,
+      "diagnostics": [
+        "INFO         |      Ok: Disk space requirements to run avd: `dars-review` are met",
+        "ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'",
+        "WARNING      | Failed to process .ini file <runner-path> for reading.",
+        "WARNING      | Failed to process .ini file <runner-path> for reading."
+      ]
+    }
+  },
+  "captures": []
+}

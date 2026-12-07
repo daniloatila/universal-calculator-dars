@@ -1,0 +1,87 @@
+{
+  "source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+  "worker_sha256": "e456f5a57faf9b84456a498108d3a305ebb33cadf3853f2a03dc79774ea86fd4",
+  "asset_set_sha256": "9e21605886f127e1677b194394fc32451ea869706608caf38e2b2b2b5638b0c0",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.108"
+  },
+  "playwright": {
+    "passed": 272,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "previous_suite_identities_matched": 272,
+    "raw_report_sha256": "e51c7d47005fa12677e138ce76071c5ab690bd1f6e54be7ecb0252a1c169d63d",
+    "duration_ms": 379368.903
+  },
+  "locale_pairs": 42,
+  "locales": [
+    "ar",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "pt-BR",
+    "zh-CN"
+  ],
+  "compared_module_proofs": 1050,
+  "categories": {
+    "mathematics": 420,
+    "finance": 210,
+    "science": 294,
+    "productivity": 126
+  },
+  "additional_intelligence_language_pairs": 42,
+  "historical_flows": {
+    "finance": {
+      "status": "verified",
+      "operations": 6,
+      "proofs": 5,
+      "historical_replay": true,
+      "bytes_charged": 257981
+    },
+    "business": {
+      "status": "verified",
+      "operations": 12,
+      "proofs": 9,
+      "historical_replay": true,
+      "bytes_charged": 219943
+    },
+    "statistics": {
+      "status": "verified",
+      "operations": 3,
+      "proofs": 1,
+      "historical_replay": true,
+      "bytes_charged": 204831
+    },
+    "science": {
+      "status": "verified",
+      "operations": 3,
+      "proofs": 2,
+      "historical_replay": true,
+      "bytes_charged": 505844
+    }
+  },
+  "recovery": "verified",
+  "node_tests": 123,
+  "offline": [
+    {
+      "suite": "production-web-offline-and-lazy-locales",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "suite": "production-finance-offline",
+      "modules": [
+        "financial",
+        "investment",
+        "loans",
+        "tax",
+        "business"
+      ],
+      "passed": 5,
+      "failed": 0
+    }
+  ]
+}

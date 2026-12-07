@@ -1,26 +1,46 @@
 {
   "schema": 1,
   "target": "x86_64-apple-darwin",
-  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
-  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
-  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616810",
-  "conclusion": "failure",
-  "artifact_id": 15640493962,
-  "archive_digest_github": "sha256:1e146c5a7657bd43e79664d5064fa3fb58b296390d152418a0f142ec6dfbf77e",
-  "artifact_manifest_sha256": "a67512b00d5646e7a968df08cb5fdb4dbe908188d2f10ccf6d91d9f18acf22b4",
+  "commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143723686907",
+  "conclusion": "success",
+  "artifact_id": 15646202066,
+  "archive_digest_github": "sha256:2c6ea25cd89483176e08aebda6cb49c760d50278f8ebe0b216763f1bb42f1362",
+  "artifact_manifest_sha256": "db4cc77ef321f977c0438e67ae495bc5dd3e04178536c3c5c52097297ff19e4d",
   "files": [
     {
       "name": "Universal Calculator (DARS)_0.9.0_x64.dmg",
-      "bytes": 8466290,
-      "sha256": "0a3564cdc47fafd87daf7d741bfa3f7a38a99b997e124fb285432c3c48404bf2"
+      "bytes": 8467201,
+      "sha256": "238018c51330018b772f1a3f61e9d9ceb794abf45f215529ccfeaa6d5e64c873"
     },
     {
       "name": "dars-app-x86_64-apple-darwin.zip",
-      "bytes": 8421899,
-      "sha256": "0b8f2b4c06f2796bd8d9d6313051f03ee27d777904bfdc1cd1efa81fea04dccc"
+      "bytes": 8438420,
+      "sha256": "52658b69f05e9334a92afbf375b6bc0fb067ec8446c7fdf37041c5ee5e8e964d"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 279,
+      "sha256": "07dbc3d317ae516fe2c4e15310479b92627e0f2ce871ba5e4db80a75f799511e"
     }
   ],
-  "smoke": {},
+  "smoke": {
+    "smoke.json": {
+      "dmg": [
+        "read-only-mount",
+        "copy",
+        "bundle-identity",
+        "launch-process",
+        "exit"
+      ],
+      "architecture": "x86_64",
+      "host_architecture": "x86_64",
+      "os": "15.7.9",
+      "xcode": "Xcode 16.4\nBuild version 16F6",
+      "gatekeeper_notarization": "not verified"
+    }
+  },
   "inspected_binary_headers": {
     "app_bundle": {
       "architecture": "x86_64",
@@ -29,8 +49,5 @@
       "platforms": null,
       "deployment_floor": "13.0"
     }
-  },
-  "failed_steps": [
-    "Run python3 scripts/distribution/smoke.py macos artifacts/native"
-  ]
+  }
 }

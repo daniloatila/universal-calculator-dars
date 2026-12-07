@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "shipping_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "review_artifact_id": 15647082334,
+  "candidate_sha256": "c241f2bd2d23d60dc4a5dc295932276a85be7de50a98a81d8939747ea50fcb26",
+  "compared_baseline": "0.6.2",
+  "hosted_windows_job": 143722058637,
+  "environment": "Physical Windows x64; isolated WebView2 profiles on the same machine as the prior run.",
+  "method": "Run artifacts from the successful hosted Windows job against the approved baseline; verify ZIP, PE and each of the 22 WASM files read from the running candidate. Exercise separate finance and historical workflows after the paired measurement.",
+  "controlled_chrome": {
+    "suite": "272 passed (6.3m)",
+    "finished_utc": "2026-12-02T19:20:13.3446751Z"
+  },
+  "accepted_timing": {
+    "all_phases_start_utc": "2026-12-02T19:54:52.3870248Z",
+    "all_phases_end_utc": "2026-12-02T19:57:53.4023333Z"
+  },
+  "raw_session_sha256": {
+    "paired-desktop/baseline.json": "a1bcf362a262989bf42c34325bca2e41f50228f9d201611f4f39ebef4263b775",
+    "paired-desktop/candidate.json": "77a2fecd68aaed3c68c590b4a2589b6e16887966e674af19fc7786a39e116662",
+    "historical.json": "a288bd6496ec64590eb7258c2430eae49acee79930a9afd6936c94e6144f4f7c",
+    "native-grants.json": "5a7c602bea6e4951e8522aa5c6976579216f117c10d965fdbabeb2a788d4ceac",
+    "finance-offline.json": "f308c523f5b308db59badd948bf6c343af27e93ab54496a1892c5da50aa049de",
+    "finance-comparison/after-windows.json": "b9baf04d76d2f52d1f5a2c4f4a4aa8a258c439bd7d8d7ef6e17d028f121f0c83"
+  },
+  "probe_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "first_pair_archive": "windows/run-46948675318",
+  "limits": [
+    "One baseline and one accepted candidate process session; each used twelve UI calculations and six idle samples. Differences do not establish a general performance improvement.",
+    "The idle-minus-ambient system RAM delta includes other activity. Summed working sets can count shared pages more than once. Physical incremental RAM and long-term retention remain open.",
+    "The local Chrome suite ended before measurement. Unrelated system activity was neither suspended nor attributed to the application."
+  ],
+  "hardware_and_os": {
+    "release": "10.0.26200",
+    "processor": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logicalProcessors": 20,
+    "physicalBytes": 33752997888
+  },
+  "webview2": "158.0.4370.45"
+}

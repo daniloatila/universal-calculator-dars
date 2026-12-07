@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "question": "Did coverage of the original financial code regress after instrumented source grew?",
+  "hosted": {
+    "baseline": {
+      "source": "5329e697a105685f3206d14adac9832224bcf53e",
+      "run": 45846772329,
+      "job": 140002550999,
+      "source_receipt": "evidence/objective-04/revision-01/coverage.json",
+      "covered": 6038,
+      "total": 6208,
+      "uncovered": 170,
+      "percent": 97.2616
+    },
+    "candidate": {
+      "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "run": 46953742937,
+      "job": 143722059498,
+      "covered": 6040,
+      "total": 6239,
+      "uncovered": 199,
+      "percent": 96.8104
+    },
+    "independent_earlier_repeat": {
+      "source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+      "run": 46948675318,
+      "job": 143704225939,
+      "all_per_file_counts_identical_to_candidate": true
+    },
+    "scope": "All instrumented lines inside crates/dars-universal/src/finance/, including inline Rust unit tests. The published job logs retain per-file totals. The individual Linux line-hit maps were not retained as artifacts.",
+    "denominator_change": 31,
+    "numerator_change": 2,
+    "uncovered_change": 29,
+    "percentage_point_change": -0.4512,
+    "only_file_with_changed_counts": "mod.rs"
+  },
+  "commands": {
+    "common": [
+      "cargo llvm-cov --locked --release --no-report -p dars-universal",
+      "cargo llvm-cov run --locked --release --no-report -p dars-cli -- -V",
+      "Run four original Python financial oracles against the instrumented CLI with LLVM_PROFILE_FILE set",
+      "cargo llvm-cov report --release --json",
+      "python tests/summarize-finance-coverage.py <LLVM export>"
+    ],
+    "tools": "cargo-llvm-cov 0.9.2; repository Rust 1.100.0",
+    "identical_inputs": {
+      "tests/verify-financial-loans.py": "c2560d9dc69661f186211e5062e7fe933cb0558c",
+      "tests/verify-investment-business.py": "b7de218f4769243b698a6c4739c280e503645b13",
+      "tests/verify-tax.py": "bd32495379b1412628c7b147ab7f632c6c526106",
+      "tests/verify-finance-comparison.py": "8e697c1cb1c375c1b63b95fa82c4e77531877151",
+      "tests/summarize-finance-coverage.py": "25adc843a1d5e1da4bfacc60f3f067f7395f2b69",
+      "rust-toolchain.toml": "9768d037fec2daafa14ba0f0d8ba264d57b66942"
+    },
+    "workflow_difference": "For Objective 07 the financial stage explicitly cleans workspace coverage after the science measurement. The financial stage itself uses the same release instrumenter, crate selection, four oracle scripts and summarizer."
+  },
+  "code_scope": {
+    "unchanged_finance_files": 11,
+    "only_changed_file": "crates/dars-universal/src/finance/mod.rs",
+    "changed_in": "bec5cc6",
+    "source_lines_added": 52,
+    "source_lines_removed": 0,
+    "introduced_code": "Opt-in transfer_context dispatch and a helper that serializes bounded financial transfer metric descriptors.",
+    "reference_mapped_ranges": "Git zero-context added ranges in the candidate are 45–46, 52–65 and 134–169. Original lines after 44/49/117 shift by 2/14/36 cumulatively.",
+    "approved_0_6_2_finance_and_current": {
+      "source_0_6_2": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+      "also_verified_at": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+      "identical_finance_tree_git_id": "6b8a317f830c3ba59d283f3a82c47f65c28db546"
+    }
+  },
+  "local_line_replay": {
+    "platform": "Windows x64, isolated immutable source snapshots",
+    "baseline_source": "5329e697a105685f3206d14adac9832224bcf53e",
+    "candidate_source": "3a8b5991876a34dfb8ee73cecd3deb3b1aa31bbd",
+    "candidate_financial_and_oracle_sources_identical_to_hosted": true,
+    "counts_are_covered_then_total": true,
+    "totals": {
+      "original_workload_reference": {
+        "covered": 6038,
+        "total": 6208,
+        "uncovered": 170,
+        "percent": 97.2616
+      },
+      "original_workload_candidate": {
+        "covered": 6040,
+        "total": 6239,
+        "uncovered": 199,
+        "percent": 96.8104
+      },
+      "candidate_plus_existing_transfer_oracle": {
+        "covered": 6068,
+        "total": 6239,
+        "uncovered": 171,
+        "percent": 97.2592
+      }
+    },
+    "line_mapping": "LLVM LCOV DA entries; a hit is an execution count greater than zero. Unchanged source lines mapped at each Git insertion and their text checked. Line ranges below use candidate coordinates, including empty range strings for empty sets.",
+    "previously_hit_now_unhit_common_line_count": 0,
+    "previously_unhit_now_hit_common_line_count": 0,
+    "supplemental_oracle": {
+      "script": "evidence/objective-06/revision-01/verify-finance-transfers.mjs",
+      "method": "Run the existing independent comparison fixtures expanded with transfer_context:true against the same instrumented candidate CLI, without resetting profiles; assert returned proof metadata and scalar transfer context.",
+      "component_requests": 110,
+      "valid": 108,
+      "rejections": 2,
+      "scalar_projections": 306,
+      "workload_fixtures_sha256": "9e34fdebba90a6dcee8c988462d2e524f49198aa8558749bb79dd06e11561b0e"
+    },
+    "archive_hashes": {
+      "reference": {
+        "legacy.lcov": "7a8904379bfff0412f4d7ec22b1147f209d326fb255f8fde1ed0f84a4611d095",
+        "legacy.json": "0577ee009116013fd2787d05780287902a0ae529b4ad701f27ca6544400785b5"
+      },
+      "candidate": {
+        "legacy.lcov": "982be3c4b91c2c55d0afa78448539374d7dd83c735db60296d18999f7684f979",
+        "legacy.json": "ffb150cb9b1c9f9ed756456ff7cf2919883f06d282ce2444811c2c3323a10bed",
+        "transfers.lcov": "dbf22f498575a2286939d80ddac15138d48b68f3047aa99fafb4659d5f89594e",
+        "transfers.json": "c0aafc86c8591b51b07cbd61bb768258cf8675fd23e934d1aa395c122b048efc",
+        "oracle-finance-comparison.json": "cf126a79465a874b8852aa2a02dd4bcf225752060a9e33bbb1904ea93bc10b7a",
+        "transfer-oracle.json": "faa74fe151a7798f8861fb27a25ed8ecac02901b8c6725bfee5ac8aac6e06c36"
+      }
+    },
+    "distinct_shared_lcov_DA_coordinates": 6128,
+    "distinct_shared_lcov_DA_coordinates_hit_in_both": 5972,
+    "original_covered_DA_coordinates_lost": 0,
+    "original_DA_coordinates_removed": 0,
+    "scope_note": "The file summary counts agree with LCOV LF/LH totals, which exceed the count of uniquely enumerated DA source coordinates by 80 total and 66 covered in the reference. Totals and coordinates are reported separately. Individual historical Ubuntu coordinates were not archived; the coordinate comparison uses two matched, isolated Windows replays."
+  },
+  "files": [
+    {
+      "file": "business.rs",
+      "reference_blob": "aad6fb3aec2bc7d2bfd1eda4a4d2999312b0709a",
+      "candidate_blob": "aad6fb3aec2bc7d2bfd1eda4a4d2999312b0709a",
+      "ubuntu_hosted": {
+        "reference": [
+          626,
+          636
+        ],
+        "candidate": [
+          626,
+          636
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          626,
+          636
+        ],
+        "original_workload_candidate": [
+          626,
+          636
+        ],
+        "candidate_plus_transfer": [
+          626,
+          636
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 623,
+        "previously_covered_still_hit": 613,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "comparison.rs",
+      "reference_blob": "fa9c9e920f75215296a22340c5f253096a2cb8da",
+      "candidate_blob": "fa9c9e920f75215296a22340c5f253096a2cb8da",
+      "ubuntu_hosted": {
+        "reference": [
+          494,
+          507
+        ],
+        "candidate": [
+          494,
+          507
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          494,
+          507
+        ],
+        "original_workload_candidate": [
+          494,
+          507
+        ],
+        "candidate_plus_transfer": [
+          494,
+          507
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 497,
+        "previously_covered_still_hit": 485,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "financial.rs",
+      "reference_blob": "6dadb941cc52a12fb147ea9881ca8263cb58c11f",
+      "candidate_blob": "6dadb941cc52a12fb147ea9881ca8263cb58c11f",
+      "ubuntu_hosted": {
+        "reference": [
+          689,
+          728
+        ],
+        "candidate": [
+          689,
+          728
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          689,
+          728
+        ],
+        "original_workload_candidate": [
+          689,
+          728
+        ],
+        "candidate_plus_transfer": [
+          689,
+          728
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 720,
+        "previously_covered_still_hit": 688,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "financial/cash_flow.rs",
+      "reference_blob": "654165715920ec862a3f2b7318f31c36774665d0",
+      "candidate_blob": "654165715920ec862a3f2b7318f31c36774665d0",
+      "ubuntu_hosted": {
+        "reference": [
+          71,
+          83
+        ],
+        "candidate": [
+          71,
+          83
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          71,
+          83
+        ],
+        "original_workload_candidate": [
+          71,
+          83
+        ],
+        "candidate_plus_transfer": [
+          71,
+          83
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 81,
+        "previously_covered_still_hit": 70,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "financial/numeric.rs",
+      "reference_blob": "cf194ac57a04d96c4ae9e2fdcf20783ed3a25bfb",
+      "candidate_blob": "cf194ac57a04d96c4ae9e2fdcf20783ed3a25bfb",
+      "ubuntu_hosted": {
+        "reference": [
+          151,
+          161
+        ],
+        "candidate": [
+          151,
+          161
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          151,
+          161
+        ],
+        "original_workload_candidate": [
+          151,
+          161
+        ],
+        "candidate_plus_transfer": [
+          151,
+          161
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 157,
+        "previously_covered_still_hit": 147,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "financial/roots.rs",
+      "reference_blob": "cb80ef1f8af994080fb5051db0812b21b2b82424",
+      "candidate_blob": "cb80ef1f8af994080fb5051db0812b21b2b82424",
+      "ubuntu_hosted": {
+        "reference": [
+          207,
+          216
+        ],
+        "candidate": [
+          207,
+          216
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          207,
+          216
+        ],
+        "original_workload_candidate": [
+          207,
+          216
+        ],
+        "candidate_plus_transfer": [
+          207,
+          216
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 208,
+        "previously_covered_still_hit": 199,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "investment.rs",
+      "reference_blob": "144031d208fd899d7e4e069b19739a0e0af80097",
+      "candidate_blob": "144031d208fd899d7e4e069b19739a0e0af80097",
+      "ubuntu_hosted": {
+        "reference": [
+          583,
+          606
+        ],
+        "candidate": [
+          583,
+          606
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          583,
+          606
+        ],
+        "original_workload_candidate": [
+          583,
+          606
+        ],
+        "candidate_plus_transfer": [
+          583,
+          606
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 587,
+        "previously_covered_still_hit": 564,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "loans.rs",
+      "reference_blob": "68386de82ad4ce650dd780ec82d61008c011e82a",
+      "candidate_blob": "68386de82ad4ce650dd780ec82d61008c011e82a",
+      "ubuntu_hosted": {
+        "reference": [
+          571,
+          590
+        ],
+        "candidate": [
+          571,
+          590
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          571,
+          590
+        ],
+        "original_workload_candidate": [
+          571,
+          590
+        ],
+        "candidate_plus_transfer": [
+          571,
+          590
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 582,
+        "previously_covered_still_hit": 568,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "metric_catalog.rs",
+      "reference_blob": "2e440b63ee6eb3d146e27b6a6e5c15ea0322beb2",
+      "candidate_blob": "2e440b63ee6eb3d146e27b6a6e5c15ea0322beb2",
+      "ubuntu_hosted": {
+        "reference": [
+          2020,
+          2038
+        ],
+        "candidate": [
+          2020,
+          2038
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          2020,
+          2038
+        ],
+        "original_workload_candidate": [
+          2020,
+          2038
+        ],
+        "candidate_plus_transfer": [
+          2020,
+          2038
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 2031,
+        "previously_covered_still_hit": 2013,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "mod.rs",
+      "reference_blob": "844ff6e65038b81c125d9f8c99d51bb137a2508d",
+      "candidate_blob": "0cc0f57d89d8c8997715d7d667140e81d9f3bb66",
+      "ubuntu_hosted": {
+        "reference": [
+          254,
+          257
+        ],
+        "candidate": [
+          256,
+          288
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          254,
+          257
+        ],
+        "original_workload_candidate": [
+          256,
+          288
+        ],
+        "candidate_plus_transfer": [
+          284,
+          288
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 257,
+        "previously_covered_still_hit": 254,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "45-46,136-151,153-154,156-159,161-165,167-168",
+        "transfer_replay_additional_hits": "136-151,153-154,156-159,161-162,164-165,167-168",
+        "new_source_instrumented": "45-46,136-151,153-154,156-159,161-165,167-168",
+        "new_source_hit_in_original_workload": "45-46",
+        "new_source_hit_in_augmented_workload": "45-46,136-151,153-154,156-159,161-162,164-165,167-168"
+      }
+    },
+    {
+      "file": "tax.rs",
+      "reference_blob": "f993da8d53d08c584b90b805afcf07e37efc4147",
+      "candidate_blob": "f993da8d53d08c584b90b805afcf07e37efc4147",
+      "ubuntu_hosted": {
+        "reference": [
+          365,
+          372
+        ],
+        "candidate": [
+          365,
+          372
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          365,
+          372
+        ],
+        "original_workload_candidate": [
+          365,
+          372
+        ],
+        "candidate_plus_transfer": [
+          365,
+          372
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 371,
+        "previously_covered_still_hit": 364,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    },
+    {
+      "file": "tax/rules.rs",
+      "reference_blob": "4f0be36bd427807d7967f382ef9c62a449a69b83",
+      "candidate_blob": "4f0be36bd427807d7967f382ef9c62a449a69b83",
+      "ubuntu_hosted": {
+        "reference": [
+          7,
+          14
+        ],
+        "candidate": [
+          7,
+          14
+        ]
+      },
+      "windows_replay": {
+        "original_workload_reference": [
+          7,
+          14
+        ],
+        "original_workload_candidate": [
+          7,
+          14
+        ],
+        "candidate_plus_transfer": [
+          7,
+          14
+        ]
+      },
+      "windows_source_line_comparison": {
+        "common_instrumented_lines": 14,
+        "previously_covered_still_hit": 7,
+        "previously_covered_now_unhit": "",
+        "previously_uncovered_now_hit": "",
+        "old_line_no_longer_instrumented_at_mapped_location": "",
+        "newly_instrumented_candidate_locations": "",
+        "transfer_replay_additional_hits": ""
+      }
+    }
+  ],
+  "conclusion": {
+    "evidence": "The Windows replays exactly reproduced both Ubuntu per-file totals. All 5,972 previously hit, uniquely listed source coordinates stayed hit. All 11 unchanged files retained their original covered and total counts. The entire 31-line instrumented expansion and the two new covered lines occur in finance/mod.rs; the original workload hit only new declared parameters at lines 45 and 46. These measurements identify a workload coverage gap for the newer financial transfer path. They provide no evidence of an original calculation regression.",
+    "supplemental": "Running the existing transfer audit added 28 previously uncovered coordinates in the same candidate. Of its 31 newly instrumented lines, only mod.rs:163 remained uncovered. That line returns ResourceBudget when its aggregate descriptor-size or count limit is exceeded. The evidence does not demonstrate that normal public input can reach this boundary.",
+    "branch_ci": "The Objective 07 branch now runs the transfer verifier against the same instrumented CLI after all four original finance oracles. The independent Ubuntu run recorded the augmented result in hosted_follow_up. The historical and earlier release-candidate snapshots retain their original workload and counts.",
+    "hosted_follow_up": {
+      "source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+      "run": 46960300311,
+      "attempt": 1,
+      "job": 143746118255,
+      "job_conclusion": "success",
+      "step": "Measure financial line coverage from tests and independent oracles",
+      "step_conclusion": "success",
+      "completed_utc": "2026-12-02T20:21:30Z",
+      "covered": 6068,
+      "total": 6239,
+      "percent": 97.26,
+      "all_12_file_results_equal_to_windows_augmented_replay": true,
+      "transfer_workload": {
+        "unique_component_requests": 110,
+        "valid_recipes": 108,
+        "total_top_level_projections": 306
+      },
+      "retained_finance_suites": 4,
+      "job_log_sha256": "b47178f19dd820c197e3aad8475be2ac759f7c25728013823c0dbfb29a12b08f"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "run": 46953742937,
+  "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "repository": "daniloatila/universal-calculator-dars",
+  "source_ref": "refs/heads/codex/objective-07-distribution-updates",
+  "signer_workflow": "daniloatila/universal-calculator-dars/.github/workflows/distribution.yml",
+  "oidc_issuer": "https://token.actions.githubusercontent.com",
+  "predicate_type": "https://slsa.dev/provenance/v1",
+  "github_hosted_only": true,
+  "cli_version": "gh version 2.98.0 (2026-08-20)",
+  "native_archives": [
+    "candidate-ios-ipados"
+  ],
+  "verified_packages": [
+    {
+      "artifact": "candidate-ios-ipados/dars-device-unsigned.ipa",
+      "sha256": "d83e367a5331b7d16a78a865e78c6d6a61858c028c25d8cd7782b42ab1088460",
+      "subject": "dars-device-unsigned.ipa",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/attempts/2"
+    },
+    {
+      "artifact": "candidate-ios-ipados/dars-simulator-app.zip",
+      "sha256": "3babdd0b264df7a883d7de192ab1d267b0127e7f00d034f7b9006f6766d48751",
+      "subject": "dars-simulator-app.zip",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/attempts/2"
+    }
+  ],
+  "previous_readback": "native-46953742937.json"
+}

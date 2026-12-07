@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "review_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802668",
+  "harness_commit": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802668/job/146672345358",
+  "conclusion": "failure",
+  "archive_id": 16065482411,
+  "archive_sha256": "sha256:e710bab559b5a1a1a9b261f00dbd945f5dc702b92cedc83d157b899288ad0ce7",
+  "verified_original_packages": {
+    "source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+    "target": "android",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311",
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311/job/143747855040",
+    "archive_id": 15647914456,
+    "archive_digest": "sha256:406b50d2d6a42324a3a144b2e86c61c9ea4eb2afb5153ccf995696af89f2d6f9",
+    "packages": [
+      {
+        "name": "dars-review-debug.aab",
+        "bytes": 95773934,
+        "sha256": "d820dcb8743c1f3955bb4a71402eee82571bbb0e3f3236dd9fb9cbe0cdaf94f0"
+      },
+      {
+        "name": "dars-review-debug.apk",
+        "bytes": 357954447,
+        "sha256": "f9878be01336f35570d3d2f22de0e17d005c41af46925a2a4d66e3bef281efe5"
+      }
+    ]
+  },
+  "results": {
+    "android-insets-diagnostic.json": {
+      "stage": "soft keyboard shown",
+      "insets_source_count": 34,
+      "parsed_sources": [
+        {
+          "type": "navigationBars",
+          "frame": [
+            0,
+            1857,
+            1080,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "systemGestures",
+          "frame": [
+            0,
+            0,
+            78,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "mandatorySystemGestures",
+          "frame": [
+            0,
+            1836,
+            1080,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "tappableElement",
+          "frame": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visible": true
+        },
+        {
+          "type": "systemGestures",
+          "frame": [
+            1002,
+            0,
+            1080,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "statusBars",
+          "frame": [
+            0,
+            0,
+            1080,
+            63
+          ],
+          "visible": true
+        },
+        {
+          "type": "mandatorySystemGestures",
+          "frame": [
+            0,
+            0,
+            1080,
+            63
+          ],
+          "visible": true
+        },
+        {
+          "type": "tappableElement",
+          "frame": [
+            0,
+            0,
+            1080,
+            63
+          ],
+          "visible": true
+        },
+        {
+          "type": "ime",
+          "frame": [
+            0,
+            1048,
+            1080,
+            1920
+          ],
+          "visible": true
+        }
+      ],
+      "baseline": [
+        0,
+        63,
+        1080,
+        1857
+      ],
+      "input_and_viewport_css": {
+        "width": 412,
+        "height": 684,
+        "pixel_ratio": 2.625,
+        "tap_x_css": 206.0952491760254,
+        "tap_y_css": 592.4642944335938
+      },
+      "baseline_bars": {
+        "navigationBars": [
+          0,
+          1857,
+          1080,
+          1920
+        ],
+        "statusBars": [
+          0,
+          0,
+          1080,
+          63
+        ]
+      },
+      "keyboard_bars": {
+        "navigationBars": [
+          0,
+          1857,
+          1080,
+          1920
+        ],
+        "statusBars": [
+          0,
+          0,
+          1080,
+          63
+        ],
+        "ime": [
+          0,
+          1048,
+          1080,
+          1920
+        ]
+      },
+      "keyboard_webview": [
+        0,
+        63,
+        1080,
+        1050
+      ]
+    },
+    "android-webview.json": {
+      "engine": "Android System WebView",
+      "version": "124.0.6367.219",
+      "origin": "http://tauri.localhost",
+      "expression": "6*7",
+      "result": "42",
+      "viewport_css": {
+        "width": 412,
+        "height": 684,
+        "pixel_ratio": 2.625,
+        "tap_x_css": 206.0952491760254,
+        "tap_y_css": 592.4642944335938
+      },
+      "execution": "installed APK in Android emulator"
+    },
+    "emulator-startup.json": {
+      "status": "ready",
+      "api": 35,
+      "abi": "x86_64",
+      "renderer": "software",
+      "acceleration": "kvm",
+      "elapsed_seconds": 30,
+      "starting_free_mib": 84723,
+      "diagnostics": [
+        "INFO         |      Ok: Disk space requirements to run avd: `dars-review` are met",
+        "ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'",
+        "WARNING      | Failed to process .ini file <runner-path> for reading.",
+        "WARNING      | Failed to process .ini file <runner-path> for reading."
+      ]
+    }
+  },
+  "captures": [
+    {
+      "file": "android/replay-47831802668-android-android-system-bars.png",
+      "size_pixels": [
+        1080,
+        1920
+      ],
+      "sha256": "e5b7be7bf93ccea61bcb3875d3282c2d9409f0ff521f3811f61a80a8d12cd449"
+    },
+    {
+      "file": "android/replay-47831802668-android-android-insets-failure.png",
+      "size_pixels": [
+        1080,
+        1920
+      ],
+      "sha256": "fafb2fcc50a015d0a671afe08d8321bb7f3f14f4310043fb866bdae9e357840b"
+    }
+  ]
+}

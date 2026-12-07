@@ -1,0 +1,107 @@
+{
+  "source": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+  "run": 47831802640,
+  "advanced_math_independent": {
+    "scientific-sympy-mpmath": 102,
+    "scientific-complex-mpmath": 75,
+    "algebra-sympy": 184,
+    "calculus-sympy-mpmath": 210,
+    "linear-algebra-sympy-numpy-scipy": 223,
+    "geometry-sympy": 159,
+    "discrete-mathematics-python-sympy": 289,
+    "programmer-python-integers": 368,
+    "converter-fraction-decimal-sympy": 342,
+    "date-time-datetime-calendar-zoneinfo": 403
+  },
+  "math_cli_wasm": {
+    "scientific": 19,
+    "algebra": 28,
+    "calculus": 27,
+    "linear_algebra": 30,
+    "geometry": 32,
+    "discrete-mathematics": 38,
+    "programmer": 36,
+    "converter": 46,
+    "date-time": 49
+  },
+  "finance_independent": {
+    "finance_loans": 128,
+    "investment_business": 87,
+    "tax": 362
+  },
+  "financial_comparison": {
+    "independent": 84,
+    "cli_wasm": 84,
+    "replays": 79
+  },
+  "simulation_replays": 36,
+  "data_lab": {
+    "groups": 23,
+    "native_wasm_requests": 31
+  },
+  "hosted_chromium": 272,
+  "node": 123,
+  "coverage": {
+    "science": {
+      "covered": 6823,
+      "total": 7107,
+      "percent": 96.0
+    },
+    "finance": {
+      "covered": 6068,
+      "total": 6239,
+      "percent": 97.26
+    }
+  },
+  "cli": {
+    "version": "0.9.0",
+    "modules": 22,
+    "operations": 191,
+    "exact": "27021597764222980/3",
+    "replays": [
+      "standard",
+      "financial"
+    ],
+    "tamper": "proof_mismatch",
+    "previous_version": "historical_record",
+    "bounded_stdin": true,
+    "posix_sigint": true,
+    "os": "linux"
+  },
+  "installed_sdk": {
+    "version": "0.9.0",
+    "operations": 191,
+    "exact": "27021597764222980/3",
+    "money": "{\"amount\":\"11268.25\",\"amount_exact\":\"1126825030131969720661201/100000000000000000000\",\"interest\":\"1268.25\",\"interest_exact\":\"126825030131969720661201/100000000000000000000\"}",
+    "rows": 1,
+    "cancelled": "cancelled",
+    "error": "division_by_zero",
+    "recovered": "13",
+    "browser": "159.0.8154.6",
+    "initialWasm": 0,
+    "loadedWasm": 3,
+    "externalRequests": 0,
+    "packageSha256": "7cf71eaecaaff0ae00a3709c41c6b0c8157a44676a43e5dd8b5c957e5168f128",
+    "offlineNpmInstall": true,
+    "independentNativeHost": {
+      "value": "15/2",
+      "updaterCalls": 0
+    },
+    "vite": {
+      "version": "8.3.8",
+      "development": {
+        "result": "27021597764222980/3",
+        "wasm": 1,
+        "externalRequests": 0
+      },
+      "production": {
+        "result": "27021597764222980/3",
+        "wasm": 1,
+        "externalRequests": 0
+      },
+      "emittedAndVerifiedFiles": 45,
+      "engines": 22,
+      "modifiedEngineRejected": true
+    }
+  }
+}

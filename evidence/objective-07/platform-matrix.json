@@ -42,8 +42,24 @@
         "Portable ZIP runtime and MSI lifecycle have separate evidence.",
         "Authenticated upgrade used an isolated test identity, two real DARS versions and a temporary review key."
       ],
-      "candidate_artifact_id": 15640304374,
-      "blocked_by_external_dependency": true
+      "candidate_artifact_id": 16067490858,
+      "blocked_by_external_dependency": true,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "portable_pe": {
+          "architecture": "x86_64",
+          "contains_license": true
+        }
+      },
+      "hosted_webview": {
+        "session_id": 2,
+        "user_interactive": true,
+        "runtime_before": "158.0.4370.45",
+        "runtime_after": "158.0.4370.45",
+        "provisioned": false,
+        "ui_tested": false,
+        "status": "live-process-without-debug-endpoint"
+      }
     },
     {
       "target": "Windows ARM64",
@@ -75,8 +91,15 @@
       "limits": [
         "Portable ZIP runtime and MSI lifecycle have separate evidence."
       ],
-      "candidate_artifact_id": 15641995210,
-      "blocked_by_external_dependency": true
+      "candidate_artifact_id": 16064899425,
+      "blocked_by_external_dependency": true,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "portable_pe": {
+          "architecture": "aarch64",
+          "contains_license": true
+        }
+      }
     },
     {
       "target": "Linux x64",
@@ -100,13 +123,61 @@
       "officially_supported": false,
       "external_dependencies": [],
       "evidence": [
-        "linux/x86_64-unknown-linux-gnu.json"
+        "linux/x86_64-unknown-linux-gnu.json",
+        "linux/replay-47834740005-x86_64-unknown-linux-gnu.json"
       ],
       "limits": [
-        "AppImage extraction and DEB native window were tested separately. RPM installation requires a Fedora receipt."
+        "AppImage was launched from its extracted filesystem. Fedora had no graphical session."
       ],
-      "candidate_artifact_id": 15640577884,
-      "blocked_by_external_dependency": false
+      "candidate_artifact_id": 16065608922,
+      "blocked_by_external_dependency": false,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "appimage_launcher": {
+          "architecture": "x86_64"
+        }
+      },
+      "format_checks": {
+        "DEB": [
+          "install",
+          "native-window",
+          "calculate-6-times-7",
+          "desktop-entry",
+          "uninstall"
+        ],
+        "AppImage": [
+          "extract",
+          "native-window",
+          "calculate-6-times-7"
+        ],
+        "RPM": [
+          "package identity",
+          "dnf install",
+          "RPM verification",
+          "dynamic libraries resolved",
+          "dnf remove"
+        ]
+      },
+      "observed_systems": [
+        "Ubuntu 24.04.5 LTS",
+        "Fedora Linux 44 (container)"
+      ],
+      "rendered_calculations": {
+        "deb": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        },
+        "appimage": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        }
+      }
     },
     {
       "target": "Linux ARM64",
@@ -130,13 +201,61 @@
       "officially_supported": false,
       "external_dependencies": [],
       "evidence": [
-        "linux/aarch64-unknown-linux-gnu.json"
+        "linux/aarch64-unknown-linux-gnu.json",
+        "linux/replay-47834740005-aarch64-unknown-linux-gnu.json"
       ],
       "limits": [
-        "AppImage extraction and DEB native window were tested separately. RPM installation requires a Fedora receipt."
+        "AppImage was launched from its extracted filesystem. Fedora had no graphical session."
       ],
-      "candidate_artifact_id": 15640363917,
-      "blocked_by_external_dependency": false
+      "candidate_artifact_id": 16065387635,
+      "blocked_by_external_dependency": false,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "appimage_launcher": {
+          "architecture": "aarch64"
+        }
+      },
+      "format_checks": {
+        "DEB": [
+          "install",
+          "native-window",
+          "calculate-6-times-7",
+          "desktop-entry",
+          "uninstall"
+        ],
+        "AppImage": [
+          "extract",
+          "native-window",
+          "calculate-6-times-7"
+        ],
+        "RPM": [
+          "package identity",
+          "dnf install",
+          "RPM verification",
+          "dynamic libraries resolved",
+          "dnf remove"
+        ]
+      },
+      "observed_systems": [
+        "Ubuntu 24.04.5 LTS",
+        "Fedora Linux 44 (container)"
+      ],
+      "rendered_calculations": {
+        "deb": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        },
+        "appimage": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        }
+      }
     },
     {
       "target": "macOS Intel x64",
@@ -147,13 +266,13 @@
         "DMG",
         "application bundle"
       ],
-      "update_owner": "verified manual replacement; no native update channel active",
+      "update_owner": "Manual replacement of the application bundle",
       "environment": "hosted native runner",
       "planned": true,
       "compiled": true,
       "packaged": true,
-      "tested": false,
-      "installation_verified": false,
+      "tested": true,
+      "installation_verified": true,
       "update_verified": false,
       "distributed": false,
       "officially_supported": false,
@@ -165,8 +284,18 @@
         "macos/x86_64-apple-darwin.json"
       ],
       "limits": [],
-      "candidate_artifact_id": 15640493962,
-      "blocked_by_external_dependency": true
+      "candidate_artifact_id": 15646202066,
+      "blocked_by_external_dependency": true,
+      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "verified_binary_headers": {
+        "app_bundle": {
+          "architecture": "x86_64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": null,
+          "deployment_floor": "13.0"
+        }
+      }
     },
     {
       "target": "macOS Apple Silicon ARM64",
@@ -177,13 +306,13 @@
         "DMG",
         "application bundle"
       ],
-      "update_owner": "verified manual replacement; no native update channel active",
+      "update_owner": "Manual replacement of the application bundle",
       "environment": "hosted native runner",
       "planned": true,
       "compiled": true,
       "packaged": true,
-      "tested": false,
-      "installation_verified": false,
+      "tested": true,
+      "installation_verified": true,
       "update_verified": false,
       "distributed": false,
       "officially_supported": false,
@@ -195,8 +324,18 @@
         "macos/aarch64-apple-darwin.json"
       ],
       "limits": [],
-      "candidate_artifact_id": 15641286552,
-      "blocked_by_external_dependency": true
+      "candidate_artifact_id": 16066131925,
+      "blocked_by_external_dependency": true,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "app_bundle": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": null,
+          "deployment_floor": "13.0"
+        }
+      }
     },
     {
       "target": "Android emulator",
@@ -210,17 +349,157 @@
       "update_owner": "store / managed installation",
       "environment": "emulator",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
-      "tested": false,
-      "installation_verified": false,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
       "update_verified": false,
       "distributed": false,
       "officially_supported": false,
       "external_dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "android/android.json",
+        "android/replay-47834740005-android.json"
+      ],
       "limits": [],
-      "blocked_by_external_dependency": false
+      "candidate_artifact_id": 16067490082,
+      "blocked_by_external_dependency": false,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "apk": {
+          "abis": {
+            "arm64-v8a": "aarch64",
+            "x86_64": "x86_64"
+          }
+        },
+        "aab": {
+          "abis": {
+            "arm64-v8a": "aarch64",
+            "x86_64": "x86_64"
+          }
+        }
+      },
+      "emulator_startup": "ready",
+      "rendered_calculation": {
+        "engine": "Android System WebView",
+        "version": "124.0.6367.219",
+        "origin": "http://tauri.localhost",
+        "expression": "6*7",
+        "result": "42",
+        "viewport_css": {
+          "width": 412,
+          "height": 684,
+          "pixel_ratio": 2.625,
+          "tap_x_css": 206.0952491760254,
+          "tap_y_css": 592.4642944335938
+        },
+        "execution": "installed APK in Android emulator"
+      },
+      "emulated_lifecycle": [
+        "install",
+        "launch",
+        "calculate-6-times-7",
+        "system-bar-clearance-and-contrast",
+        "show-keyboard-resize-dismiss-and-restore",
+        "home",
+        "resume",
+        "uninstall"
+      ],
+      "native_system_bars_and_keyboard": {
+        "display_pixels": [
+          1080,
+          1920
+        ],
+        "system_bars": {
+          "navigationBars": [
+            0,
+            1857,
+            1080,
+            1920
+          ],
+          "statusBars": [
+            0,
+            0,
+            1080,
+            63
+          ]
+        },
+        "webview": [
+          0,
+          63,
+          1080,
+          1857
+        ],
+        "bar_pixels": {
+          "statusBars": {
+            "background_rgb": [
+              10,
+              20,
+              39
+            ],
+            "foreground_rgb": [
+              255,
+              255,
+              255
+            ],
+            "contrast_ratio": 18.38,
+            "light_pixels": 2505
+          },
+          "navigationBars": {
+            "background_rgb": [
+              10,
+              20,
+              39
+            ],
+            "foreground_rgb": [
+              236,
+              237,
+              238
+            ],
+            "contrast_ratio": 15.68,
+            "light_pixels": 2816
+          }
+        },
+        "keyboard": [
+          0,
+          1048,
+          1080,
+          1920
+        ],
+        "webview_with_keyboard": [
+          0,
+          63,
+          1080,
+          1048
+        ],
+        "restored_webview": [
+          0,
+          63,
+          1080,
+          1857
+        ],
+        "geometry_source": "Android activity native view hierarchy in physical pixels",
+        "accessibility_webviews": {
+          "baseline": [
+            0,
+            63,
+            1080,
+            1857
+          ],
+          "keyboard": [
+            0,
+            63,
+            1080,
+            1050
+          ],
+          "restored": [
+            0,
+            63,
+            1080,
+            1859
+          ]
+        }
+      }
     },
     {
       "target": "Android phone/tablet",
@@ -234,8 +513,8 @@
       "update_owner": "store / managed installation",
       "environment": "physical device",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
+      "compiled": true,
+      "packaged": true,
       "tested": false,
       "installation_verified": false,
       "update_verified": false,
@@ -245,13 +524,31 @@
         "authorized physical device",
         "production signing identity and distribution account"
       ],
-      "evidence": [],
+      "evidence": [
+        "android/android.json"
+      ],
       "limits": [],
-      "blocked_by_external_dependency": true
+      "candidate_artifact_id": 16067490082,
+      "blocked_by_external_dependency": true,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "apk": {
+          "abis": {
+            "arm64-v8a": "aarch64",
+            "x86_64": "x86_64"
+          }
+        },
+        "aab": {
+          "abis": {
+            "arm64-v8a": "aarch64",
+            "x86_64": "x86_64"
+          }
+        }
+      }
     },
     {
       "target": "iOS simulator",
-      "architecture": "ARM64 simulator",
+      "architecture": "aarch64 simulator",
       "deployment_floor": "iOS 17.0 (configured)",
       "runtime": "system WKWebView",
       "package_types": [
@@ -260,17 +557,82 @@
       "update_owner": "store / managed installation",
       "environment": "simulator",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
-      "tested": false,
-      "installation_verified": false,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
       "update_verified": false,
       "distributed": false,
       "officially_supported": false,
       "external_dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json",
+        "ios-ipados/replay-47831802778/replay.json"
+      ],
       "limits": [],
-      "blocked_by_external_dependency": false
+      "candidate_artifact_id": 15649239124,
+      "blocked_by_external_dependency": false,
+      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "verified_binary_headers": {
+        "simulator": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneSimulator"
+          ],
+          "deployment_floor": "17.0"
+        },
+        "device": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneOS"
+          ],
+          "deployment_floor": "17.0"
+        }
+      },
+      "native_lifecycle": [
+        "install",
+        "launch",
+        "screenshot",
+        "read-calculator-labels-in-simulator-frame",
+        "terminate",
+        "uninstall"
+      ],
+      "simulated_device": "iPhone 16e",
+      "simulator_runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "visible_labels": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "simulator_replays": [
+        {
+          "receipt": "ios-ipados/replay-47831802778/replay.json",
+          "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "package_archive_id": 15649239124,
+          "architecture": "aarch64 simulator",
+          "device": "iPhone 16e",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
+        }
+      ]
     },
     {
       "target": "iOS device",
@@ -283,8 +645,8 @@
       "update_owner": "store / managed installation",
       "environment": "physical device",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
+      "compiled": true,
+      "packaged": true,
       "tested": false,
       "installation_verified": false,
       "update_verified": false,
@@ -294,13 +656,37 @@
         "authorized physical device",
         "production signing identity and distribution account"
       ],
-      "evidence": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json"
+      ],
       "limits": [],
-      "blocked_by_external_dependency": true
+      "candidate_artifact_id": 15649239124,
+      "blocked_by_external_dependency": true,
+      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "verified_binary_headers": {
+        "simulator": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneSimulator"
+          ],
+          "deployment_floor": "17.0"
+        },
+        "device": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneOS"
+          ],
+          "deployment_floor": "17.0"
+        }
+      }
     },
     {
       "target": "iPadOS simulator",
-      "architecture": "ARM64 simulator",
+      "architecture": "aarch64 simulator",
       "deployment_floor": "iPadOS 17.0 (configured)",
       "runtime": "system WKWebView",
       "package_types": [
@@ -309,17 +695,84 @@
       "update_owner": "store / managed installation",
       "environment": "simulator",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
-      "tested": false,
-      "installation_verified": false,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
       "update_verified": false,
       "distributed": false,
       "officially_supported": false,
       "external_dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json",
+        "ios-ipados/replay-47831802778/replay.json"
+      ],
       "limits": [],
-      "blocked_by_external_dependency": false
+      "candidate_artifact_id": 15649239124,
+      "blocked_by_external_dependency": false,
+      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "verified_binary_headers": {
+        "simulator": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneSimulator"
+          ],
+          "deployment_floor": "17.0"
+        },
+        "device": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneOS"
+          ],
+          "deployment_floor": "17.0"
+        }
+      },
+      "native_lifecycle": [
+        "install",
+        "launch",
+        "screenshot",
+        "read-calculator-labels-in-simulator-frame",
+        "terminate",
+        "uninstall"
+      ],
+      "simulated_device": "iPad Air 11-inch (M3)",
+      "simulator_runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "visible_labels": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "history"
+      ],
+      "simulator_replays": [
+        {
+          "receipt": "ios-ipados/replay-47831802778/replay.json",
+          "package_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "package_archive_id": 15649239124,
+          "architecture": "aarch64 simulator",
+          "device": "iPad Air 11-inch (M3)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "observed_checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "visible_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
+          ]
+        }
+      ]
     },
     {
       "target": "iPadOS device",
@@ -332,8 +785,8 @@
       "update_owner": "store / managed installation",
       "environment": "physical device",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
+      "compiled": true,
+      "packaged": true,
       "tested": false,
       "installation_verified": false,
       "update_verified": false,
@@ -343,9 +796,33 @@
         "authorized physical device",
         "production signing identity and distribution account"
       ],
-      "evidence": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json"
+      ],
       "limits": [],
-      "blocked_by_external_dependency": true
+      "candidate_artifact_id": 15649239124,
+      "blocked_by_external_dependency": true,
+      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "verified_binary_headers": {
+        "simulator": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneSimulator"
+          ],
+          "deployment_floor": "17.0"
+        },
+        "device": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneOS"
+          ],
+          "deployment_floor": "17.0"
+        }
+      }
     },
     {
       "target": "Chrome",
@@ -396,7 +873,7 @@
         "web-pwa/msedge.json"
       ],
       "limits": [],
-      "browser_version": "158.0.4370.45",
+      "browser_version": "158.0.4370.61",
       "blocked_by_external_dependency": false
     },
     {
@@ -462,21 +939,38 @@
       "update_owner": "browser / site deployment",
       "environment": "hosted Apple Safari",
       "planned": true,
-      "compiled": false,
-      "packaged": false,
-      "tested": false,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
       "installation_verified": false,
       "update_verified": false,
       "distributed": false,
       "officially_supported": false,
       "external_dependencies": [],
-      "evidence": [],
-      "limits": [],
-      "blocked_by_external_dependency": false
+      "evidence": [
+        "macos/aarch64-apple-darwin.json",
+        "macos/safari-visual.json"
+      ],
+      "limits": [
+        "Safari's own driver and the packaged native WKWebView are separate tests.",
+        "The captured frame shows a uniform dark navy area and a scrollbar. Calculator controls and result text are not visible in this image."
+      ],
+      "browser_version": "27.2",
+      "blocked_by_external_dependency": false,
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "verified_binary_headers": {
+        "app_bundle": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": null,
+          "deployment_floor": "13.0"
+        }
+      }
     },
     {
       "target": "Safari iPhone",
-      "architecture": "ARM64 simulator",
+      "architecture": "aarch64 simulator",
       "deployment_floor": null,
       "runtime": "browser with modern JavaScript, WASM and workers",
       "package_types": [
@@ -493,13 +987,63 @@
       "distributed": false,
       "officially_supported": false,
       "external_dependencies": [],
-      "evidence": [],
-      "limits": [],
-      "blocked_by_external_dependency": false
+      "evidence": [
+        "ios-ipados/ios-ipados.json",
+        "ios-ipados/replay-47831802778/replay.json"
+      ],
+      "limits": [
+        "Apple driver enablement: TimeoutExpired"
+      ],
+      "browser_version": "26.2",
+      "blocked_by_external_dependency": false,
+      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "verified_binary_headers": {
+        "simulator": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneSimulator"
+          ],
+          "deployment_floor": "17.0"
+        },
+        "device": {
+          "architecture": "aarch64",
+          "identifier": "io.github.daniloatila.dars",
+          "version": "0.9.0",
+          "platforms": [
+            "iPhoneOS"
+          ],
+          "deployment_floor": "17.0"
+        }
+      },
+      "simulator_replays": [
+        {
+          "receipt": "ios-ipados/replay-47831802778/replay.json",
+          "frontend_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "frontend_archive_id": 15646390214,
+          "architecture": "aarch64 simulator",
+          "readback": {
+            "browser": "Safari",
+            "environment": "iPhone",
+            "kind": "simulator",
+            "version": "26.2",
+            "input_method": "visible-calculator-keypad",
+            "keypad_readback": [],
+            "status": "failed",
+            "stage": "read-input-after-6",
+            "reason": "TimeoutError",
+            "observed_input": "",
+            "observed_result": "0",
+            "observed_canonical": null
+          }
+        }
+      ],
+      "latest_replay_status": "failed"
     },
     {
       "target": "Safari iPad",
-      "architecture": "ARM64 simulator",
+      "architecture": "aarch64 simulator",
       "deployment_floor": null,
       "runtime": "browser with modern JavaScript, WASM and workers",
       "package_types": [
@@ -516,9 +1060,36 @@
       "distributed": false,
       "officially_supported": false,
       "external_dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "ios-ipados/replay-47831802778/replay.json"
+      ],
       "limits": [],
-      "blocked_by_external_dependency": false
+      "blocked_by_external_dependency": false,
+      "simulator_replays": [
+        {
+          "receipt": "ios-ipados/replay-47831802778/replay.json",
+          "frontend_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+          "frontend_archive_id": 15646390214,
+          "architecture": "aarch64 simulator",
+          "readback": {
+            "browser": "Safari",
+            "environment": "iPad",
+            "kind": "simulator",
+            "version": "26.2",
+            "input_method": "visible-calculator-keypad",
+            "keypad_readback": [],
+            "status": "failed",
+            "stage": "read-input-after-6",
+            "reason": "TimeoutError",
+            "observed_input": "",
+            "observed_result": "0",
+            "observed_canonical": null
+          }
+        }
+      ],
+      "latest_replay_status": "failed",
+      "browser_version": "26.2",
+      "source_commit": "c1685da886a812a6c99e43708e478a227ba8fb49"
     },
     {
       "target": "PWA",
@@ -650,6 +1221,45 @@
       "evidence": [],
       "limits": [],
       "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Public web development demo",
+      "architecture": "static web / WASM",
+      "deployment_floor": null,
+      "runtime": "browser with WebAssembly and Web Workers",
+      "package_types": [
+        "static candidate website"
+      ],
+      "update_owner": "GitHub Pages development deployment",
+      "environment": "public HTTPS site observed with Chrome on Windows",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": true,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "web-pwa/public-publish.json",
+        "web-pwa/public-demo.json",
+        "web-pwa/published-artifact-chrome.json"
+      ],
+      "limits": [
+        "This deployment serves the development web demo. Native installation and production release have independent acceptance records."
+      ],
+      "source_commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "publication_commit": "b2b158b5cd18fad39a9e5397f6a701ba45601ee3",
+      "url": "https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance",
+      "browser_version": "158.0.8127.108",
+      "channel": "development",
+      "stable_release": false,
+      "blocked_by_external_dependency": false,
+      "verified_published_bytes_offline": {
+        "environment": "loopback Chrome, exact published bytes",
+        "passed_checks": 9
+      }
     }
   ]
 }

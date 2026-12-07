@@ -1,0 +1,33 @@
+{
+  "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312589",
+  "browser": "Safari 27.2",
+  "capture": "macos/aarch64-apple-darwin-safari-macOS.png",
+  "capture_sha256": "75c02209d197cc69844eff55378e7ce5aa452216a20edbf6d7543ebc94b7f42c",
+  "dimensions_px": [
+    1024,
+    674
+  ],
+  "visual_inspection": "The captured frame shows a uniform dark navy area and a scrollbar. Calculator controls and result text are not visible in this image.",
+  "webdriver": {
+    "browser": "Safari",
+    "environment": "macOS",
+    "version": "27.2",
+    "input_method": "visible-calculator-keypad",
+    "keypad_readback": [
+      "6",
+      "6*",
+      "6*7"
+    ],
+    "rendered_result": "42",
+    "canonical_result": "42",
+    "status": "passed",
+    "checks": [
+      "open-local-production-app",
+      "calculate-6-times-7",
+      "observe-result-42",
+      "capture-screenshot"
+    ]
+  },
+  "native_macos_app_lifecycle": "macos/aarch64-apple-darwin.json"
+}

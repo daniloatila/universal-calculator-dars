@@ -3,20 +3,20 @@
   "browser": "chrome",
   "version": "158.0.8127.108",
   "platform": "win32",
-  "prior_worker_sha256": "d6b7cef16087115e7ff425183770a80a970ce7df7edf3db40f6c6d50e011cea8",
-  "worker_sha256": "533708112f281e6e3493f52f624bdb785578f6a283667df239e3434dbee6507e",
+  "prior_worker_sha256": "f04708f95d21160983aa06f288d91cdd32a3b1d77f3a9120fa7eb03262930644",
+  "worker_sha256": "86c3ffacf329015cddeedab63cf3865091cd42395e3399a734672b5573a9d9b5",
   "synthetic_prior": true,
   "prior_cold": {
     "requests": 22,
     "wasm": 1,
-    "gzip_bytes_per_unique_resource": 278421
+    "gzip_bytes_per_unique_resource": 278448
   },
   "current_cold": {
     "requests": 22,
     "wasm": 1,
-    "gzip_bytes_per_unique_resource": 278403,
-    "navigation_to_control_ms": 270,
-    "control_to_tested_result_ms": 144
+    "gzip_bytes_per_unique_resource": 278432,
+    "navigation_to_control_ms": 460,
+    "control_to_tested_result_ms": 95
   },
   "installability": {
     "browser_check": "Page.getInstallabilityErrors",
@@ -32,47 +32,47 @@
     {
       "name": "Repository subpath, manifest, both PNG icons, offline shell and one initial Rust engine",
       "passed": true,
-      "elapsed_ms": 509
+      "elapsed_ms": 918
     },
     {
       "name": "Visited financial engine prepared for offline reuse",
       "passed": true,
-      "elapsed_ms": 519
+      "elapsed_ms": 3489
     },
     {
       "name": "Incomplete release rejected; open document and both tabs stay on previous release",
       "passed": true,
-      "elapsed_ms": 1761
+      "elapsed_ms": 3789
     },
     {
       "name": "Coherent generation waits for all tabs and permits proof export",
       "passed": true,
-      "elapsed_ms": 2137
+      "elapsed_ms": 1404
     },
     {
       "name": "New generation opens offline and reuses visited financial workspace",
       "passed": true,
-      "elapsed_ms": 1418
+      "elapsed_ms": 2577
     },
     {
       "name": "Synthetic financial demo opens for review and runs locally",
       "passed": true,
-      "elapsed_ms": 504
+      "elapsed_ms": 1046
     },
     {
       "name": "Install, launch and remove the PWA in the isolated Chrome profile",
       "passed": true,
-      "elapsed_ms": 606
+      "elapsed_ms": 1498
     },
     {
       "name": "Current production shell uses only its Standard engine on a cold English visit",
       "passed": true,
-      "elapsed_ms": 532
+      "elapsed_ms": 777
     },
     {
       "name": "Touch input and Arabic RTL on a simulated mobile/tablet viewport",
       "passed": true,
-      "elapsed_ms": 715
+      "elapsed_ms": 1110
     }
   ]
 }

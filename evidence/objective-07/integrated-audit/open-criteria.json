@@ -1,0 +1,17 @@
+[
+  {
+    "pt": "O APK da candidata passou na reexecução por hash, incluindo cálculo, teclado, retorno ao aplicativo e desinstalação. A matriz completa com o medidor corrigido e os testes da Apple ainda está em execução.",
+    "en": "The source-bound APK passed calculation, keyboard geometry, resume and uninstall in an exact-package replay. The full matrix with the corrected probe and Apple tests is still running.",
+    "evidence": "integrated-audit/verification-ci.json"
+  },
+  {
+    "pt": "O aplicativo exibiu controles nos simuladores de iPhone e iPad na execução de diagnóstico. A primeira interação WebDriver no Safari móvel deixou a expressão vazia. A repetição mede separadamente a ativação dos botões no DOM, o resultado canônico e os toques entregues pelo navegador.",
+    "en": "The app displayed controls in iPhone and iPad simulators in the diagnostic run. The initial mobile Safari WebDriver click left the expression empty. The follow-up tests distinguish DOM button activation, the canonical result and delivered touch gestures.",
+    "evidence": "ios-ipados/README.md"
+  },
+  {
+    "pt": "As atestações anteriores têm recibos próprios. A lista de pacotes e as atestações da rodada corrigida dependem da conclusão dos jobs nativos.",
+    "en": "Earlier attestations have independent receipts. A complete package list and attestations for the corrected matrix depend on the remaining native jobs.",
+    "evidence": "provenance/README.md"
+  }
+]

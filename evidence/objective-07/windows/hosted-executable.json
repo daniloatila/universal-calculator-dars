@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "repository": "daniloatila/universal-calculator-dars",
+  "branch": "codex/objective-07-distribution-updates",
+  "commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "run_id": 47832592130,
+  "run_attempt": 1,
+  "windows_job_id": 146675074142,
+  "windows_job_conclusion": "success",
+  "artifact_id": 16064754617,
+  "archive_sha256": "d663fca9e399db4362651102f84e0f07f04891be92510dddf3bae42208b05015",
+  "archive_bytes": 8689121,
+  "retention_expires_utc": "2026-12-08T13:51:20Z",
+  "target": "windows-x64",
+  "exe_sha256": "5cdb3289824bbf29bb006cf64398a4351072be0ad1ddba0bb73ccd6e25011794",
+  "exe_bytes": 26828800,
+  "exe_version": "0.9.0",
+  "pe_machine": "AMD64 (0x8664)",
+  "signature_status": "NotSigned",
+  "packaged_wasm_receipt_count": 22,
+  "packaged_wasm_receipt": [
+    {
+      "name": "dars_tool_wasm_bg-_R_URYHL.wasm",
+      "sha256": "cc5061de0886f2e4df4c8d9d3e4620c8d3420b6f6303b520eb4d660795bda218"
+    },
+    {
+      "name": "dars_tool_wasm_bg-6cgV-1bi.wasm",
+      "sha256": "1afbcaee326793fa45d3ffdd04a09221f9bed1c5452c31e2efe6a06c95e0c5b1"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BeBJzz5s.wasm",
+      "sha256": "409a9201c5de201a3cef03fe960e5c89b41e5302fb5a08be27612512be60ba73"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BG1mad6D.wasm",
+      "sha256": "d795417ba958790061894ccd5cbf1a2cfd9cd4cc815d55b64d6d813dea3642b3"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BsBcn3YK.wasm",
+      "sha256": "979c4f4756b79abbd853ae49655c6354c57f61a8806bbc033aea006d9b38a397"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BZGH27zO.wasm",
+      "sha256": "2a23aa291a12003b6c672ed9311c05d83f1aa06785056924f3474c3500c1bd49"
+    },
+    {
+      "name": "dars_tool_wasm_bg-C7m9zuUj.wasm",
+      "sha256": "ab33ed22aa27a819f151073ca4ff0cfac6f581410915974377d90c876b7d5997"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CjB8Emmy.wasm",
+      "sha256": "60580444203e60ec69b2bd1826bfc290da5c811786c3dc4435a67d6c74fe8a4d"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CJd_taIu.wasm",
+      "sha256": "bbcb6744656dec5295ebf672c3baf105d989110ac39a9fb30e7f4690423742f6"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CoRmQPW6.wasm",
+      "sha256": "c03331224f3e1a5cb88b6c68edd14c2ce551a4b548002df705c8b1b80606bbe3"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CoVHzsa_.wasm",
+      "sha256": "017e7f2706aaf8c58e49bf7fc69d353d04baba665117eacd07d9572ab0002a33"
+    },
+    {
+      "name": "dars_tool_wasm_bg-cURIIyzv.wasm",
+      "sha256": "0d95d0c2a9c7299afb541a76b20a427941343db15cd8c4acede962f74873d00b"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CWKbQpJ9.wasm",
+      "sha256": "b35ba9f42932d893c08faf85cc719ecbf1c0ede92fb3c6e59b11e73139eeba63"
+    },
+    {
+      "name": "dars_tool_wasm_bg-D3niGr5S.wasm",
+      "sha256": "c9ee5863dbbd3d838249b32e0dcf1d9bc15b385ffaed43fee7277907adbf5e67"
+    },
+    {
+      "name": "dars_tool_wasm_bg-Da62Lu1p.wasm",
+      "sha256": "459c34ce4c417c1712746a72f5467e2d5635141930b4cf773442c359c671554b"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DDLAlkxF.wasm",
+      "sha256": "00ebcc51c526ba89466aa50eb2cda4cd5cf3fcbe88bf3d14aa411e68e6c49057"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DMzYKI_X.wasm",
+      "sha256": "8c302e02c4c0a6f6c47927f71a421ae00c5bda1d09ebd4c9edbc80cbc3ed8258"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DQ82YrZB.wasm",
+      "sha256": "e46f98af2f5dc0708d0371de51d67ed679244f8b813a2b52adac55912bebb171"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DwompAtk.wasm",
+      "sha256": "1cefc983405af6d95c27ebff96dd848094f59b620ea6cf22db2812a2557ea1a7"
+    },
+    {
+      "name": "dars_tool_wasm_bg-GsCNMSFO.wasm",
+      "sha256": "2c038dff957ca81e4c6a5ab283534575dcdb6b92369b461396ec4efd43876e3c"
+    },
+    {
+      "name": "dars_tool_wasm_bg-yulyJAHz.wasm",
+      "sha256": "a02c38771902a2d8daf492e166c558764122c5a421a52af44f183c536326b702"
+    },
+    {
+      "name": "dars_wasm_bg-CEcC4yuK.wasm",
+      "sha256": "12d4bb23fdb5c811557db767be1de2706c9c86e3ad71d29774597fc010eab4ef"
+    }
+  ],
+  "checked_at_utc": "2026-12-07T13:51:47.2628323Z"
+}

@@ -1,0 +1,50 @@
+{
+  "devices": [
+    {
+      "device": "iPhone 16e",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "kind": "simulator",
+      "checks": [
+        "install",
+        "launch",
+        "screenshot",
+        "read-calculator-labels-in-simulator-frame",
+        "terminate",
+        "uninstall"
+      ],
+      "rendered_labels": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ]
+    },
+    {
+      "device": "iPad Air 11-inch (M3)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "kind": "simulator",
+      "checks": [
+        "install",
+        "launch",
+        "screenshot",
+        "read-calculator-labels-in-simulator-frame",
+        "terminate",
+        "uninstall"
+      ],
+      "rendered_labels": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "history"
+      ]
+    }
+  ],
+  "host_architecture": "arm64",
+  "os": "26.7.2",
+  "xcode": "Xcode 26.6\nBuild version 17F113",
+  "failures": [
+    "iPhone: Safari probe exit 1",
+    "iPad: Safari probe exit 1"
+  ]
+}

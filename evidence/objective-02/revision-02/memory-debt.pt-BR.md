@@ -91,3 +91,7 @@ As duas versões rodaram no mesmo Windows físico com perfis novos do WebView2. 
 | Variação física do sistema em relação ao ambiente inicial | 120889344 | 187289600 |
 
 [0.6.1](../../objective-06/revision-01/physical-windows-comparison.json)
+
+## Acompanhamento do Objetivo 07
+
+Três sessões pareadas compararam a 0.6.2 e a 0.9.0 no mesmo computador Windows. A memória privada residente da candidata em repouso na Standard mediu 114,21, 117,33 e 115,10 MiB. As diferenças de RAM física em uso no sistema inteiro foram 170,99, 216,20 e 59,19 MiB. Na terceira sessão a diferença do sistema para a 0.6.2 foi negativa, o que evidencia a influência de outras atividades. A meta de menos de 100 MB de RAM física incremental atribuível ao DARS e a retenção prolongada continuam em aberto. [Resultados das duas versões](../../objective-07/memory-debt.pt-BR.md)

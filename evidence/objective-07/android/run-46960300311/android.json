@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "target": "android",
+  "commit": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311/job/143753377291",
+  "conclusion": "failure",
+  "artifact_id": 15647914456,
+  "archive_digest_github": "sha256:406b50d2d6a42324a3a144b2e86c61c9ea4eb2afb5153ccf995696af89f2d6f9",
+  "artifact_manifest_sha256": "41b6ddaba663021abb72340a05a0b21c7a31e15e1c5da6d0275c50233071fd03",
+  "files": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 176,
+      "sha256": "d8bd69a846e6a0fd245f0f1fa3bc76f05d06f4e4bcd507ecec8478f4139a4deb"
+    },
+    {
+      "name": "android-insets-diagnostic.json",
+      "bytes": 1507,
+      "sha256": "dc458a35b3573cf001b881cf93c65f410a483511d9fbd0e5c0d6dc10a54d53b1"
+    },
+    {
+      "name": "android-insets-failure.png",
+      "bytes": 112287,
+      "sha256": "bea22a52d43d1f540af1b1fa9b125339c5b8aa196e0afc8c816d165e87cc19cb"
+    },
+    {
+      "name": "android-webview.json",
+      "bytes": 203,
+      "sha256": "73908f39a464761cf28e3d0f32ae77a333150a7359f0704d99f6494cdf048786"
+    },
+    {
+      "name": "dars-review-debug.aab",
+      "bytes": 95773934,
+      "sha256": "d820dcb8743c1f3955bb4a71402eee82571bbb0e3f3236dd9fb9cbe0cdaf94f0"
+    },
+    {
+      "name": "dars-review-debug.apk",
+      "bytes": 357954447,
+      "sha256": "f9878be01336f35570d3d2f22de0e17d005c41af46925a2a4d66e3bef281efe5"
+    },
+    {
+      "name": "emulator-startup.json",
+      "bytes": 497,
+      "sha256": "e880d638e6a6d973fd2cf550384cc0224dd67e6c0926709a7644281f48b6e93e"
+    }
+  ],
+  "smoke": {
+    "emulator-startup.json": {
+      "status": "ready",
+      "api": 35,
+      "abi": "x86_64",
+      "renderer": "software",
+      "acceleration": "kvm",
+      "elapsed_seconds": 30,
+      "starting_free_mib": 84720,
+      "diagnostics": [
+        "INFO         |      Ok: Disk space requirements to run avd: `dars-review` are met",
+        "ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'",
+        "WARNING      | Failed to process .ini file <runner-path> for reading.",
+        "WARNING      | Failed to process .ini file <runner-path> for reading."
+      ]
+    },
+    "android-webview.json": {
+      "engine": "Android System WebView",
+      "version": "124.0.6367.219",
+      "origin": "http://tauri.localhost",
+      "expression": "6*7",
+      "result": "42",
+      "execution": "installed APK in Android emulator"
+    },
+    "android-insets-diagnostic.json": {
+      "stage": "baseline without IME",
+      "insets_source_count": 34,
+      "parsed_sources": [
+        {
+          "type": "navigationBars",
+          "frame": [
+            0,
+            1857,
+            1080,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "systemGestures",
+          "frame": [
+            0,
+            0,
+            78,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "mandatorySystemGestures",
+          "frame": [
+            0,
+            1836,
+            1080,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "tappableElement",
+          "frame": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visible": true
+        },
+        {
+          "type": "systemGestures",
+          "frame": [
+            1002,
+            0,
+            1080,
+            1920
+          ],
+          "visible": true
+        },
+        {
+          "type": "ime",
+          "frame": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "visible": false
+        },
+        {
+          "type": "statusBars",
+          "frame": [
+            0,
+            0,
+            1080,
+            63
+          ],
+          "visible": true
+        },
+        {
+          "type": "mandatorySystemGestures",
+          "frame": [
+            0,
+            0,
+            1080,
+            63
+          ],
+          "visible": true
+        },
+        {
+          "type": "tappableElement",
+          "frame": [
+            0,
+            0,
+            1080,
+            63
+          ],
+          "visible": true
+        }
+      ],
+      "accessibility_classes": {
+        "android.widget.FrameLayout": 3,
+        "android.widget.LinearLayout": 2,
+        "android.webkit.WebView": 1
+      }
+    }
+  },
+  "inspected_binary_headers": {
+    "apk": {
+      "abis": {
+        "arm64-v8a": "aarch64",
+        "x86_64": "x86_64"
+      }
+    },
+    "aab": {
+      "abis": {
+        "arm64-v8a": "aarch64",
+        "x86_64": "x86_64"
+      }
+    }
+  },
+  "build_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311/job/143747855040",
+  "input_archive_digest_github": "sha256:d2092498b122ef5acb35f25e6b2a45d9333e0a232e9a232e1e6ea2e0d0422b7d",
+  "failed_steps": [
+    "Install the same APK and calculate in an Android emulator on a fresh runner"
+  ]
+}

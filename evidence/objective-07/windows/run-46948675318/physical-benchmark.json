@@ -1,0 +1,2923 @@
+{
+  "baseline": {
+    "sha256": "485c5af14b86b9cc4c6b347e8956d659e2b3ec08c9f5d18e42c0456671293828",
+    "webview": "158.0.4370.45",
+    "startup_to_result_ms": 756.9188000000004,
+    "standard_ui_ms": [
+      31.840699999998833,
+      28.615700000000288,
+      63.88260000000082,
+      47.83219999999892,
+      28.09140000000116,
+      50.772399999999834,
+      47.822400000000926,
+      61.757299999999304,
+      61.75429999999869,
+      45.90859999999884,
+      63.40560000000005,
+      46.72700000000077
+    ],
+    "median_standard_ui_ms": 47.82729999999992,
+    "phases": {
+      "ambient": {
+        "state": "missing",
+        "count": 6,
+        "intervalSeconds": 5.07116295,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17279291392,
+          "p95": 17315581952,
+          "p99": 17315581952
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29456920576,
+          "p95": 29534294016,
+          "p99": 29534294016
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 0
+      },
+      "startup_visible": {
+        "state": "visible",
+        "count": 1,
+        "intervalSeconds": 0,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 1,
+              "p50": 383291392,
+              "p95": 383291392,
+              "p99": 383291392
+            },
+            "privateWorkingSetBytes": {
+              "count": 1,
+              "p50": 95121408,
+              "p95": 95121408,
+              "p99": 95121408
+            },
+            "privateBytes": {
+              "count": 1,
+              "p50": 191119360,
+              "p95": 191119360,
+              "p99": 191119360
+            },
+            "sharedCommitBytes": {
+              "count": 1,
+              "p50": 90591232,
+              "p95": 90591232,
+              "p99": 90591232
+            },
+            "sharedWorkingSetBytes": {
+              "count": 1,
+              "p50": 288169984,
+              "p95": 288169984,
+              "p99": 288169984
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 1,
+              "p50": 31584256,
+              "p95": 31584256,
+              "p99": 31584256
+            },
+            "privateWorkingSetBytes": {
+              "count": 1,
+              "p50": 4050944,
+              "p95": 4050944,
+              "p99": 4050944
+            },
+            "privateBytes": {
+              "count": 1,
+              "p50": 6021120,
+              "p95": 6021120,
+              "p99": 6021120
+            },
+            "sharedCommitBytes": {
+              "count": 1,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 1,
+              "p50": 27533312,
+              "p95": 27533312,
+              "p99": 27533312
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 1,
+              "p50": 351707136,
+              "p95": 351707136,
+              "p99": 351707136
+            },
+            "privateWorkingSetBytes": {
+              "count": 1,
+              "p50": 91070464,
+              "p95": 91070464,
+              "p99": 91070464
+            },
+            "privateBytes": {
+              "count": 1,
+              "p50": 185098240,
+              "p95": 185098240,
+              "p99": 185098240
+            },
+            "sharedCommitBytes": {
+              "count": 1,
+              "p50": 85012480,
+              "p95": 85012480,
+              "p99": 85012480
+            },
+            "sharedWorkingSetBytes": {
+              "count": 1,
+              "p50": 260636672,
+              "p95": 260636672,
+              "p99": 260636672
+            }
+          }
+        },
+        "cpuOneLogicalPercent": null,
+        "systemPhysicalBytes": {
+          "count": 1,
+          "p50": 17406963712,
+          "p95": 17406963712,
+          "p99": 17406963712
+        },
+        "systemCommitBytes": {
+          "count": 1,
+          "p50": 29675601920,
+          "p95": 29675601920,
+          "p99": 29675601920
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 7
+      },
+      "standard_visible": {
+        "state": "visible",
+        "count": 6,
+        "intervalSeconds": 5.10407235,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 413106176,
+              "p95": 413364224,
+              "p99": 413364224
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 105431040,
+              "p95": 108494848,
+              "p99": 108494848
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 251154432,
+              "p95": 253177856,
+              "p99": 253177856
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 92475392,
+              "p95": 98852864,
+              "p99": 98852864
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 307671040,
+              "p95": 307806208,
+              "p99": 307806208
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 31584256,
+              "p95": 31584256,
+              "p99": 31584256
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 4050944,
+              "p95": 4050944,
+              "p99": 4050944
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 6021120,
+              "p95": 6021120,
+              "p99": 6021120
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 27533312,
+              "p95": 27533312,
+              "p99": 27533312
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 381521920,
+              "p95": 381779968,
+              "p99": 381779968
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 101380096,
+              "p95": 104443904,
+              "p99": 104443904
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 245133312,
+              "p95": 247156736,
+              "p99": 247156736
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 86896640,
+              "p95": 93274112,
+              "p99": 93274112
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 280137728,
+              "p95": 280272896,
+              "p99": 280272896
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 1.2245124229087387,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17428807680,
+          "p95": 17490526208,
+          "p99": 17490526208
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29753917440,
+          "p95": 29835395072,
+          "p99": 29835395072
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 7
+      },
+      "standard_idle": {
+        "state": "visible",
+        "count": 6,
+        "intervalSeconds": 5.0860831,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 428978176,
+              "p95": 430395392,
+              "p99": 430395392
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 120016896,
+              "p95": 121348096,
+              "p99": 121348096
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 272633856,
+              "p95": 277659648,
+              "p99": 277659648
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 92475392,
+              "p95": 98111488,
+              "p99": 98111488
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 308961280,
+              "p95": 309047296,
+              "p99": 309047296
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 31584256,
+              "p95": 31584256,
+              "p99": 31584256
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 4050944,
+              "p95": 4050944,
+              "p99": 4050944
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 6021120,
+              "p95": 6021120,
+              "p99": 6021120
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 27533312,
+              "p95": 27533312,
+              "p99": 27533312
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 397393920,
+              "p95": 398811136,
+              "p99": 398811136
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 115965952,
+              "p95": 117297152,
+              "p99": 117297152
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 266612736,
+              "p95": 271638528,
+              "p99": 271638528
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 86896640,
+              "p95": 92532736,
+              "p99": 92532736
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 281427968,
+              "p95": 281513984,
+              "p99": 281513984
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 2.4576869379110224,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17435660288,
+          "p95": 17503596544,
+          "p99": 17503596544
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29742383104,
+          "p95": 29851193344,
+          "p99": 29851193344
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 7
+      },
+      "minimized_0": {
+        "state": "minimized",
+        "count": 4,
+        "intervalSeconds": 3.053510900000001,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 476008448,
+              "p95": 486268928,
+              "p99": 486268928
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 137830400,
+              "p95": 139759616,
+              "p99": 139759616
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 334184448,
+              "p95": 402530304,
+              "p99": 402530304
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 106987520,
+              "p95": 125321216,
+              "p99": 125321216
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 340357120,
+              "p95": 348438528,
+              "p99": 348438528
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 33525760,
+              "p95": 33525760,
+              "p99": 33525760
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 4288512,
+              "p95": 4288512,
+              "p99": 4288512
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 6090752,
+              "p95": 6090752,
+              "p99": 6090752
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 29237248,
+              "p95": 29237248,
+              "p99": 29237248
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 442482688,
+              "p95": 452743168,
+              "p99": 452743168
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 133541888,
+              "p95": 135471104,
+              "p99": 135471104
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 328093696,
+              "p95": 396439552,
+              "p99": 396439552
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 101408768,
+              "p95": 119742464,
+              "p99": 119742464
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 311119872,
+              "p95": 319201280,
+              "p99": 319201280
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 5.6287665454215325,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17521442816,
+          "p95": 17538650112,
+          "p99": 17538650112
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 29832458240,
+          "p95": 29917155328,
+          "p99": 29917155328
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "restored_0": {
+        "state": "visible",
+        "count": 4,
+        "intervalSeconds": 3.048382450000001,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 520007680,
+              "p95": 524787712,
+              "p99": 524787712
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 155406336,
+              "p95": 160518144,
+              "p99": 160518144
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 488132608,
+              "p95": 490983424,
+              "p99": 490983424
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 100757504,
+              "p95": 116420608,
+              "p99": 116420608
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 364601344,
+              "p95": 364908544,
+              "p99": 364908544
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 34164736,
+              "p95": 34164736,
+              "p99": 34164736
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 4919296,
+              "p95": 4919296,
+              "p99": 4919296
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 6647808,
+              "p95": 6647808,
+              "p99": 6647808
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 29245440,
+              "p95": 29245440,
+              "p99": 29245440
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 485842944,
+              "p95": 490622976,
+              "p99": 490622976
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 150487040,
+              "p95": 155598848,
+              "p99": 155598848
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 481484800,
+              "p95": 484335616,
+              "p99": 484335616
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 95178752,
+              "p95": 110841856,
+              "p99": 110841856
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 335355904,
+              "p95": 335663104,
+              "p99": 335663104
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 1.5377007566750682,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17540943872,
+          "p95": 17617940480,
+          "p99": 17617940480
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 30005559296,
+          "p95": 30092857344,
+          "p99": 30092857344
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 8
+      },
+      "after_close": {
+        "state": "missing",
+        "count": 6,
+        "intervalSeconds": 5.087839899999999,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17253621760,
+          "p95": 17377390592,
+          "p99": 17377390592
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29421461504,
+          "p95": 29616701440,
+          "p99": 29616701440
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 0
+      }
+    },
+    "standard_idle_memory": {
+      "tree_private_resident_p50_bytes": 120016896,
+      "tree_private_commit_p50_bytes": 272633856,
+      "tree_working_set_p50_bytes": 428978176,
+      "tree_shared_working_set_sum_p50_bytes": 308961280,
+      "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 156368896
+    },
+    "remaining_processes": 0,
+    "descendants_cleared_ms": 135.85109999999986
+  },
+  "candidate": {
+    "sha256": "38de5b202e8ee3676c0d3099e6b701060e7ac787a14e75da1e5be5ab3ad5d373",
+    "webview": "158.0.4370.45",
+    "startup_to_result_ms": 687.4867999999988,
+    "standard_ui_ms": [
+      28.914300000004005,
+      24.96259999999893,
+      56.60239999999612,
+      28.14089999999851,
+      23.69789999999921,
+      26.573199999998906,
+      49.66560000000027,
+      26.89929999999731,
+      51.844199999999546,
+      47.384500000000116,
+      47.59610000000248,
+      48.57130000000325
+    ],
+    "median_standard_ui_ms": 38.14940000000206,
+    "phases": {
+      "ambient": {
+        "state": "missing",
+        "count": 6,
+        "intervalSeconds": 5.0538386,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17247383552,
+          "p95": 17257062400,
+          "p99": 17257062400
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29416222720,
+          "p95": 29424975872,
+          "p99": 29424975872
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 0
+      },
+      "startup_visible": {
+        "state": "visible",
+        "count": 1,
+        "intervalSeconds": 0,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 1,
+              "p50": 387252224,
+              "p95": 387252224,
+              "p99": 387252224
+            },
+            "privateWorkingSetBytes": {
+              "count": 1,
+              "p50": 98435072,
+              "p95": 98435072,
+              "p99": 98435072
+            },
+            "privateBytes": {
+              "count": 1,
+              "p50": 195649536,
+              "p95": 195649536,
+              "p99": 195649536
+            },
+            "sharedCommitBytes": {
+              "count": 1,
+              "p50": 90591232,
+              "p95": 90591232,
+              "p99": 90591232
+            },
+            "sharedWorkingSetBytes": {
+              "count": 1,
+              "p50": 288817152,
+              "p95": 288817152,
+              "p99": 288817152
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 1,
+              "p50": 31899648,
+              "p95": 31899648,
+              "p99": 31899648
+            },
+            "privateWorkingSetBytes": {
+              "count": 1,
+              "p50": 4153344,
+              "p95": 4153344,
+              "p99": 4153344
+            },
+            "privateBytes": {
+              "count": 1,
+              "p50": 6078464,
+              "p95": 6078464,
+              "p99": 6078464
+            },
+            "sharedCommitBytes": {
+              "count": 1,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 1,
+              "p50": 27746304,
+              "p95": 27746304,
+              "p99": 27746304
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 1,
+              "p50": 355352576,
+              "p95": 355352576,
+              "p99": 355352576
+            },
+            "privateWorkingSetBytes": {
+              "count": 1,
+              "p50": 94281728,
+              "p95": 94281728,
+              "p99": 94281728
+            },
+            "privateBytes": {
+              "count": 1,
+              "p50": 189571072,
+              "p95": 189571072,
+              "p99": 189571072
+            },
+            "sharedCommitBytes": {
+              "count": 1,
+              "p50": 85012480,
+              "p95": 85012480,
+              "p99": 85012480
+            },
+            "sharedWorkingSetBytes": {
+              "count": 1,
+              "p50": 261070848,
+              "p95": 261070848,
+              "p99": 261070848
+            }
+          }
+        },
+        "cpuOneLogicalPercent": null,
+        "systemPhysicalBytes": {
+          "count": 1,
+          "p50": 17424785408,
+          "p95": 17424785408,
+          "p99": 17424785408
+        },
+        "systemCommitBytes": {
+          "count": 1,
+          "p50": 29698650112,
+          "p95": 29698650112,
+          "p99": 29698650112
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 7
+      },
+      "standard_visible": {
+        "state": "visible",
+        "count": 6,
+        "intervalSeconds": 5.104719949999999,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 413917184,
+              "p95": 414212096,
+              "p99": 414212096
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 106078208,
+              "p95": 109268992,
+              "p99": 109268992
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 250286080,
+              "p95": 252391424,
+              "p99": 252391424
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 92475392,
+              "p95": 98852864,
+              "p99": 98852864
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 307843072,
+              "p95": 308019200,
+              "p99": 308019200
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 31903744,
+              "p95": 31903744,
+              "p99": 31903744
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 4153344,
+              "p95": 4153344,
+              "p99": 4153344
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 6078464,
+              "p95": 6078464,
+              "p99": 6078464
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 27750400,
+              "p95": 27750400,
+              "p99": 27750400
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 382013440,
+              "p95": 382308352,
+              "p99": 382308352
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 101924864,
+              "p95": 105115648,
+              "p99": 105115648
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 244207616,
+              "p95": 246312960,
+              "p99": 246312960
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 86896640,
+              "p95": 93274112,
+              "p99": 93274112
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 280092672,
+              "p95": 280268800,
+              "p99": 280268800
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 1.5304463470126313,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17416585216,
+          "p95": 17435906048,
+          "p99": 17435906048
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29726461952,
+          "p95": 29758197760,
+          "p99": 29758197760
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 7
+      },
+      "standard_idle": {
+        "state": "visible",
+        "count": 6,
+        "intervalSeconds": 5.092036100000001,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 428920832,
+              "p95": 432771072,
+              "p99": 432771072
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 119758848,
+              "p95": 123510784,
+              "p99": 123510784
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 268374016,
+              "p95": 281022464,
+              "p99": 281022464
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 92475392,
+              "p95": 97062912,
+              "p99": 97062912
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 309161984,
+              "p95": 309272576,
+              "p99": 309272576
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 31903744,
+              "p95": 31903744,
+              "p99": 31903744
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 4153344,
+              "p95": 4153344,
+              "p99": 4153344
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 6078464,
+              "p95": 6078464,
+              "p99": 6078464
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 27750400,
+              "p95": 27750400,
+              "p99": 27750400
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 397017088,
+              "p95": 400867328,
+              "p99": 400867328
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 115605504,
+              "p95": 119357440,
+              "p99": 119357440
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 262295552,
+              "p95": 274944000,
+              "p99": 274944000
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 86896640,
+              "p95": 91484160,
+              "p99": 91484160
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 281411584,
+              "p95": 281522176,
+              "p99": 281522176
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0.9205551390336764,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17426677760,
+          "p95": 17509679104,
+          "p99": 17509679104
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29719920640,
+          "p95": 29870907392,
+          "p99": 29870907392
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 7
+      },
+      "graph-lab_0": {
+        "state": "visible",
+        "count": 3,
+        "intervalSeconds": 2.0333850999999994,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 630669312,
+              "p95": 634470400,
+              "p99": 634470400
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 223870976,
+              "p95": 225972224,
+              "p99": 225972224
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 428904448,
+              "p95": 430964736,
+              "p99": 430964736
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 119222272,
+              "p95": 119697408,
+              "p99": 119697408
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 408219648,
+              "p95": 408498176,
+              "p99": 408498176
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 38064128,
+              "p95": 38064128,
+              "p99": 38064128
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 4952064,
+              "p95": 4952064,
+              "p99": 4952064
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 6742016,
+              "p95": 6742016,
+              "p99": 6742016
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 33112064,
+              "p95": 33112064,
+              "p99": 33112064
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 592605184,
+              "p95": 596406272,
+              "p99": 596406272
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 218918912,
+              "p95": 221020160,
+              "p99": 221020160
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 422162432,
+              "p95": 424222720,
+              "p99": 424222720
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 113643520,
+              "p95": 114118656,
+              "p99": 114118656
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 375107584,
+              "p95": 375386112,
+              "p99": 375386112
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 6.147384477244376,
+        "systemPhysicalBytes": {
+          "count": 3,
+          "p50": 17592918016,
+          "p95": 17633792000,
+          "p99": 17633792000
+        },
+        "systemCommitBytes": {
+          "count": 3,
+          "p50": 30018338816,
+          "p95": 30090133504,
+          "p99": 30090133504
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "data-lab_0": {
+        "state": "visible",
+        "count": 3,
+        "intervalSeconds": 2.0343160500000015,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 641896448,
+              "p95": 641912832,
+              "p99": 641912832
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 231096320,
+              "p95": 231292928,
+              "p99": 231292928
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 439513088,
+              "p95": 439779328,
+              "p99": 439779328
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 119304192,
+              "p95": 119304192,
+              "p99": 119304192
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 410718208,
+              "p95": 410816512,
+              "p99": 410816512
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 39108608,
+              "p95": 39108608,
+              "p99": 39108608
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 4276224,
+              "p95": 4276224,
+              "p99": 4276224
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 6086656,
+              "p95": 6086656,
+              "p99": 6086656
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 34832384,
+              "p95": 34832384,
+              "p99": 34832384
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 602787840,
+              "p95": 602804224,
+              "p99": 602804224
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 226820096,
+              "p95": 227016704,
+              "p99": 227016704
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 433426432,
+              "p95": 433692672,
+              "p99": 433692672
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 113725440,
+              "p95": 113725440,
+              "p99": 113725440
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 375885824,
+              "p95": 375984128,
+              "p99": 375984128
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0.768071411519365,
+        "systemPhysicalBytes": {
+          "count": 3,
+          "p50": 17573511168,
+          "p95": 17574932480,
+          "p99": 17574932480
+        },
+        "systemCommitBytes": {
+          "count": 3,
+          "p50": 29980524544,
+          "p95": 29986607104,
+          "p99": 29986607104
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "minimized_0": {
+        "state": "minimized",
+        "count": 4,
+        "intervalSeconds": 3.075702950000003,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 489897984,
+              "p95": 497942528,
+              "p99": 497942528
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 133054464,
+              "p95": 144707584,
+              "p99": 144707584
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 360681472,
+              "p95": 451174400,
+              "p99": 451174400
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 111964160,
+              "p95": 138051584,
+              "p99": 138051584
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 356843520,
+              "p95": 357068800,
+              "p99": 357068800
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 39759872,
+              "p95": 39759872,
+              "p99": 39759872
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 4923392,
+              "p95": 4923392,
+              "p99": 4923392
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 6754304,
+              "p95": 6754304,
+              "p99": 6754304
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 34836480,
+              "p95": 34836480,
+              "p99": 34836480
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 450138112,
+              "p95": 458182656,
+              "p99": 458182656
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 128131072,
+              "p95": 139784192,
+              "p99": 139784192
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 353927168,
+              "p95": 444420096,
+              "p99": 444420096
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 106385408,
+              "p95": 132472832,
+              "p99": 132472832
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 322007040,
+              "p95": 322232320,
+              "p99": 322232320
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 3.048083690916898,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17546162176,
+          "p95": 17607614464,
+          "p99": 17607614464
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 29888987136,
+          "p95": 29987000320,
+          "p99": 29987000320
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "restored_0": {
+        "state": "visible",
+        "count": 4,
+        "intervalSeconds": 3.0587505999999993,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 582168576,
+              "p95": 584613888,
+              "p99": 584613888
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 205418496,
+              "p95": 207581184,
+              "p99": 207581184
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 508772352,
+              "p95": 511647744,
+              "p99": 511647744
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 111964160,
+              "p95": 127365120,
+              "p99": 127365120
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 376750080,
+              "p95": 377032704,
+              "p99": 377032704
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 40140800,
+              "p95": 40140800,
+              "p99": 40140800
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 5300224,
+              "p95": 5300224,
+              "p99": 5300224
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 7335936,
+              "p95": 7335936,
+              "p99": 7335936
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 34840576,
+              "p95": 34840576,
+              "p99": 34840576
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 542027776,
+              "p95": 544473088,
+              "p99": 544473088
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 200118272,
+              "p95": 202280960,
+              "p99": 202280960
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 501436416,
+              "p95": 504311808,
+              "p99": 504311808
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 106385408,
+              "p95": 121786368,
+              "p99": 121786368
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 341909504,
+              "p95": 342192128,
+              "p99": 342192128
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 2.5541474352305813,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17549389824,
+          "p95": 17623965696,
+          "p99": 17623965696
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 30024159232,
+          "p95": 30137536512,
+          "p99": 30137536512
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 8
+      },
+      "graph-lab_1": {
+        "state": "visible",
+        "count": 3,
+        "intervalSeconds": 2.0451816,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 592875520,
+              "p95": 593940480,
+              "p99": 593940480
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 208211968,
+              "p95": 209289216,
+              "p99": 209289216
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 521031680,
+              "p95": 522272768,
+              "p99": 522272768
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 118452224,
+              "p95": 118452224,
+              "p99": 118452224
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 384651264,
+              "p95": 384663552,
+              "p99": 384663552
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 39809024,
+              "p95": 39809024,
+              "p99": 39809024
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 4968448,
+              "p95": 4968448,
+              "p99": 4968448
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 6758400,
+              "p95": 6758400,
+              "p99": 6758400
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 34840576,
+              "p95": 34840576,
+              "p99": 34840576
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 553066496,
+              "p95": 554131456,
+              "p99": 554131456
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 203243520,
+              "p95": 204320768,
+              "p99": 204320768
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 514273280,
+              "p95": 515514368,
+              "p99": 515514368
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 112873472,
+              "p95": 112873472,
+              "p99": 112873472
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 349810688,
+              "p95": 349822976,
+              "p99": 349822976
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0,
+        "systemPhysicalBytes": {
+          "count": 3,
+          "p50": 17537855488,
+          "p95": 17538977792,
+          "p99": 17538977792
+        },
+        "systemCommitBytes": {
+          "count": 3,
+          "p50": 30020349952,
+          "p95": 30024929280,
+          "p99": 30024929280
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "data-lab_1": {
+        "state": "visible",
+        "count": 3,
+        "intervalSeconds": 2.0459827000000077,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 603144192,
+              "p95": 604553216,
+              "p99": 604553216
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 209154048,
+              "p95": 209362944,
+              "p99": 209362944
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 486711296,
+              "p95": 521175040,
+              "p99": 521175040
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 118095872,
+              "p95": 118452224,
+              "p99": 118452224
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 395116544,
+              "p95": 395190272,
+              "p99": 395190272
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 39096320,
+              "p95": 39104512,
+              "p99": 39104512
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 4263936,
+              "p95": 4263936,
+              "p99": 4263936
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 6053888,
+              "p95": 6053888,
+              "p99": 6053888
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 5513216,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 34832384,
+              "p95": 34840576,
+              "p99": 34840576
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 564047872,
+              "p95": 565456896,
+              "p99": 565456896
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 204890112,
+              "p95": 205099008,
+              "p99": 205099008
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 480657408,
+              "p95": 515121152,
+              "p99": 515121152
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 112582656,
+              "p95": 112873472,
+              "p99": 112873472
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 360284160,
+              "p95": 360357888,
+              "p99": 360357888
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 1.5273833938087493,
+        "systemPhysicalBytes": {
+          "count": 3,
+          "p50": 17521836032,
+          "p95": 17523875840,
+          "p99": 17523875840
+        },
+        "systemCommitBytes": {
+          "count": 3,
+          "p50": 29978574848,
+          "p95": 30005350400,
+          "p99": 30005350400
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "minimized_1": {
+        "state": "minimized",
+        "count": 4,
+        "intervalSeconds": 3.0565415499999946,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 532979712,
+              "p95": 534495232,
+              "p99": 534495232
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 164696064,
+              "p95": 166146048,
+              "p99": 166146048
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 526991360,
+              "p95": 531726336,
+              "p99": 531726336
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 113836032,
+              "p95": 124780544,
+              "p99": 124780544
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 368226304,
+              "p95": 368349184,
+              "p99": 368349184
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 39759872,
+              "p95": 39759872,
+              "p99": 39759872
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 4927488,
+              "p95": 4927488,
+              "p99": 4927488
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 6758400,
+              "p95": 6758400,
+              "p99": 6758400
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5513216,
+              "p95": 5513216,
+              "p99": 5513216
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 34832384,
+              "p95": 34832384,
+              "p99": 34832384
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 493219840,
+              "p95": 494735360,
+              "p99": 494735360
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 159768576,
+              "p95": 161218560,
+              "p99": 161218560
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 520232960,
+              "p95": 524967936,
+              "p99": 524967936
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 108322816,
+              "p95": 119267328,
+              "p99": 119267328
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 333393920,
+              "p95": 333516800,
+              "p99": 333516800
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0.5111986781269185,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17497395200,
+          "p95": 17503076352,
+          "p99": 17503076352
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 29982527488,
+          "p95": 30001610752,
+          "p99": 30001610752
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "restored_1": {
+        "state": "visible",
+        "count": 4,
+        "intervalSeconds": 3.054222600000001,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 561188864,
+              "p95": 563367936,
+              "p99": 563367936
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 176394240,
+              "p95": 178450432,
+              "p99": 178450432
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 547094528,
+              "p95": 550215680,
+              "p99": 550215680
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 113901568,
+              "p95": 125173760,
+              "p99": 125173760
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 384794624,
+              "p95": 384991232,
+              "p99": 384991232
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 40153088,
+              "p95": 40153088,
+              "p99": 40153088
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 5300224,
+              "p95": 5300224,
+              "p99": 5300224
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 7335936,
+              "p95": 7335936,
+              "p99": 7335936
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 34852864,
+              "p95": 34852864,
+              "p99": 34852864
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 521035776,
+              "p95": 523214848,
+              "p99": 523214848
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 171094016,
+              "p95": 173150208,
+              "p99": 173150208
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 539758592,
+              "p95": 542879744,
+              "p99": 542879744
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 108322816,
+              "p95": 119595008,
+              "p99": 119595008
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 349941760,
+              "p95": 350138368,
+              "p99": 350138368
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 4.092694487952514,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17531064320,
+          "p95": 17549021184,
+          "p99": 17549021184
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 30035587072,
+          "p95": 30047338496,
+          "p99": 30047338496
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 8
+      },
+      "graph-lab_2": {
+        "state": "visible",
+        "count": 3,
+        "intervalSeconds": 2.0287063999999955,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 572157952,
+              "p95": 572424192,
+              "p99": 572424192
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 181133312,
+              "p95": 181415936,
+              "p99": 181415936
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 533917696,
+              "p95": 534495232,
+              "p99": 534495232
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 118292480,
+              "p95": 118292480,
+              "p99": 118292480
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 391008256,
+              "p95": 391024640,
+              "p99": 391024640
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 39837696,
+              "p95": 39837696,
+              "p99": 39837696
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 4984832,
+              "p95": 4984832,
+              "p99": 4984832
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 6774784,
+              "p95": 6774784,
+              "p99": 6774784
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 34852864,
+              "p95": 34852864,
+              "p99": 34852864
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 532320256,
+              "p95": 532586496,
+              "p99": 532586496
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 176148480,
+              "p95": 176431104,
+              "p99": 176431104
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 527142912,
+              "p95": 527720448,
+              "p99": 527720448
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 112713728,
+              "p95": 112713728,
+              "p99": 112713728
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 356155392,
+              "p95": 356171776,
+              "p99": 356171776
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0.7701952337706449,
+        "systemPhysicalBytes": {
+          "count": 3,
+          "p50": 17647218688,
+          "p95": 17664503808,
+          "p99": 17664503808
+        },
+        "systemCommitBytes": {
+          "count": 3,
+          "p50": 30227976192,
+          "p95": 30256291840,
+          "p99": 30256291840
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "data-lab_2": {
+        "state": "visible",
+        "count": 3,
+        "intervalSeconds": 2.044297799999993,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 574935040,
+              "p95": 575713280,
+              "p99": 575713280
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 181829632,
+              "p95": 182607872,
+              "p99": 182607872
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 507375616,
+              "p95": 531783680,
+              "p99": 531783680
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 118423552,
+              "p95": 118423552,
+              "p99": 118423552
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 393105408,
+              "p95": 393105408,
+              "p99": 393105408
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 39133184,
+              "p95": 39133184,
+              "p99": 39133184
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 4280320,
+              "p95": 4280320,
+              "p99": 4280320
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 6070272,
+              "p95": 6070272,
+              "p99": 6070272
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 34852864,
+              "p95": 34852864,
+              "p99": 34852864
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 3,
+              "p50": 535801856,
+              "p95": 536580096,
+              "p99": 536580096
+            },
+            "privateWorkingSetBytes": {
+              "count": 3,
+              "p50": 177549312,
+              "p95": 178327552,
+              "p99": 178327552
+            },
+            "privateBytes": {
+              "count": 3,
+              "p50": 501305344,
+              "p95": 525713408,
+              "p99": 525713408
+            },
+            "sharedCommitBytes": {
+              "count": 3,
+              "p50": 112844800,
+              "p95": 112844800,
+              "p99": 112844800
+            },
+            "sharedWorkingSetBytes": {
+              "count": 3,
+              "p50": 358252544,
+              "p95": 358252544,
+              "p99": 358252544
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0,
+        "systemPhysicalBytes": {
+          "count": 3,
+          "p50": 17725382656,
+          "p95": 17940811776,
+          "p99": 17940811776
+        },
+        "systemCommitBytes": {
+          "count": 3,
+          "p50": 30381518848,
+          "p95": 30498086912,
+          "p99": 30498086912
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "minimized_2": {
+        "state": "minimized",
+        "count": 4,
+        "intervalSeconds": 3.039218099999998,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 502644736,
+              "p95": 503750656,
+              "p99": 503750656
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 136691712,
+              "p95": 138452992,
+              "p99": 138452992
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 543100928,
+              "p95": 548675584,
+              "p99": 548675584
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 113836032,
+              "p95": 124977152,
+              "p99": 124977152
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 365297664,
+              "p95": 366399488,
+              "p99": 366399488
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 40157184,
+              "p95": 40157184,
+              "p99": 40157184
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 5304320,
+              "p95": 5304320,
+              "p99": 5304320
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 7340032,
+              "p95": 7340032,
+              "p99": 7340032
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 34852864,
+              "p95": 34852864,
+              "p99": 34852864
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 462487552,
+              "p95": 463593472,
+              "p99": 463593472
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 131387392,
+              "p95": 133148672,
+              "p99": 133148672
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 535760896,
+              "p95": 541335552,
+              "p99": 541335552
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 108257280,
+              "p95": 119398400,
+              "p99": 119398400
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 330444800,
+              "p95": 331546624,
+              "p99": 331546624
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17522962432,
+          "p95": 18004045824,
+          "p99": 18004045824
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 30034472960,
+          "p95": 30693617664,
+          "p99": 30693617664
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 8
+      },
+      "restored_2": {
+        "state": "visible",
+        "count": 4,
+        "intervalSeconds": 3.060101950000004,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 533823488,
+              "p95": 547516416,
+              "p99": 547516416
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 152535040,
+              "p95": 164409344,
+              "p99": 164409344
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 548339712,
+              "p95": 553721856,
+              "p99": 553721856
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 113836032,
+              "p95": 124977152,
+              "p99": 124977152
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 381329408,
+              "p95": 383107072,
+              "p99": 383107072
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 39796736,
+              "p95": 40919040,
+              "p99": 40919040
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 4943872,
+              "p95": 6066176,
+              "p99": 6066176
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 6774784,
+              "p95": 9134080,
+              "p99": 9134080
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 5578752,
+              "p95": 5578752,
+              "p99": 5578752
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 34852864,
+              "p95": 34852864,
+              "p99": 34852864
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 4,
+              "p50": 494026752,
+              "p95": 507719680,
+              "p99": 507719680
+            },
+            "privateWorkingSetBytes": {
+              "count": 4,
+              "p50": 147550208,
+              "p95": 159465472,
+              "p99": 159465472
+            },
+            "privateBytes": {
+              "count": 4,
+              "p50": 541564928,
+              "p95": 546947072,
+              "p99": 546947072
+            },
+            "sharedCommitBytes": {
+              "count": 4,
+              "p50": 108257280,
+              "p95": 119398400,
+              "p99": 119398400
+            },
+            "sharedWorkingSetBytes": {
+              "count": 4,
+              "p50": 346476544,
+              "p95": 348254208,
+              "p99": 348254208
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 7.1484546454408076,
+        "systemPhysicalBytes": {
+          "count": 4,
+          "p50": 17525616640,
+          "p95": 17535725568,
+          "p99": 17535725568
+        },
+        "systemCommitBytes": {
+          "count": 4,
+          "p50": 30066823168,
+          "p95": 30077464576,
+          "p99": 30077464576
+        },
+        "workersAtEnd": 1,
+        "processesAtEnd": 8
+      },
+      "after_close": {
+        "state": "missing",
+        "count": 6,
+        "intervalSeconds": 5.086148549999998,
+        "processMemory": {
+          "tree": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "host": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          },
+          "auxiliary": {
+            "workingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "privateBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedCommitBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            },
+            "sharedWorkingSetBytes": {
+              "count": 6,
+              "p50": 0,
+              "p95": 0,
+              "p99": 0
+            }
+          }
+        },
+        "cpuOneLogicalPercent": 0,
+        "systemPhysicalBytes": {
+          "count": 6,
+          "p50": 17269592064,
+          "p95": 17379704832,
+          "p99": 17379704832
+        },
+        "systemCommitBytes": {
+          "count": 6,
+          "p50": 29414440960,
+          "p95": 29589803008,
+          "p99": 29589803008
+        },
+        "workersAtEnd": 0,
+        "processesAtEnd": 0
+      }
+    },
+    "standard_idle_memory": {
+      "tree_private_resident_p50_bytes": 119758848,
+      "tree_private_commit_p50_bytes": 268374016,
+      "tree_working_set_p50_bytes": 428920832,
+      "tree_shared_working_set_sum_p50_bytes": 309161984,
+      "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 179294208
+    },
+    "remaining_processes": 0,
+    "descendants_cleared_ms": 137.69090000000142
+  },
+  "offline_update_status_ipc": {
+    "status": {
+      "state": "incompatible",
+      "blocked": false,
+      "installed": "0.9.0",
+      "version": null,
+      "channel": "experimental",
+      "platform": "windows",
+      "architecture": "x64",
+      "package": "external",
+      "reason": "externalPackage"
+    },
+    "samplesMs": [
+      0.6000000238418579,
+      0.29999998211860657,
+      0.20000001788139343,
+      0.29999998211860657,
+      0.20000001788139343,
+      0.29999998211860657,
+      0.20000001788139343,
+      0.5999999940395355,
+      0.4000000059604645,
+      0.29999998211860657,
+      0.09999999403953552
+    ]
+  },
+  "note": "Physical-in-use delta subtracts the ambient median of the same run from its idle median. Private resident memory and private commit measure different resources. Summing working sets can count shared pages more than once. The whole-system delta includes other applications and cannot prove DARS increment alone."
+}

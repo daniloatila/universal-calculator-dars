@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "run": 46948675318,
+  "source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+  "repository": "daniloatila/universal-calculator-dars",
+  "source_ref": "refs/heads/codex/objective-07-distribution-updates",
+  "signer_workflow": "daniloatila/universal-calculator-dars/.github/workflows/distribution.yml",
+  "oidc_issuer": "https://token.actions.githubusercontent.com",
+  "predicate_type": "https://slsa.dev/provenance/v1",
+  "github_hosted_only": true,
+  "cli_version": "gh version 2.98.0 (2026-08-20)",
+  "native_archives": [
+    "candidate-aarch64-pc-windows-msvc",
+    "candidate-aarch64-unknown-linux-gnu",
+    "candidate-android",
+    "candidate-x86_64-apple-darwin",
+    "candidate-x86_64-pc-windows-msvc",
+    "candidate-x86_64-unknown-linux-gnu"
+  ],
+  "verified_packages": [
+    {
+      "artifact": "candidate-aarch64-pc-windows-msvc/dars-portable-aarch64-pc-windows-msvc.zip",
+      "sha256": "3ff0efce3cced754fee9b2ae13f2e77a9f671280772794514899966fdd4a8093",
+      "subject": "dars-portable-aarch64-pc-windows-msvc.zip",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-aarch64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_arm64-setup.exe",
+      "sha256": "00090f2f265aad542f3a174e61309767e3a87d01d3eff6626de5a2cd8e8ac3db",
+      "subject": "Universal Calculator (DARS)_0.9.0_arm64-setup.exe",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-aarch64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_arm64_en-US.msi",
+      "sha256": "1b30ac959d8d44cd1d9c173127918a47676479178d5d2af0c453b11275e58ea1",
+      "subject": "Universal Calculator (DARS)_0.9.0_arm64_en-US.msi",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-aarch64-unknown-linux-gnu/Universal Calculator (DARS)-0.9.0-1.aarch64.rpm",
+      "sha256": "b635c1ffb69cc4a1ce9c4519b6801394391ce265c129a978b6a06cab099f05c7",
+      "subject": "Universal Calculator (DARS)-0.9.0-1.aarch64.rpm",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-aarch64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_aarch64.AppImage",
+      "sha256": "e61cee9274a7d95402729388d1ad50fed6a90559d5fdc92de8418a031cc3ca6a",
+      "subject": "Universal Calculator (DARS)_0.9.0_aarch64.AppImage",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-aarch64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_arm64.deb",
+      "sha256": "9e993a8b4ac4886c6290af6212124622e7a19fec5b4b1bc31b61344fe3e4765d",
+      "subject": "Universal Calculator (DARS)_0.9.0_arm64.deb",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-android/dars-review-debug.aab",
+      "sha256": "25b29d57563f42ada041cfd6b391a31e7c349706d80755658239a1739ae2cded",
+      "subject": "dars-review-debug.aab",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-android/dars-review-debug.apk",
+      "sha256": "d1b47e7ce335bedcf7569a2cecb2b7ee6ae074cb7c02f986987c7dec646f59b9",
+      "subject": "dars-review-debug.apk",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-apple-darwin/Universal Calculator (DARS)_0.9.0_x64.dmg",
+      "sha256": "a314307c08862dad710653812760394a13ce72a807d01f9abdb73a128300258a",
+      "subject": "Universal Calculator (DARS)_0.9.0_x64.dmg",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-apple-darwin/dars-app-x86_64-apple-darwin.zip",
+      "sha256": "ad974db29d1deeb6fa6e6706d03f3411227dead8ecfcb822b914f9c19d5138b1",
+      "subject": "dars-app-x86_64-apple-darwin.zip",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-pc-windows-msvc/dars-portable-x86_64-pc-windows-msvc.zip",
+      "sha256": "7c8a0535a476424339e62c0619251de81ca84657d5b8d55425c22684bc05474e",
+      "subject": "dars-portable-x86_64-pc-windows-msvc.zip",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_x64-setup.exe",
+      "sha256": "bc13b89c483b736e9d9f7d7d2f3062232aa164e4fbd3431d0b58437f1dee621b",
+      "subject": "Universal Calculator (DARS)_0.9.0_x64-setup.exe",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-pc-windows-msvc/Universal Calculator (DARS)_0.9.0_x64_en-US.msi",
+      "sha256": "25e6b062604504c58358f46d2e86649ab453fa2c706f0af0b2888de0b78e4502",
+      "subject": "Universal Calculator (DARS)_0.9.0_x64_en-US.msi",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-unknown-linux-gnu/Universal Calculator (DARS)-0.9.0-1.x86_64.rpm",
+      "sha256": "51934ad00c875d21a57cd53c02c9f3d12e43b3eb08d42c9aba9a048a232cfd6f",
+      "subject": "Universal Calculator (DARS)-0.9.0-1.x86_64.rpm",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_amd64.AppImage",
+      "sha256": "361801d972e1144e384f6de6cd7ed82b6c9a69593c3c0a52dc9a088d09235c04",
+      "subject": "Universal Calculator (DARS)_0.9.0_amd64.AppImage",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    },
+    {
+      "artifact": "candidate-x86_64-unknown-linux-gnu/Universal Calculator (DARS)_0.9.0_amd64.deb",
+      "sha256": "1c89ea22e9968a7c634a651dd4f6c7530fc2d807ac826cef865bb5d6e608f268",
+      "subject": "Universal Calculator (DARS)_0.9.0_amd64.deb",
+      "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46948675318/attempts/1"
+    }
+  ]
+}

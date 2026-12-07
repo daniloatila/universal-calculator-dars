@@ -1,26 +1,76 @@
 {
   "schema": 1,
   "target": "aarch64-apple-darwin",
-  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
-  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
-  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616833",
-  "conclusion": "failure",
-  "artifact_id": 15641286552,
-  "archive_digest_github": "sha256:53910d0ee30bfae9331e2b364d3d7c6de414b5ae78defd78f1f7ca1ed01cd605",
-  "artifact_manifest_sha256": "fd01f7f43cbd30f3ebf4e005a978b7c1c97e28b321d42bad78504b9cce56c026",
+  "commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312589",
+  "conclusion": "success",
+  "artifact_id": 16066131925,
+  "archive_digest_github": "sha256:f7bc3bf78c4c8ffe2e519920f10e66678565eb5c9bad250b2f1524596ea7e0f1",
+  "artifact_manifest_sha256": "dcffbf93e22b97df374e1fe5b2cb4994b22ea980540846c47d000d7cfb4ee1d0",
   "files": [
     {
       "name": "Universal Calculator (DARS)_0.9.0_aarch64.dmg",
-      "bytes": 8414883,
-      "sha256": "9300d7e4a2ceae365ec0c23a08352d9c30d676d81d4b65d572d711210e90ae1d"
+      "bytes": 8460836,
+      "sha256": "acc608cd79b68b3e3da544e8e6503013603ceb160ef7b0a6437e1433cec69d15"
     },
     {
       "name": "dars-app-aarch64-apple-darwin.zip",
-      "bytes": 8370376,
-      "sha256": "f198c693b655e1d97348d082ec867f093f495d41f1f6112d1b04725604e3f745"
+      "bytes": 8437525,
+      "sha256": "ffffcc3b45b90ccf8d60a058394f1ab6757f40398685c905605a3638437b5976"
+    },
+    {
+      "name": "safari-macOS.json",
+      "bytes": 383,
+      "sha256": "152a6552e8edece93b292efc11f1644220f06c6effd0e5afd31fd4c6b158850b"
+    },
+    {
+      "name": "safari-macOS.png",
+      "bytes": 20079,
+      "sha256": "75c02209d197cc69844eff55378e7ce5aa452216a20edbf6d7543ebc94b7f42c"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 279,
+      "sha256": "b5e7c58c2fd29666217a4e2adaff8c67289c285e54393d2884a5391d0b86600b"
     }
   ],
-  "smoke": {},
+  "smoke": {
+    "smoke.json": {
+      "dmg": [
+        "read-only-mount",
+        "copy",
+        "bundle-identity",
+        "launch-process",
+        "exit"
+      ],
+      "architecture": "arm64",
+      "host_architecture": "arm64",
+      "os": "26.7.2",
+      "xcode": "Xcode 26.6\nBuild version 17F113",
+      "gatekeeper_notarization": "not verified"
+    },
+    "safari-macOS.json": {
+      "browser": "Safari",
+      "environment": "macOS",
+      "version": "27.2",
+      "input_method": "visible-calculator-keypad",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ]
+    }
+  },
   "inspected_binary_headers": {
     "app_bundle": {
       "architecture": "aarch64",
@@ -29,8 +79,5 @@
       "platforms": null,
       "deployment_floor": "13.0"
     }
-  },
-  "failed_steps": [
-    "Run python3 scripts/distribution/smoke.py macos artifacts/native"
-  ]
+  }
 }

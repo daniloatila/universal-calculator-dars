@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "target": "ios-ipados",
+  "commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143745516471",
+  "conclusion": "failure",
+  "artifact_id": 15649239124,
+  "archive_digest_github": "sha256:6a38921f1f214179a61bb6d1440ecffbd4a3c8eda3a4f15f1a4b859df5a0b5b4",
+  "artifact_manifest_sha256": "8ce13fe96219edd73c378a161f642ed5e9029dccf3506bda20be683f61e2de7a",
+  "files": [
+    {
+      "name": "dars-device-unsigned.ipa",
+      "bytes": 7413281,
+      "sha256": "d83e367a5331b7d16a78a865e78c6d6a61858c028c25d8cd7782b42ab1088460"
+    },
+    {
+      "name": "dars-simulator-app.zip",
+      "bytes": 23302811,
+      "sha256": "3babdd0b264df7a883d7de192ab1d267b0127e7f00d034f7b9006f6766d48751"
+    },
+    {
+      "name": "iPad-simulator.png",
+      "bytes": 262906,
+      "sha256": "8a2f69896934b6a591c63ca772c87db5f2e12ec1850e8ff6a1c05adc0867ed31"
+    },
+    {
+      "name": "iPhone-simulator.png",
+      "bytes": 66165,
+      "sha256": "8578e723c2e38f2303e965f868e9ba360f9feeaabe5530e80ec75f0d41bde553"
+    },
+    {
+      "name": "safari-iPhone.json",
+      "bytes": 158,
+      "sha256": "e0ea1c21a282965f00b6252185ad9a6808c270fd6330da37ba9ea55bb1a73627"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 650,
+      "sha256": "c2704f5662c62873a6e16ce2036ca646faa2f56a9c3572ab6c284adc6fe1e5e6"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "devices": [
+        {
+          "device": "iPhone 16e",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "terminate",
+            "uninstall"
+          ]
+        },
+        {
+          "device": "iPad Air 11-inch (M3)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "screenshot",
+            "terminate",
+            "uninstall"
+          ]
+        }
+      ],
+      "host_architecture": "arm64",
+      "os": "26.7.2",
+      "xcode": "Xcode 26.6\nBuild version 17F113"
+    },
+    "safari-iPhone.json": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "status": "unavailable",
+      "reason": "Apple driver enablement: TimeoutExpired"
+    }
+  },
+  "inspected_binary_headers": {
+    "simulator": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    },
+    "device": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": [
+        "iPhoneOS"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "failed_steps": [
+    "Build unsigned device IPA and exercise iPhone and iPad simulators"
+  ]
+}

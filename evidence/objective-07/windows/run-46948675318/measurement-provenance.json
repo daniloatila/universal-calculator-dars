@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "shipping_source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+  "review_artifact_id": 15644146497,
+  "candidate_sha256": "38de5b202e8ee3676c0d3099e6b701060e7ac787a14e75da1e5be5ab3ad5d373",
+  "compared_baseline": "0.6.2",
+  "hosted_windows_job": 143704225760,
+  "environment": "physical Windows x64; same WebView runtime and isolated profiles",
+  "method": "Complete earlier Chrome execution, validate hosted ZIP, PE versions, archived MSI-independent standalone executable, manifest and all 22 package WASM digests. Run one paired baseline/candidate measurement on the same machine. The separate signed per-user NSIS exercise is recorded under updater/.",
+  "controlled_chrome": {
+    "suite": "272 passed (6.3m)",
+    "finished_utc": "2026-12-02T19:20:13.3446751Z"
+  },
+  "probe_corrections": [
+    {
+      "initial_run_started_utc": "2026-12-02T19:27:31.7133115Z",
+      "observed": "A valid exported 0.9.0 dimensional proof encountered an inherited test expectation of 0.6.2. The initial partial pair was excluded from medians.",
+      "action": "Read the expected engine version from the validated candidate receipt; historical 0.6.1/0.6.2 defaults preserved."
+    },
+    {
+      "observed": "The finance wrapper rejected the explicit 0.9.0 version before running the finance tests. The full paired retry and historical suite had succeeded.",
+      "action": "Add exactly 0.9.0 to the existing version allowlist and rerun the finance phase separately."
+    }
+  ],
+  "accepted_timing": {
+    "paired_and_historical_start_utc": "2026-12-02T19:29:57.0210813Z",
+    "paired_and_historical_end_utc": "2026-12-02T19:31:52.3243729Z",
+    "finance_start_utc": "2026-12-02T19:32:50.4972790Z",
+    "finance_end_utc": "2026-12-02T19:33:49.3300430Z"
+  },
+  "probe_files": {
+    "scripts/verify-science-desktop.mjs": {
+      "at_shipping_commit": "4f8f5e174dd164d2f8eaa2600ac0450c70532a7b",
+      "tested_git_blob": "eda92861bbb8b50bcf575e1f14e903fd838b0366"
+    },
+    "scripts/verify-flow-dimensions-ui.mjs": {
+      "at_shipping_commit": "62cf01fec665ac8c7f6f076450c8e73ff91bc05b",
+      "tested_git_blob": "67f7cf3c899ad51b37fb403611f3c53406ec77e5"
+    },
+    "scripts/verify-finance-desktop.mjs": {
+      "at_shipping_commit": "95c1ed6928c0b715801ff9e091b30ca08a08704a",
+      "tested_git_blob": "55d0a2bd4b749737fcffced5c8edb5637e42e083"
+    }
+  },
+  "raw_session_sha256": {
+    "paired-desktop/baseline.json": "44ee947372e14688d60febc63b00c3faad4298a6af13128aeff590166872ad83",
+    "paired-desktop/candidate.json": "2a85436b6793502072586a6d43dc4f9e6198424b60cd34f9b17e101101042f46",
+    "historical.json": "e6058b3787b2d27a62ef89cf97b47cd0f10e595711b62402d4c91eba53a69779",
+    "native-grants.json": "c8c718f76e0dcc76b3b14bfd00e60c7ae880c259fdb5a9b4c6f418cf4a2eb4b9",
+    "finance-offline.json": "4c2c418057dfe0c0b9e90aba0113481579e8fdddce756c747bf9462931287ed3",
+    "finance-comparison/after-windows.json": "c82addd778a9065354908459ec82edcd97290d3176fe3bd27a066ae4f2ad5925"
+  },
+  "limits": [
+    "One baseline and one accepted candidate process session; each used twelve UI calculations and six idle samples. Differences do not establish a general performance improvement.",
+    "The idle-minus-ambient system RAM delta includes other activity. Summed working sets can count shared pages more than once. Physical incremental RAM and long-term retention remain open.",
+    "The local Chrome suite ended before measurement. Unrelated system activity was neither suspended nor attributed to the application."
+  ]
+}

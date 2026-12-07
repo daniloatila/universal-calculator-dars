@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "target": "aarch64-apple-darwin",
+  "commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143723686641",
+  "conclusion": "success",
+  "artifact_id": 15646566571,
+  "archive_digest_github": "sha256:06d332178fc1cec7b5a6cc65441c63a95ea4522ef26b02ce964280c6a0a2f38c",
+  "artifact_manifest_sha256": "d73c5f27e51bf97af8c5e06376cd9892d919448ad28bdfcd8e0433ce6c5b32f7",
+  "files": [
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_aarch64.dmg",
+      "bytes": 8416958,
+      "sha256": "f2f21b0ec8a909ea4cc4cddbac6e9fd2a70da25fd62610449e0422964a7ad3c2"
+    },
+    {
+      "name": "dars-app-aarch64-apple-darwin.zip",
+      "bytes": 8385203,
+      "sha256": "940e242fb8c4ae0b655b24051ee72d52dfd18e96f33565ef619f2fc34017d1d9"
+    },
+    {
+      "name": "safari-macOS.json",
+      "bytes": 224,
+      "sha256": "d26167f5a45690cc24eb758134934c87c06b5fc32417363f26354ac4619d0528"
+    },
+    {
+      "name": "safari-macOS.png",
+      "bytes": 20207,
+      "sha256": "f7259b69ca3bcd1a70dcda46b1f7aa03201b6543965bcd2179e99c7b326a7192"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 279,
+      "sha256": "b5e7c58c2fd29666217a4e2adaff8c67289c285e54393d2884a5391d0b86600b"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "dmg": [
+        "read-only-mount",
+        "copy",
+        "bundle-identity",
+        "launch-process",
+        "exit"
+      ],
+      "architecture": "arm64",
+      "host_architecture": "arm64",
+      "os": "26.7.2",
+      "xcode": "Xcode 26.6\nBuild version 17F113",
+      "gatekeeper_notarization": "not verified"
+    },
+    "safari-macOS.json": {
+      "browser": "Safari",
+      "environment": "macOS",
+      "version": "27.2",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ]
+    }
+  },
+  "inspected_binary_headers": {
+    "app_bundle": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": null,
+      "deployment_floor": "13.0"
+    }
+  }
+}

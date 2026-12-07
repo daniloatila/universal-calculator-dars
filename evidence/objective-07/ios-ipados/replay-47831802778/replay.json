@@ -1,0 +1,140 @@
+{
+  "replay_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802778",
+  "replay_commit": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+  "replay_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802778/job/146672352170",
+  "conclusion": "failure",
+  "archive_id": 16065559672,
+  "archive_digest": "sha256:692300377b2b120a946b8d081ad53301dbb12ea9454488f716e2e2bd57a00bd0",
+  "source": {
+    "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+    "run": "46953742937",
+    "artifacts": {
+      "frontend": {
+        "id": 15646390214,
+        "digest": "sha256:c6ea9d13fc3e9173273d33c1a234b3716e28676575ca888cf18f874b4ba91b49"
+      },
+      "ios-ipados": {
+        "id": 15649239124,
+        "digest": "sha256:6a38921f1f214179a61bb6d1440ecffbd4a3c8eda3a4f15f1a4b859df5a0b5b4"
+      }
+    },
+    "frontend_tar_sha256": "6ecaeddde460417f6183cb0ae0e55d757a94a745543bb816685479bb58a11597",
+    "manifest_target": "ios-arm64-simulator-and-device",
+    "simulator_package": {
+      "name": "dars-simulator-app.zip",
+      "bytes": 23302811,
+      "sha256": "3babdd0b264df7a883d7de192ab1d267b0127e7f00d034f7b9006f6766d48751"
+    },
+    "binary_headers": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.0",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "smoke": {
+    "devices": [
+      {
+        "device": "iPhone 16e",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+        "kind": "simulator",
+        "checks": [
+          "install",
+          "launch",
+          "screenshot",
+          "read-calculator-labels-in-simulator-frame",
+          "terminate",
+          "uninstall"
+        ],
+        "rendered_labels": [
+          "standard",
+          "result",
+          "expression",
+          "decimal"
+        ]
+      },
+      {
+        "device": "iPad Air 11-inch (M3)",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+        "kind": "simulator",
+        "checks": [
+          "install",
+          "launch",
+          "screenshot",
+          "read-calculator-labels-in-simulator-frame",
+          "terminate",
+          "uninstall"
+        ],
+        "rendered_labels": [
+          "standard",
+          "result",
+          "expression",
+          "decimal",
+          "history"
+        ]
+      }
+    ],
+    "host_architecture": "arm64",
+    "os": "26.7.2",
+    "xcode": "Xcode 26.6\nBuild version 17F113",
+    "failures": [
+      "iPhone: Safari probe exit 1",
+      "iPad: Safari probe exit 1"
+    ]
+  },
+  "safari": {
+    "safari-iPad.json": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-calculator-keypad",
+      "keypad_readback": [],
+      "status": "failed",
+      "stage": "read-input-after-6",
+      "reason": "TimeoutError",
+      "observed_input": "",
+      "observed_result": "0",
+      "observed_canonical": null
+    },
+    "safari-iPhone.json": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-calculator-keypad",
+      "keypad_readback": [],
+      "status": "failed",
+      "stage": "read-input-after-6",
+      "reason": "TimeoutError",
+      "observed_input": "",
+      "observed_result": "0",
+      "observed_canonical": null
+    }
+  },
+  "screenshots": {
+    "iPhone-simulator.png": {
+      "sha256": "26f6c2c6e9bf20840dccbd67800294f7f803e552132a4ffea6166e91ab96ae91",
+      "width": 1170,
+      "height": 2532
+    },
+    "iPad-simulator.png": {
+      "sha256": "2d03cca8c29042cf56cd40fca0107baa17787cf9e2e0cd287ccfa351fd5fba41",
+      "width": 1640,
+      "height": 2360
+    },
+    "safari-iPad.png": {
+      "sha256": "c04980716f5846a72c3b8d72f0d851d775ad5cca926295b8aebc7556fa48ef64",
+      "width": 1640,
+      "height": 2360
+    },
+    "safari-iPhone.png": {
+      "sha256": "6fbe9302b7bbcc280c2d419fe31774def99eabf47d22e6e5072cede500a8a521",
+      "width": 1170,
+      "height": 2532
+    }
+  }
+}

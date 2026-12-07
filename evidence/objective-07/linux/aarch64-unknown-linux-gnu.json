@@ -1,43 +1,68 @@
 {
   "schema": 1,
   "target": "aarch64-unknown-linux-gnu",
-  "commit": "c701d60be62dcbf624f92be0d366ea9184fb761a",
-  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384",
-  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46943350384/job/143685616749",
+  "commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312650",
   "conclusion": "success",
-  "artifact_id": 15640363917,
-  "archive_digest_github": "sha256:8835e270c5d74e4777e6f70483aea5eb71e0d90ebb7f38ae1984088738b069c8",
-  "artifact_manifest_sha256": "dbd20b3bf02dfe618a23fee9d2ce1148883bfc1adde29350a79789fe1dc6599d",
+  "artifact_id": 16065387635,
+  "archive_digest_github": "sha256:0c1e3324045eb07f2e29d642a2499d2857efdddeb81b44b9cf826660c81d06da",
+  "artifact_manifest_sha256": "066a87aed04b22d4c7825000023c0f1e4e8614ae8fb512873862d1b4d3bf2520",
   "files": [
     {
       "name": "Universal Calculator (DARS)-0.9.0-1.aarch64.rpm",
-      "bytes": 8316072,
-      "sha256": "9854e6d0a7abb310c58a5dd51447d8bbad3924709f7404782e7a285b2f3b3089"
+      "bytes": 8378520,
+      "sha256": "97f220b2a0489556048ddff4dafa3444cc12184bc838542609ab94eb8a8e341b"
     },
     {
       "name": "Universal Calculator (DARS)_0.9.0_aarch64.AppImage",
-      "bytes": 84535816,
-      "sha256": "9829a8c7925456fdaade8bdd728837e605fa3621e0c8b81ef4eda0f533c12373"
+      "bytes": 84589064,
+      "sha256": "b005ee1baba5dac6023615440227f3b9733236fa710205eb8f657d319e957428"
     },
     {
       "name": "Universal Calculator (DARS)_0.9.0_arm64.deb",
-      "bytes": 8310700,
-      "sha256": "afb40a271a03679df1d1941d723eef27daf2fa8f81119b956046d0f49a85a211"
+      "bytes": 8373658,
+      "sha256": "e379577e560405d6a16d9e20187d5677516746ee83b1b2419f3791f0c153b789"
+    },
+    {
+      "name": "appimage-linux-screen.png",
+      "bytes": 56900,
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "name": "appimage-linux.json",
+      "bytes": 163,
+      "sha256": "3314c125c0b5c57154ca7021234399f496c46ad45e361d215531f98cbea8cf92"
     },
     {
       "name": "appimage-linux.png",
-      "bytes": 58248,
-      "sha256": "1591f9ea3efab0021896a6267bfc25a1ad778af5bfb78850c538ffe47aaed4f8"
+      "bytes": 54789,
+      "sha256": "6f3e804a12e833d7b87cb843529e5cec493cd1da63d136ad402ba94e25a42ceb"
+    },
+    {
+      "name": "fedora-rpm.json",
+      "bytes": 379,
+      "sha256": "b8fc41658c0516b26efcbee7b31d9c5e690d7432e0d4d466e5d179f6bf69b89a"
+    },
+    {
+      "name": "installed-linux-screen.png",
+      "bytes": 56900,
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "name": "installed-linux.json",
+      "bytes": 166,
+      "sha256": "6f7ec970bf5b9e616610d773caf20e148afd458836c78150e8ac04d5dbc35b26"
     },
     {
       "name": "installed-linux.png",
-      "bytes": 58245,
-      "sha256": "a9ddc6b9cc5fade1e98dd2db5aec796639736177cf16e6a8bf83f0bb9bc440c7"
+      "bytes": 54789,
+      "sha256": "6f3e804a12e833d7b87cb843529e5cec493cd1da63d136ad402ba94e25a42ceb"
     },
     {
       "name": "smoke.json",
-      "bytes": 219,
-      "sha256": "c6b0f67629fad9527663148e12edb9ff21a72e4052ed73c6d68b45690b753ba3"
+      "bytes": 699,
+      "sha256": "ebd9bcdce49a76278fadb71e62c38a1aec544df0a506d6aa2c12723e0761db02"
     }
   ],
   "smoke": {
@@ -45,6 +70,7 @@
       "deb": [
         "install",
         "native-window",
+        "calculate-6-times-7",
         "desktop-entry",
         "uninstall"
       ],
@@ -53,9 +79,40 @@
       ],
       "appimage": [
         "extract",
-        "native-window"
+        "native-window",
+        "calculate-6-times-7"
       ],
+      "rendered": {
+        "deb": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "root-crop"
+        },
+        "appimage": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        }
+      },
       "distribution": "Ubuntu 24.04.5 LTS"
+    },
+    "fedora-rpm.json": {
+      "schema": 1,
+      "userspace": "Fedora Linux 44",
+      "isolation": "OCI container on hosted Ubuntu",
+      "image": "registry.fedoraproject.org/fedora@sha256:d679bc1a27b03f6ef411f3dc3864ee5823c5ef4275a6992fe59e1d38e58547d3",
+      "machine": "aarch64",
+      "rpm": [
+        "package identity",
+        "dnf install",
+        "RPM verification",
+        "dynamic libraries resolved",
+        "dnf remove"
+      ]
     }
   },
   "inspected_binary_headers": {

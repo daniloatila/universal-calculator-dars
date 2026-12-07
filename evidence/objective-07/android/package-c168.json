@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "target": "android",
+  "commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143729641691",
+  "conclusion": "failure",
+  "artifact_id": 15646577878,
+  "archive_digest_github": "sha256:6a8b7918332a66a730005947cadc0e73797bf585956540d2e9479d0fc2df8e81",
+  "artifact_manifest_sha256": "cb0f7f438a4472e355b29ec7fa1b71bf5b87194cd62408dbf789cfe9bd63f264",
+  "files": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 176,
+      "sha256": "2006bf3783a28f4459be8b50532ec36d79cb96b4c9f3ee5276b91c090ce72aeb"
+    },
+    {
+      "name": "dars-review-debug.aab",
+      "bytes": 95773136,
+      "sha256": "778c3e1c4daa36f86c659f22a157dfda4657bb172a907271ed98a276cff54322"
+    },
+    {
+      "name": "dars-review-debug.apk",
+      "bytes": 357954447,
+      "sha256": "3da08a2bd8eebb7042ce0ee6422de57806d28e7ecbae4b14f8f5aa980f21026e"
+    }
+  ],
+  "smoke": {},
+  "inspected_binary_headers": {
+    "apk": {
+      "abis": {
+        "arm64-v8a": "aarch64",
+        "x86_64": "x86_64"
+      }
+    },
+    "aab": {
+      "abis": {
+        "arm64-v8a": "aarch64",
+        "x86_64": "x86_64"
+      }
+    }
+  },
+  "build_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143723686487",
+  "input_archive_digest_github": "sha256:a41d6836648fc94f5d6a354341223a247c1bb80fce2025b606bdd3da2d19b233",
+  "failed_steps": [
+    "Install the same APK and calculate in an Android emulator on a fresh runner"
+  ]
+}

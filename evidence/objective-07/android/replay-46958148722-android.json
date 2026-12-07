@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "review_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46958148722",
+  "harness_commit": "3a8b5991876a34dfb8ee73cecd3deb3b1aa31bbd",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46958148722/job/143738236364",
+  "conclusion": "success",
+  "archive_id": 15645064804,
+  "archive_sha256": "sha256:1828790b26fdb0a7b0bea323cf0eab6bdc897be53ed735c3631f629d15bae526",
+  "verified_original_packages": {
+    "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+    "target": "android",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143723686487",
+    "archive_id": 15646577878,
+    "archive_digest": "sha256:6a8b7918332a66a730005947cadc0e73797bf585956540d2e9479d0fc2df8e81",
+    "packages": [
+      {
+        "name": "dars-review-debug.aab",
+        "bytes": 95773136,
+        "sha256": "778c3e1c4daa36f86c659f22a157dfda4657bb172a907271ed98a276cff54322"
+      },
+      {
+        "name": "dars-review-debug.apk",
+        "bytes": 357954447,
+        "sha256": "3da08a2bd8eebb7042ce0ee6422de57806d28e7ecbae4b14f8f5aa980f21026e"
+      }
+    ]
+  },
+  "results": {
+    "emulator-startup.json": {
+      "status": "ready",
+      "api": 35,
+      "abi": "x86_64",
+      "renderer": "software",
+      "acceleration": "kvm",
+      "elapsed_seconds": 30,
+      "starting_free_mib": 84730,
+      "diagnostics": [
+        "INFO         |      Ok: Disk space requirements to run avd: `dars-review` are met",
+        "ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'",
+        "WARNING      | Failed to process .ini file <runner-path> for reading.",
+        "WARNING      | Failed to process .ini file <runner-path> for reading."
+      ]
+    },
+    "android-webview.json": {
+      "engine": "Android System WebView",
+      "version": "124.0.6367.219",
+      "origin": "http://tauri.localhost",
+      "expression": "6*7",
+      "result": "42",
+      "execution": "installed APK in Android emulator"
+    },
+    "smoke.json": {
+      "apk": [
+        "install",
+        "launch",
+        "calculate-6-times-7",
+        "home",
+        "resume",
+        "uninstall"
+      ],
+      "device": "emulator",
+      "api": "35",
+      "abi": "x86_64",
+      "aab": [
+        "packaged"
+      ]
+    }
+  },
+  "captures": [
+    {
+      "file": "android/replay-46958148722-android-android-emulator.png",
+      "size_pixels": [
+        1080,
+        1920
+      ],
+      "sha256": "0fcdeddaa1efab2414c2d08f73b44e840852e999ef610442eca84b21fd767a4f"
+    }
+  ]
+}

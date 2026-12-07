@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "review_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802668",
+  "harness_commit": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802668/job/146672346039",
+  "conclusion": "success",
+  "archive_id": 16064767227,
+  "archive_sha256": "sha256:da1d5223d5becd0b4acf798e050261acce0b94637fe05bb711f33d5b70a2a5cc",
+  "verified_original_packages": {
+    "source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+    "target": "x86_64-unknown-linux-gnu",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311",
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311/job/143747855297",
+    "archive_id": 15647913702,
+    "archive_digest": "sha256:3f5432c4a10f114ac2b7f8198b4dfe84664ee0212c4989d7f01cd40b0c6a60e9",
+    "packages": [
+      {
+        "name": "Universal Calculator (DARS)-0.9.0-1.x86_64.rpm",
+        "bytes": 8441203,
+        "sha256": "e68bce11fdaab8cfd06029d0160d901303267cf9fe029f1e68617d33c534c2a3"
+      },
+      {
+        "name": "Universal Calculator (DARS)_0.9.0_amd64.AppImage",
+        "bytes": 86669816,
+        "sha256": "d7da3bde7ed40b7d5d1811d1b4fa87ef61faf6578efacade37b1eebbb13729b3"
+      },
+      {
+        "name": "Universal Calculator (DARS)_0.9.0_amd64.deb",
+        "bytes": 8429522,
+        "sha256": "ec32654e25548638578b84798fb774b4b311b93c7a31a70cd5ca0c2a8134f895"
+      }
+    ]
+  },
+  "results": {
+    "appimage-linux.json": {
+      "entry": "X11 pointer and keyboard",
+      "expression": "6*7",
+      "result": "42",
+      "readback": "OCR restricted to rendered Result panel",
+      "capture": "window"
+    },
+    "installed-linux.json": {
+      "entry": "X11 pointer and keyboard",
+      "expression": "6*7",
+      "result": "42",
+      "readback": "OCR restricted to rendered Result panel",
+      "capture": "window"
+    },
+    "smoke.json": {
+      "deb": [
+        "install",
+        "native-window",
+        "calculate-6-times-7",
+        "desktop-entry",
+        "uninstall"
+      ],
+      "rpm": [
+        "metadata"
+      ],
+      "appimage": [
+        "extract",
+        "native-window",
+        "calculate-6-times-7"
+      ],
+      "rendered": {
+        "deb": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        },
+        "appimage": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        }
+      },
+      "distribution": "Ubuntu 24.04.5 LTS"
+    }
+  },
+  "captures": [
+    {
+      "file": "linux/replay-47831802668-x86_64-unknown-linux-gnu-appimage-linux-screen.png",
+      "size_pixels": [
+        1280,
+        1024
+      ],
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "file": "linux/replay-47831802668-x86_64-unknown-linux-gnu-appimage-linux.png",
+      "size_pixels": [
+        1120,
+        820
+      ],
+      "sha256": "6f3e804a12e833d7b87cb843529e5cec493cd1da63d136ad402ba94e25a42ceb"
+    },
+    {
+      "file": "linux/replay-47831802668-x86_64-unknown-linux-gnu-installed-linux-screen.png",
+      "size_pixels": [
+        1280,
+        1024
+      ],
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "file": "linux/replay-47831802668-x86_64-unknown-linux-gnu-installed-linux.png",
+      "size_pixels": [
+        1120,
+        820
+      ],
+      "sha256": "14ffa5b83c4c44179abee687f0d99a709c9599e3d2a05b57bc979476c9005f77"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "target": "x86_64-unknown-linux-gnu",
+  "commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143723686569",
+  "conclusion": "success",
+  "artifact_id": 15645696956,
+  "archive_digest_github": "sha256:267b9f4e0126a39a3de691970ee637cae4df5e037bb0d4e024e2962f192e76d5",
+  "artifact_manifest_sha256": "a33c36ebc2be57ed9912d5e0c58482e8a429d82b660487dd39f0880ad93ffe1c",
+  "files": [
+    {
+      "name": "Universal Calculator (DARS)-0.9.0-1.x86_64.rpm",
+      "bytes": 8441203,
+      "sha256": "6eead009398691e42a2d8a840978fafce9c1705bf6b5edd97b416f6165998cee"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_amd64.AppImage",
+      "bytes": 86669816,
+      "sha256": "1f916565781dcd89643092e88fc556e0e9f666c9efd84044acbfd2b9cbc66a0e"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_amd64.deb",
+      "bytes": 8429576,
+      "sha256": "87c13c3d7e9c159ae8c8220c0c4dd33cd3b13d0e787a25d6cf72c49d13477cd8"
+    },
+    {
+      "name": "appimage-linux.png",
+      "bytes": 58245,
+      "sha256": "a9ddc6b9cc5fade1e98dd2db5aec796639736177cf16e6a8bf83f0bb9bc440c7"
+    },
+    {
+      "name": "fedora-rpm.json",
+      "bytes": 378,
+      "sha256": "0a8fc91f8cce8a89bb7dc62e81e5195af165001603acf052819de1dbe0d078b2"
+    },
+    {
+      "name": "installed-linux.png",
+      "bytes": 267,
+      "sha256": "0cf328728191d6d2611bcf53fea2f97a009d194b703f9eb87284ffec0ce65963"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 219,
+      "sha256": "c6b0f67629fad9527663148e12edb9ff21a72e4052ed73c6d68b45690b753ba3"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "deb": [
+        "install",
+        "native-window",
+        "desktop-entry",
+        "uninstall"
+      ],
+      "rpm": [
+        "metadata"
+      ],
+      "appimage": [
+        "extract",
+        "native-window"
+      ],
+      "distribution": "Ubuntu 24.04.5 LTS"
+    },
+    "fedora-rpm.json": {
+      "schema": 1,
+      "userspace": "Fedora Linux 44",
+      "isolation": "OCI container on hosted Ubuntu",
+      "image": "registry.fedoraproject.org/fedora@sha256:d679bc1a27b03f6ef411f3dc3864ee5823c5ef4275a6992fe59e1d38e58547d3",
+      "machine": "x86_64",
+      "rpm": [
+        "package identity",
+        "dnf install",
+        "RPM verification",
+        "dynamic libraries resolved",
+        "dnf remove"
+      ]
+    }
+  },
+  "inspected_binary_headers": {
+    "appimage_launcher": {
+      "architecture": "x86_64"
+    }
+  }
+}

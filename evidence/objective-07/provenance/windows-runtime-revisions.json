@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "first_source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+  "repeat_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "purpose": "Windows 0.9.0 physical measurements and signed NSIS evidence binding across two review-source revisions.",
+  "windows_shipping_inputs": {
+    "paths": [
+      "apps/desktop",
+      "apps/web",
+      "crates",
+      "schemas",
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml",
+      "LICENSE",
+      ".github/actions/candidate-assets",
+      "scripts/build-wasm.mjs",
+      "scripts/install-wasm-bindgen.mjs",
+      "scripts/distribution/package.py",
+      "scripts/distribution/package.json",
+      "scripts/distribution/package-lock.json"
+    ],
+    "method": "SHA-256 of the raw NUL-terminated output of git ls-tree -rz <source> -- <paths>, compared byte for byte at both revisions.",
+    "tracked_entries": 347,
+    "same_tree_sha256": "dd5a6f5aef53932a6a89dc019ea1259db97eb36aea9428a1578acba2f9af5a77",
+    "github_verify_job_body_equal": true,
+    "github_verify_job_body_sha256": "98edc2dd401022c80086a3b1927e35eb5f93b337e538a6e8c0b4fd3a4955b4f5"
+  },
+  "all_changed_paths": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/distribution.yml",
+    "scripts/distribution/android-emulator.sh",
+    "scripts/distribution/android-webview.mjs",
+    "scripts/distribution/android.sh",
+    "scripts/distribution/collect-native.py",
+    "scripts/distribution/hosted-upgrade.ps1",
+    "scripts/distribution/probe-review-webview.mjs",
+    "scripts/distribution/smoke.py",
+    "scripts/distribution/updater-review-windows.py",
+    "scripts/verify-finance-desktop.mjs",
+    "scripts/verify-flow-dimensions-ui.mjs",
+    "scripts/verify-science-desktop.mjs"
+  ],
+  "workflow_diff": "The verify job has identical runner selection, steps and artifact recipe. The enclosing CI concurrency grouping changed. The distribution workflow changed its macOS runner, Android stages and post-build Windows hosted rehearsal. Build arguments and target for Windows review, NSIS and paired upgrade installers match.",
+  "physical_nsis_rehearsal": {
+    "tested_revision": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+    "source_evidence": "updater/run-d8e2edc/physical-provenance.json",
+    "execution_evidence": "updater/run-d8e2edc/physical-upgrade.json",
+    "attribution": "Executed locally on the first revision. The native, web and packaging inputs match the repeat revision. The repeat introduced hosted-only package and GUI diagnostic modes in the harness. The recorded local run remains attributed to its original installer hashes."
+  },
+  "archived_first_pair": {
+    "path": "windows/run-46948675318",
+    "run": 46948675318,
+    "artifact": 15644146497,
+    "files_sha256": {
+      "hosted-executable.json": "0776498035a47a6e8bedbcd0ca3d375bf162677b2472b358fb996a5dc9fdd5a3",
+      "measurement-provenance.json": "0b7376ed6b841d75916bd3d05e8086a8fc2d9602ad42ae21f56d18d2ccc49a28",
+      "physical-benchmark.json": "b6b71a3256f858946f991c16f37b35bfbe88605073e762d472bd4034c33eb14f",
+      "physical-regression.json": "e8192b90498eeec66d0e145edbeff71be29672a6d1dbfa62505d6b85cc29b31b"
+    },
+    "probe_corrections": "The archive preserves two version expectation corrections, excluded partial trial and the tested Git blob IDs. The corrected probes are committed in the repeat revision."
+  },
+  "hosted_artifacts": {
+    "first": "windows/run-46948675318/hosted-executable.json",
+    "repeat": "windows/run-46953742937/hosted-executable.json",
+    "repeat_measurement": "windows/run-46953742937/measurement-provenance.json",
+    "repeat_run": 46953742937,
+    "repeat_artifact": 15647082334,
+    "physical_readback_count_per_build": [
+      22,
+      22
+    ],
+    "names_shared": 22,
+    "sha256_digests_shared": 22,
+    "name_and_sha256_pairs_shared": 22,
+    "executable_sha256_equal": false,
+    "archive_sha256_equal": false,
+    "readback_method": "The running WebView fetched the 22 packaged WASM resources. SHA-256 of each response body had to match that build's hosted receipt. Cross-build counts then compare those verified hashes."
+  },
+  "measurements": [
+    {
+      "source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+      "artifact": 15644146497,
+      "physical_benchmark": "windows/run-46948675318/physical-benchmark.json",
+      "baseline_0_6_2": {
+        "tree_private_resident_p50_bytes": 120016896,
+        "tree_private_commit_p50_bytes": 272633856,
+        "tree_working_set_p50_bytes": 428978176,
+        "tree_shared_working_set_sum_p50_bytes": 308961280,
+        "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 156368896
+      },
+      "candidate_0_9_0": {
+        "tree_private_resident_p50_bytes": 119758848,
+        "tree_private_commit_p50_bytes": 268374016,
+        "tree_working_set_p50_bytes": 428920832,
+        "tree_shared_working_set_sum_p50_bytes": 309161984,
+        "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 179294208
+      }
+    },
+    {
+      "source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "artifact": 15647082334,
+      "physical_benchmark": "windows/run-46953742937/physical-benchmark.json",
+      "baseline_0_6_2": {
+        "tree_private_resident_p50_bytes": 121225216,
+        "tree_private_commit_p50_bytes": 273133568,
+        "tree_working_set_p50_bytes": 433029120,
+        "tree_shared_working_set_sum_p50_bytes": 311734272,
+        "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 227512320
+      },
+      "candidate_0_9_0": {
+        "tree_private_resident_p50_bytes": 123031552,
+        "tree_private_commit_p50_bytes": 271171584,
+        "tree_working_set_p50_bytes": 433864704,
+        "tree_shared_working_set_sum_p50_bytes": 310845440,
+        "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 226697216
+      }
+    }
+  ],
+  "measurement_limit": "Two paired process sessions on one Windows system. System-wide physical memory deltas include unrelated activity. Per-tree private working set and private commit are reported separately. DARS-only incremental physical RAM below 100 MB remains unverified."
+}

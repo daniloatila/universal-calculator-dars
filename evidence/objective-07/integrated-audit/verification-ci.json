@@ -1,0 +1,642 @@
+{
+  "audited_package_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "distribution": {
+    "run": 47835287741,
+    "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741",
+    "head": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
+    "attempt": 1,
+    "status": "queued",
+    "conclusion": null,
+    "changed_paths_from_package_source": [
+      "scripts/distribution/android-insets.py",
+      "scripts/distribution/safari.py"
+    ],
+    "equivalent_common_inputs": {
+      "paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        "crates",
+        "apps/web",
+        "apps/desktop/src",
+        "apps/desktop/tauri.conf.json",
+        "apps/desktop/Cargo.toml",
+        "apps/desktop/capabilities",
+        "schemas",
+        "sdk",
+        "tests",
+        "community",
+        ".github/actions/candidate-assets",
+        "scripts/build-wasm.mjs",
+        "scripts/build-sdk.mjs",
+        "scripts/distribution/package.py",
+        "scripts/distribution/package.json",
+        "scripts/distribution/package-lock.json"
+      ],
+      "tracked_entries": 411,
+      "method": "SHA-256 over raw git ls-tree -rz output for each revision",
+      "sha256": "90adea5475c646a525544cbcc5b5798c7005f1be8985b64709f7ffbac9bf89f6"
+    },
+    "jobs": [
+      {
+        "name": "verify (macos-latest)",
+        "id": 146684475478,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684475478"
+      },
+      {
+        "name": "security",
+        "id": 146684476014,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684476014"
+      },
+      {
+        "name": "verify (ubuntu-latest)",
+        "id": 146684476024,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684476024"
+      },
+      {
+        "name": "verify (windows-latest)",
+        "id": 146684476137,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684476137"
+      },
+      {
+        "name": "distribution / frontend",
+        "id": 146684476435,
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684476435"
+      },
+      {
+        "name": "android-runtime",
+        "id": 146684477990,
+        "status": "completed",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684477990"
+      },
+      {
+        "name": "ios-runtime",
+        "id": 146684478641,
+        "status": "completed",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684478641"
+      },
+      {
+        "name": "linux-render",
+        "id": 146684578188,
+        "status": "completed",
+        "conclusion": "skipped",
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146684578188"
+      },
+      {
+        "name": "distribution / ios",
+        "id": 146686499960,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686499960"
+      },
+      {
+        "name": "distribution / desktop (ubuntu-24.04, linux, x86_64-unknown-linux-gnu)",
+        "id": 146686500110,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500110"
+      },
+      {
+        "name": "distribution / desktop (windows-11-arm, windows, aarch64-pc-windows-msvc)",
+        "id": 146686500112,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500112"
+      },
+      {
+        "name": "distribution / desktop (windows-2025, windows, x86_64-pc-windows-msvc)",
+        "id": 146686500118,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500118"
+      },
+      {
+        "name": "distribution / android-build",
+        "id": 146686500126,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500126"
+      },
+      {
+        "name": "distribution / desktop (macos-latest, macos, aarch64-apple-darwin)",
+        "id": 146686500205,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500205"
+      },
+      {
+        "name": "distribution / desktop (ubuntu-24.04-arm, linux, aarch64-unknown-linux-gnu)",
+        "id": 146686500276,
+        "status": "in_progress",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500276"
+      },
+      {
+        "name": "distribution / desktop (macos-15-intel, macos, x86_64-apple-darwin)",
+        "id": 146686500401,
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47835287741/job/146686500401"
+      }
+    ]
+  },
+  "supplemental_runs": [
+    {
+      "run": 47834126992,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992",
+      "head": "a67c5860514a673e77e902000549000d45c2dfa7",
+      "attempt": 1,
+      "status": "queued",
+      "conclusion": null,
+      "changed_paths_from_package_source": [
+        "scripts/distribution/android-insets.py"
+      ],
+      "equivalent_common_inputs": {
+        "paths": [
+          "Cargo.toml",
+          "Cargo.lock",
+          "rust-toolchain.toml",
+          "crates",
+          "apps/web",
+          "apps/desktop/src",
+          "apps/desktop/tauri.conf.json",
+          "apps/desktop/Cargo.toml",
+          "apps/desktop/capabilities",
+          "schemas",
+          "sdk",
+          "tests",
+          "community",
+          ".github/actions/candidate-assets",
+          "scripts/build-wasm.mjs",
+          "scripts/build-sdk.mjs",
+          "scripts/distribution/package.py",
+          "scripts/distribution/package.json",
+          "scripts/distribution/package-lock.json"
+        ],
+        "tracked_entries": 411,
+        "method": "SHA-256 over raw git ls-tree -rz output for each revision",
+        "sha256": "90adea5475c646a525544cbcc5b5798c7005f1be8985b64709f7ffbac9bf89f6"
+      },
+      "jobs": [
+        {
+          "name": "security",
+          "id": 146680393460,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680393460"
+        },
+        {
+          "name": "verify (windows-latest)",
+          "id": 146680393845,
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680393845"
+        },
+        {
+          "name": "verify (macos-latest)",
+          "id": 146680393971,
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680393971"
+        },
+        {
+          "name": "verify (ubuntu-latest)",
+          "id": 146680394011,
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680394011"
+        },
+        {
+          "name": "distribution / frontend",
+          "id": 146680394333,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680394333"
+        },
+        {
+          "name": "android-runtime",
+          "id": 146680396254,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680396254"
+        },
+        {
+          "name": "ios-runtime",
+          "id": 146680396385,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680396385"
+        },
+        {
+          "name": "linux-render",
+          "id": 146680498469,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146680498469"
+        },
+        {
+          "name": "distribution / ios",
+          "id": 146682005638,
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005638"
+        },
+        {
+          "name": "distribution / android-build",
+          "id": 146682005764,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005764"
+        },
+        {
+          "name": "distribution / desktop (ubuntu-24.04, linux, x86_64-unknown-linux-gnu)",
+          "id": 146682005852,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005852"
+        },
+        {
+          "name": "distribution / desktop (windows-11-arm, windows, aarch64-pc-windows-msvc)",
+          "id": 146682005875,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005875"
+        },
+        {
+          "name": "distribution / desktop (macos-15-intel, macos, x86_64-apple-darwin)",
+          "id": 146682005955,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005955"
+        },
+        {
+          "name": "distribution / desktop (windows-2025, windows, x86_64-pc-windows-msvc)",
+          "id": 146682005958,
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005958"
+        },
+        {
+          "name": "distribution / desktop (macos-latest, macos, aarch64-apple-darwin)",
+          "id": 146682005962,
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682005962"
+        },
+        {
+          "name": "distribution / desktop (ubuntu-24.04-arm, linux, aarch64-unknown-linux-gnu)",
+          "id": 146682006010,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146682006010"
+        },
+        {
+          "name": "distribution / android",
+          "id": 146686059624,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834126992/job/146686059624"
+        }
+      ]
+    },
+    {
+      "run": 47832592130,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130",
+      "head": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "attempt": 1,
+      "status": "queued",
+      "conclusion": null,
+      "changed_paths_from_package_source": [],
+      "equivalent_common_inputs": {
+        "paths": [
+          "Cargo.toml",
+          "Cargo.lock",
+          "rust-toolchain.toml",
+          "crates",
+          "apps/web",
+          "apps/desktop/src",
+          "apps/desktop/tauri.conf.json",
+          "apps/desktop/Cargo.toml",
+          "apps/desktop/capabilities",
+          "schemas",
+          "sdk",
+          "tests",
+          "community",
+          ".github/actions/candidate-assets",
+          "scripts/build-wasm.mjs",
+          "scripts/build-sdk.mjs",
+          "scripts/distribution/package.py",
+          "scripts/distribution/package.json",
+          "scripts/distribution/package-lock.json"
+        ],
+        "tracked_entries": 411,
+        "method": "SHA-256 over raw git ls-tree -rz output for each revision",
+        "sha256": "90adea5475c646a525544cbcc5b5798c7005f1be8985b64709f7ffbac9bf89f6"
+      },
+      "jobs": [
+        {
+          "name": "security",
+          "id": 146675073581,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675073581"
+        },
+        {
+          "name": "verify (ubuntu-latest)",
+          "id": 146675074089,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074089"
+        },
+        {
+          "name": "distribution / frontend",
+          "id": 146675074103,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074103"
+        },
+        {
+          "name": "verify (windows-latest)",
+          "id": 146675074142,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074142"
+        },
+        {
+          "name": "verify (macos-latest)",
+          "id": 146675074386,
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074386"
+        },
+        {
+          "name": "linux-render",
+          "id": 146675075984,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675075984"
+        },
+        {
+          "name": "android-runtime",
+          "id": 146675152181,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675152181"
+        },
+        {
+          "name": "ios-runtime",
+          "id": 146675162008,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675162008"
+        },
+        {
+          "name": "distribution / android-build",
+          "id": 146676312338,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312338"
+        },
+        {
+          "name": "distribution / ios",
+          "id": 146676312428,
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312428"
+        },
+        {
+          "name": "distribution / desktop (macos-latest, macos, aarch64-apple-darwin)",
+          "id": 146676312589,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312589"
+        },
+        {
+          "name": "distribution / desktop (windows-2025, windows, x86_64-pc-windows-msvc)",
+          "id": 146676312637,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312637"
+        },
+        {
+          "name": "distribution / desktop (windows-11-arm, windows, aarch64-pc-windows-msvc)",
+          "id": 146676312642,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312642"
+        },
+        {
+          "name": "distribution / desktop (ubuntu-24.04, linux, x86_64-unknown-linux-gnu)",
+          "id": 146676312646,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312646"
+        },
+        {
+          "name": "distribution / desktop (ubuntu-24.04-arm, linux, aarch64-unknown-linux-gnu)",
+          "id": 146676312650,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312650"
+        },
+        {
+          "name": "distribution / desktop (macos-15-intel, macos, x86_64-apple-darwin)",
+          "id": 146676312652,
+          "status": "in_progress",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146676312652"
+        },
+        {
+          "name": "distribution / android",
+          "id": 146680209821,
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146680209821"
+        }
+      ]
+    },
+    {
+      "run": 47834740005,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005",
+      "head": "a67c5860514a673e77e902000549000d45c2dfa7",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "changed_paths_from_package_source": [
+        "scripts/distribution/android-insets.py"
+      ],
+      "equivalent_common_inputs": {
+        "paths": [
+          "Cargo.toml",
+          "Cargo.lock",
+          "rust-toolchain.toml",
+          "crates",
+          "apps/web",
+          "apps/desktop/src",
+          "apps/desktop/tauri.conf.json",
+          "apps/desktop/Cargo.toml",
+          "apps/desktop/capabilities",
+          "schemas",
+          "sdk",
+          "tests",
+          "community",
+          ".github/actions/candidate-assets",
+          "scripts/build-wasm.mjs",
+          "scripts/build-sdk.mjs",
+          "scripts/distribution/package.py",
+          "scripts/distribution/package.json",
+          "scripts/distribution/package-lock.json"
+        ],
+        "tracked_entries": 411,
+        "method": "SHA-256 over raw git ls-tree -rz output for each revision",
+        "sha256": "90adea5475c646a525544cbcc5b5798c7005f1be8985b64709f7ffbac9bf89f6"
+      },
+      "jobs": [
+        {
+          "name": "linux-render (ubuntu-24.04, x86_64-unknown-linux-gnu)",
+          "id": 146682540265,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682540265"
+        },
+        {
+          "name": "android-runtime",
+          "id": 146682540697,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682540697"
+        },
+        {
+          "name": "linux-render (ubuntu-24.04-arm, aarch64-unknown-linux-gnu)",
+          "id": 146682540799,
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682540799"
+        },
+        {
+          "name": "ios-runtime",
+          "id": 146682542963,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682542963"
+        },
+        {
+          "name": "distribution",
+          "id": 146682543192,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682543192"
+        },
+        {
+          "name": "security",
+          "id": 146682544002,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682544002"
+        },
+        {
+          "name": "verify",
+          "id": 146682611982,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834740005/job/146682611982"
+        }
+      ]
+    },
+    {
+      "run": 47834795587,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587",
+      "head": "18ffcc2fa19de67b1270e5ead2282834f82a6e8d",
+      "attempt": 1,
+      "status": "queued",
+      "conclusion": null,
+      "changed_paths_from_package_source": [
+        "scripts/distribution/android-insets.py",
+        "scripts/distribution/safari.py"
+      ],
+      "equivalent_common_inputs": {
+        "paths": [
+          "Cargo.toml",
+          "Cargo.lock",
+          "rust-toolchain.toml",
+          "crates",
+          "apps/web",
+          "apps/desktop/src",
+          "apps/desktop/tauri.conf.json",
+          "apps/desktop/Cargo.toml",
+          "apps/desktop/capabilities",
+          "schemas",
+          "sdk",
+          "tests",
+          "community",
+          ".github/actions/candidate-assets",
+          "scripts/build-wasm.mjs",
+          "scripts/build-sdk.mjs",
+          "scripts/distribution/package.py",
+          "scripts/distribution/package.json",
+          "scripts/distribution/package-lock.json"
+        ],
+        "tracked_entries": 411,
+        "method": "SHA-256 over raw git ls-tree -rz output for each revision",
+        "sha256": "90adea5475c646a525544cbcc5b5798c7005f1be8985b64709f7ffbac9bf89f6"
+      },
+      "jobs": [
+        {
+          "name": "ios-runtime",
+          "id": 146682742664,
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682742664"
+        },
+        {
+          "name": "android-runtime",
+          "id": 146682744828,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682744828"
+        },
+        {
+          "name": "security",
+          "id": 146682745859,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682745859"
+        },
+        {
+          "name": "verify",
+          "id": 146682805790,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682805790"
+        },
+        {
+          "name": "distribution",
+          "id": 146682824957,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682824957"
+        },
+        {
+          "name": "linux-render",
+          "id": 146682846246,
+          "status": "completed",
+          "conclusion": "skipped",
+          "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47834795587/job/146682846246"
+        }
+      ]
+    }
+  ],
+  "full_distribution_passed": false
+}

@@ -91,3 +91,7 @@ Both versions ran on the same physical Windows machine with fresh WebView2 profi
 | System physical delta from ambient | 120889344 | 187289600 |
 
 [0.6.1](../../objective-06/revision-01/physical-windows-comparison.json)
+
+## Objective 07 follow-up
+
+Three paired sessions compared 0.6.2 and 0.9.0 on the same physical Windows host. The candidate measured 114.21, 117.33 and 115.10 MiB of private resident memory at idle in Standard. Whole-system physical-in-use deltas were 170.99, 216.20 and 59.19 MiB. In the third session, the 0.6.2 whole-system delta was negative, illustrating the influence of other system activity. Attributing less than 100 MB of incremental physical RAM to DARS and measuring extended retention remain open. [Results for both versions](../../objective-07/memory-debt.md)

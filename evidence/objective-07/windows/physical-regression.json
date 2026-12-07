@@ -1,0 +1,536 @@
+{
+  "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "exe_sha256": "5cdb3289824bbf29bb006cf64398a4351072be0ad1ddba0bb73ccd6e25011794",
+  "webview": "158.0.4370.61",
+  "historical_passed": 17,
+  "historical_failed": 0,
+  "modules": [
+    "standard",
+    "scientific",
+    "algebra",
+    "calculus",
+    "linear-algebra",
+    "geometry",
+    "discrete-mathematics",
+    "programmer",
+    "converter",
+    "date-time",
+    "financial",
+    "investment",
+    "loans",
+    "tax",
+    "business",
+    "statistics",
+    "probability",
+    "simulation",
+    "optimization",
+    "physics-engineering",
+    "graph-lab",
+    "data-lab",
+    "math-notebook",
+    "formula-studio",
+    "automation-studio"
+  ],
+  "offline_science": [
+    "data-lab",
+    "graph-lab",
+    "optimization",
+    "physics-engineering",
+    "probability",
+    "simulation",
+    "statistics"
+  ],
+  "offline_financial": [
+    "financial",
+    "investment",
+    "loans",
+    "tax",
+    "business"
+  ],
+  "dimensional_cases": {
+    "square_velocity": {
+      "status_message": "Flow completed",
+      "export_sha256": "61f349e529db194e0ab659d2a1d0f1ee5ba33caa96d4c5ec589f4463fd66a070",
+      "proof": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {
+          "/result/value": {
+            "transfer": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "25",
+              "display": "25",
+              "unit": "m^2/s^2",
+              "dimension": "m^2/s^2",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "result.left.value",
+                  "result.right"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.9.0",
+                "path": ""
+              }
+            }
+          }
+        },
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "square_velocity",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "result",
+              "op": "arithmetic",
+              "left": {
+                "value": "5",
+                "unit": "m/s"
+              },
+              "operator": "^",
+              "right": "2",
+              "unit": "m^2/s^2"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "result",
+            "op": "arithmetic",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(5)^(2)",
+              "normalized": "(5)^(2)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "25",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.9.0",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:25/1"
+            },
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "5",
+                "display": "5",
+                "unit": "m/s",
+                "dimension": "m/s",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.left.value",
+                  "parents": []
+                }
+              },
+              {
+                "version": 1,
+                "kind": "scalar",
+                "canonical": "2",
+                "display": "2",
+                "unit": "1",
+                "dimension": "dimensionless",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.right",
+                  "parents": []
+                }
+              }
+            ],
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "25",
+              "display": "25",
+              "unit": "m^2/s^2",
+              "dimension": "m^2/s^2",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "result.left.value",
+                  "result.right"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.9.0",
+                "path": ""
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "result": {
+            "value": "25",
+            "unit": "m^2/s^2"
+          }
+        },
+        "sourceHashes": [],
+        "elapsedMs": 23.799999952316284,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 1,
+          "chargedBytes": 7470,
+          "rows": 0
+        }
+      }
+    },
+    "incorrect_square": {
+      "status_message": "Failed unit",
+      "export_sha256": "73db1b990442fc3c6be2af0d9a12257fa53bb912089ccc0324452e1fac0ff5c6",
+      "proof": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {},
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "incorrect_square",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "result",
+              "op": "arithmetic",
+              "left": {
+                "value": "5",
+                "unit": "m/s"
+              },
+              "operator": "^",
+              "right": "2",
+              "unit": "m/s^2"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "failed",
+        "trace": [
+          {
+            "step": "result",
+            "op": "arithmetic"
+          }
+        ],
+        "outputs": {},
+        "sourceHashes": [],
+        "elapsedMs": 1.5,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 1,
+          "chargedBytes": 1401,
+          "rows": 0
+        },
+        "error": "unit"
+      }
+    },
+    "travel_time": {
+      "status_message": "Flow completed",
+      "export_sha256": "171c12181910847ee6482bcaecf3aa595fc2a5832ff4b81e2c1c6b6b958f51d0",
+      "proof": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {
+          "/result/value": {
+            "transfer": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "3",
+              "display": "3",
+              "unit": "s",
+              "dimension": "time",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "result.left.value",
+                  "result.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.9.0",
+                "path": ""
+              }
+            }
+          }
+        },
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "travel_time",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "result",
+              "op": "arithmetic",
+              "left": {
+                "value": "6",
+                "unit": "m"
+              },
+              "operator": "/",
+              "right": {
+                "value": "2",
+                "unit": "m/s"
+              },
+              "unit": "s"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "verified",
+        "trace": [
+          {
+            "step": "result",
+            "op": "arithmetic",
+            "proof": {
+              "schema": 1,
+              "module": "standard",
+              "operation": "evaluate",
+              "expression": "(6)/(2)",
+              "normalized": "(6)/(2)",
+              "variables": {},
+              "units": {},
+              "options": {},
+              "domain": "real",
+              "method": "standard_rational_expression",
+              "formula": null,
+              "result": "3",
+              "exactness": "exact",
+              "precision": null,
+              "tolerance": null,
+              "rounding": null,
+              "error_bound": null,
+              "assumptions": [],
+              "constraints": [],
+              "references": [
+                "https://docs.rs/num-rational/0.4.2/num_rational/type.BigRational.html",
+                "https://dlmf.nist.gov/3.1"
+              ],
+              "engine_version": "0.9.0",
+              "algorithm_version": "standard/1",
+              "standard_value": "q:3/1"
+            },
+            "operands": [
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "6",
+                "display": "6",
+                "unit": "m",
+                "dimension": "length",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.left.value",
+                  "parents": []
+                }
+              },
+              {
+                "version": 1,
+                "kind": "quantity",
+                "canonical": "2",
+                "display": "2",
+                "unit": "m/s",
+                "dimension": "m/s",
+                "exactness": "exact",
+                "context": {},
+                "required": [],
+                "provenance": {
+                  "kind": "literal",
+                  "source": "result.right.value",
+                  "parents": []
+                }
+              }
+            ],
+            "value": {
+              "version": 1,
+              "kind": "quantity",
+              "canonical": "3",
+              "display": "3",
+              "unit": "s",
+              "dimension": "time",
+              "exactness": "exact",
+              "context": {},
+              "required": [],
+              "provenance": {
+                "kind": "derived",
+                "source": "result",
+                "parents": [
+                  "result.left.value",
+                  "result.right.value"
+                ],
+                "module": "standard",
+                "operation": "evaluate",
+                "algorithm": "standard/1",
+                "engine": "0.9.0",
+                "path": ""
+              }
+            }
+          }
+        ],
+        "outputs": {
+          "result": {
+            "value": "3",
+            "unit": "s"
+          }
+        },
+        "sourceHashes": [],
+        "elapsedMs": 20.199999928474426,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 1,
+          "chargedBytes": 7482,
+          "rows": 0
+        }
+      }
+    },
+    "incorrect_reciprocal": {
+      "status_message": "Failed unit",
+      "export_sha256": "9739f06e65f1bdaf1e281ec0b855da77913b26ab75301d3ccc906f0deeba6110",
+      "proof": {
+        "format": "dars-flow-proof",
+        "version": 3,
+        "values": {},
+        "flow": {
+          "format": "dars-flow",
+          "version": 2,
+          "id": "incorrect_reciprocal",
+          "inputs": {},
+          "steps": [
+            {
+              "id": "result",
+              "op": "arithmetic",
+              "left": {
+                "value": "6",
+                "unit": "m"
+              },
+              "operator": "/",
+              "right": {
+                "value": "2",
+                "unit": "m/s"
+              },
+              "unit": "1/s"
+            }
+          ],
+          "outputs": [
+            "result"
+          ]
+        },
+        "status": "failed",
+        "trace": [
+          {
+            "step": "result",
+            "op": "arithmetic"
+          }
+        ],
+        "outputs": {},
+        "sourceHashes": [],
+        "elapsedMs": 0.7999999523162842,
+        "includesApproximation": false,
+        "limits": {
+          "iterations": 64,
+          "operations": 240,
+          "bytes": 134217728,
+          "rows": 200000,
+          "deadlineMs": 60000
+        },
+        "used": {
+          "operations": 1,
+          "chargedBytes": 1547,
+          "rows": 0
+        },
+        "error": "unit"
+      }
+    }
+  },
+  "historical_comparison_replayed": true,
+  "external_requests_observed": 0,
+  "science_workers": {
+    "scope": "science module workers",
+    "opened": 13,
+    "closed": 13
+  },
+  "productivity_workers": {
+    "opened": 25,
+    "closed": 25,
+    "peak": 2
+  },
+  "finance_workers": {
+    "opened": 5,
+    "closed": 5,
+    "peak": 1
+  },
+  "remaining_processes_after_close": {
+    "baseline_pair": 0,
+    "candidate_pair": 0,
+    "finance": 0,
+    "finance_comparison": 0
+  },
+  "trained_model": false
+}

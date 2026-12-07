@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "version": "0.9.0",
+  "audited_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "verification_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "runtime_scope_equivalent_to_local": true,
+  "counting": "Suite totals overlap. The 602 original positions map into the larger maintained suites.",
+  "original_baseline": {
+    "version": "0.2.2",
+    "source": "d3c5a95d9c059fceb19e6f4f50e7c4dd38be2fad",
+    "receipt": "../objective-02/revision-02/tests.json",
+    "mapped": 602,
+    "candidate_verified_positions": 602,
+    "suites": [
+      {
+        "suite": "rust_core",
+        "mapped": 16,
+        "status": "passed",
+        "verified_by": "cargo test --locked -p dars-core --test standard --test structured_values",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "cli_independent_oracle",
+        "mapped": 157,
+        "status": "passed",
+        "verified_by": "python -B tests/oracle.py target/release/dars.exe",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "wasm_structured_independent_oracle",
+        "mapped": 291,
+        "status": "passed",
+        "verified_by": "python -B crates/dars-core/tests/structured-oracle.py",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "cli_wasm_parity",
+        "mapped": 20,
+        "status": "passed",
+        "verified_by": "node tests/check-targets.mjs target/release/dars.exe",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "typescript_node",
+        "mapped": 57,
+        "status": "passed",
+        "receipt": "integrated-audit/browser.json",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "physical_windows_chrome",
+        "mapped": 27,
+        "status": "passed",
+        "receipt": "integrated-audit/browser.json",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "browser_explicit_offline",
+        "mapped": 10,
+        "status": "passed",
+        "receipt": "integrated-audit/browser.json",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "native_windows_webview2_ui",
+        "mapped": 17,
+        "status": "passed",
+        "receipt": "windows/physical-regression.json",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "native_windows_provider_credentials",
+        "mapped": 2,
+        "status": "passed",
+        "verified_by": "cargo test --locked -p dars-desktop --lib credentials::tests:: -- --include-ignored",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      },
+      {
+        "suite": "native_windows_sensor_rust",
+        "mapped": 5,
+        "status": "passed",
+        "verified_by": "cargo test --locked -p dars-desktop --bin dars-desktop capabilities::",
+        "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+      }
+    ],
+    "current_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "current_source_verified_positions": 602
+  },
+  "math_reference": {
+    "source": "afe82a16e5b1a9ff9c757588a2bee15d6a0bba40",
+    "receipt": "../objective-06/revision-02/regression.json",
+    "expected": {
+      "advanced_math_independent": 2355,
+      "math_cli_wasm": 305,
+      "finance_independent": 577,
+      "financial_comparison_independent": 84,
+      "financial_comparison_cli_wasm": 84,
+      "financial_replays": 79,
+      "simulation_replays": 36,
+      "data_lab_groups": 23,
+      "data_lab_cli_wasm": 31,
+      "hosted_chromium": 272
+    },
+    "current_verification": "verified_current_hosted"
+  },
+  "local_browser": {
+    "receipt": "integrated-audit/browser.json",
+    "report_sha256": "9c7593e83b14cf4f2ab1f8f15121bbebf11299619f7adc3b9505ef8d3acb44b1",
+    "passed": 272,
+    "inherited_identities": 272,
+    "node_passed": 123,
+    "comparisons": {
+      "mathematics": 420,
+      "finance": 210,
+      "science": 294,
+      "productivity": 126
+    },
+    "total_module_comparisons": 1050,
+    "distinct_languages": 7,
+    "directed_pairs": 42,
+    "intelligence_pairs": 42,
+    "science_offline": {
+      "modules": [
+        "statistics",
+        "probability",
+        "simulation",
+        "optimization",
+        "physics-engineering",
+        "graph-lab",
+        "data-lab"
+      ],
+      "proofHashes": [
+        [
+          "statistics",
+          "040c45122078ac900e8de6543ef885335441e75745826e08497a5dc8c9cd5816"
+        ],
+        [
+          "probability",
+          "005ae2ce0706cb71abe3f5b0b31fb52a624826dd6c5b5be5175847c74c6d21c3"
+        ],
+        [
+          "simulation",
+          "e89e62c7c7ae9ce50dfb42247cd8eaa0ce1b3a28e22e12960a7a2960547a610b"
+        ],
+        [
+          "optimization",
+          "bcae1cff03a2490973946aadf441a304261d274f2d88656a67dcd004e18eead8"
+        ],
+        [
+          "physics-engineering",
+          "6aef5c9e3f44d41c59d6909860edef85024af386c1d09fcddfa8007d7177f65b"
+        ],
+        [
+          "graph-lab",
+          "620a8bf5ac92de911da96abeae884b07272b60304c2fad36c2d6f6fdc166af3b"
+        ],
+        [
+          "data-lab",
+          "e080f9bd1ed00ea35ad5d16b8bc6e3da41208d0cbc6ffd3412b88308474fbc68"
+        ]
+      ],
+      "external": []
+    },
+    "finance_offline": {
+      "suite": "production-finance-offline",
+      "modules": [
+        "financial",
+        "investment",
+        "loans",
+        "tax",
+        "business"
+      ],
+      "passed": 5,
+      "failed": 0
+    },
+    "flows": [
+      "finance",
+      "business",
+      "statistics",
+      "science"
+    ],
+    "historical_proof_and_worker_examples": [
+      {
+        "file": "automation-semantics.spec.ts",
+        "title": "A pre-correction v2 dimensional proof opens as history before the new rules are applied"
+      },
+      {
+        "file": "data-lab-revision.spec.ts",
+        "title": "Data Lab migrates historical v1 records explicitly and verifies the original hash and replayed v2 proof"
+      },
+      {
+        "file": "formula-studio.spec.ts",
+        "title": "0.6.1 formula receipts preserve the stored Rust proof and distinguish current replay eligibility"
+      },
+      {
+        "file": "worker.spec.ts",
+        "title": "a hung production worker hits its deadline, terminates and restores calculation without reload"
+      }
+    ],
+    "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
+  },
+  "linux_hosted": {
+    "status": "verified_current_hosted",
+    "receipt": "integrated-audit/regression.json",
+    "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "run": 47832592130,
+    "coverage": {
+      "science": {
+        "covered": 6823,
+        "total": 7107,
+        "percent": 96.0
+      },
+      "finance": {
+        "covered": 6068,
+        "total": 6239,
+        "percent": 97.26
+      }
+    },
+    "verification_revision_status": "verified",
+    "prior_source_receipt": "integrated-audit/regression-c1685da.json",
+    "workflow_status": "queued",
+    "all_jobs_receipt": "integrated-audit/source-ci.json"
+  },
+  "local_financial_and_dimensional": {
+    "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "cli_sha256": "9645d4299b87035532a916497ff671c38afda1755cdfe9583c3397e6b5d0a5b7",
+    "dimensional_oracle": "Objective 06 revision 02, only expected engine_version updated to the version in tauri.conf.json",
+    "valid_plans": 17,
+    "invalid_plans": 13,
+    "targeted_node_tests": 29,
+    "financial_oracle": "Objective 06 revision 01, original script",
+    "financial_field_projections": 306,
+    "valid_financial_recipes": 108,
+    "fixtures_sha256": "9e34fdebba90a6dcee8c988462d2e524f49198aa8558749bb79dd06e11561b0e"
+  },
+  "hosted_windows_credential_and_sensor_identities": {
+    "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "job": 146675074142,
+    "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47832592130/job/146675074142",
+    "status": "success",
+    "log_sha256": "8ca49ef583e4a61f0863e4156cd58745070bf696dace3a632e2ac02e53ed8a75",
+    "windows_credential_checks": [
+      "credentials::tests::accepts_only_bounded_ids_and_blobs",
+      "credentials::tests::windows_credential_manager_round_trip"
+    ],
+    "windows_capability_checks": [
+      "capabilities::tests::cached_sample_is_bounded_and_current_window_state_is_reported",
+      "capabilities::tests::capabilities_origin_is_local_to_the_packaged_origin",
+      "capabilities::tests::win32_counters_observe_the_local_host_with_normal_permissions",
+      "capabilities::windows::tests::unavailable_and_absent_battery_are_not_reported_as_charged",
+      "capabilities::windows::tests::windows_idle_is_excluded_and_invalid_counters_remain_unavailable"
+    ]
+  },
+  "local_windows_package": {
+    "source": "d8e2edc02dab9b6f3899caa6a936d24878bfc082",
+    "run": 46948675318,
+    "artifact": 15644146497,
+    "suite": "windows-x64-tauri-webview2",
+    "executable_sha256": "38de5b202e8ee3676c0d3099e6b701060e7ac787a14e75da1e5be5ab3ad5d373",
+    "raw_report_sha256": "e6058b3787b2d27a62ef89cf97b47cd0f10e595711b62402d4c91eba53a69779",
+    "passed": 17,
+    "failed": 0
+  },
+  "historical_coverage": {
+    "approved_standard_and_universal": {
+      "standard": {
+        "covered": 726,
+        "total": 733,
+        "percent": 99.04502046384721
+      },
+      "universal": {
+        "covered": 10189,
+        "total": 10495,
+        "percent": 97.08432586946165
+      }
+    },
+    "receipt": "../objective-03/revision-01/tests.json",
+    "finance_0_4_1": {
+      "covered": 6038,
+      "total": 6208,
+      "percent": 97.26
+    },
+    "finance_receipt": "../objective-04/revision-01/coverage.json",
+    "science_0_6_2": {
+      "covered": 6823,
+      "total": 7107,
+      "percent": 96.0,
+      "optimization": {
+        "covered": 906,
+        "total": 967,
+        "uncovered": 61,
+        "percent": 93.69,
+        "tracking": "File-level gaps are reported in files. See the defensive paths documented in Objective 05 revision 01."
+      }
+    },
+    "science_receipt": "../objective-06/revision-02/coverage.json",
+    "rust_math_sources_unchanged_since_0_6_2": true,
+    "finance_implementation_git_tree": "6b8a317f830c3ba59d283f3a82c47f65c28db546",
+    "finance_coordinate_replay": {
+      "receipt": "integrated-audit/finance-coverage-comparison.json",
+      "platform": "Windows x64, isolated immutable source snapshots",
+      "source": "3a8b5991876a34dfb8ee73cecd3deb3b1aa31bbd",
+      "unique_shared_coordinates": 6128,
+      "previously_hit_coordinates_still_hit": 5972,
+      "previously_hit_coordinates_lost": 0,
+      "candidate_with_transfer_oracle": {
+        "covered": 6068,
+        "total": 6239,
+        "uncovered": 171,
+        "percent": 97.2592
+      },
+      "uncovered_new_source_line": "finance/mod.rs:163",
+      "hosted_follow_up": {
+        "source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+        "run": 46960300311,
+        "attempt": 1,
+        "job": 143746118255,
+        "job_conclusion": "success",
+        "step": "Measure financial line coverage from tests and independent oracles",
+        "step_conclusion": "success",
+        "completed_utc": "2026-12-02T20:21:30Z",
+        "covered": 6068,
+        "total": 6239,
+        "percent": 97.26,
+        "all_12_file_results_equal_to_windows_augmented_replay": true,
+        "transfer_workload": {
+          "unique_component_requests": 110,
+          "valid_recipes": 108,
+          "total_top_level_projections": 306
+        },
+        "retained_finance_suites": 4,
+        "job_log_sha256": "b47178f19dd820c197e3aad8475be2ac759f7c25728013823c0dbfb29a12b08f"
+      }
+    }
+  },
+  "new_distribution": {
+    "updater": "updater/tests.json",
+    "isolated_windows_upgrade": "updater/physical-upgrade.json",
+    "packaged_cli": "cli/verification.json",
+    "installed_sdk": "sdk/verification.json",
+    "native_ui": "web-pwa/native-ui.json",
+    "local_browsers": {
+      "chrome": 9,
+      "msedge": 8,
+      "firefox": 8,
+      "webkit": 8
+    },
+    "public_origin": "web-pwa/public-demo.json",
+    "pages_publish": "web-pwa/public-publish.json",
+    "exact_published_bytes_chrome": "web-pwa/published-artifact-chrome.json",
+    "public_artifact_sha256": "sha256:a3a28ff5f6704316dfc268caaeba89cd0baa49b0c96a162747ed7f212fdf4bd0",
+    "public_service_worker_sha256": "3ae19e06cb9c67effcb1f48c41ea5af27239ca9ebcef1a8f775e52a3c25bbcfb",
+    "live_result": "21*2 = 42",
+    "linux_published_artifact_gzip_bytes": 278408,
+    "locally_built_service_worker_sha256": "86c3ffacf329015cddeedab63cf3865091cd42395e3399a734672b5573a9d9b5",
+    "privacy": "privacy.md",
+    "security": "security.md",
+    "platform_execution": "platform-matrix.json",
+    "sdk_consumer_packages": {
+      "local_windows_browser_sha256": "a31c2b18de92f2ae60bed779857a138f149f3aafb483422df6456d91a2c18731",
+      "local_browser": "158.0.8127.108",
+      "hosted_ubuntu_package_sha256": "20f1f1d05279b4d8f5ea25c6b03fe091ebcbcea7de796ca5e6b0d2efe95084b3",
+      "hosted_ubuntu_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "development_registry_publication": false,
+      "host_scope": "Real browser consuming an offline-installed npm tarball. The independent native host is a simulated bridge inside that browser.",
+      "local_packaging_source": "b7dcb5d545bbae3af2bd1aa4933b237d3975c118"
+    },
+    "pages_generations": {
+      "previous_source": "c1685da886a812a6c99e43708e478a227ba8fb49",
+      "current_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "previous_publication": "a5dbaa93e9980267b16dadba336dd3adc0f454b9",
+      "current_publication": "b2b158b5cd18fad39a9e5397f6a701ba45601ee3",
+      "current_runtime_files": 114,
+      "current_binding": "web-pwa/public-publish.json"
+    }
+  },
+  "packaged_windows": {
+    "receipt": "windows/physical-regression.json",
+    "benchmark": "windows/physical-benchmark.json",
+    "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "run": 47832592130,
+    "artifact": 16064754617,
+    "exe_sha256": "5cdb3289824bbf29bb006cf64398a4351072be0ad1ddba0bb73ccd6e25011794",
+    "raw_report_sha256": "4a0e1e65c7c199ee5493869583bf9809a495e38c16bf8ae88272a3c5b9da605d",
+    "passed": 17,
+    "failed": 0,
+    "modules": 25,
+    "offline_science": [
+      "data-lab",
+      "graph-lab",
+      "optimization",
+      "physics-engineering",
+      "probability",
+      "simulation",
+      "statistics"
+    ],
+    "offline_finance": [
+      "financial",
+      "investment",
+      "loans",
+      "tax",
+      "business"
+    ]
+  },
+  "prior_ledger": "tests-c1685da.json",
+  "prior_ledger_receipts": {
+    "hosted": "integrated-audit/regression-c1685da.json",
+    "all_jobs": "integrated-audit/source-ci-c1685da.json",
+    "local_browser": "integrated-audit/browser-d8e2edc.json",
+    "local_formats": "integrated-audit/current-formats-d8e2edc.json",
+    "local_cli": "cli/verification-d8e2edc.json",
+    "installed_sdk": "sdk/verification-before-serde-refresh.json",
+    "windows_package": "windows/run-46953742937/physical-regression.json",
+    "web_demo": "web-pwa/run-46953742937/public-demo.json",
+    "web_publish": "web-pwa/run-46953742937/public-publish.json",
+    "upgrade": "updater/run-d8e2edc/physical-upgrade.json"
+  }
+}

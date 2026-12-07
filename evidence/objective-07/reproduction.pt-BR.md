@@ -10,3 +10,16 @@
 6. Execute `python scripts/distribution/sbom.py evidence/objective-07/sbom/components.cdx.json --check`. Confira o commit da execução hospedada, os hashes dos pacotes e o estado de assinatura por plataforma. O publicador da demonstração confere repositório, branch, job e digest. A opção --publish é explícita.
 
 Versões dos compiladores, SDKs e navegadores influenciam bytes e medições. As comparações de hashes da entrega descrevem os artefatos efetivamente conferidos.
+
+O coletor de navegador lê o relatório JSON completo do Playwright, o log de Node, as verificações offline e os recibos dos quatro fluxos na área temporária do Objetivo 07. O coletor de CI lê a execução indicada do GitHub. O oráculo dimensional mantém os valores esperados da 0.6.2 e atualiza apenas a versão esperada do motor. A comparação Windows exige o código, a execução, o ID do artefato e o executável anterior verificado. [Navegador local](integrated-audit/browser-receipt.py) · [Suítes hospedadas](integrated-audit/collect.py) · [Oráculo de formatos](integrated-audit/current-formats.py) · [Comparação Windows](../../scripts/distribution/physical-windows.ps1)
+
+## Pacotes originais e repetição dos testes hospedados
+
+O registro de aceitação identifica a fonte dos pacotes. A revisão do roteiro de CI fica em um commit posterior na mesma branch. Para repetir a matriz completa, selecione a branch de revisão no GitHub Actions e use o primeiro comando. O segundo recupera o APK, o AAB e os pacotes Linux diretamente da execução original, confirma os hashes do arquivo de download e de cada pacote e repete os testes de interface. Os artefatos do Actions têm prazo de retenção. [CI por revisão](integrated-audit/verification-ci.json)
+
+~~~shell
+gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f distribution=true -f ios_intel=false
+gh workflow run ci.yml --ref codex/objective-07-distribution-updates -f package_review_run=47832592130
+~~~
+
+Para compilar WASM em dois checkouts ao mesmo tempo, configure CARGO_TARGET_DIR com um caminho absoluto diferente em cada um. Os módulos usam o mesmo nome de arquivo intermediário e opções de compilação diferentes no Cargo.

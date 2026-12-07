@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "review_run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802668",
+  "harness_commit": "a87a9098e21ac258eb5f77ec834a222ced262c41",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47831802668/job/146672345897",
+  "conclusion": "success",
+  "archive_id": 16065745947,
+  "archive_sha256": "sha256:366105278507578c3353d440eaa21a5201767ccc4fa73c355601bcb0598594fc",
+  "verified_original_packages": {
+    "source": "107939e5225610e2750e829e5d01fb6b689ec8a7",
+    "target": "aarch64-unknown-linux-gnu",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311",
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46960300311/job/143747855582",
+    "archive_id": 15647678842,
+    "archive_digest": "sha256:8ad2d9b08d99307bd477bdcb89eae11f331bfea39e425ba512dda9e563ff16f4",
+    "packages": [
+      {
+        "name": "Universal Calculator (DARS)-0.9.0-1.aarch64.rpm",
+        "bytes": 8332144,
+        "sha256": "2678653ab3ea8d75de6b2655e23d0cf95f9b13cea11d5988d832578d12e01deb"
+      },
+      {
+        "name": "Universal Calculator (DARS)_0.9.0_aarch64.AppImage",
+        "bytes": 84539912,
+        "sha256": "1f9579c4ddbde577fba952416fd9d2c649abbf3ba66c30c7285891f69949bbe0"
+      },
+      {
+        "name": "Universal Calculator (DARS)_0.9.0_arm64.deb",
+        "bytes": 8327680,
+        "sha256": "6392de45fa28dd5613d7bc82b922b1ec902756c3bde419a4f82bbf96c1a22f38"
+      }
+    ]
+  },
+  "results": {
+    "appimage-linux.json": {
+      "entry": "X11 pointer and keyboard",
+      "expression": "6*7",
+      "result": "42",
+      "readback": "OCR restricted to rendered Result panel",
+      "capture": "window"
+    },
+    "installed-linux.json": {
+      "entry": "X11 pointer and keyboard",
+      "expression": "6*7",
+      "result": "42",
+      "readback": "OCR restricted to rendered Result panel",
+      "capture": "window"
+    },
+    "smoke.json": {
+      "deb": [
+        "install",
+        "native-window",
+        "calculate-6-times-7",
+        "desktop-entry",
+        "uninstall"
+      ],
+      "rpm": [
+        "metadata"
+      ],
+      "appimage": [
+        "extract",
+        "native-window",
+        "calculate-6-times-7"
+      ],
+      "rendered": {
+        "deb": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        },
+        "appimage": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        }
+      },
+      "distribution": "Ubuntu 24.04.5 LTS"
+    }
+  },
+  "captures": [
+    {
+      "file": "linux/replay-47831802668-aarch64-unknown-linux-gnu-appimage-linux-screen.png",
+      "size_pixels": [
+        1280,
+        1024
+      ],
+      "sha256": "320557a665142dacd63f8df82ae63cb97e20f5c48a807d7a02025458f48660e9"
+    },
+    {
+      "file": "linux/replay-47831802668-aarch64-unknown-linux-gnu-appimage-linux.png",
+      "size_pixels": [
+        1120,
+        820
+      ],
+      "sha256": "6f3e804a12e833d7b87cb843529e5cec493cd1da63d136ad402ba94e25a42ceb"
+    },
+    {
+      "file": "linux/replay-47831802668-aarch64-unknown-linux-gnu-installed-linux-screen.png",
+      "size_pixels": [
+        1280,
+        1024
+      ],
+      "sha256": "320557a665142dacd63f8df82ae63cb97e20f5c48a807d7a02025458f48660e9"
+    },
+    {
+      "file": "linux/replay-47831802668-aarch64-unknown-linux-gnu-installed-linux.png",
+      "size_pixels": [
+        1120,
+        820
+      ],
+      "sha256": "6f3e804a12e833d7b87cb843529e5cec493cd1da63d136ad402ba94e25a42ceb"
+    }
+  ]
+}

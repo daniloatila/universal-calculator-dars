@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "target": "x86_64-pc-windows-msvc",
+  "commit": "c1685da886a812a6c99e43708e478a227ba8fb49",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/46953742937/job/143723686630",
+  "conclusion": "success",
+  "artifact_id": 15646529550,
+  "archive_digest_github": "sha256:c2f01094433335da80eb900abecf9b632644a159860e124a6bb20ebb8d56867b",
+  "artifact_manifest_sha256": "4538ba33f00e49b3c8b4bef6b718fc6ea9b3ce75700cdd3e4fedbf1c55739054",
+  "files": [
+    {
+      "name": "dars-portable-x86_64-pc-windows-msvc.zip",
+      "bytes": 8479847,
+      "sha256": "8f9afe7a9b67f49d7670574901452cb874a53d2b0e94d828f9a728bdaeae90c0"
+    },
+    {
+      "name": "hosted-upgrade.json",
+      "bytes": 2114,
+      "sha256": "ca3d6b99dbc22aeeacca440d0461dc4609e1850f24583a5cb1316d0a20b5cb48"
+    },
+    {
+      "name": "hosted-webview-availability.json",
+      "bytes": 229,
+      "sha256": "63a7a2cfe71c207e3ca4c95568f6228f0fbf1476e2132b5315d9a5292561099e"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 375,
+      "sha256": "05268cfd9c6b015fce9822f1333b507f6127ecd8cc1dbff27ff87dd6a6ee7152"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_x64-setup.exe",
+      "bytes": 4256909,
+      "sha256": "832130d3bfd1717c1d3585db665a197efc4744e2b07022ff75a8622ea5c1b913"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.0_x64_en-US.msi",
+      "bytes": 8769536,
+      "sha256": "953f0d09bb6bfe0b4a1df930ce78d862b761cc39d179cfbed4e88cd0ee8fbdba"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "schema": 1,
+      "environment": "hosted Windows",
+      "architecture": "AMD64",
+      "nsis": [
+        "current-user-install",
+        "unicode-path",
+        "payload-version",
+        "launch-process",
+        "uninstall"
+      ],
+      "installed_sha256": "81cd862165be6052ae269e065bacbfe2eee2fb45e00f475bf1d9617ba81ea17b",
+      "msi": [
+        "install",
+        "repair",
+        "uninstall"
+      ]
+    },
+    "hosted-upgrade.json": {
+      "authenticated_installer": true,
+      "authenticated_mandatory": true,
+      "authenticated_manifest": true,
+      "installed_before": "0.8.99",
+      "installer_spawn": "restarting",
+      "local_only_http_gets": 4,
+      "loopback_benchmark_profile": "unoptimized Rust test; one check, including full installer verification and durable lock",
+      "loopback_signed_check_ms": 310.6874,
+      "offline_install": true,
+      "persisted_offline_lock": true,
+      "production_pin_used": false,
+      "recovered_interrupted_staging": true,
+      "synthetic_credential_cleaned": true,
+      "synthetic_credential_preserved": true,
+      "target": "0.9.0",
+      "schema": 1,
+      "environment": "hosted Windows, current user, isolated test product",
+      "previous_pe_version": "0.8.99",
+      "updated_pe_version": "0.9.0",
+      "previous_binary_sha256": "40b200b658c3970ecdbe57a38273202fb7a11dbab48b60de3949093f30ea2484",
+      "updated_binary_sha256": "ecae5a0e8cda91c9200e22b6b5f86148db3d02fc69b66fe802d6ce4d3913ee72",
+      "previous_setup_sha256": "3fa43eb8fe2fc2c522922ecfa59286aba83328150c05685394982e7412c9dce0",
+      "updated_setup_sha256": "21669e9155e52462309322bcd2af80cb10a21a3bd2069e461791ae292864a315",
+      "preserved_math_notebook_sha256": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+      "preserved_document_hashes": {
+        "automation.json": "42bd940cd96c32592881b6d2b3dd793648a031e7b839f15dd07abec99fca483e",
+        "calculation-proof.json": "5cb3be169c858cc2021f24cf47b24c73d8944d39e931aec28fb6205a72d4160d",
+        "cálculos 演算.darsnb": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+        "formula.json": "42a5aa7cd207e38989e8f331b4dc1c21b16ea8a4d9c5fd50f1485e9b2d6c4a0c",
+        "historical-automation-proof-v2.json": "ebb5d925a82715f74bc045f5df1940d21c0851953e7f8675feabf4346317275c",
+        "pipeline.json": "9c3ebaa9ff8e320e70bb9358172f9d7a451f291b66eba46ba4b49964dcd83728"
+      },
+      "unicode_install_path": true,
+      "uninstall": true,
+      "reinstallation": true,
+      "test_registry_absent": true,
+      "rehearsal_mode": "package-only",
+      "ui_tested": false,
+      "launches": [],
+      "processes": []
+    },
+    "hosted-webview-availability.json": {
+      "session_id": 2,
+      "user_interactive": true,
+      "runtime_before": "158.0.4370.45",
+      "runtime_after": "158.0.4370.45",
+      "provisioned": false,
+      "ui_tested": false,
+      "status": "live-process-without-debug-endpoint"
+    }
+  },
+  "inspected_binary_headers": {
+    "portable_pe": {
+      "architecture": "x86_64",
+      "contains_license": true
+    }
+  }
+}

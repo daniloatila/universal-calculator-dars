@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "browser": "chrome",
+  "version": "158.0.8127.108",
+  "platform": "win32",
+  "prior_worker_sha256": "f04708f95d21160983aa06f288d91cdd32a3b1d77f3a9120fa7eb03262930644",
+  "worker_sha256": "3ae19e06cb9c67effcb1f48c41ea5af27239ca9ebcef1a8f775e52a3c25bbcfb",
+  "synthetic_prior": true,
+  "prior_cold": {
+    "requests": 22,
+    "wasm": 1,
+    "gzip_bytes_per_unique_resource": 278448
+  },
+  "current_cold": {
+    "requests": 22,
+    "wasm": 1,
+    "gzip_bytes_per_unique_resource": 278408,
+    "navigation_to_control_ms": 421,
+    "control_to_tested_result_ms": 181
+  },
+  "installability": {
+    "browser_check": "Page.getInstallabilityErrors",
+    "errors": [],
+    "installed": true,
+    "launched_installed_target": true,
+    "reported_standalone_media": true,
+    "calculation": "5",
+    "uninstalled": true
+  },
+  "external_origins": [],
+  "results": [
+    {
+      "name": "Repository subpath, manifest, both PNG icons, offline shell and one initial Rust engine",
+      "passed": true,
+      "elapsed_ms": 527
+    },
+    {
+      "name": "Visited financial engine prepared for offline reuse",
+      "passed": true,
+      "elapsed_ms": 589
+    },
+    {
+      "name": "Incomplete release rejected; open document and both tabs stay on previous release",
+      "passed": true,
+      "elapsed_ms": 1670
+    },
+    {
+      "name": "Coherent generation waits for all tabs and permits proof export",
+      "passed": true,
+      "elapsed_ms": 449
+    },
+    {
+      "name": "New generation opens offline and reuses visited financial workspace",
+      "passed": true,
+      "elapsed_ms": 1718
+    },
+    {
+      "name": "Synthetic financial demo opens for review and runs locally",
+      "passed": true,
+      "elapsed_ms": 701
+    },
+    {
+      "name": "Install, launch and remove the PWA in the isolated Chrome profile",
+      "passed": true,
+      "elapsed_ms": 1022
+    },
+    {
+      "name": "Current production shell uses only its Standard engine on a cold English visit",
+      "passed": true,
+      "elapsed_ms": 822
+    },
+    {
+      "name": "Touch input and Arabic RTL on a simulated mobile/tablet viewport",
+      "passed": true,
+      "elapsed_ms": 1075
+    }
+  ],
+  "artifact_binding": {
+    "source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+    "pages_commit": "b2b158b5cd18fad39a9e5397f6a701ba45601ee3",
+    "candidate_tree": "59a5b7c47ae387e7e805a4ece95b38309842bcee",
+    "runtime_files": 114,
+    "sorted_path_nul_raw_sha256_set_sha256": "fd3ecfbee8ea2469c13be25ab8389c5fbb54b8ff7956c1b132be3b6a784cfe01",
+    "service_worker_sha256": "3ae19e06cb9c67effcb1f48c41ea5af27239ca9ebcef1a8f775e52a3c25bbcfb",
+    "extraction": "Exact Git blob bytes from the published candidate tree. source.json is additional deployment metadata."
+  }
+}
