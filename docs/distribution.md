@@ -1,10 +1,12 @@
-# Installing the 0.9.0 development candidate
+# Installing the 0.9.1 development candidate
 
 [Português brasileiro](pt-BR/distribution.md) · [Platform evidence](../evidence/objective-07/platform-matrix.json)
 
 Use the artifact for your operating system, processor and installation channel. Each retained CI package has a manifest with its size, SHA-256 and checkout revision. A maintainer can verify a GitHub build attestation with `gh attestation verify FILE --repo daniloatila/universal-calculator-dars --source-digest COMMIT --source-ref refs/heads/codex/objective-07-distribution-updates --signer-workflow daniloatila/universal-calculator-dars/.github/workflows/distribution.yml --deny-self-hosted-runners` when one was issued for the file. The [platform matrix](../evidence/objective-07/platform-matrix.json) records actual installation and execution separately.
 
 ## Windows
+
+The application opens offline. To allow update checks for the current session, open Operations and clear **Offline mode**. A supported NSIS installation checks its configured channel at that point and periodically during use. A verified mandatory update pauses new calculations and keeps export available. Select the install action when your work is saved. This review build has empty official trust roots. [Check intervals and offline behavior](../evidence/objective-07/revision-01/update-scheduling.md) · [Provisioning official roots](../evidence/objective-07/revision-01/security.md)
 
 The NSIS `-setup.exe` installs for the current user. Close the application after exporting or saving documents, then open the installer. For unattended deployment, run the installer with `/S`. An optional absolute `/D=…` goes last, including any spaces in the unquoted directory value. The uninstall entry is available in **Settings → Apps → Installed apps**. The installed uninstaller preserves application data by default. A normal reinstall repairs application files. Windows Installer deployments can use `msiexec /i "package.msi"`, `msiexec /fa "package.msi"` and `msiexec /x "package.msi"`. An administrator may be required for an MSI machine installation. The portable ZIP contains the native executable and license. Extract both into a directory writable by the user.
 

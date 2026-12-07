@@ -12,7 +12,7 @@ Milestones describe planned scope. The original mission contains their detailed 
 | 04 · Finance and business | 0.4.0 | Financial, investment, loans, tax, business and scenario comparison | Verify decimal and rounding policy, documented formulas, independently checked financial examples, auditable export and privacy. |
 | 05 · Science, engineering and data | 0.5.0 | Statistics, probability, simulation, optimization, physics and engineering, graphs and data | Compare with scientific references. Measure responsiveness and resources. Exercise cancellation, seeding, large inputs and regressions. |
 | 06 · Productivity, automation and AI | 0.6.0 | Notebook, formulas, declarative automation, optional AI, voice and visual recognition | Verify local-first operation, schema and permission enforcement, reproducible automation, cancellation, file compatibility and verified math. |
-| 07 · Distribution and updates | 0.9.0 | Platform packages, signed mandatory updates, CLI and SDK, public web demo | Verify installers, signed updates, interruption recovery, tamper rejection and declared platform compatibility. |
+| 07 · Distribution and updates | 0.9.1 | Platform packages, signed mandatory updates, CLI and SDK, public web demo | Verify installers, signed updates, interruption recovery, tamper rejection and declared platform compatibility. |
 | 08 · Global audit and launch | 1.0.0 | Audit across 25 modules, optimize, complete open-source documentation and prepare final distribution | Verify measured objectives and published platform claims, resolve launch blockers and obtain explicit approval before stable release. |
 
 See [PROJECT_STATE.md](PROJECT_STATE.md) for the current gate. Review reports and approval records belong with each objective's evidence.
@@ -50,3 +50,7 @@ On 2026-12-02 the owner approved 0.6.2 at **95/100** following independent audit
 ## Distribution candidate 0.9.0
 
 The 0.9.0 candidate is **READY_FOR_REVIEW**. Its acceptance record lists demonstrated criteria, signing and hardware limits, and the audited source. Objectives 01 through 06 are approved at 95/100. Objective 08 remains NOT_STARTED. [0.9.0](evidence/objective-07/REPORT.md) · [CI](evidence/objective-07/integrated-audit/source-ci.json)
+
+## Corrective revision 0.9.1
+
+The independent review scored 0.9.0 at 91/100 and requested automatic signed-update discovery during authorized online sessions. The owner separately authorized a minimal serde_json security fix for 0.6.2 on main. The review branch carries Objective 07. [Current state](PROJECT_STATE.md) · [Corrective review](evidence/objective-07/revision-01/)

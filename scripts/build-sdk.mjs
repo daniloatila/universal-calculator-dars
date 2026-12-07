@@ -23,7 +23,7 @@ for (const path of ['index.js', ...(await readdir(new URL('assets/',out))).sort(
   const bytes = await readFile(new URL(path,out));
   files.push({path,size:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
 }
-await writeFile(new URL('runtime-assets.json',out), JSON.stringify({schema:1,version:'0.9.0',files},null,2)+'\n');
+await writeFile(new URL('runtime-assets.json',out), JSON.stringify({schema:1,version:'0.9.1',files},null,2)+'\n');
 for (const file of ['package.json','index.d.ts','vite.mjs','vite.d.mts','README.md','README.pt-BR.md','example.html','example.ts'])
   await copyFile(new URL(file,src),new URL(file,out));
 await copyFile(new URL('../LICENSE',import.meta.url),new URL('LICENSE',out));

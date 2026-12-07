@@ -9,7 +9,7 @@ docker run --rm --mount "type=bind,source=$out,target=/review,readonly" "$image"
   test "${#files[@]}" = 1
   package=$(rpm -qp --queryformat "%{NAME}" "${files[0]}")
   version=$(rpm -qp --queryformat "%{VERSION}" "${files[0]}")
-  test "$version" = "0.9.0"
+  test "$version" = "0.9.1"
   dnf -y install "${files[0]}"
   rpm -V "$package"
   binary=$(rpm -ql "$package" | awk "/^\\/usr\\/bin\\/[^\\/]+$/{print}")

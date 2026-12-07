@@ -1,4 +1,4 @@
-export const version: '0.9.0';
+export const version: '0.9.1';
 export type ModuleId = 'standard' | 'scientific' | 'algebra' | 'calculus' | 'linear_algebra' | 'geometry' |
   'discrete-mathematics' | 'programmer' | 'converter' | 'date-time' | 'financial' | 'investment' | 'loans' |
   'tax' | 'business' | 'statistics' | 'probability' | 'simulation' | 'optimization' | 'physics-engineering' |

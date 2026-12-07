@@ -11,6 +11,7 @@ import type { ModuleManagerOptions } from './module-manager';
 import ModuleNavigation from './module-navigation';
 import UpdatePanel from './update-panel';
 import { getUpdateStatus } from './update-policy';
+import { authorizeNativeNetwork } from './native-updates';
 import { primaryModules } from './module-registry';
 import type { RegisteredModule } from './module-registry';
 import { getAssetMode, observeAssetMode, packagedAssets } from './offline';
@@ -285,7 +286,10 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
         <details className="operations" onToggle={(event) => setOperationsOpen(event.currentTarget.open)}>
           <summary>{m.operations.operations}</summary>
           {operationsOpen && adaptive && <Suspense fallback={<p role="status">{m.operations.loading}</p>}>
-            <OperationsPanel key={selectedId+'-'+sessionGeneration+'-'+phase} nativeOffline={nativeOffline} setNativeOffline={setNativeOffline}
+            <OperationsPanel key={selectedId+'-'+sessionGeneration+'-'+phase} nativeOffline={nativeOffline} setNativeOffline={value=>{
+              setNativeOffline(value);
+              void authorizeNativeNetwork(!value);
+            }}
               locale={locale} messages={m} adaptive={adaptive} phase={phase}
               moduleName={description?.title ?? m.operations.unavailable} workers={module.resources.worker}
               pending={active ? resources?.pending : 0} wasmBytes={resources?.wasmBytes} mode={assetMode} changingMode={changingMode}

@@ -6,14 +6,14 @@ use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use tempfile::NamedTempFile;
 
-#[derive(Default, Deserialize, Serialize)]
+#[derive(Default, PartialEq, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub(super) struct Journal {
     pub latest: Option<Receipt>,
     pub mandatory: Option<Receipt>,
     pub installing: bool,
 }
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, PartialEq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Receipt {
     pub envelope: Envelope,
@@ -82,7 +82,10 @@ impl Store {
             .truncate(false)
             .open(path)
             .map_err(|_| "storageError")?;
-        file.try_lock().map_err(|_| "busy")?;
+        file.try_lock().map_err(|err| match err {
+            std::fs::TryLockError::WouldBlock => "busy",
+            std::fs::TryLockError::Error(_) => "storageError",
+        })?;
         Ok(file)
     }
     pub fn read(&self) -> Result<Journal> {
@@ -130,7 +133,12 @@ impl Store {
         f.seek(SeekFrom::Start(0)).map_err(|_| "fileError")?;
         Ok(f)
     }
-    pub fn commit_asset(&self, mut file: NamedTempFile, asset: &Asset) -> Result<()> {
+    pub fn commit_asset(
+        &self,
+        mut file: NamedTempFile,
+        asset: &Asset,
+        cancel: &tokio::sync::watch::Receiver<bool>,
+    ) -> Result<()> {
         file.flush()
             .and_then(|_| file.as_file().sync_all())
             .map_err(|_| "storageError")?;
@@ -138,6 +146,10 @@ impl Store {
             .seek(SeekFrom::Start(0))
             .map_err(|_| "fileError")?;
         verify_file(file.as_file_mut(), asset)?;
+        let revoked = cancel.borrow();
+        if *revoked {
+            return Err("cancelled");
+        }
         file.persist(self.path(asset)?)
             .map_err(|_| "storageError")?;
         Ok(())

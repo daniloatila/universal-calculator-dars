@@ -119,7 +119,7 @@ try {
       assert.deepEqual(errors,[]);
       const engines = assets.filter(asset => asset.pathname.endsWith('.wasm'));
       assert.equal(engines.length,1);
-      assert(engines[0].pathname.startsWith(applicationBase + 'dars-sdk-0.9.0/assets/'));
+      assert(engines[0].pathname.startsWith(applicationBase + 'dars-sdk-0.9.1/assets/'));
       return {result:receipt.exact,wasm:engines.length,externalRequests:0};
     } finally { await context.close(); }
   }
@@ -133,7 +133,7 @@ try {
   const production = await checkConsumer(originOf(preview.httpServer) + applicationBase);
   const inventory = JSON.parse(await readFile(new URL('runtime-assets.json',root),'utf8'));
   for (const entry of inventory.files) {
-    const emitted = await readFile(join(temporary,'dist','dars-sdk-0.9.0',entry.path));
+    const emitted = await readFile(join(temporary,'dist','dars-sdk-0.9.1',entry.path));
     assert.equal(createHash('sha256').update(emitted).digest('hex'),entry.sha256);
   }
   const engines = inventory.files.filter(f => f.path.endsWith('.wasm'));

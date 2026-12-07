@@ -610,7 +610,7 @@ dependencies = [
 
 [[package]]
 name = "dars-cli"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "dars-core",
  "dars-universal",
@@ -619,7 +619,7 @@ dependencies = [
 
 [[package]]
 name = "dars-core"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "num-bigint",
  "num-integer",
@@ -631,7 +631,7 @@ dependencies = [
 
 [[package]]
 name = "dars-desktop"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "ed25519-dalek",
  "getrandom 0.4.3",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "dars-tool-wasm"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "dars-universal",
  "wasm-bindgen",
@@ -660,7 +660,7 @@ dependencies = [
 
 [[package]]
 name = "dars-universal"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "astro-float-num",
  "csv",
@@ -682,7 +682,7 @@ dependencies = [
 
 [[package]]
 name = "dars-wasm"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "dars-core",
  "wasm-bindgen",

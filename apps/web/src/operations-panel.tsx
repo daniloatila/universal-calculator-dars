@@ -5,6 +5,9 @@ import type { Locale, Messages } from './i18n';
 import { LOCALES } from './i18n';
 import type { ModulePhase } from './module-manager';
 import type { AssetMode } from './offline';
+import { useSyncExternalStore } from 'react';
+import { changingNativeUpdateMode } from './native-updates';
+import { subscribeUpdates } from './update-policy';
 import { version } from '../package.json';
 const IntelligenceWorkspace = lazy(()=>import('./intelligence-workspace'));
 
@@ -33,6 +36,7 @@ export default function OperationsPanel({
   select, setOffline, setDiagnostics, clearSession, clearPreferences, nativeOffline, setNativeOffline,
 }: Props) {
   const [intelligence,setIntelligence]=useState(false);
+  const updatingMode = useSyncExternalStore(subscribeUpdates, changingNativeUpdateMode);
   const m = messages.operations;
   const num = new Intl.NumberFormat(LOCALES[locale].format, { maximumFractionDigits: 1 });
   const percent = new Intl.NumberFormat(LOCALES[locale].format, { style: 'percent', maximumFractionDigits: 2 });
@@ -60,7 +64,12 @@ export default function OperationsPanel({
       <section aria-labelledby="privacy-heading">
         <h2 id="privacy-heading">{m.privacy}</h2>
         <button type="button" data-testid="open-intelligence" onClick={()=>setIntelligence(true)}>{messages.productivity.intelligence}</button>
-        {mode==='packaged' && <label><input type="checkbox" checked={nativeOffline} onChange={e=>setNativeOffline(e.target.checked)}/>{m.offline}</label>}
+        {mode==='packaged' && <div>
+          <label><input type="checkbox" checked={nativeOffline} aria-describedby="native-update-network" aria-busy={updatingMode}
+            onChange={e=>setNativeOffline(e.target.checked)}/>{m.offline}</label>
+          <p id="native-update-network">{messages.update.network}</p>
+          {updatingMode && <p role="status">{messages.update.changingMode}</p>}
+        </div>}
         {intelligence && signals.visible && <Suspense fallback={<p role="status">{m.loading}</p>}>
           <IntelligenceWorkspace locale={locale} policy={adaptive.policy} offline={mode==='offline' || mode==='packaged' && nativeOffline}
             onClose={()=>setIntelligence(false)}/>

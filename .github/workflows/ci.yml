@@ -282,7 +282,8 @@ jobs:
           node scripts/cli-catalog.mjs
           node scripts/build-sdk.mjs
           node tests/verify-browser-sdk.mjs
-          python3 -B scripts/distribution/sbom.py evidence/objective-07/sbom/components.cdx.json --check
+          node evidence/objective-07/revision-01/verify-trust.mjs
+          python3 -B scripts/distribution/sbom.py evidence/objective-07/revision-01/sbom/components.cdx.json --check
       - name: Build the Windows and macOS desktop targets
         if: runner.os != 'Linux'
         run: |
@@ -294,6 +295,11 @@ jobs:
           cargo clippy --locked --workspace --release --all-targets -- -D warnings
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cargo test --locked --release -p dars-desktop --lib -- --include-ignored
+      - name: Verify automatic signed discovery on consent and during an active session
+        if: runner.os == 'Windows' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+        env:
+          DARS_BROWSER_CHANNEL: chrome
+        run: python -B scripts/distribution/verify-update-schedule.py artifacts/signed-update-schedule
       - name: Write provenance for the Windows review executable
         if: runner.os == 'Windows' && (github.ref == 'refs/heads/codex/objective-03-universal-mathematics' || github.ref == 'refs/heads/codex/objective-04-finance-and-business' || (github.ref == 'refs/heads/codex/objective-05-science-engineering-data' || (github.ref == 'refs/heads/codex/objective-06-productivity-automation-ai' || github.ref == 'refs/heads/codex/objective-07-distribution-updates')))
         run: |

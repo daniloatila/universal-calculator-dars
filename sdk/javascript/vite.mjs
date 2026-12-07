@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises';
 
 const packageName = '@dars-calculator/sdk';
 const proxy = '\0dars-verified-browser-sdk';
-const directory = 'dars-sdk-0.9.0';
+const directory = 'dars-sdk-0.9.1';
 const symbols = ['version', 'DarsError', 'listCapabilities', 'openSession', 'parseCalculationProofFile', 'serializeCalculationProof'];
 
 async function readRuntime() {
   const inventory = JSON.parse(await readFile(new URL('runtime-assets.json', import.meta.url), 'utf8'));
-  if (inventory.schema !== 1 || inventory.version !== '0.9.0' || !Array.isArray(inventory.files) || inventory.files.length > 128) {
+  if (inventory.schema !== 1 || inventory.version !== '0.9.1' || !Array.isArray(inventory.files) || inventory.files.length > 128) {
     throw new Error('Invalid DARS SDK inventory');
   }
   const files = new Map();

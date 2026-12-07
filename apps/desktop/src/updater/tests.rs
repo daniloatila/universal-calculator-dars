@@ -10,6 +10,22 @@ use std::sync::{
 use std::thread;
 use tempfile::TempDir;
 
+mod revision;
+
+impl UpdateManager {
+    // Historical scenarios authorize each online operation through the same native IPC policy.
+    async fn handle(&self, ctx: &Context<'_>, action: Action, offline: bool) -> Result<Snapshot> {
+        let permit = if !offline && matches!(action, Action::Check | Action::Install) {
+            self.dispatch(ctx, Action::SetMode, false, None)
+                .await?
+                .permit
+        } else {
+            None
+        };
+        self.dispatch(ctx, action, offline, permit).await
+    }
+}
+
 fn signing_key() -> SigningKey {
     let mut seed = [0; 32];
     getrandom::fill(&mut seed).unwrap();
@@ -107,7 +123,7 @@ fn write_asset(store: &Store, asset: &Asset, bytes: &[u8]) -> Result<()> {
     store.init()?;
     let mut file = tempfile::NamedTempFile::new_in(&store.0).unwrap();
     file.write_all(bytes).unwrap();
-    store.commit_asset(file, asset)
+    store.commit_asset(file, asset, &watch::channel(false).1)
 }
 
 #[test]
@@ -184,6 +200,7 @@ fn size_hash_atomic_persistence_and_process_lock() {
     let store = Store(dir.path().join("DARS 演算"));
     let verified = f.verify(f.envelope(SAMPLE, |_| {})).unwrap();
     let mut journal = Journal::default();
+    let (_send, cancel) = watch::channel(false);
     assert!(
         remember(
             &store,
@@ -191,7 +208,8 @@ fn size_hash_atomic_persistence_and_process_lock() {
             &f.target,
             &f.root.verifying_key(),
             &verified,
-            f.now
+            f.now,
+            &cancel,
         )
         .is_err()
     );
@@ -213,6 +231,7 @@ fn size_hash_atomic_persistence_and_process_lock() {
         &f.root.verifying_key(),
         &verified,
         f.now,
+        &cancel,
     )
     .unwrap();
     drop(lock);
@@ -263,6 +282,11 @@ enum Reply {
     Truncated(Vec<u8>),
     Missing,
     Stall,
+    ObserveDisconnect {
+        partial_length: Option<usize>,
+        started: Arc<AtomicBool>,
+        closed: Arc<AtomicBool>,
+    },
 }
 struct Fixture {
     addr: SocketAddr,
@@ -307,6 +331,28 @@ impl Fixture {
                 }
                 req.lock().unwrap().push(format!("{request}{headers}"));
                 match reply {
+                    Reply::ObserveDisconnect {
+                        partial_length,
+                        started,
+                        closed,
+                    } => {
+                        use std::io::Read;
+                        if let Some(length) = partial_length {
+                            write!(s, "HTTP/1.1 200 OK\r\nContent-Length: {length}\r\nConnection: close\r\n\r\nx").unwrap();
+                        }
+                        started.store(true, Ordering::Release);
+                        let mut byte = [0];
+                        let disconnected = match s.read(&mut byte) {
+                            Ok(0) => true,
+                            Err(err) => matches!(
+                                err.kind(),
+                                std::io::ErrorKind::ConnectionReset
+                                    | std::io::ErrorKind::ConnectionAborted
+                            ),
+                            _ => false,
+                        };
+                        closed.store(disconnected, Ordering::Release);
+                    }
                     Reply::Missing => {
                         let _=s.write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
                     }
@@ -394,10 +440,25 @@ async fn signed_check_restart_offline_and_version_confirmation() {
     );
     let requests = fixture.requests.lock().unwrap().clone();
     assert_eq!(requests.len(), 2);
+    assert!(
+        requests[0].starts_with("GET /latest/download/dars-stable-update-v1.json HTTP/1.1\r\n")
+    );
+    assert!(
+        requests[1]
+            .starts_with("GET /download/v0.9.0/dars-0.9.0-windows-x64-setup.exe HTTP/1.1\r\n")
+    );
     for req in &requests {
-        assert!(req.starts_with("GET "));
-        assert!(!req.to_lowercase().contains("authorization:"));
-        assert!(!req.to_lowercase().contains("cookie:"));
+        assert!(
+            req.to_ascii_lowercase()
+                .contains("user-agent: dars-updater/1\r\n")
+        );
+        for header in req.lines().skip(1) {
+            let (name, _) = header.split_once(':').unwrap();
+            assert!(matches!(
+                name.to_ascii_lowercase().as_str(),
+                "host" | "user-agent" | "accept"
+            ));
+        }
     }
     let mut journal = store.read().unwrap();
     journal.installing = true;
@@ -429,7 +490,7 @@ async fn unsuccessful_transfers_never_create_a_block() {
     let signed = f.envelope(SAMPLE, |_| {});
     for (metadata, asset, reason) in [
         (Reply::Missing, Reply::Missing, "notPublished"),
-        (wire(&signed), Reply::Missing, "notPublished"),
+        (wire(&signed), Reply::Missing, "artifactUnavailable"),
         (
             wire(&signed),
             Reply::Truncated(SAMPLE.to_vec()),
@@ -523,7 +584,7 @@ fn review_setup() -> std::path::PathBuf {
             .unwrap()
             .starts_with("nsis-upgrade-pair")
     );
-    pair.join("dars-upgrade-review-0.9.0-setup.exe")
+    pair.join("dars-upgrade-review-0.9.1-setup.exe")
 }
 #[cfg(all(windows, feature = "nsis-review"))]
 fn review_session() -> std::path::PathBuf {
@@ -591,10 +652,17 @@ async fn physical_nsis_signed_upgrade() {
     getrandom::fill(secret.as_mut_slice()).unwrap();
     save(&clean.0, secret.as_slice()).unwrap();
     let input = std::fs::read(review_setup()).unwrap();
-    let f = Feed::new();
+    let mut f = Feed::new();
+    f.target.installed = Version::new(0, 9, 0);
     let root = f.root.verifying_key();
     let store = Store(dir.join("authenticated-state"));
-    let fixture = Fixture::new(wire(&f.envelope(&input, |_| {})), Reply::Bytes(input));
+    let envelope = f.envelope(&input, |release| {
+        release.version = Version::new(0, 9, 1);
+        release.minimum = release.version.clone();
+        release.assets[0].url =
+            format!("{RELEASES}/download/v0.9.1/dars-0.9.1-windows-x64-setup.exe");
+    });
+    let fixture = Fixture::new(wire(&envelope), Reply::Bytes(input));
     let ctx = Context {
         root: &root,
         target: &f.target,
@@ -873,3 +941,5 @@ fn creation_guard_denies_replacement_of_verified_bytes() {
         Some("hashMismatch")
     );
 }
+
+mod browser_bridge;

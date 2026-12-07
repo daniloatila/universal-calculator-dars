@@ -1,10 +1,12 @@
-# Instalação da candidata de desenvolvimento 0.9.0
+# Instalação da candidata de desenvolvimento 0.9.1
 
 [English](../distribution.md) · [Evidências por plataforma](../../evidence/objective-07/platform-matrix.json)
 
 Escolha o pacote correspondente ao sistema, processador e canal de instalação. Cada pacote retido pelo CI inclui um manifesto com tamanho, SHA-256 e revisão do checkout. Para conferir uma atestação emitida pelo GitHub para um arquivo, execute `gh attestation verify ARQUIVO --repo daniloatila/universal-calculator-dars --source-digest COMMIT --source-ref refs/heads/codex/objective-07-distribution-updates --signer-workflow daniloatila/universal-calculator-dars/.github/workflows/distribution.yml --deny-self-hosted-runners`. A [matriz](../../evidence/objective-07/platform-matrix.json) registra a instalação e a execução observadas em cada ambiente.
 
 ## Windows
+
+O aplicativo abre offline. Para permitir consultas nesta sessão, abra Operações e desmarque **Modo offline**. Uma instalação NSIS compatível verifica o canal configurado nesse momento e periodicamente durante o uso. Uma atualização obrigatória verificada pausa novos cálculos e mantém a exportação disponível. Selecione a ação de instalação quando seu trabalho estiver salvo. A candidata mantém as raízes oficiais vazias. [Intervalos e comportamento offline](../../evidence/objective-07/revision-01/update-scheduling.pt-BR.md) · [Provisionamento de raízes oficiais](../../evidence/objective-07/revision-01/security.pt-BR.md)
 
 O instalador NSIS `-setup.exe` instala para o usuário atual. Salve ou exporte os documentos, feche a calculadora e abra o instalador. A opção `/S` executa a instalação silenciosa. Para escolher uma pasta, coloque `/D=…` no final, com o caminho absoluto e sem aspas, mesmo que contenha espaços. Para remover, use **Configurações → Aplicativos → Aplicativos instalados**. A opção padrão do desinstalador preserva os dados do aplicativo. A reinstalação repõe os arquivos do programa. Em instalações MSI, use `msiexec /i "pacote.msi"` para instalar, `msiexec /fa "pacote.msi"` para reparar e `msiexec /x "pacote.msi"` para remover. Uma instalação MSI por máquina pode exigir privilégio administrativo. Para usar a versão portátil, extraia o executável e a licença do ZIP em uma pasta do usuário.
 

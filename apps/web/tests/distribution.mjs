@@ -18,7 +18,8 @@ const base = '/universal-calculator-dars/candidate/';
 const artifacts = resolve(root, '../../artifacts/objective-07/web-tests');
 await mkdir(artifacts, {recursive:true});
 const temporary = await mkdtemp(resolve(artifacts, 'pwa-'));
-const prior = resolve(temporary, 'previous');
+const publishedPrior = process.env.DARS_WEB_PREVIOUS_DIST;
+const prior = publishedPrior ? resolve(publishedPrior) : resolve(temporary, 'previous');
 const current = resolve(root, process.env.DARS_WEB_DIST || 'dist');
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.wasm':'application/wasm','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.png':'image/png'};
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -35,13 +36,22 @@ async function test(label, fn) {
   results.push({ name:label, passed:true, elapsed_ms:Math.round(performance.now()-start) });
 }
 try {
-  await build({root,logLevel:'error',build:{outDir:prior,emptyOutDir:false},plugins:[{
+  if (!publishedPrior) await build({root,logLevel:'error',build:{outDir:prior,emptyOutDir:false},plugins:[{
     name:'previous-distribution-test',
     transformIndexHtml(html){return html.replace('<head>', '<head><meta name="dars-test-previous" content="yes">');},
     transform(code,id) {
       if (id.endsWith('/tool-financial-worker.ts')) return code + '\nself.name;\n';
     },
   }]});
+  let priorScript;
+  if (publishedPrior) {
+    const baseline = JSON.parse(await readFile(resolve(prior,'source.json'),'utf8'));
+    assert.equal(baseline.commit,'50deaefb61cffbbd3b0a7f8369765798c5b0eda7');
+    const html = await readFile(resolve(prior,'index.html'),'utf8');
+    priorScript = html.match(/<script type="module"[^>]* src="(\.\/assets\/index-[\w-]+\.js)"/u)?.[1];
+    assert(priorScript && !(await readFile(resolve(current,'index.html'),'utf8')).includes(priorScript));
+  }
+  const previousMarker = publishedPrior ? `script[type="module"][src="${priorScript}"]` : 'meta[name="dars-test-previous"]';
   const allowed = new Set(['index.html', ...await readdir(current),
     ...(await readdir(resolve(current,'assets'))).map(f=>'assets/'+f),
     ...(await readdir(resolve(prior,'assets'))).map(f=>'assets/'+f)]);
@@ -89,7 +99,7 @@ try {
     await page.goto(url);
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
     await calculate(page,'2+3','5');
-    assert.equal(await page.locator('meta[name="dars-test-previous"]').count(),1);
+    assert.equal(await page.locator(previousMarker).count(),1);
     const coldPaths=[...observed].filter(([path])=>path.endsWith('.wasm'));
     assert.equal(coldPaths.length,1);
     assert.equal([...observed.keys()].filter(path=>/^assets\/(?:tool-|science-|data-lab-|dars_tool_wasm|transfer-value)/.test(path)).length,0);
@@ -147,7 +157,7 @@ try {
     assert.equal(await page.evaluate(async()=>Boolean((await navigator.serviceWorker.ready).waiting)),false);
     await expect(sibling.getByTestId('result')).toHaveText('7');
     await expect(page.getByTestId('finance-result')).toContainText('0.1');
-    assert.equal(await sibling.locator('meta[name="dars-test-previous"]').count(),1);
+    assert.equal(await sibling.locator(previousMarker).count(),1);
   });
   await test('Coherent generation waits for all tabs and permits proof export',async()=>{
     broken=false;assert.equal(await update(page),'installed');
@@ -166,7 +176,7 @@ try {
     await context.setOffline(true);
     const next=await context.newPage();
     await next.goto(url);
-    assert.equal(await next.locator('meta[name="dars-test-previous"]').count(),0);
+    assert.equal(await next.locator(previousMarker).count(),0);
     await calculate(next,'6*7','42');await selectFinance(next);
     assert.deepEqual([...external],[]);
     if(output) await next.screenshot({path:resolve(artifacts,name+'-offline.png')});
@@ -257,7 +267,7 @@ try {
   });
   await mobile.close();
   const receipt={schema:1,browser:name,version:browser.version(),platform:process.platform,prior_worker_sha256:hash(await readFile(resolve(prior,'dars-worker.js'))),
-    worker_sha256:hash(await readFile(resolve(current,'dars-worker.js'))),synthetic_prior:true,prior_cold:initial,current_cold:currentCold,installability,external_origins:[...external],results};
+    worker_sha256:hash(await readFile(resolve(current,'dars-worker.js'))),synthetic_prior:!publishedPrior,prior_cold:initial,current_cold:currentCold,installability,external_origins:[...external],results};
   if(output){await mkdir(resolve(output,'..'),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+'\n');}
   console.log(JSON.stringify(receipt));
 }finally{

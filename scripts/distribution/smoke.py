@@ -39,7 +39,7 @@ def linux(output):
     image = one(output, "*.AppImage")
     name = text("dpkg-deb", "-f", deb, "Package")
     version = text("dpkg-deb", "-f", deb, "Version")
-    if version != "0.9.0" or not name or "/" in name:
+    if version != "0.9.1" or not name or "/" in name:
         raise RuntimeError("Unexpected Debian package identity")
     run("rpm", "-qp", "--queryformat", "%{NAME} %{VERSION} %{ARCH}\n", rpm)
     run("sudo", "apt-get", "install", "-y", str(deb))
@@ -82,7 +82,7 @@ def macos(output):
             run("hdiutil", "detach", mount)
         with (app / "Contents/Info.plist").open("rb") as stream:
             info = plistlib.load(stream)
-        if info["CFBundleIdentifier"] != IDENTIFIER or info["CFBundleShortVersionString"] != "0.9.0":
+        if info["CFBundleIdentifier"] != IDENTIFIER or info["CFBundleShortVersionString"] != "0.9.1":
             raise RuntimeError("Unexpected bundle identity")
         binary = app / "Contents/MacOS" / info["CFBundleExecutable"]
         arch = text("lipo", "-archs", binary)

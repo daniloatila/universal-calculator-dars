@@ -68,7 +68,7 @@ def generate():
     app = "dars-distribution-candidate"
     edges[app] = roots
     return {"bomFormat":"CycloneDX","specVersion":"1.6","version":1,
-        "metadata":{"component":{"type":"application","bom-ref":app,"name":"DARS","version":"0.9.0"}},
+        "metadata":{"component":{"type":"application","bom-ref":app,"name":"DARS","version":"0.9.1"}},
         "components":[components[k] for k in sorted(components)],
         "dependencies":[{"ref":k,"dependsOn":sorted(edges[k])} for k in sorted(edges)]}
 

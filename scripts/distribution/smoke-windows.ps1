@@ -16,7 +16,8 @@ $install = Join-Path $env:RUNNER_TEMP ("DARS revisão " + [guid]::NewGuid())
 if (Test-Path -LiteralPath $install) { throw 'Install target exists' }
 Invoke-Installer $setup[0].FullName "/S /D=$install"
 $binary = Get-ChildItem -LiteralPath $install -Filter '*.exe' -File | Where-Object Name -ne 'uninstall.exe'
-if (@($binary).Count -ne 1 -or $binary.VersionInfo.ProductVersion -notmatch '^0\.9\.0') {
+$version = (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '../../apps/desktop/tauri.conf.json') | ConvertFrom-Json).version
+if (@($binary).Count -ne 1 -or $binary.VersionInfo.ProductVersion -cne $version) {
     throw 'Installed payload or version is incorrect'
 }
 $binaryHash = (Get-FileHash -LiteralPath $binary.FullName).Hash.ToLowerInvariant()

@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-O DARS é uma plataforma de computação local de Danilo Átila. A candidata de desenvolvimento 0.9.0 reúne 25 ferramentas e prepara sua distribuição para desktop, dispositivos móveis e web. O Rust calcula os resultados, incluindo agregações racionais exatas e simulações reproduzíveis por semente. Cada registro identifica o método, as entradas e os limites aplicáveis. [Revisão do Data Lab](evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Objetivo 05](evidence/objective-05/REPORT.pt-BR.md)
+O DARS é uma plataforma de computação local de Danilo Átila. A candidata de desenvolvimento 0.9.1 reúne 25 ferramentas e prepara sua distribuição para desktop, dispositivos móveis e web. O Rust calcula os resultados, incluindo agregações racionais exatas e simulações reproduzíveis por semente. Cada registro identifica o método, as entradas e os limites aplicáveis. [Revisão do Data Lab](evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Objetivo 05](evidence/objective-05/REPORT.pt-BR.md)
 
 A demonstração financeira roda os cálculos de exemplo no navegador. [Abrir a demonstração de desenvolvimento](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance) · [Testes de distribuição e matriz de plataformas](evidence/objective-07/REPORT.pt-BR.md)
 

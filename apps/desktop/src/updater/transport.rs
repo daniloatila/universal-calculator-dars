@@ -43,7 +43,7 @@ fn allowed_redirect(url: &Url, channel: &str, metadata: bool) -> bool {
     };
     Version::parse(tag).is_ok_and(|v| v.pre.is_empty() && v.build.is_empty())
 }
-pub(super) fn client() -> Result<Client> {
+pub(super) fn client_builder() -> reqwest::ClientBuilder {
     Client::builder()
         .https_only(true)
         .redirect(reqwest::redirect::Policy::none())
@@ -51,8 +51,9 @@ pub(super) fn client() -> Result<Client> {
         .connect_timeout(Duration::from_secs(8))
         .read_timeout(Duration::from_secs(15))
         .timeout(Duration::from_secs(120))
-        .build()
-        .map_err(|_| "network")
+}
+pub(super) fn client() -> Result<Client> {
+    client_builder().build().map_err(|_| "network")
 }
 async fn request(
     client: &Client,
@@ -128,7 +129,11 @@ pub(super) async fn copy(
         }
         Ok(size)
     };
-    tokio::select! { result=transfer=>result, _=cancel.changed()=>Err("cancelled") }
+    tokio::select! {
+        biased;
+        _ = cancel.changed() => Err("cancelled"),
+        result = transfer => result,
+    }
 }
 #[cfg(test)]
 mod tests {

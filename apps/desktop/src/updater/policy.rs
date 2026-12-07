@@ -12,13 +12,13 @@ pub(super) const MAX_METADATA: usize = 64 * 1024;
 pub(super) const MAX_ARTIFACT: u64 = 256 * 1024 * 1024;
 pub(super) type Result<T> = std::result::Result<T, &'static str>;
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, PartialEq, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Signed {
     pub payload: String,
     pub signature: String,
 }
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, PartialEq, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Envelope {
     pub delegation: Signed,
@@ -63,7 +63,7 @@ pub(super) struct Asset {
     pub sha256: String,
     pub signature: String,
 }
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 pub(super) struct Target {
     pub installed: Version,
     pub platform: String,

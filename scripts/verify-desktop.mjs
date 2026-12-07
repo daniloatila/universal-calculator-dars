@@ -52,7 +52,7 @@ const identity = distributionReview ? {
     "(Get-Item -LiteralPath $env:DARS_PHYSICAL_AUDIT_BINARY).VersionInfo.ProductVersion"],
     { encoding:"utf8", windowsHide:true, env:{...process.env,DARS_PHYSICAL_AUDIT_BINARY:executable} }).trim(),
 } : undefined;
-if (identity) assert.equal(identity.executableVersion, "0.9.0");
+if (identity) assert(["0.9.0", "0.9.1"].includes(identity.executableVersion));
 
 async function debuggerEndpoint(profile, process) {
   const deadline = performance.now() + 15_000;

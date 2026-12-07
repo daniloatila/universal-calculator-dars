@@ -8,6 +8,7 @@ const [baseline,candidate,receiptPath,outputArg]=process.argv.slice(2);
 assert(outputArg,'Pass baseline executable, reviewed candidate executable, verified candidate receipt, and output directory.');
 const receipt=JSON.parse(await readFile(receiptPath));
 const baselines = {
+  '0.9.1': '../evidence/objective-07/windows/hosted-executable.json',
   '0.9.0': '../evidence/objective-06/revision-02/windows-artifact.json',
   '0.5.0': '../evidence/objective-04/revision-01/windows-artifact.json',
   '0.5.1': '../evidence/objective-05/integrated-audit/windows-artifact.json',
@@ -16,7 +17,7 @@ const baselines = {
   '0.6.2': '../evidence/objective-06/revision-01/windows-artifact.json',
 };
 assert(Object.hasOwn(baselines,receipt.exe_version));
-const productivity=receipt.exe_version.startsWith('0.6.') || receipt.exe_version === '0.9.0';
+const productivity=receipt.exe_version.startsWith('0.6.') || receipt.exe_version.startsWith('0.9.');
 const baseReceiptPath=baselines[receipt.exe_version];
 const baseReceipt=JSON.parse(await readFile(new URL(baseReceiptPath,import.meta.url)));
 const hash=data=>createHash('sha256').update(data).digest('hex');
@@ -92,7 +93,7 @@ async function verifyWasmAssets(page, inventory) {
 
 for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
   results[label]=await runWindowsToolBenchmark({
-    module:'science-desktop',artifactObjective:receipt.exe_version==='0.9.0'?'objective-07':productivity?'objective-06':'objective-05',label,
+    module:'science-desktop',artifactObjective:receipt.exe_version.startsWith('0.9.')?'objective-07':productivity?'objective-06':'objective-05',label,
     async audit({page,expect,data,sample,action,calculateStandard}){
       const menu=page.locator('nav.module-navigation select');
       const standard=()=>menu.selectOption('standard');
@@ -116,7 +117,7 @@ for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
       data.standardTimesMs=[];
       for(let i=0;i<12;i++){data.standardTimesMs.push(await calculateStandard({expression:(7+i)+'*3',expected:String((7+i)*3)}));}
       await sample('standard_idle','visible',6);
-      if(label==='candidate' && receipt.exe_version==='0.9.0'){
+      if(label==='candidate' && receipt.exe_version.startsWith('0.9.')){
         data.updateInspection=await page.evaluate(async()=>{
           const samples=[];
           let last;
@@ -127,11 +128,11 @@ for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
           }
           return {status:last,samplesMs:samples};
         });
-        assert.equal(data.updateInspection.status.installed,'0.9.0');
+        assert.equal(data.updateInspection.status.installed,receipt.exe_version);
         assert.equal(data.updateInspection.status.blocked,false);
         assert.equal(data.updateInspection.status.channel,'experimental');
       }
-      if(['0.6.1','0.6.2','0.9.0'].includes(receipt.exe_version)) {
+      if(['0.6.1','0.6.2','0.9.0','0.9.1'].includes(receipt.exe_version)) {
         const {verifyProductivity}=await import('./verify-productivity-windows.mjs');
         const workspaceOut=join(out,label+'-productivity');
         await mkdir(workspaceOut,{recursive:true});
@@ -228,7 +229,7 @@ for(const [label,path] of [['baseline',baseline],['candidate',candidate]]){
           const { verifyIntelligenceLocal }=await import('./verify-intelligence-windows.mjs');
           data.intelligenceLocal=await verifyIntelligenceLocal(page,expect,out);
         }
-        if(['0.6.2','0.9.0'].includes(receipt.exe_version)){
+        if(['0.6.2','0.9.0','0.9.1'].includes(receipt.exe_version)){
           const {runDimensionalCases}=await import('./verify-flow-dimensions-ui.mjs');
           await menu.selectOption('automation-studio');
           data.dimensionalCases=await runDimensionalCases(page,false,receipt.exe_version);

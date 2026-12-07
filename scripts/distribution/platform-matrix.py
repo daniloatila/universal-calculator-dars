@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "evidence/objective-07"
+ROOT = Path(__file__).resolve().parents[2] / "evidence/objective-07/revision-01"
 
 
 def read(path):
@@ -143,7 +143,7 @@ def matrix():
         rows.append(record)
     for entry in rows:
         entry["blocked_by_external_dependency"]=bool(entry["external_dependencies"])
-    return {"schema":1,"version":"0.9.0","meaning":{
+    return {"schema":1,"version":"0.9.1","meaning":{
         "false":"No verified claim at this scope from the cited receipts.",
         "deployment_floor":"Configured packaging/compiler floor, not an independently validated oldest supported version.",
         "distributed":"Public distribution to end users on this particular platform/channel. Temporary CI retention is listed separately.",

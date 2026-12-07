@@ -18,17 +18,48 @@ use tokio::sync::watch;
 #[derive(Default)]
 pub struct UpdateManager {
     runtime: Mutex<Runtime>,
+    mode_changes: tokio::sync::Mutex<()>,
 }
 #[derive(Default)]
 struct Runtime {
-    active: Option<watch::Sender<bool>>,
+    active: Option<Transfer>,
+    generation: u64,
+    permit: Option<u64>,
+    local: Option<LocalState>,
     phase: Option<&'static str>,
     retry: Option<Instant>,
     failures: u8,
 }
+struct Transfer {
+    cancel: watch::Sender<bool>,
+    finished: watch::Receiver<bool>,
+}
+struct ActiveOperation<'a> {
+    manager: &'a UpdateManager,
+    finished: watch::Sender<bool>,
+}
+impl Drop for ActiveOperation<'_> {
+    fn drop(&mut self) {
+        let mut runtime = self
+            .manager
+            .runtime
+            .lock()
+            .unwrap_or_else(|p| p.into_inner());
+        runtime.active = None;
+        runtime.phase = None;
+        self.finished.send_replace(true);
+    }
+}
+struct LocalState {
+    target: Target,
+    root: VerifyingKey,
+    journal: Journal,
+    status: Snapshot,
+}
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Action {
+    SetMode,
     Status,
     Check,
     Install,
@@ -46,6 +77,10 @@ pub struct Snapshot {
     architecture: String,
     package: String,
     reason: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    permit: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    epoch: Option<String>,
 }
 fn now() -> Result<u64> {
     SystemTime::now()
@@ -95,6 +130,8 @@ fn snapshot(target: &Target, state: &'static str, reason: Option<&'static str>) 
     Snapshot {
         state,
         reason,
+        permit: None,
+        epoch: None,
         blocked: false,
         installed: target.installed.to_string(),
         version: None,
@@ -106,8 +143,10 @@ fn snapshot(target: &Target, state: &'static str, reason: Option<&'static str>) 
 }
 fn describe(target: &Target, root: &VerifyingKey, journal: &Journal) -> Result<Snapshot> {
     let mut s = snapshot(target, "current", None);
+    let mut epoch = None;
     if let Some(last) = &journal.latest {
         let v = last.verify(root, target)?;
+        epoch = Some(v.release.epoch);
         if newer(&v.release.version, &target.installed) {
             s.version = Some(v.release.version.to_string());
             s.state = "available";
@@ -115,6 +154,7 @@ fn describe(target: &Target, root: &VerifyingKey, journal: &Journal) -> Result<S
     }
     if let Some(floor) = &journal.mandatory {
         let v = floor.verify(root, target)?;
+        epoch = epoch.max(Some(v.release.epoch));
         if newer(&v.release.minimum, &target.installed) {
             s.blocked = true;
             s.version.get_or_insert(v.release.version.to_string());
@@ -125,6 +165,7 @@ fn describe(target: &Target, root: &VerifyingKey, journal: &Journal) -> Result<S
         s.state = "recovery";
         s.reason = Some("installNotConfirmed");
     }
+    s.epoch = epoch.map(|n| n.to_string());
     Ok(s)
 }
 fn remember(
@@ -134,6 +175,7 @@ fn remember(
     root: &VerifyingKey,
     verified: &Verified,
     at: u64,
+    cancel: &watch::Receiver<bool>,
 ) -> Result<()> {
     let receipt = Receipt {
         envelope: verified.envelope.clone(),
@@ -147,9 +189,10 @@ fn remember(
     let recovered = old
         .as_ref()
         .is_some_and(|r| verified.release.epoch > r.release.epoch);
+    let _verified_handle;
     if newer(&verified.release.minimum, &target.installed) {
         // Persist the restriction only after authenticated bytes exist on this machine.
-        let _verified_handle = store.locked_artifact(&verified.asset)?;
+        _verified_handle = store.locked_artifact(&verified.asset)?;
         if recovered
             || old
                 .as_ref()
@@ -162,8 +205,90 @@ fn remember(
         journal.mandatory = None;
     }
     journal.latest = Some(receipt);
+    // Keep revocation and the final atomic commit ordered, even if cancellation
+    // arrived while a large package was being hashed.
+    let revoked = cancel.borrow();
+    if *revoked {
+        return Err("cancelled");
+    }
     store.save(journal)
 }
+
+impl Runtime {
+    fn record(&mut self, ctx: &Context<'_>, journal: Journal, status: &Snapshot) {
+        self.local = Some(LocalState {
+            target: ctx.target.clone(),
+            root: *ctx.root,
+            journal,
+            status: status.clone(),
+        });
+    }
+    // Read the atomically replaced journal on every local poll. Reuse the authenticated
+    // result only for exactly the same contents, target and pin.
+    fn read_status(&mut self, ctx: &Context<'_>) -> Result<Snapshot> {
+        let journal = ctx.store.read()?;
+        let previous = self
+            .local
+            .as_ref()
+            .filter(|old| old.target == *ctx.target && old.root == *ctx.root);
+        if let Some(old) = previous
+            && old.journal == journal
+        {
+            return Ok(old.status.clone());
+        }
+        let status = describe(ctx.target, ctx.root, &journal)?;
+        if let Some(old) = previous {
+            if let Some(receipt) = &old.journal.latest
+                && old.journal.latest != journal.latest
+            {
+                let next = journal
+                    .latest
+                    .as_ref()
+                    .ok_or("storageError")?
+                    .verify(ctx.root, ctx.target)?;
+                monotonic(&next, &receipt.verify(ctx.root, ctx.target)?)?;
+            }
+            if old.status.blocked && !status.blocked {
+                // Only an authenticated recovery in a higher key epoch can withdraw the
+                // existing floor for this installed version. A missing journal cannot.
+                let next = journal
+                    .latest
+                    .as_ref()
+                    .ok_or("storageError")?
+                    .verify(ctx.root, ctx.target)?;
+                let floor = old
+                    .journal
+                    .mandatory
+                    .as_ref()
+                    .ok_or("storageError")?
+                    .verify(ctx.root, ctx.target)?;
+                if next.release.epoch <= floor.release.epoch {
+                    return Err("replay");
+                }
+            }
+        }
+        self.record(ctx, journal, &status);
+        Ok(status)
+    }
+    fn local_status(&mut self, ctx: &Context<'_>) -> Snapshot {
+        self.read_status(ctx).unwrap_or_else(|reason| {
+            let mut status = self
+                .local
+                .as_ref()
+                .filter(|old| old.target == *ctx.target && old.root == *ctx.root)
+                .map(|old| old.status.clone())
+                .unwrap_or_else(|| snapshot(ctx.target, "current", None));
+            status.state = if status.blocked {
+                "blocked"
+            } else {
+                "temporaryFailure"
+            };
+            status.reason = Some(reason);
+            status
+        })
+    }
+}
+
 impl UpdateManager {
     fn phase(&self, value: &'static str) {
         self.runtime.lock().unwrap_or_else(|p| p.into_inner()).phase = Some(value);
@@ -210,9 +335,10 @@ impl UpdateManager {
                 return Err("cancelled");
             }
             self.phase("installing");
+            let previously_installing = journal.installing;
             journal.installing = true;
             store.save(&journal)?;
-            let outcome = launch_verified(store, &release.asset);
+            let outcome = launch_verified(store, &release.asset, &cancel);
             match outcome {
                 Ok(mut child) => {
                     // Prevent another process from starting a second installer while this one runs.
@@ -225,6 +351,11 @@ impl UpdateManager {
                     s.state = "restarting";
                     s.reason = None;
                     return Ok(s);
+                }
+                Err("cancelled") => {
+                    journal.installing = previously_installing;
+                    store.save(&journal)?;
+                    return Err("cancelled");
                 }
                 Err(e) => return Err(e),
             }
@@ -259,8 +390,20 @@ impl UpdateManager {
         if *cancel.borrow() {
             return Err("cancelled");
         }
-        remember(store, &mut journal, target, root, &verified, accepted)?;
+        remember(
+            store,
+            &mut journal,
+            target,
+            root,
+            &verified,
+            accepted,
+            &cancel,
+        )?;
         let mut s = describe(target, root, &journal)?;
+        self.runtime
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .record(ctx, journal, &s);
         if s.blocked {
             s.state = "mandatory";
         }
@@ -292,46 +435,85 @@ impl UpdateManager {
             false,
             release.asset.size,
             &mut file,
-            cancel,
+            cancel.clone(),
         )
-        .await?;
+        .await
+        .map_err(|err| {
+            if err == "notPublished" {
+                "artifactUnavailable"
+            } else {
+                err
+            }
+        })?;
         self.phase("verifying");
-        ctx.store.commit_asset(file, &release.asset)
+        ctx.store.commit_asset(file, &release.asset, &cancel)
     }
-    async fn handle(&self, ctx: &Context<'_>, action: Action, offline: bool) -> Result<Snapshot> {
-        let journal = ctx.store.read()?;
-        let mut s = describe(ctx.target, ctx.root, &journal)?;
-        let recv = {
-            let mut runtime = self.runtime.lock().unwrap_or_else(|p| p.into_inner());
-            if let Action::Cancel = action {
-                if let Some(cancel) = &runtime.active {
-                    let _ = cancel.send(true);
+    async fn dispatch(
+        &self,
+        ctx: &Context<'_>,
+        action: Action,
+        offline: bool,
+        permit: Option<u64>,
+    ) -> Result<Snapshot> {
+        if matches!(action, Action::SetMode | Action::Cancel) {
+            // A later grant waits for an earlier revocation to finish draining its sockets.
+            let _mode = if matches!(action, Action::SetMode) {
+                Some(self.mode_changes.lock().await)
+            } else {
+                None
+            };
+            let draining = {
+                let mut runtime = self.runtime.lock().unwrap_or_else(|p| p.into_inner());
+                if matches!(action, Action::SetMode) {
+                    if !offline {
+                        if runtime.permit.is_none() {
+                            runtime.generation =
+                                runtime.generation.checked_add(1).ok_or("invalidPermit")?;
+                            runtime.permit = Some(runtime.generation);
+                        }
+                        let mut s = runtime.local_status(ctx);
+                        s.permit = runtime.permit;
+                        return Ok(s);
+                    }
+                    runtime.permit = None;
                 }
+                runtime.active.as_ref().map(|active| {
+                    active.cancel.send_replace(true);
+                    active.finished.clone()
+                })
+            };
+            if let Some(mut finished) = draining {
+                // Acknowledge revocation only after the request, response, temporary file
+                // and transaction guard have been dropped (or the installer already launched).
+                let _ = finished.wait_for(|done| *done).await;
+            }
+            return Ok(self
+                .runtime
+                .lock()
+                .unwrap_or_else(|p| p.into_inner())
+                .local_status(ctx));
+        }
+        let (recv, finished) = {
+            let mut runtime = self.runtime.lock().unwrap_or_else(|p| p.into_inner());
+            let mut s = runtime.local_status(ctx);
+            if s.reason.is_some() && s.state != "recovery" {
                 return Ok(s);
             }
             if let Action::Status = action {
                 if let Some(phase) = runtime.phase {
                     s.state = phase;
-                } else if journal.installing && ctx.store.transaction_active() {
+                } else if s.state == "recovery" && ctx.store.transaction_active() {
                     s.state = "installing";
                     s.reason = None;
                 }
                 return Ok(s);
             }
-            if offline {
-                let cached = if matches!(action, Action::Install) {
-                    journal
-                        .latest
-                        .as_ref()
-                        .and_then(|r| r.verify(ctx.root, ctx.target).ok())
-                        .is_some_and(|r| ctx.store.locked_artifact(&r.asset).is_ok())
-                } else {
-                    false
-                };
-                if !cached {
-                    s.state = if s.blocked { "blocked" } else { "offline" };
-                    return Ok(s);
-                }
+            if (!offline && (permit.is_none() || permit != runtime.permit))
+                || (offline && (!matches!(action, Action::Install) || s.version.is_none()))
+            {
+                s.state = if s.blocked { "blocked" } else { "offline" };
+                s.reason = Some("offline");
+                return Ok(s);
             }
             if runtime.active.is_some() {
                 s.reason = Some("busy");
@@ -349,27 +531,41 @@ impl UpdateManager {
                 return Ok(s);
             }
             let (send, recv) = watch::channel(false);
-            runtime.active = Some(send);
+            let (finished, done) = watch::channel(false);
+            runtime.active = Some(Transfer {
+                cancel: send,
+                finished: done,
+            });
             runtime.phase = Some("checking");
-            recv
+            (recv, finished)
         };
-        // Resolve the clock before claiming an operation, and always release the in-process lock.
+        let _active = ActiveOperation {
+            manager: self,
+            finished,
+        };
         let result = match now() {
             Ok(at) => self.run(ctx, action, at, recv, offline).await,
             Err(e) => Err(e),
         };
         let mut runtime = self.runtime.lock().unwrap_or_else(|p| p.into_inner());
-        runtime.active = None;
-        runtime.phase = None;
+        // Refresh the verified floor before returning an error or acknowledging revocation.
+        let mut s = runtime.local_status(ctx);
         match result {
-            Ok(s) => {
+            Ok(result) => {
                 runtime.failures = 0;
                 runtime.retry = None;
-                Ok(s)
+                Ok(
+                    if s.reason.is_some() && s.state != "recovery" || s.blocked && !result.blocked {
+                        s
+                    } else {
+                        result
+                    },
+                )
             }
             Err(e) => {
-                // Re-read a committed lock even if a later step (e.g. installer launch) failed.
-                s = describe(ctx.target, ctx.root, &ctx.store.read()?)?;
+                if s.reason.is_some() && s.state != "recovery" {
+                    return Ok(s);
+                }
                 s.reason = Some(e);
                 s.state = if s.blocked {
                     "blocked"
@@ -377,10 +573,15 @@ impl UpdateManager {
                     "incompatible"
                 } else if e == "notPublished" {
                     "current"
+                } else if e == "offline" {
+                    "offline"
                 } else {
                     "temporaryFailure"
                 };
-                if matches!(e, "network" | "timeout" | "interrupted" | "notPublished") {
+                if matches!(
+                    e,
+                    "network" | "timeout" | "interrupted" | "notPublished" | "artifactUnavailable"
+                ) {
                     runtime.failures = runtime.failures.saturating_add(1).min(7);
                     runtime.retry =
                         Some(Instant::now() + Duration::from_secs(5u64 << runtime.failures));
@@ -403,8 +604,9 @@ impl Context<'_> {
         if let Some(addr) = self.local_fixture {
             assert!(addr.ip().is_loopback());
             let path = official.strip_prefix(RELEASES).ok_or("invalidUrl")?;
-            let client = reqwest::Client::builder()
-                .redirect(reqwest::redirect::Policy::none())
+            let client = transport::client_builder()
+                .https_only(false)
+                .no_proxy()
                 .timeout(Duration::from_millis(1200))
                 .build()
                 .map_err(|_| "network")?;
@@ -414,7 +616,11 @@ impl Context<'_> {
     }
 }
 
-fn launch_verified(store: &Store, asset: &Asset) -> Result<std::process::Child> {
+fn launch_verified(
+    store: &Store,
+    asset: &Asset,
+    cancel: &watch::Receiver<bool>,
+) -> Result<std::process::Child> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
@@ -429,11 +635,15 @@ fn launch_verified(store: &Store, asset: &Asset) -> Result<std::process::Child> 
         let mut command = std::process::Command::new(store.path(asset)?);
         #[cfg(all(test, feature = "nsis-review"))]
         tests::configure_review_installer(&mut command, asset)?;
+        let revoked = cancel.borrow();
+        if *revoked {
+            return Err("cancelled");
+        }
         command.spawn().map_err(|_| "installFailed")
     }
     #[cfg(not(windows))]
     {
-        let _ = (store, asset);
+        let _ = (store, asset, cancel);
         Err("incompatibleTarget")
     }
 }
@@ -444,6 +654,7 @@ pub async fn dars_update(
     manager: tauri::State<'_, UpdateManager>,
     action: Action,
     offline: bool,
+    permit: Option<u64>,
 ) -> std::result::Result<Snapshot, &'static str> {
     let target = native_target(app.package_info().version.clone());
     if target.package != "nsis" {
@@ -453,15 +664,15 @@ pub async fn dars_update(
         Ok(pin) => pin,
         Err(e) => return Ok(snapshot(&target, "incompatible", Some(e))),
     };
-    let path = app
-        .path()
-        .app_local_data_dir()
-        .map_err(|_| "storageError")?
+    let Ok(data) = app.path().app_local_data_dir() else {
+        return Ok(snapshot(&target, "temporaryFailure", Some("storageError")));
+    };
+    let path = data
         .join("updates-v1")
         .join(&target.channel)
         .join(&target.arch);
     manager
-        .handle(
+        .dispatch(
             &Context {
                 target: &target,
                 root: &root,
@@ -471,6 +682,7 @@ pub async fn dars_update(
             },
             action,
             offline,
+            permit,
         )
         .await
 }

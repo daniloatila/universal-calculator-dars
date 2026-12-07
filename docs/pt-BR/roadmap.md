@@ -12,7 +12,7 @@ Os marcos descrevem o escopo planejado. A missão original reúne os requisitos 
 | 04 · Finanças e negócios | 0.4.0 | Finanças, investimento, empréstimos, tributos, negócios e comparação de cenários | Verificar decimais e arredondamento, fórmulas documentadas, casos financeiros independentes, exportação auditável e privacidade. |
 | 05 · Ciência, engenharia e dados | 0.5.0 | Estatística, probabilidade, simulação, otimização, física e engenharia, gráficos e dados | Comparar com referências científicas. Medir responsividade e recursos. Verificar cancelamento, sementes, entradas grandes e regressões. |
 | 06 · Produtividade, automação e IA | 0.6.0 | Caderno, fórmulas, automação declarativa, IA opcional e reconhecimento de voz e imagem | Verificar operação local, esquemas, permissões, automações reproduzíveis, cancelamento, compatibilidade de arquivos e matemática validada. |
-| 07 · Distribuição e atualizações | 0.9.0 | Pacotes por plataforma, atualizações obrigatórias assinadas, CLI e SDK e demonstração web pública | Verificar instaladores, atualizações assinadas, recuperação de interrupções, rejeição de adulteração e compatibilidade declarada. |
+| 07 · Distribuição e atualizações | 0.9.1 | Pacotes por plataforma, atualizações obrigatórias assinadas, CLI e SDK e demonstração web pública | Verificar instaladores, atualizações assinadas, recuperação de interrupções, rejeição de adulteração e compatibilidade declarada. |
 | 08 · Auditoria global e lançamento | 1.0.0 | Auditoria dos 25 módulos, otimização, documentação open source completa e preparação da distribuição final | Verificar metas medidas e as plataformas declaradas, resolver os bloqueios de lançamento e obter aprovação explícita antes da release estável. |
 
 Consulte o [estado do projeto](project-state.md) para saber qual é o objetivo vigente. Relatórios e decisões de aprovação permanecem junto às evidências de cada objetivo.
@@ -50,3 +50,7 @@ Em 02/12/2026, o proprietário aprovou a 0.6.2 com **95/100** após a auditoria 
 ## Revisão da distribuição 0.9.0
 
 A versão candidata tem estado **READY_FOR_REVIEW**. O registro de aceitação identifica os critérios demonstrados, os limites de assinatura e hardware e o commit auditado. Objetivos 01 a 06 aprovados com 95/100. O Objetivo 08 permanece em NOT_STARTED. [0.9.0](../../evidence/objective-07/REPORT.pt-BR.md) · [CI](../../evidence/objective-07/integrated-audit/source-ci.json)
+
+## Revisão corretiva 0.9.1
+
+A auditoria independente atribuiu 91/100 à 0.9.0 e pediu descoberta automática de atualizações assinadas nas sessões com acesso online autorizado. O proprietário também autorizou uma correção pontual da serde_json na 0.6.2 da main. O Objetivo 07 permanece na branch de revisão. [Estado atual](project-state.md) · [Revisão corretiva](../../evidence/objective-07/revision-01/)

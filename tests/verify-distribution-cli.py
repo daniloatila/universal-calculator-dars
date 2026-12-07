@@ -17,7 +17,7 @@ def parsed(args, data=b"", code=0):
     assert not proc.stderr, proc.stderr
     return json.loads(proc.stdout)
 
-assert call(["--version"]).stdout.strip() == b"dars 0.9.0"
+assert call(["--version"]).stdout.strip() == b"dars 0.9.1"
 assert b"dars replay" in call(["--help"]).stdout
 assert call(["tool"], code=2).stderr and not call(["tool"], code=2).stdout
 catalog = parsed(["capabilities"])
@@ -43,7 +43,7 @@ if os.name == "posix":
         pending.send_signal(signal.SIGINT)
         interrupted=pending.wait(timeout=5)==-signal.SIGINT
         assert interrupted and not pending.stdout.read()
-result={"version":"0.9.0","modules":len(catalog["modules"]),"operations":sum(map(len,catalog["modules"].values())),
+result={"version":"0.9.1","modules":len(catalog["modules"]),"operations":sum(map(len,catalog["modules"].values())),
         "exact":"27021597764222980/3","replays":["standard","financial"],"tamper":"proof_mismatch",
         "previous_version":"historical_record","bounded_stdin":True,"posix_sigint":interrupted,"os":sys.platform}
 print(json.dumps(result))

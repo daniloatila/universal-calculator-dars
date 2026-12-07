@@ -86,10 +86,10 @@ def review(stage):
     expected_documents = document_hashes()
     profile = stage / "isolated-webview"
     profile.mkdir()
-    previous = PAIR / "dars-upgrade-review-0.8.99-setup.exe"
-    next_setup = PAIR / "dars-upgrade-review-0.9.0-setup.exe"
+    previous = PAIR / "dars-upgrade-review-0.9.0-setup.exe"
+    next_setup = PAIR / "dars-upgrade-review-0.9.1-setup.exe"
     manifest = json.loads((PAIR / "manifest.json").read_text())
-    for setup, version in ((previous, "0.8.99"), (next_setup, "0.9.0")):
+    for setup, version in ((previous, "0.9.0"), (next_setup, "0.9.1")):
         row = next(item for item in manifest["files"] if item["name"] == setup.name)
         assert digest(setup) == row["sha256"] and setup.stat().st_size == row["bytes"]
         assert product(setup) == {"ProductName": "DARS Upgrade Review", "ProductVersion": version}
@@ -150,7 +150,7 @@ def review(stage):
             processes.append({"phase":mode,"exited":True,"observed_tree_processes":len(observed),"surviving_observed_processes":0})
     try:
         nsis(previous, "/D=", install)
-        assert product(binary) == {"ProductName":"DARS Upgrade Review", "ProductVersion":"0.8.99"}
+        assert product(binary) == {"ProductName":"DARS Upgrade Review", "ProductVersion":"0.9.0"}
         old_hash = digest(binary)
         launch("before")
         rust = {**os.environ, "DARS_NSIS_REVIEW_STAGE":str(stage)}
@@ -161,7 +161,7 @@ def review(stage):
         subprocess.run([cargo, "test","--locked","-p","dars-desktop","--lib","--features","nsis-review",
                         "updater::tests::physical_nsis_signed_upgrade","--","--exact","--nocapture"],check=True,cwd=ROOT,env=rust)
         def upgraded():
-            return binary.is_file() and product(binary)["ProductVersion"] == "0.9.0"
+            return binary.is_file() and product(binary)["ProductVersion"] == "0.9.1"
         wait_for(upgraded)
         assert product(binary)["ProductName"] == "DARS Upgrade Review"
         next_hash = digest(binary)
@@ -180,7 +180,7 @@ def review(stage):
         audit = json.loads((stage / "verified-install.json").read_text())
         environment = "hosted Windows" if os.environ.get("GITHUB_ACTIONS") == "true" else "physical Windows"
         audit.update(schema=1, environment=environment + ", current user, isolated test product",
-                     previous_pe_version="0.8.99", updated_pe_version="0.9.0", previous_binary_sha256=old_hash,
+                     previous_pe_version="0.9.0", updated_pe_version="0.9.1", previous_binary_sha256=old_hash,
                      updated_binary_sha256=next_hash, previous_setup_sha256=digest(previous),
                      updated_setup_sha256=digest(next_setup), preserved_math_notebook_sha256=document_hash,
                      preserved_document_hashes=expected_documents,

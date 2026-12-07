@@ -11,7 +11,7 @@ test('admitted multi-step computation drains under an authenticated block, while
     Object.defineProperty(globalThis,'window',{configurable:true,value:{
       location:new URL('https://tauri.localhost'),__TAURI_INTERNALS__:{ async invoke(_:string,args:{action:string}){
         calls.push(args.action);
-        return blocked?{...recovery,state:'mandatory',version:'0.9.1',blocked}:recovery;
+        return blocked?{...recovery,epoch:'1',state:'mandatory',version:'0.9.1',blocked}:recovery;
       }},
     }});
     assert.equal(enterCalculation(),undefined);
@@ -31,6 +31,15 @@ test('admitted multi-step computation drains under an authenticated block, while
     assert.equal(enterCalculation(group.signal),undefined);
     await updateAction('install',false);
     assert.deepEqual(calls,['status','check','install']);
+    blocked=false;
+    await updateAction('status',true);
+    assert(getUpdateStatus().blocked,'a late unlocked snapshot for the same installed version cannot erase an authenticated floor');
+    recovery.epoch='2';
+    await updateAction('status',true);
+    assert.equal(getUpdateStatus().blocked,false,'higher authenticated key epoch can withdraw the floor on the same installation');
+    blocked=true;
+    await updateAction('status',true);
+    assert.equal(getUpdateStatus().blocked,false,'an older key epoch cannot reinstate a withdrawn floor');
     blocked=false;
     for (const state of ['installing','restarting','temporaryFailure']) {
       recovery.state=state;

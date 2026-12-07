@@ -66,7 +66,7 @@ try {
   });
   assert.equal(statusProbe.state.reason, 'trustUnavailable');
   assert.equal(statusProbe.state.package, 'nsis');
-  assert.equal(statusProbe.state.installed, mode === 'before' ? '0.8.99' : '0.9.0');
+  assert.equal(statusProbe.state.installed, mode === 'before' ? '0.9.0' : '0.9.1');
   if(mode === 'after') await page.screenshot({path:join(directory, 'updated-dars.png')});
   await writeFile(join(directory, 'webview-' + mode + '.json'), JSON.stringify({
     webview:browser.version(), phase:mode, preference:'oled', offlineMath:'0.1+0.2 = 0.3',
