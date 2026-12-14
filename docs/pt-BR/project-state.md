@@ -4,9 +4,9 @@
 
 ## Objetivo atual
 
-**Objetivo 07 · Distribuição e atualizações · 0.9.1 · READY_FOR_REVIEW**
+**Objetivo 08 · Auditoria global e preparação do lançamento · 1.0.0 · IN_PROGRESS**
 
-A auditoria independente avaliou a 0.9.0 em **91/100** e pediu consulta automática após autorização do modo online. Os testes da 0.9.1 demonstraram a descoberta de atualizações assinadas após o consentimento e durante o uso, o cancelamento ao retornar ao modo offline e a propagação entre instâncias abertas. Dois pull requests isolados mantiveram a main em 0.6.2, atualizaram a serde_json para 1.0.157 e substituíram a família Serde 1.0.229, retirada do registro, pela 1.0.230. Os Objetivos 01 a 06 continuam aprovados com 95/100 cada. O Objetivo 08 permanece em NOT_STARTED. [Revisão corretiva](../../evidence/objective-07/revision-01/REPORT.pt-BR.md) · [Correção da main](../../evidence/objective-07/revision-01/main-security-hotfix.json) · [Entrega anterior](../../evidence/objective-07/REPORT.pt-BR.md)
+Em 14/12/2026, o proprietário aprovou a 0.9.1 com **95/100** após auditoria independente. Os sete objetivos anteriores estão aprovados com 95/100 cada. O Objetivo 08 abrange a auditoria global e a preparação da candidata. A integração final, o lançamento estável, a ativação do canal oficial e a promoção no perfil aguardam autorização separada. [Aprovação](../../evidence/objective-07/approval.json) · [Revisão da 0.9.1](../../evidence/objective-07/revision-01/REPORT.pt-BR.md)
 
 Em 02/12/2026, o proprietário aprovou a 0.6.2 com **95/100** após a auditoria independente e autorizou o Objetivo 07 na versão candidata 0.9.0. A aprovação abrange a correção dimensional e preserva as pendências de pré-lançamento. [0.6.2](../../evidence/objective-06/approval.json)
 
@@ -48,8 +48,8 @@ A 0.6.2 corrigiu as unidades compostas. Os quatro jobs da entrega passaram e o p
 | 04 · Finanças e negócios | 0.4.1 | APPROVED | [Revisão 01](../../evidence/objective-04/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-04/revision-01/acceptance.json) · [Relatório 0.4.0](../../evidence/objective-04/REPORT.pt-BR.md) |
 | 05 · Ciência, engenharia e dados | 0.5.1 | APPROVED | [Relatório](../../evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Aceitação](../../evidence/objective-05/revision-01/acceptance.json) |
 | 06 · Produtividade, automação e IA | 0.6.2 | APPROVED | [95/100](../../evidence/objective-06/approval.json) · [0.6.2](../../evidence/objective-06/revision-02/REPORT.pt-BR.md) · [0.6.1](../../evidence/objective-06/revision-01/REPORT.pt-BR.md) · [0.6.0](../../evidence/objective-06/REPORT.pt-BR.md) |
-| 07 · Distribuição e atualizações | 0.9.1 | READY_FOR_REVIEW | [0.9.1](../../evidence/objective-07/revision-01/REPORT.pt-BR.md) |
-| 08 · Auditoria global e lançamento | 1.0.0 | NOT_STARTED | `evidence/objective-08/` |
+| 07 · Distribuição e atualizações | 0.9.1 | APPROVED | [95/100](../../evidence/objective-07/approval.json) · [0.9.1](../../evidence/objective-07/revision-01/REPORT.pt-BR.md) |
+| 08 · Auditoria global e lançamento | 1.0.0 | IN_PROGRESS | `evidence/objective-08/` |
 
 ## Revisão e retomada
 

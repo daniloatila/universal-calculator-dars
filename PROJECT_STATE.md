@@ -4,9 +4,9 @@
 
 ## Current objective
 
-**Objective 07 · Distribution and updates · 0.9.1 · READY_FOR_REVIEW**
+**Objective 08 · Global audit and release preparation · 1.0.0 · IN_PROGRESS**
 
-Independent review scored 0.9.0 at **91/100** and requested automatic checks after online consent. The 0.9.1 tests demonstrate signed update discovery after consent and during active use, cancellation on return to offline mode, and propagation across running instances. Two isolated pull requests kept main at 0.6.2, upgraded serde_json to 1.0.157 and replaced the withdrawn Serde 1.0.229 family with 1.0.230. Objectives 01–06 retain approval at 95/100 each. Objective 08 is NOT_STARTED. [Corrective review](evidence/objective-07/revision-01/REPORT.md) · [Main hotfix](evidence/objective-07/revision-01/main-security-hotfix.json) · [Previous delivery](evidence/objective-07/REPORT.md)
+On 2026-12-14 the owner approved 0.9.1 at **95/100** after independent review. All seven previous objectives are approved at 95/100 each. Objective 08 covers global verification and candidate preparation. Final integration, stable release, official channel activation and profile promotion require separate authorization. [Approval](evidence/objective-07/approval.json) · [0.9.1 review](evidence/objective-07/revision-01/REPORT.md)
 
 On 2026-12-02 the owner approved 0.6.2 at **95/100** following independent audit and authorized Objective 07 for the 0.9.0 development candidate. Approval covers the dimensional correction and retains the pre-release follow-ups. [0.6.2](evidence/objective-06/approval.json)
 
@@ -48,8 +48,8 @@ Version 0.6.2 corrected compound units. All four delivery checks passed and the 
 | 04 · Finance and business | 0.4.1 | APPROVED | [Revision 01](evidence/objective-04/revision-01/REPORT.md) · [Acceptance](evidence/objective-04/revision-01/acceptance.json) · [0.4.0 report](evidence/objective-04/REPORT.md) |
 | 05 · Science, engineering and data | 0.5.1 | APPROVED | [Report](evidence/objective-05/revision-01/REPORT.md) · [Acceptance](evidence/objective-05/revision-01/acceptance.json) |
 | 06 · Productivity, automation and AI | 0.6.2 | APPROVED | [95/100](evidence/objective-06/approval.json) · [0.6.2](evidence/objective-06/revision-02/REPORT.md) · [0.6.1](evidence/objective-06/revision-01/REPORT.md) · [0.6.0](evidence/objective-06/REPORT.md) |
-| 07 · Distribution and updates | 0.9.1 | READY_FOR_REVIEW | [0.9.1](evidence/objective-07/revision-01/REPORT.md) |
-| 08 · Global audit and launch | 1.0.0 | NOT_STARTED | `evidence/objective-08/` |
+| 07 · Distribution and updates | 0.9.1 | APPROVED | [95/100](evidence/objective-07/approval.json) · [0.9.1](evidence/objective-07/revision-01/REPORT.md) |
+| 08 · Global audit and launch | 1.0.0 | IN_PROGRESS | `evidence/objective-08/` |
 
 ## Reviewing and resuming
 

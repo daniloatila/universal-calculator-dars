@@ -53,4 +53,4 @@ A versão candidata tem estado **READY_FOR_REVIEW**. O registro de aceitação i
 
 ## Revisão corretiva 0.9.1
 
-A candidata 0.9.1 descobre atualizações obrigatórias assinadas nas sessões com acesso online autorizado e preserva o trabalho offline. A main aprovada em 0.6.2 recebeu a correção da serde_json pelo PR #1 e a substituição dos pacotes retirados da família Serde pelo PR #2. O Objetivo 07 permanece em sua branch de revisão. [Estado atual](project-state.md) · [Revisão corretiva](../../evidence/objective-07/revision-01/REPORT.pt-BR.md)
+A candidata 0.9.1 descobre atualizações obrigatórias assinadas nas sessões com acesso online autorizado e preserva o trabalho offline. A main aprovada em 0.6.2 recebeu a correção da serde_json pelo PR #1 e a substituição dos pacotes retirados da família Serde pelo PR #2. Em 14/12/2026 o proprietário aprovou a 0.9.1 com 95/100 e autorizou a auditoria global. [Aprovação](../../evidence/objective-07/approval.json) [Estado atual](project-state.md) · [Revisão corretiva](../../evidence/objective-07/revision-01/REPORT.pt-BR.md)

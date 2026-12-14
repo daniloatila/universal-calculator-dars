@@ -53,4 +53,4 @@ The 0.9.0 candidate is **READY_FOR_REVIEW**. Its acceptance record lists demonst
 
 ## Corrective revision 0.9.1
 
-The 0.9.1 candidate discovers signed mandatory updates in authorized online sessions and preserves offline work. The approved 0.6.2 main received the serde_json fix in PR #1 and replaced the withdrawn Serde packages in PR #2. Objective 07 remains on its own review branch. [Current state](PROJECT_STATE.md) · [Corrective review](evidence/objective-07/revision-01/REPORT.md)
+The 0.9.1 candidate discovers signed mandatory updates in authorized online sessions and preserves offline work. The approved 0.6.2 main received the serde_json fix in PR #1 and replaced the withdrawn Serde packages in PR #2. The owner approved 0.9.1 at 95/100 and authorized the global audit on 2026-12-14. [Approval](evidence/objective-07/approval.json) [Current state](PROJECT_STATE.md) · [Corrective review](evidence/objective-07/revision-01/REPORT.md)
