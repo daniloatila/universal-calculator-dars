@@ -242,6 +242,9 @@ jobs:
           python3 -B tests/verify-data-import.py target/llvm-cov-target/release/dars
           "$RUNNER_TEMP/dars-test-math/bin/python" -B tests/verify-data-revision.py target/llvm-cov-target/release/dars --readers
           python3 -B tests/verify-optimization-boundaries.py target/llvm-cov-target/release/dars
+          if [[ "$GITHUB_REF" == refs/heads/codex/objective-08-global-audit ]]; then
+            python3 -B scripts/objective-08/math/coverage.py target/llvm-cov-target/release/dars
+          fi
           cargo llvm-cov report --release --json --summary-only --output-path "$RUNNER_TEMP/dars-science-coverage.json"
           python3 -B tests/summarize-science-coverage.py "$RUNNER_TEMP/dars-science-coverage.json"
       - name: Measure financial line coverage from tests and independent oracles
