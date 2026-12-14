@@ -22,6 +22,43 @@ fn normal_density(z: f64) -> f64 {
     libm::exp(-0.5 * z * z) / libm::sqrt(2.0 * std::f64::consts::PI)
 }
 
+// Retain the offset from the log mean even when the submitted decimal
+// rounds to 1. For 1 <= m <= 2, ln(m) = 2 atanh((m-1)/(m+1)).
+// The ratio is at most 1/3. At 512 fractional bits, 180 odd terms
+// suffice. The input range needs at most 333 binary shifts, and the
+// smallest allowed standard deviation is 1e-100.
+fn scaled_log(x: &Q) -> Q {
+    let unit = BigInt::one() << 512usize;
+    let series = |n: &BigInt, d: &BigInt| {
+        let mut term = ((n - d) * &unit) / (n + d);
+        let square = (&term * &term) >> 512usize;
+        let mut sum = BigInt::zero();
+        for k in 0..180 {
+            if term.is_zero() {
+                break;
+            }
+            sum += &term / (2 * k + 1);
+            term = (term * &square) >> 512usize;
+        }
+        sum * 2
+    };
+    let (mut n, mut d) = (x.numer().clone(), x.denom().clone());
+    let mut e: i32 = 0;
+    while n < d {
+        n <<= 1;
+        e -= 1;
+    }
+    while n >= (&d << 1usize) {
+        d <<= 1;
+        e += 1;
+    }
+    let mut sum = series(&n, &d);
+    if e != 0 {
+        sum += series(&BigInt::from(2), &BigInt::one()) * e;
+    }
+    Q::new(sum, unit)
+}
+
 pub(super) struct DecimalQuery<'a> {
     model: &'a Model,
     parameters: &'a BTreeMap<String, Scalar>,
@@ -76,6 +113,22 @@ impl<'a> DecimalQuery<'a> {
                     normal_tail(z, false),
                     normal_tail(z, true),
                 ))
+            }
+            Sampling::LogNormal { sd, .. } => {
+                if x <= 0.0 {
+                    return Ok((0.0, 0.0, 1.0));
+                }
+                let z = rounded(
+                    &((scaled_log(&raw.exact()?) - self.parameter("log_mean")?)
+                        / self.parameter("log_sd")?),
+                )?;
+                let density = libm::exp(
+                    -0.5 * z * z
+                        - libm::log(x)
+                        - libm::log(sd)
+                        - 0.5 * libm::log(std::f64::consts::TAU),
+                );
+                Ok((density, normal_tail(z, false), normal_tail(z, true)))
             }
             Sampling::Beta(a, b) => {
                 let v = raw.exact()?;
@@ -149,11 +202,22 @@ impl<'a> DecimalQuery<'a> {
                     libm::exp(-rate * rounded(&left)?) * -libm::expm1(-rate * rounded(&span)?)
                 );
             }
-            Sampling::Normal { .. } => {
-                let (mean, sd) = (self.parameter("mean")?, self.parameter("sd")?);
-                let left = (&l - &mean) / &sd;
-                let right = (&h - &mean) / &sd;
-                let width = rounded(&(width / sd))?;
+            Sampling::Normal { .. } | Sampling::LogNormal { .. } => {
+                let (left, right) = if matches!(m.sampling, Sampling::LogNormal { .. }) {
+                    if h <= Q::zero() {
+                        return Ok(0.0);
+                    }
+                    let (mean, sd) = (self.parameter("log_mean")?, self.parameter("log_sd")?);
+                    let right = (scaled_log(&h) - &mean) / &sd;
+                    if l <= Q::zero() {
+                        return Ok(normal_tail(rounded(&right)?, false));
+                    }
+                    ((scaled_log(&l) - mean) / sd, right)
+                } else {
+                    let (mean, sd) = (self.parameter("mean")?, self.parameter("sd")?);
+                    ((&l - &mean) / &sd, (&h - mean) / sd)
+                };
+                let width = rounded(&(&right - &left))?;
                 let z = rounded(&((&left + &right) / BigInt::from(2)))?;
                 if width * (1.0 + z.abs()) <= 1e-4 {
                     // Midpoint density integral through second order. The

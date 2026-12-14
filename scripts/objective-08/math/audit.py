@@ -11,7 +11,7 @@ import statistics
 import subprocess
 from collections import Counter
 from datetime import date, timedelta
-from decimal import Decimal as D, ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, getcontext
+from decimal import Decimal as D, ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, getcontext, localcontext
 from fractions import Fraction as Q
 from pathlib import Path
 
@@ -428,6 +428,62 @@ def decimal_boundaries(case):
         assert output["independent"] is (Q(joint) == Q(1, 4))
 
 
+def lognormal_boundaries(case):
+    # The Rust engine uses an integer series. Python Decimal.ln and exp
+    # retain enough guard digits for the smallest permitted sd squared.
+    with localcontext() as context:
+        context.prec = 270
+        tiny = D("1e-20")
+        for i, (x, mean, sd) in enumerate([
+            (D("1.00000000000000004"), D(0), tiny),
+            (1 + tiny, D(0), tiny),
+            (1 - tiny, D(0), tiny),
+            (D(1), D(0), D("1e-10")),
+            (D(1), D(0), D("1e-100")),
+            (D(2), D(2).ln().quantize(D("1e-70")), D("1e-70")),
+            (D("0.125"), D("0.125").ln().quantize(D("1e-70")), D("1e-70")),
+        ]):
+            params = dict(log_mean=str(mean), log_sd=str(sd))
+            payload = dict(distribution="lognormal", parameters=params, x=str(x))
+            output = result(case(f"lognormal/point-{i}", "probability", "distribution", payload))
+            z = (x.ln() - mean) / sd
+            near(output["point"]["cdf"], math.erfc(-float(z) / math.sqrt(2)) / 2)
+            near(output["point"]["survival"], math.erfc(float(z) / math.sqrt(2)) / 2)
+            near(output["point"]["density"], float((-z*z/2).exp() / (x*sd)) / math.sqrt(math.tau))
+            near(output["mean"], float((mean + sd*sd/2).exp()))
+            near(output["variance"], float(((sd*sd).exp()-1) * (2*mean + sd*sd).exp()))
+        for i, (low, high, sd) in enumerate([
+            (D("0.5"), D(2), D(1)),
+            (D(1), D("1.00000000000000012"), D("1e-15")),
+            (D(-1), D(1), D(1)),
+            (D(-1), D(0), D(1)),
+        ]):
+            params = dict(log_mean=0, log_sd=str(sd))
+            payload = dict(distribution="lognormal", parameters=params, lower=str(low), upper=str(high))
+            output = result(case(f"lognormal/interval-{i}", "probability", "distribution", payload))
+
+            def cdf(x):
+                return (1 + math.erf(float(x.ln()/sd) / math.sqrt(2))) / 2 if x > 0 else 0
+
+            near(output["interval"]["probability"], cdf(high) - cdf(low))
+    payload = dict(distribution="lognormal", parameters=dict(log_mean=0, log_sd="1e-20"),
+                   sample_count=2, seed=1)
+    case("lognormal/sample-resolution", "probability", "distribution", payload, error="limit")
+    for i, (law, parameters, x) in enumerate([
+        ("gamma", dict(shape="1.000000000000000001", rate=2), 0),
+        ("weibull", dict(shape="0.999999999999999999", scale=1), 0),
+        ("beta", dict(alpha="1.00000000000000001", beta=1), 0),
+        ("beta", dict(alpha=1, beta="0.99999999999999999"), 1),
+        ("student_t", dict(df="1.00000000000000001"), 1),
+        ("student_t", dict(df="2.00000000000000001"), 1),
+        ("fisher_f", dict(df1="2.00000000000000001", df2=5), 0),
+        ("fisher_f", dict(df1=2, df2="2.00000000000000001"), 1),
+        ("fisher_f", dict(df1=2, df2="4.00000000000000001"), 1),
+    ]):
+        payload = dict(distribution=law, parameters=parameters, x=x)
+        case(f"decimal-pole/{i}-{law}", "probability", "distribution", payload, error="limit")
+
+
 def historical_decimals(case):
     # Source observations with the same binary64 value must stay distinct.
     # Include both JSON numbers and quoted decimal/exponent spellings.
@@ -505,6 +561,7 @@ def main():
     boundaries(suite.case)
     decimal_boundaries(suite.case)
     historical_decimals(suite.case)
+    lognormal_boundaries(suite.case)
     for i in range(ROUNDS):
         algebra_and_units(suite.case, rng, i)
         dates_and_finance(suite.case, rng, i)

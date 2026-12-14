@@ -101,7 +101,7 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
     }
     async function open(f?:File) {
       if(!f)return;const current=++serial.current;controller.current?.abort();
-      setReceipt(undefined);setHistoric(undefined);
+      // Commit the draft and its proof together. A failed import must retain the migration gate.
       try {if(f.size>maxFlowFileBytes)throw new Error('limit');const opened=openFlowFile(await readUtf8(f));
         if(current===serial.current){change({...draft,text:format(opened.flow)});setFile(undefined);setHistoric(opened.historic);setStatus(22);}
       }catch(e){if(current===serial.current){setStatus(16);setError(e instanceof Error?e.message:'invalid_input');}}
@@ -133,7 +133,9 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
       })}</div>
       <label>{t[6]}<textarea dir="ltr" data-testid="flow-editor" value={draft.text} spellCheck={false}
         onChange={e=>change({...draft,text:e.target.value})} maxLength={131072}/></label>
-      <div className="flow-toolbar"><label>{t[9]}<input type="file" accept=".darsflow,.json" onChange={e=>void open(e.target.files?.[0])}/></label>
+      <div className="flow-toolbar"><label>{t[9]}<input type="file" accept=".darsflow,.json" onChange={e=>{
+        const candidate=e.target.files?.[0];e.target.value='';void open(candidate);
+      }}/></label>
         <label>{t[11]}<input type="file" accept=".csv,.tsv,.xlsx,.json" onChange={e=>{
           const original=historic;change(draft);setHistoric(original);setFile(e.target.files?.[0]);
         }}/></label></div>

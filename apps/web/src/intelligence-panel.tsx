@@ -170,7 +170,9 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
     });
   }
   function read(file?:File){
-    if(!file)return;edit();setRecord(undefined);setProposal(undefined);setSource(null);
+    if(!file)return;
+    // Revoke pending grants now. Only accept() may replace the proposal, provenance and verified result.
+    edit();
     void guarded(async signal=>{
       if(file.size>131072)throw new Error('limit');
       const parsed=readRecipe(await readUtf8(file));signal.throwIfAborted();accept(parsed,null);

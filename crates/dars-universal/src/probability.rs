@@ -3,8 +3,9 @@ mod decimal_query;
 mod decimal_tests;
 use crate::{Computation, Exactness, MathError, discrete_tail};
 use decimal_query::DecimalQuery;
+use num_bigint::BigInt;
 use num_rational::BigRational;
-use num_traits::{One, Signed, ToPrimitive};
+use num_traits::{One, Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Deserializer, Serialize, de};
 use serde_json::{Map, Value, json, value::RawValue};
 use statrs::{distribution as d, statistics::Distribution};
@@ -270,7 +271,32 @@ impl Model {
     }
 
     pub(super) fn new(name: &str, params: &BTreeMap<String, Scalar>) -> Checked<Self> {
-        let v = |key| number(required(params, key)?);
+        let v = |key| {
+            let raw = required(params, key)?;
+            let value = number(raw)?;
+            // A tiny error in a shape relative to a pole can change the
+            // existence of a moment or turn an edge singularity into a finite density.
+            let poles: &[i32] = match key {
+                "shape" | "alpha" | "beta" => &[1],
+                "df" => &[1, 2],
+                "df1" => &[2],
+                "df2" => &[2, 4],
+                _ => &[],
+            };
+            for &pole in poles {
+                let gap = value - f64::from(pole);
+                if gap.abs() < 1e-4 {
+                    let exact = raw.exact()? - BigInt::from(pole);
+                    if !exact.is_zero() {
+                        let distance = exact.to_f64().ok_or(MathError::Limit)?;
+                        if distance == 0.0 || (gap / distance - 1.0).abs() > 1e-9 {
+                            return Err(MathError::Limit);
+                        }
+                    }
+                }
+            }
+            Ok(value)
+        };
         let p = || required(params, "p")?.probability();
         let i = |key, max| integer(required(params, key)?, 0, max);
         let real = |law: Box<dyn RealLaw>, sampling| Self {
@@ -505,6 +531,15 @@ impl Model {
     }
 
     pub(super) fn moments(&self) -> (Option<f64>, Option<f64>) {
+        if let Sampling::LogNormal { mean, sd } = self.sampling {
+            let v = sd * sd;
+            let expectation = libm::exp(mean + v / 2.0);
+            let variance = libm::expm1(v) * libm::exp(2.0 * mean + v);
+            return (
+                expectation.is_finite().then_some(expectation),
+                variance.is_finite().then_some(variance),
+            );
+        }
         let (mean, variance) = match &self.law {
             Law::Real(law) => (law.mean(), law.variance()),
             Law::Count { mean, variance, .. } => (*mean, *variance),
@@ -777,7 +812,12 @@ impl Model {
             | Sampling::NegativeBinomial { .. }
             | Sampling::Poisson(_) => self.quantile(rng.open())?,
             Sampling::Normal { mean, sd } => mean + sd * rng.normal(),
-            Sampling::LogNormal { mean, sd } => libm::exp(mean + sd * rng.normal()),
+            Sampling::LogNormal { mean, sd } => {
+                if sd <= f64::EPSILON * mean.abs().max(1.0) {
+                    return Err(MathError::Limit);
+                }
+                libm::exp(mean + sd * rng.normal())
+            }
             Sampling::Exponential(rate) => -libm::log(rng.open()) / rate,
             Sampling::Gamma { shape, rate } => libm::exp(rng.log_gamma(shape)? - libm::log(rate)),
             Sampling::Beta(a, b) => {

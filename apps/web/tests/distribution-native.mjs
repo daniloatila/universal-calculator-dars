@@ -60,7 +60,10 @@ try {
  await page.goto(base);
  const panel=page.getByTestId('update-panel');
  const input=page.getByRole('textbox',{name:'Expression',exact:true});
- await input.fill('6*7');await input.press('Enter');
+ await input.fill('6*7');
+ // The expression can be edited while the first WASM worker is still starting.
+ await expect(page.locator('.key-equals')).toBeEnabled();
+ await input.press('Enter');
  await expect(page.getByTestId('result')).toHaveText('42');
  await page.locator('details.operations > summary').click();
  await expect(panel.getByRole('button',{name:'Check for updates'})).toBeDisabled();

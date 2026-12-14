@@ -118,3 +118,35 @@ fn event_independence_uses_the_exact_decimal_product() {
         assert_eq!(events(&input).unwrap()["independent"], independent);
     }
 }
+
+#[test]
+fn lognormal_keeps_the_log_offset_and_nonzero_variance() {
+    let rows = [
+        ("1.00000000000000004", "1e-20", 1.0, 1e-40),
+        ("1.00000000000000000001", "1e-20", 0.8413447460685429, 1e-40),
+        ("1", "1e-10", 0.5, 1e-20),
+    ];
+    for (x, sd, p, v) in rows {
+        let request = format!(
+            r#"{{"distribution":"lognormal","parameters":{{"log_mean":0,"log_sd":{sd}}},"x":{x}}}"#
+        );
+        let out = distribution(&request).unwrap().0;
+        assert!((out["point"]["cdf"].as_f64().unwrap() - p).abs() < 1e-14);
+        assert!((out["variance"].as_f64().unwrap() / v - 1.0).abs() < 1e-13);
+    }
+    let out=distribution(r#"{"distribution":"lognormal","parameters":{"log_mean":0,"log_sd":1},"lower":0.5,"upper":2}"#).unwrap().0;
+    assert!((out["interval"]["probability"].as_f64().unwrap() - 0.5117828084288346).abs() < 1e-13);
+}
+
+#[test]
+fn rounded_shape_does_not_change_a_pole_or_endpoint() {
+    for request in [
+        r#"{"distribution":"gamma","parameters":{"shape":1.000000000000000001,"rate":2},"x":0}"#,
+        r#"{"distribution":"weibull","parameters":{"shape":0.999999999999999999,"scale":1},"x":0}"#,
+        r#"{"distribution":"beta","parameters":{"alpha":1.00000000000000001,"beta":1},"x":0}"#,
+        r#"{"distribution":"student_t","parameters":{"df":2.00000000000000001},"x":1}"#,
+        r#"{"distribution":"fisher_f","parameters":{"df1":2,"df2":4.00000000000000001},"x":1}"#,
+    ] {
+        assert!(matches!(distribution(request), Err(MathError::Limit)));
+    }
+}
