@@ -159,6 +159,21 @@ try {
     await expect(page.getByTestId('finance-result')).toContainText('0.1');
     assert.equal(await sibling.locator(previousMarker).count(),1);
   });
+  async function assetPolicy(view,offline) {
+    return view.evaluate(async value=>{
+      const channel=new MessageChannel();
+      const worker=(await navigator.serviceWorker.ready).active;
+      return new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('No asset policy readback')),5000);
+        channel.port1.onmessage=event=>{
+          clearTimeout(timer);
+          channel.port1.close();
+          resolve(event.data.offline);
+        };
+        worker.postMessage({type:'dars-static-policy',offline:value},[channel.port2]);
+      });
+    },offline);
+  }
   await test('Coherent generation waits for all tabs and permits proof export',async()=>{
     broken=false;assert.equal(await update(page),'installed');
     await expect(sibling.getByTestId('update-panel')).toContainText('Export open documents');
@@ -170,6 +185,8 @@ try {
     await page.close();
     await expect(sibling.getByTestId('result')).toHaveText('7');
     assert.equal(await sibling.evaluate(async()=>Boolean((await navigator.serviceWorker.ready).waiting)),true);
+    // The old controller receives this decision after the replacement has finished installing.
+    assert.equal(await assetPolicy(sibling,true),true);
     await sibling.close();
   });
   await test('New generation opens offline and reuses visited financial workspace',async()=>{
@@ -177,7 +194,9 @@ try {
     const next=await context.newPage();
     await next.goto(url);
     assert.equal(await next.locator(previousMarker).count(),0);
+    assert.equal(await assetPolicy(next),true,'The new worker must honor a later offline decision');
     await calculate(next,'6*7','42');await selectFinance(next);
+    assert.equal(await assetPolicy(next,false),false);
     assert.deepEqual([...external],[]);
     if(output) await next.screenshot({path:resolve(artifacts,name+'-offline.png')});
     await next.close(); await context.setOffline(false);
@@ -238,10 +257,13 @@ try {
       await view.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
       const controlled=performance.now();
       await calculate(view,'0.1+0.2','0.3');
+      await view.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
+      assert.equal(await view.evaluate(async()=>Boolean((await navigator.serviceWorker.ready).waiting)),false);
+      await expect(view.getByTestId('update-panel')).toHaveCount(0);
       const keys=[...observed.keys()];
       assert.equal(keys.filter(path=>path.endsWith('.wasm')).length,1);
       assert.equal(keys.filter(path=>/^assets\/(?:tool-|science-|data-lab-|dars_tool_wasm|transfer-value)/.test(path)).length,0);
-      currentCold={requests:keys.length,wasm:1,gzip_bytes_per_unique_resource:[...observed.values()].reduce((n,bytes)=>n+gzipSync(bytes).length,0),
+      currentCold={requests:keys.length,wasm:1,spurious_update_panel:false,gzip_bytes_per_unique_resource:[...observed.values()].reduce((n,bytes)=>n+gzipSync(bytes).length,0),
         navigation_to_control_ms:Math.round(controlled-start),control_to_tested_result_ms:Math.round(performance.now()-controlled)};
     }finally{await fresh.close();}
   });

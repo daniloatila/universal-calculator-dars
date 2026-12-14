@@ -1,18 +1,28 @@
 let registration: ServiceWorkerRegistration | undefined;
-let webState: 'current' | 'checking' | 'available' | 'temporaryFailure' = 'current';
+let webState: 'current' | 'checking' | 'temporaryFailure' = 'current';
 const listeners = new Set<() => void>();
 function announce(state: typeof webState) {
   webState = state;
   for (const fn of listeners) fn();
 }
-export const readWebUpdate = () => registration?.waiting && navigator.serviceWorker.controller ? 'available' : webState;
+export function readWebUpdate() {
+  const active = registration?.active;
+  const pending = registration?.waiting ?? registration?.installing;
+  // WebKit can expose the first installing worker as the controller before activation.
+  // Only a distinct installed replacement can be waiting for the current page to close.
+  if (active && pending?.state === 'installed' && pending !== active) {
+    const controller = navigator.serviceWorker.controller;
+    if (controller && pending !== controller) return 'available' as const;
+  }
+  return webState;
+}
 export const subscribeWebUpdate = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export async function checkWebUpdate() {
   if (!registration || await getAssetMode() !== 'online') return;
   announce('checking');
   try {
     await registration.update();
-    if (!registration.installing) announce(registration.waiting ? 'available' : 'current');
+    if (!registration.installing) announce('current');
   } catch { announce('temporaryFailure'); }
 }
 
@@ -26,10 +36,25 @@ export function registerOffline(locale: string) {
 
   const workers = navigator.serviceWorker;
   const workerUrl = new URL('./dars-worker.js', window.location.href);
+  const watched = new WeakSet<ServiceWorker>();
+  function track() {
+    for (const pending of [registration?.installing, registration?.waiting]) {
+      if (!pending || watched.has(pending)) continue;
+      watched.add(pending);
+      pending.addEventListener('statechange', () => {
+        if (pending.state === 'redundant') {
+          if (workers.controller && !registration?.waiting && !registration?.installing) announce('temporaryFailure');
+        } else {
+          announce('current');
+        }
+      });
+    }
+    announce(webState);
+  }
   workers.addEventListener('message', event => {
     const source = event.source as ServiceWorker | null;
-    if (event.data?.type === 'dars-update-prepared' && workers.controller && source?.scriptURL === workerUrl.href) {
-      announce('available');
+    if (event.data?.type === 'dars-update-prepared' && source?.scriptURL === workerUrl.href) {
+      track();
     }
   });
   // A cold page can finish loading a lazy workspace before its first worker claims the page.
@@ -69,15 +94,8 @@ export function registerOffline(locale: string) {
       ? existing : workers.register(workerUrl, { updateViaCache: 'none' }))
     .then((result) => {
       registration = result;
-      function track() {
-        const pending = result.installing;
-        if (pending) pending.addEventListener('statechange', () => {
-          if (pending.state === 'installed' && workers.controller) announce('available');
-          else if (pending.state === 'redundant' && workers.controller) announce('temporaryFailure');
-        });
-        if (result.waiting && workers.controller) announce('available');
-      }
       result.addEventListener('updatefound', track);
+      workers.addEventListener('controllerchange', track);
       window.addEventListener('pageshow', track);
       window.addEventListener('focus', track);
       track();

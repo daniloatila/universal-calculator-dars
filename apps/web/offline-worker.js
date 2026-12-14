@@ -9,7 +9,10 @@ const cacheName = cachePrefix + revision;
 const policyCache = 'dars-policy:' + scope;
 const offlineKey = urlOf('.dars-local/offline');
 const servingKey = urlOf('.dars-local/serving');
-let offlineMode = caches.open(policyCache).then(cache => cache.match(offlineKey)).then(Boolean).catch(() => false);
+function readOfflineMode() {
+  return caches.open(policyCache).then(cache => cache.match(offlineKey)).then(Boolean).catch(() => true);
+}
+let offlineMode = readOfflineMode();
 let serving = caches.open(policyCache).then(cache => cache.match(servingKey)).then(async item => {
   const name = item && await item.text();
   return name?.startsWith(cachePrefix) ? name : cacheName;
@@ -102,6 +105,9 @@ async function selectGeneration(previous) {
 }
 
 self.addEventListener('activate', event => {
+  // The previous controller can accept a new offline choice while this worker waits.
+  // Refresh it before attempting any work for the generation that will serve the next page.
+  offlineMode = readOfflineMode();
   event.waitUntil((async () => {
     const prior = (await caches.keys()).filter(key => key.startsWith(cachePrefix) && key !== cacheName);
     const previous = await serving;
@@ -112,7 +118,7 @@ self.addEventListener('activate', event => {
 });
 
 async function rememberWaiting(path) {
-  if (assets[path].deferred && self.registration.waiting) {
+  if (assets[path].deferred && self.registration.waiting && !await offlineMode) {
     self.registration.waiting.postMessage({ type: 'dars-visited-during-update', identity: identity(path) });
   }
 }
@@ -151,7 +157,10 @@ self.addEventListener('message', event => {
   if (message?.type === 'dars-visited-during-update') {
     if (event.source?.scriptURL !== self.registration.active?.scriptURL) return;
     const path = replacements.get(message.identity);
-    if (path) event.waitUntil(caches.open(cacheName).then(cache => prepare(cache, [path])).catch(() => {}));
+    if (path) event.waitUntil((async () => {
+      // A previous release may still send this hint after it switched to offline.
+      if (!await readOfflineMode()) await prepare(await caches.open(cacheName), [path]);
+    })().catch(() => {}));
     return;
   }
   if (!ownClient(event.source)) return;
