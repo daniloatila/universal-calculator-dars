@@ -14,8 +14,8 @@ APP = ROOT / "apps/desktop"
 CLI = ROOT / "scripts/distribution/node_modules/@tauri-apps/cli/tauri.js"
 BUILD = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target")).resolve()
 TEST_ID = "io.github.daniloatila.dars.upgradereview"
-BASELINE_SOURCE = "50deaefb61cffbbd3b0a7f8369765798c5b0eda7"
-AUDITED_BASELINE_SHA256 = "d7e7c63e9ea2fb07d3943603c900ecb00624e5c225d2dbd7256476838312fec7"
+BASELINE_SOURCE = "e7088da8af732d4da2050efe400095dc8ac9127c"
+AUDITED_BASELINE_SHA256 = "20e80eb4a66876f6e96850878150aa7bbe76dcd78186b762d9cb5658367531ac"
 
 
 def run(*args, env=None):
@@ -54,8 +54,8 @@ def build_desktop(args, output):
 
     if args.kind == "windows-test":
         baseline = Path(os.environ.get("DARS_UPGRADE_BASELINE",
-                            ROOT / "artifacts/objective-07/nsis-upgrade-pair-50deaef")).resolve()
-        previous = baseline / "dars-upgrade-review-0.9.0-setup.exe"
+                            ROOT / "artifacts/objective-07/nsis-upgrade-pair-e7088da")).resolve()
+        previous = baseline / "dars-upgrade-review-0.9.1-setup.exe"
         manifest = json.loads((baseline / "manifest.json").read_bytes())
         row, = (item for item in manifest["files"] if item["name"] == previous.name)
         with previous.open("rb") as stream:
@@ -68,20 +68,20 @@ def build_desktop(args, output):
         if not hosted_baseline and sha != AUDITED_BASELINE_SHA256:
             raise ValueError("Expected the archived physical baseline or this run's pinned baseline build")
         capture(previous, output)
-        config = {"version": "0.9.1", "identifier": TEST_ID, "productName": "DARS Upgrade Review"}
+        config = {"version": "1.0.0", "identifier": TEST_ID, "productName": "DARS Upgrade Review"}
         build("nsis", config=config, package_env={**env, "DARS_UPDATE_PACKAGE": "nsis"})
-        source = single(bundle / "nsis", "DARS Upgrade Review_0.9.1_*-setup.exe")
-        capture(source, output, "dars-upgrade-review-0.9.1-setup.exe")
+        source = single(bundle / "nsis", "DARS Upgrade Review_1.0.0_*-setup.exe")
+        capture(source, output, "dars-upgrade-review-1.0.0-setup.exe")
     elif args.kind == "windows":
         build("msi")
-        msi = single(bundle / "msi", "*0.9.1*.msi")
+        msi = single(bundle / "msi", "*1.0.0*.msi")
         capture(msi, output)
         with zipfile.ZipFile(output / f"dars-portable-{args.target}.zip", "w",
                              compression=zipfile.ZIP_DEFLATED) as archive:
             archive.write(binary_dir / "dars-desktop.exe", "dars-desktop.exe")
             archive.write(ROOT / "LICENSE", "LICENSE")
         build("nsis", package_env={**env, "DARS_UPDATE_PACKAGE": "nsis"})
-        capture(single(bundle / "nsis", "Universal Calculator (DARS)_0.9.1_*-setup.exe"), output)
+        capture(single(bundle / "nsis", "Universal Calculator (DARS)_1.0.0_*-setup.exe"), output)
     elif args.kind == "linux":
         build("deb,rpm,appimage")
         for folder, pattern in (("deb", "*.deb"), ("rpm", "*.rpm"), ("appimage", "*.AppImage")):
@@ -111,8 +111,8 @@ def ledger(output, target):
               "source_commit": commit if hosted or not worktree else None,
               "hosted_checkout": hosted, "working_tree_changed": bool(worktree), "target": target,
               "github_run": os.environ.get("GITHUB_RUN_ID"), "files": files}
-    if any(item["name"] == "dars-upgrade-review-0.9.0-setup.exe" for item in files):
-        record["baseline"] = {"version": "0.9.0", "audited_source": BASELINE_SOURCE,
+    if any(item["name"] == "dars-upgrade-review-0.9.1-setup.exe" for item in files):
+        record["baseline"] = {"version": "0.9.1", "audited_source": BASELINE_SOURCE,
                               "archived_sha256": AUDITED_BASELINE_SHA256}
     (output / "manifest.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 

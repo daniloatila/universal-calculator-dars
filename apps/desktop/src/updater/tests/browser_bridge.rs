@@ -45,6 +45,8 @@ async fn browser_updater_bridge() {
     feed.leaf = signing_key();
     let withdrawn = Fixture::new(wire(&current_envelope(&feed, 2, 1)), Reply::Missing);
     let ready = Fixture::new(wire(&envelope), Reply::Bytes(artifact));
+    let unavailable = Fixture::new(Reply::Unavailable, Reply::Missing);
+    let mut outage = false;
     let mut published = true;
     let mut recovered = false;
     let mut instances: HashMap<u64, UpdateManager> = HashMap::new();
@@ -60,6 +62,10 @@ async fn browser_updater_bridge() {
         let command: Value = serde_json::from_str(&line.unwrap()).unwrap();
         match command["action"].as_str().unwrap() {
             "stop" => break,
+            "outage" => {
+                outage = command["value"].as_bool().unwrap();
+                send(json!(true));
+            }
             "published" => {
                 published = command["value"].as_bool().unwrap();
                 send(json!(true));
@@ -69,7 +75,7 @@ async fn browser_updater_bridge() {
                 send(json!(true));
             }
             "requests" => {
-                let requests = [&previous, &ready, &withdrawn]
+                let requests = [&previous, &ready, &withdrawn, &unavailable]
                     .iter()
                     .flat_map(|fixture| fixture.requests.lock().unwrap().clone())
                     .collect::<Vec<_>>();
@@ -80,7 +86,9 @@ async fn browser_updater_bridge() {
                     root: &root,
                     target: &feed.target,
                     store: &store,
-                    local_fixture: Some(if recovered {
+                    local_fixture: Some(if outage {
+                        unavailable.addr
+                    } else if recovered {
                         withdrawn.addr
                     } else if published {
                         ready.addr

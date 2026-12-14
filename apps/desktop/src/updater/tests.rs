@@ -278,6 +278,7 @@ fn size_hash_atomic_persistence_and_process_lock() {
 
 #[derive(Clone)]
 enum Reply {
+    Unavailable,
     Bytes(Vec<u8>),
     Truncated(Vec<u8>),
     Missing,
@@ -352,6 +353,9 @@ impl Fixture {
                             _ => false,
                         };
                         closed.store(disconnected, Ordering::Release);
+                    }
+                    Reply::Unavailable => {
+                        let _ = s.write_all(b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
                     }
                     Reply::Missing => {
                         let _=s.write_all(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
@@ -564,7 +568,7 @@ async fn concurrent_cancel_and_refused_connection() {
 #[cfg(all(windows, feature = "nsis-review"))]
 fn review_root() -> std::path::PathBuf {
     std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../artifacts/objective-07")
+        .join("../../artifacts/objective-08")
         .canonicalize()
         .unwrap()
 }
@@ -584,7 +588,7 @@ fn review_setup() -> std::path::PathBuf {
             .unwrap()
             .starts_with("nsis-upgrade-pair")
     );
-    pair.join("dars-upgrade-review-0.9.1-setup.exe")
+    pair.join("dars-upgrade-review-1.0.0-setup.exe")
 }
 #[cfg(all(windows, feature = "nsis-review"))]
 fn review_session() -> std::path::PathBuf {
@@ -653,14 +657,14 @@ async fn physical_nsis_signed_upgrade() {
     save(&clean.0, secret.as_slice()).unwrap();
     let input = std::fs::read(review_setup()).unwrap();
     let mut f = Feed::new();
-    f.target.installed = Version::new(0, 9, 0);
+    f.target.installed = Version::new(0, 9, 1);
     let root = f.root.verifying_key();
     let store = Store(dir.join("authenticated-state"));
     let envelope = f.envelope(&input, |release| {
-        release.version = Version::new(0, 9, 1);
+        release.version = Version::new(1, 0, 0);
         release.minimum = release.version.clone();
         release.assets[0].url =
-            format!("{RELEASES}/download/v0.9.1/dars-0.9.1-windows-x64-setup.exe");
+            format!("{RELEASES}/download/v1.0.0/dars-1.0.0-windows-x64-setup.exe");
     });
     let fixture = Fixture::new(wire(&envelope), Reply::Bytes(input));
     let ctx = Context {

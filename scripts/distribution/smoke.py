@@ -1,4 +1,5 @@
 """Install and launch review packages on disposable Linux, macOS and mobile runners."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -39,7 +40,7 @@ def linux(output):
     image = one(output, "*.AppImage")
     name = text("dpkg-deb", "-f", deb, "Package")
     version = text("dpkg-deb", "-f", deb, "Version")
-    if version != "0.9.1" or not name or "/" in name:
+    if version != "1.0.0" or not name or "/" in name:
         raise RuntimeError("Unexpected Debian package identity")
     run("rpm", "-qp", "--queryformat", "%{NAME} %{VERSION} %{ARCH}\n", rpm)
     run("sudo", "apt-get", "install", "-y", str(deb))
@@ -82,7 +83,7 @@ def macos(output):
             run("hdiutil", "detach", mount)
         with (app / "Contents/Info.plist").open("rb") as stream:
             info = plistlib.load(stream)
-        if info["CFBundleIdentifier"] != IDENTIFIER or info["CFBundleShortVersionString"] != "0.9.1":
+        if info["CFBundleIdentifier"] != IDENTIFIER or info["CFBundleShortVersionString"] != "1.0.0":
             raise RuntimeError("Unexpected bundle identity")
         binary = app / "Contents/MacOS" / info["CFBundleExecutable"]
         arch = text("lipo", "-archs", binary)
@@ -164,23 +165,36 @@ def ios(output, app):
             launch = text("xcrun", "simctl", "launch", udid, identifier)
             app_pid = int(launch.splitlines()[-1].rsplit(":", 1)[-1].strip())
             record["checks"].append("launch")
-            time.sleep(3)
-            run("xcrun", "simctl", "launch", udid, "com.apple.Preferences")
-            record["checks"].append("background-via-system-settings")
-            time.sleep(3)
-            resumed = text("xcrun", "simctl", "launch", udid, identifier)
-            resumed_pid = int(resumed.splitlines()[-1].rsplit(":", 1)[-1].strip())
-            record["same_process_after_background"] = resumed_pid == app_pid
-            if resumed_pid != app_pid:
-                raise ValueError("The simulator relaunched the app in a new process")
-            record["checks"].append("return-to-foreground")
+            # Keep the original early switch, then repeat twice from a warm view.
+            # A live PID cannot establish whether WebKit actually drew any controls.
+            record["resume_trials"] = []
             screenshot = output / f"{family}-simulator.png"
-            deadline = time.monotonic() + 100
-            while True:
-                time.sleep(3)
-                run("xcrun", "simctl", "io", udid, "screenshot", screenshot)
-                labels = json.loads(text(ocr, screenshot))
-                if len(labels) >= 2 or time.monotonic() >= deadline:
+            time.sleep(3)
+            for pause in (3, 1, 8):
+                run("xcrun", "simctl", "launch", udid, "com.apple.Preferences")
+                if pause == 3:
+                    record["checks"].append("background-via-system-settings")
+                time.sleep(pause)
+                resumed = text("xcrun", "simctl", "launch", udid, identifier)
+                resumed_pid = int(resumed.splitlines()[-1].rsplit(":", 1)[-1].strip())
+                record["same_process_after_background"] = resumed_pid == app_pid
+                if resumed_pid != app_pid:
+                    raise ValueError("The simulator relaunched the app in a new process")
+                if pause == 3:
+                    record["checks"].append("return-to-foreground")
+                started = time.monotonic()
+                frames = []
+                record["resume_trials"].append({"background_s": pause, "frames": frames})
+                while True:
+                    time.sleep(3)
+                    run("xcrun", "simctl", "io", udid, "screenshot", screenshot)
+                    frame = {"elapsed_s": round(time.monotonic()-started, 2),
+                             "sha256": hashlib.sha256(screenshot.read_bytes()).hexdigest()}
+                    labels = json.loads(text(ocr, screenshot))
+                    frames.append({**frame, "labels": labels})
+                    if len(labels) >= 2 or time.monotonic() - started >= 100:
+                        break
+                if len(labels) < 2:
                     break
             record["checks"].append("screenshot")
             record["rendered_labels"] = labels

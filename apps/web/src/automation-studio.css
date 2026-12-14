@@ -5,3 +5,8 @@
 .flow-studio textarea{min-height:16rem;resize:vertical;background:var(--surface);color:inherit}
 .flow-studio pre{max-height:24rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .flow-studio meter{width:min(18rem,72%)}
+.flow-studio :is(input,button,textarea,select){background:var(--surface);border:1px solid var(--line-prominent);border-radius:.5rem;min-width:0;min-height:42px}
+.flow-studio :is(button,input,select){padding:.5rem .7rem}
+.flow-studio textarea{min-height:16rem}
+.flow-studio button:disabled{opacity:.65}
+.flow-studio button:not(:disabled):hover{background:var(--tint)}

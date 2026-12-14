@@ -69,8 +69,12 @@ for (const [module, entries] of Object.entries(finance))
 for (const module of Object.keys(finance)) register(module as Module,['scenario_compare'],'object',[
   {key:'reference',kind:'financial request'},{key:'alternative',kind:'financial request'},{key:'metric',kind:'identifier',optional:true}
 ]);
-for (const [module, entries] of Object.entries(scienceOperations))
-  for (const entry of entries) register(module as Module, [entry.id], 'object', entry.fields);
+for (const [module, entries] of Object.entries(scienceOperations)) {
+  for (const entry of entries) {
+    const input = module === 'optimization' && entry.id !== 'linear_program' ? 'expression' : 'object';
+    register(module as Module, [entry.id], input, entry.fields);
+  }
+}
 register('data-lab', ['dataset'], 'file');
 export const capabilities: readonly Capability[] = catalog;
 export function usesFinancialMetrics(module: string, operation: string) {

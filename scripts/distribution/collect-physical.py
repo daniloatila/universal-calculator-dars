@@ -16,9 +16,9 @@ def main():
     parser.add_argument("--run-attempt",type=int,default=1)
     args=parser.parse_args()
     source,art=args.source,str(args.artifact)
-    root=Path("evidence/objective-07/revision-01")
+    root=Path("evidence/objective-08/integrated-audit")
     (root/"windows").mkdir(parents=True, exist_ok=True)
-    artifacts=Path("artifacts/objective-07")
+    artifacts=Path("artifacts/objective-08")
     pack=artifacts/f"windows-review-{int(art)}"
     data=artifacts/("physical-"+art)
     receipt=get(pack/"verified-provenance.json")
@@ -26,11 +26,11 @@ def main():
     assert receipt["artifact_id"]==args.artifact and receipt["run_attempt"]==int(hosted["run_attempt"])==args.run_attempt
     assert receipt["run_id"]==int(hosted["run_id"]) and receipt["commit"]==hosted["commit"]
     assert receipt["exe_sha256"]==hosted["sha256"] and receipt["packaged_wasm_receipt"]==hosted["packaged_wasm"]
-    assert receipt["commit"]==source and receipt["exe_version"]=="0.9.1" and receipt["windows_job_conclusion"]=="success"
+    assert receipt["commit"]==source and receipt["exe_version"]=="1.0.0" and receipt["windows_job_conclusion"]=="success"
     assert receipt["exe_sha256"]==digest(pack/"package/dars-desktop.exe") and receipt["archive_sha256"]==digest(pack/"dars-windows-review.zip")
     base=get(data/"paired-desktop/baseline.json")
     current=get(data/"paired-desktop/candidate.json")
-    previous=get("evidence/objective-07/windows/hosted-executable.json")
+    previous=get("evidence/objective-07/revision-01/windows/hosted-executable.json")
     assert base["executableSha256"]==previous["exe_sha256"] and current["executableSha256"]==receipt["exe_sha256"]
     assert base["status"]==current["status"]=="complete" and base["webview"]==current["webview"]
     assert current["packagedWasmReadback"]==receipt["packaged_wasm_receipt"] and len(current["packagedWasmReadback"])==22

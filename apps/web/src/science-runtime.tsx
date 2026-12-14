@@ -77,7 +77,9 @@ function isObject(value: unknown): value is RecordData {
 function Value({ value, label, present, field, level = 0 }: {
   value: unknown; label(key: string): string; present(value: string): string; field?: string; level?: number;
 }) {
-  if (value === null || value === undefined) return <span aria-label={label('unavailable')}>—</span>;
+  if (value === null || value === undefined || (Array.isArray(value) && !value.length)) {
+    return <><span aria-hidden="true">—</span><span className="visually-hidden">{label('unavailable')}</span></>;
+  }
   if (typeof value === 'boolean') {
     return label(field === 'population' ? value ? 'population_values' : 'sample_values' : String(value));
   }
@@ -87,11 +89,10 @@ function Value({ value, label, present, field, level = 0 }: {
   }
   if (level >= 5) return <code>{JSON.stringify(value)}</code>;
   if (Array.isArray(value)) {
-    if (!value.length) return <span aria-label={label('unavailable')}>—</span>;
     const sample = value.slice(0, 24);
     if (sample.every(isObject)) {
       const headings = [...new Set(sample.flatMap(Object.keys))];
-      return <div className="science-scroll" tabIndex={0} aria-label={label('table')}>
+      return <div className="science-scroll" role="region" tabIndex={0} aria-label={label('table')}>
         <table><thead><tr>{headings.map((key) => <th key={key} scope="col" data-science-reading={key}>{label(key)}</th>)}</tr></thead>
           <tbody>{sample.map((row, index) => <tr key={index}>{headings.map((key) =>
             <td key={key}><Value value={row[key]} label={label} present={present} field={key} level={level + 1} /></td>)}</tr>)}</tbody>

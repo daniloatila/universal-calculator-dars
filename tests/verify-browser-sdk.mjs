@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(new URL('../apps/web/package.json',import.meta.url));
 const { chromium, expect } = require('@playwright/test');
 const vite = await import(pathToFileURL(require.resolve('vite')).href);
-const stage = fileURLToPath(new URL('../artifacts/objective-07/sdk/package/',import.meta.url));
+const stage = fileURLToPath(new URL('../artifacts/objective-08/sdk/package/',import.meta.url));
 const temporary = await mkdtemp(resolve(stage,'../consumer-'));
 const root = pathToFileURL(join(temporary,'node_modules','@dars-calculator','sdk') + sep);
 function npm(args,cwd) {
@@ -119,7 +119,7 @@ try {
       assert.deepEqual(errors,[]);
       const engines = assets.filter(asset => asset.pathname.endsWith('.wasm'));
       assert.equal(engines.length,1);
-      assert(engines[0].pathname.startsWith(applicationBase + 'dars-sdk-0.9.1/assets/'));
+      assert(engines[0].pathname.startsWith(applicationBase + 'dars-sdk-1.0.0/assets/'));
       return {result:receipt.exact,wasm:engines.length,externalRequests:0};
     } finally { await context.close(); }
   }
@@ -133,7 +133,7 @@ try {
   const production = await checkConsumer(originOf(preview.httpServer) + applicationBase);
   const inventory = JSON.parse(await readFile(new URL('runtime-assets.json',root),'utf8'));
   for (const entry of inventory.files) {
-    const emitted = await readFile(join(temporary,'dist','dars-sdk-0.9.1',entry.path));
+    const emitted = await readFile(join(temporary,'dist','dars-sdk-1.0.0',entry.path));
     assert.equal(createHash('sha256').update(emitted).digest('hex'),entry.sha256);
   }
   const engines = inventory.files.filter(f => f.path.endsWith('.wasm'));

@@ -2,12 +2,20 @@ name: DARS distribution candidate
 on:
   workflow_dispatch:
     inputs:
+      ios_only:
+        description: Build just the second Apple simulator architecture and its matching web assets
+        type: boolean
+        default: false
       ios_intel:
         description: Use the Intel macOS runner for the iPhone and iPad simulators
         type: boolean
         default: true
   workflow_call:
     inputs:
+      ios_only:
+        description: Build just the second Apple simulator architecture and its matching web assets
+        type: boolean
+        default: false
       ios_intel:
         type: boolean
         default: true
@@ -16,12 +24,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: dars-review-packages-${{ github.event_name }}-${{ github.ref }}-${{ github.sha }}
+  group: dars-${{ inputs.ios_only && 'ios-only' || 'full' }}-${{ inputs.ios_intel && 'intel' || 'arm' }}-review-packages-${{ github.event_name }}-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
   frontend:
-    if: github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+    if: github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-08-global-audit'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -50,13 +58,13 @@ jobs:
           if-no-files-found: error
 
   upgrade-baseline:
-    if: github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-07-distribution-updates'
+    if: inputs.ios_only != true && github.repository == 'daniloatila/universal-calculator-dars' && github.ref == 'refs/heads/codex/objective-08-global-audit'
     runs-on: windows-2025
     timeout-minutes: 65
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 50deaefb61cffbbd3b0a7f8369765798c5b0eda7
+          ref: e7088da8af732d4da2050efe400095dc8ac9127c
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
@@ -66,13 +74,27 @@ jobs:
       - run: npm ci --prefix apps/web --ignore-scripts
       - run: npm run build --prefix apps/web
       - run: npm ci --prefix scripts/distribution --ignore-scripts
-      - name: Build previous installer from the audited 0.9.0 sources
-        run: python scripts/distribution/package.py windows-test x86_64-pc-windows-msvc artifacts/baseline
+      - name: Build previous installer from the audited 0.9.1 sources
+        shell: python
+        run: |
+          import json, os, runpy
+          from pathlib import Path
+          tool = runpy.run_path('scripts/distribution/package.py')
+          target = 'x86_64-pc-windows-msvc'
+          config = dict(version='0.9.1', identifier=tool['TEST_ID'], productName='DARS Upgrade Review')
+          tool['tauri']('build', '--ci', '--target', target, '--bundles', 'nsis',
+                        '--config', json.dumps(config, separators=(',', ':')), '--', '--locked',
+                        env=dict(os.environ, DARS_RELEASE_CHANNEL='experimental', DARS_UPDATE_PACKAGE='nsis'))
+          out = Path('artifacts/baseline')
+          out.mkdir(parents=True)
+          exe = tool['single'](tool['BUILD'] / target / 'release/bundle/nsis', 'DARS Upgrade Review_0.9.1_*-setup.exe')
+          tool['capture'](exe, out, 'dars-upgrade-review-0.9.1-setup.exe')
+          tool['ledger'](out, target)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: previous-isolated-installer
           path: |
-            artifacts/baseline/dars-upgrade-review-0.9.0-setup.exe
+            artifacts/baseline/dars-upgrade-review-0.9.1-setup.exe
             artifacts/baseline/manifest.json
           retention-days: 7
           if-no-files-found: error
@@ -133,7 +155,7 @@ jobs:
         run: |
           npm ci --prefix apps/web --ignore-scripts
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python scripts/distribution/package.py windows-test x86_64-pc-windows-msvc artifacts/objective-07/nsis-upgrade-pair
+          python scripts/distribution/package.py windows-test x86_64-pc-windows-msvc artifacts/objective-08/nsis-upgrade-pair
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/distribution/hosted-upgrade.ps1
       - if: ${{ !cancelled() && hashFiles('artifacts/native/*') != '' }}
@@ -147,6 +169,7 @@ jobs:
           if-no-files-found: error
 
   android-build:
+    if: inputs.ios_only != true
     needs: frontend
     runs-on: ubuntu-24.04
     timeout-minutes: 90

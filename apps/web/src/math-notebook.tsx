@@ -261,7 +261,8 @@ export function activate(scope:ModuleActivation<NotebookState>):PrimaryModule<No
             const record=ledger.records[c.id]??history[c.id];const historical=!ledger.records[c.id]&&!!history[c.id];
             const status=ledger.errors[c.id]?l.failed:stale.has(c.id)?l.stale:historical?l.historical:ledger.records[c.id]?l.current:l.notRun;
             return <article key={c.id} data-testid={'notebook-cell-'+c.id} className={selected===c.id?'notebook-cell selected':'notebook-cell'}>
-              <header><button onClick={()=>{select(c.id);setEditor(undefined);}} aria-label={l.select+' · '+(c.title||c.id)}>
+              <header><button onClick={()=>{select(c.id);setEditor(undefined);}}>
+                <span className="visually-hidden">{l.select} · </span>
                 <strong>{c.title||l.kinds[c.kind]}</strong><small><bdi>@{c.id}</bdi> · {l.kinds[c.kind]}</small></button>
                 <span className="notebook-status" data-state={ledger.errors[c.id]?'error':stale.has(c.id)?'stale':historical?'historical':ledger.records[c.id]?'current':'pending'}>{status}</span></header>
               {ledger.errors[c.id]?<p role="alert">{errorText(ledger.errors[c.id]!)}</p>:record?

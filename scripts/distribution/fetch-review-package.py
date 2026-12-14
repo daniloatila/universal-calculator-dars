@@ -10,7 +10,7 @@ import tempfile
 import zipfile
 
 REPO = "daniloatila/universal-calculator-dars"
-BRANCH = "codex/objective-07-distribution-updates"
+BRANCH = "codex/objective-08-global-audit"
 TARGETS = {"x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "android"}
 
 

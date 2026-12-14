@@ -4,6 +4,7 @@
   padding:.45rem .7rem; min-height:2.4rem; max-width:100%; box-sizing:border-box;
 }
 .math-notebook button { cursor:pointer; }
+.math-notebook :is(input, select, textarea) { border-color: var(--line-prominent); min-inline-size: 0; }
 .math-notebook button:hover:not(:disabled) { background:var(--key-hover); }
 .math-notebook button:disabled { opacity:.48; cursor:default; }
 .math-notebook label { display:grid; gap:.35rem; font-size:.88rem; color:var(--muted); }

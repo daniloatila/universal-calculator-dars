@@ -37,12 +37,13 @@
 }
 .data-import label {
   flex: 1;
-  min-width: 12rem;
+  min-width: min(12rem, 100%);
 }
 .data-lab input,
 .data-lab select,
 .data-lab textarea {
   max-width: 100%;
+  min-width: 0;
   font: inherit;
 }
 .data-lab select,
@@ -51,7 +52,7 @@
   box-sizing: border-box;
   background: var(--display);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-prominent);
   border-radius: 0.5rem;
   padding: 0.45rem 0.65rem;
 }
@@ -101,7 +102,9 @@
 .data-scroll {
   overflow: auto;
   max-height: 25rem;
+  scroll-padding-block-start: 3.5rem;
 }
+.data-scroll thead th { position: sticky; inset-block-start: 0; z-index: 1; }
 .data-lab table {
   border-collapse: collapse;
   width: 100%;
@@ -128,7 +131,7 @@
   border-bottom: 1px solid currentColor;
 }
 .data-histogram > div {
-  background: #649ad8;
+  background: var(--accent);
   flex: 1;
   position: relative;
 }
@@ -141,7 +144,7 @@
 .data-stat {
   flex: 1;
   align-self: stretch;
-  min-width: 9rem;
+  min-width: min(9rem, 100%);
 }
 .data-lab input[type='file'] {
   width: 100%;

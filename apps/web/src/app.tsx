@@ -74,6 +74,9 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
   const languageRequest = useRef(0);
   const settings = useRef<HTMLDetailsElement>(null);
   const settingsLabel = useRef<HTMLElement>(null);
+  const workspace = useRef<HTMLDivElement>(null);
+  const resume = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
   const { locale, messages: m } = language;
   const module = useSyncExternalStore(manager.subscribe, manager.getSnapshot);
   const current = manager.getActive();
@@ -86,6 +89,14 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
   const visible = adaptive?.signals.visible;
   const suspendWhenHidden = adaptive?.policy.suspendWhenHidden;
   const recordInteraction = useCallback((ms: number) => adaptiveController.current?.recordInteraction(ms), []);
+  const dismissSettings = useCallback(() => { if (settings.current) settings.current.open = false; }, []);
+
+  useLayoutEffect(() => {
+    if (!restoreFocus.current || (!resume.current && !Workspace)) return;
+    restoreFocus.current = false;
+    // Don't take focus back if the user moved on during loading.
+    if (document.activeElement === document.body) (resume.current ?? workspace.current)?.focus();
+  }, [phase, Workspace]);
 
   useEffect(() => {
     const saved = readPreference('profile');
@@ -170,6 +181,7 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
 
   function chooseModule(id: string) {
     if (!modules.some((module) => module.id === id)) return;
+    restoreFocus.current = false;
     selectedModule.current = id;
     setSelectedId(id);
     setPausedId(null);
@@ -177,12 +189,14 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
 
   function stopModule(action: 'suspend' | 'terminate') {
     if (selectedId === null) return;
+    restoreFocus.current = true;
     setPausedId(selectedId);
     void manager[action](selectedId);
   }
 
   function resumeModule() {
     if (selectedId === null || !visible) return;
+    restoreFocus.current = true;
     setPausedId(null);
     void manager.activate(selectedId);
   }
@@ -201,11 +215,18 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
     setAnnouncement(next.messages.operations.preferencesCleared);
   }
 
-  function closeOnEscape(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== 'Escape' || !settings.current?.open) return;
-    event.preventDefault();
-    settings.current.open = false;
-    settingsLabel.current?.focus();
+  function handleSettingsKey(event: KeyboardEvent<HTMLElement>) {
+    if (!settings.current?.open) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      settings.current.open = false;
+      settingsLabel.current?.focus();
+    } else if (event.key === 'Tab') {
+      const panel = settings.current;
+      requestAnimationFrame(() => {
+        if (!panel.contains(document.activeElement)) panel.open = false;
+      });
+    }
   }
 
   const themeLabels: Record<Theme, string> = {
@@ -214,6 +235,9 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
 
   return (
     <>
+      <button type="button" className="skip-navigation" onClick={() => workspace.current?.focus()}>
+        {m.tools.skip}
+      </button>
       <header className="site-header">
         <div className="header-inner">
           <div className="brand">
@@ -227,7 +251,7 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
           </div>
           <div className="header-actions">
             <span className="local-indicator"><span aria-hidden="true" />{m.onDevice}</span>
-            <details ref={settings} className="settings" onKeyDown={closeOnEscape}>
+            <details ref={settings} className="settings" onKeyDown={handleSettingsKey}>
               <summary ref={settingsLabel} className="settings-label">
                 <Icon name="gear" size={17} /><span>{m.settings}</span>
               </summary>
@@ -263,26 +287,34 @@ export default function App({ initialLanguage, modules = primaryModules, moduleO
         </div>
         <UpdatePanel messages={m} expanded={operationsOpen} mode={assetMode} nativeOffline={nativeOffline}/>
         {modules.length > 1 && <ModuleNavigation modules={modules} selectedId={selectedId}
-          locale={locale} messages={m} select={chooseModule}>
-          {phase === 'active' && <button type="button" className="quiet-action"
-            onClick={() => stopModule('suspend')}>{m.operations.moduleSuspend}</button>}
+          locale={locale} messages={m} select={chooseModule}
+          onShortcut={dismissSettings}>
+          {phase === 'active' && <button type="button" className="quiet-action" title={m.operations.moduleSuspend}
+            aria-label={m.operations.moduleSuspend} onClick={() => stopModule('suspend')}>
+            <Icon name="pause"/><span>{m.operations.moduleSuspend}</span>
+          </button>}
           {['active', 'suspended', 'recoverable_failure'].includes(phase) &&
-            <button type="button" className="quiet-action" onClick={() => stopModule('terminate')}>{m.operations.moduleEnd}</button>}
+            <button type="button" className="quiet-action" title={m.operations.moduleEnd}
+              aria-label={m.operations.moduleEnd} onClick={() => stopModule('terminate')}>
+              <Icon name="stop"/><span>{m.operations.moduleEnd}</span>
+            </button>}
         </ModuleNavigation>}
+        <div ref={workspace} role="group" aria-label={description?.title ?? 'DARS'} tabIndex={-1} className="module-content">
         {Workspace && active && selectedId !== null
           ? <WorkspaceBoundary key={selectedId} onFailure={() => manager.failWorkspace(selectedId, active)}>
             <Workspace locale={locale} messages={m} recordInteraction={recordInteraction} />
           </WorkspaceBoundary>
           : phase === 'recoverable_failure' ? <div role="status" className="feedback feedback-error">
             {m.operations.moduleUnavailable}{' '}
-            <button type="button" className="quiet-action" onClick={resumeModule}>{m.operations.retryModule}</button>
+            <button type="button" className="quiet-action" ref={resume} onClick={resumeModule}>{m.operations.retryModule}</button>
           </div>
           : phase === 'suspended' || phase === 'terminated' ? <p role="status">
             {m.operations[phase]}{' '}
             {visible && pausedId === selectedId &&
-              <button type="button" className="quiet-action" onClick={resumeModule}>{m.operations.moduleResume}</button>}
+              <button type="button" className="quiet-action" ref={resume} onClick={resumeModule}>{m.operations.moduleResume}</button>}
           </p>
           : <p role="status">{description ? m.operations.moduleStarting : m.operations.moduleUnavailable}</p>}
+        </div>
         <details className="operations" onToggle={(event) => setOperationsOpen(event.currentTarget.open)}>
           <summary>{m.operations.operations}</summary>
           {operationsOpen && adaptive && <Suspense fallback={<p role="status">{m.operations.loading}</p>}>

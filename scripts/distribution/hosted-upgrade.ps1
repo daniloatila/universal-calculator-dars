@@ -3,7 +3,7 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hoste
     throw 'This rehearsal uses a disposable GitHub-hosted Windows runner.'
 }
 $out = 'artifacts/native'
-$root = 'artifacts/objective-07/updater-rehearsal'
+$root = 'artifacts/objective-08/updater-rehearsal'
 function Get-ReviewReceipt ([string]$Mode) {
     $receipts = @(Get-ChildItem -Path "$root/run-*/physical-upgrade.json" -File | Where-Object {
         (Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).rehearsal_mode -eq $Mode

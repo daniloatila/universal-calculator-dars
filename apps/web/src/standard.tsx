@@ -98,6 +98,7 @@ export default function Standard({ locale, messages: m, evaluate, combine, engin
   const [retainedBindings] = useState(() => initial?.bindings ?? new Map<string, Answer>());
   const bindings = useRef(retainedBindings);
   const expressionId = useId();
+  const historyId = useId();
   const referenceHelpId = useId();
   const notationId = useId();
   const [editor, setEditor] = useState<Editor<LocalizedDraft>>(() => initial?.editor ?? {
@@ -130,6 +131,24 @@ export default function Standard({ locale, messages: m, evaluate, combine, engin
       return formatted;
     };
   }, [numbers, cacheEntries]);
+
+  // Typing changes the editor, not past results. Keep the list independent
+  // of the current draft and resolve recalls against the live editor below.
+  const historyRows = useMemo(() =>
+    history.map((entry) => {
+      const { expression } = entry;
+      const resultId = historyId + '-' + entry.id;
+      return <li className="history-item" key={entry.id}>
+        <button type="button" className="history-entry"
+          aria-describedby={resultId}
+          aria-label={`${m.useHistory}: ${expression}`}
+          data-history-id={entry.id}>
+          <bdi className="history-expression">{expression}</bdi>
+          <Icon name="arrow" size={15}/>
+        </button>
+        <bdi id={resultId} className="history-result">{format(entry.answer.exact ?? entry.answer.approximate)}</bdi>
+      </li>;
+    }), [history, historyId, m.useHistory, format]);
 
   useLayoutEffect(() => {
     session.current = {
@@ -388,6 +407,9 @@ export default function Standard({ locale, messages: m, evaluate, combine, engin
       title={label} disabled={disabled} onClick={action}>{content}</button>;
   }
 
+  const memoryAction = (name: keyof Messages['memoryActions']) => <>
+    <Icon name={name === 'clear' ? 'trash' : name} size={17}/><span>{m.memoryActions[name]}</span>
+  </>;
   const digit = (value: number) => key(String(value), inputNumbers.digits[value], () => insert(inputNumbers.digits[value] ?? String(value)));
   const visibleReferences = [...new Set(referenceIds(normalizeExpression(expression, inputNumbers.decimal)))].flatMap((id) => {
     const value = bindings.current.get(id);
@@ -463,23 +485,24 @@ export default function Standard({ locale, messages: m, evaluate, combine, engin
           <div className="memory-control" role="group" aria-label={m.memory}>
             <span className={`memory-status${memory ? ' memory-filled' : ''}`}
               title={memory ? format(memory.exact ?? memory.approximate) : m.emptyMemory}>
-              <span aria-hidden="true">M</span>
+              <span aria-hidden="true" className="memory-initial">M</span>
+              <span aria-hidden="true" className="memory-label">{m.memory}</span>
               <span className="visually-hidden">
                 {memory ? `${m.memory}: ${format(memory.exact ?? memory.approximate)}` : m.emptyMemory}
               </span>
             </span>
-            {key(m.clearMemory, 'MC', clearMemory, 'memory-key', !memory && busy !== 'memory')}
-            {key(m.recallMemory, 'MR', recallMemory, 'memory-key', !memory)}
-            {key(m.storeMemory, 'MS', () => updateMemory('store'), 'memory-key', !inputAvailable)}
-            {key(m.addMemory, 'M+', () => updateMemory('add'), 'memory-key', !inputAvailable)}
-            {key(m.subtractMemory, 'M−', () => updateMemory('subtract'), 'memory-key', !inputAvailable)}
+            {key(m.clearMemory, memoryAction('clear'), clearMemory, 'memory-key', !memory && busy !== 'memory')}
+            {key(m.recallMemory, memoryAction('recall'), recallMemory, 'memory-key', !memory)}
+            {key(m.storeMemory, memoryAction('store'), () => updateMemory('store'), 'memory-key', !inputAvailable)}
+            {key(m.addMemory, memoryAction('add'), () => updateMemory('add'), 'memory-key', !inputAvailable)}
+            {key(m.subtractMemory, memoryAction('subtract'), () => updateMemory('subtract'), 'memory-key', !inputAvailable)}
           </div>
           <div className="keypad" dir="ltr">
             {key(m.openParen, '(', () => insert('('), 'key key-function')}
             {key(m.closeParen, ')', () => insert(')'), 'key key-function')}
             {key(m.squareRoot, '√', () => insert('sqrt(', false, true), 'key key-function')}
-            {key(m.power, <span aria-hidden="true">x<sup>y</sup></span>, () => insert('^', true), 'key key-function')}
-            {key(m.clear, 'AC', () => updateExpression('', 0), 'key key-function key-clear')}
+            {key(m.power, <Icon name="power" size={21}/>, () => insert('^', true), 'key key-function')}
+            {key(m.clear, m.clear, () => updateExpression('', 0), 'key key-function key-clear')}
             {key(m.backspace, <Icon name="backspace" size={20} />, backspace, 'key key-function')}
             {key(m.percent, '%', () => insert('%', true), 'key key-function')}
             {key(m.divide, '÷', () => insert('/', true), 'key key-operator')}
@@ -511,19 +534,15 @@ export default function Standard({ locale, messages: m, evaluate, combine, engin
           </button>
         </div>
         {history.length ? (
-          <ol className="history-list">
-            {history.map((entry) => {
-              const { expression } = entry;
-              return <li key={entry.id}>
-                <button type="button" className="history-entry"
-                  aria-label={`${m.useHistory}: ${expression}`}
-                  onClick={() => { updateExpression(expression, expression.length, entry.locale); inputRef.current?.focus(); }}>
-                  <bdi className="history-expression">{expression}</bdi>
-                  <bdi className="history-result">{format(entry.answer.exact ?? entry.answer.approximate)}</bdi>
-                  <Icon name="arrow" size={15}/>
-                </button>
-              </li>;
-            })}
+          <ol className="history-list" onClick={(event) => {
+            if (!(event.target instanceof Element)) return;
+            const id = event.target.closest<HTMLButtonElement>('button[data-history-id]')?.dataset.historyId;
+            const entry = history.find((item) => item.id === Number(id));
+            if (!entry) return;
+            updateExpression(entry.expression, entry.expression.length, entry.locale);
+            inputRef.current?.focus();
+          }}>
+            {historyRows}
           </ol>
         ) : (
           <div className="empty-history">

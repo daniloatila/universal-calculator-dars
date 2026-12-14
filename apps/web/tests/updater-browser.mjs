@@ -25,7 +25,7 @@ if (stage==='before') assert.equal(digest,'fd3ecfbee8ea2469c13be25ab8389c5fbb54b
 const browser = await chromium.launch({channel:process.env.DARS_BROWSER_CHANNEL || undefined});
 const child = spawn(resolve(testBinary), ['--ignored','--exact','updater::tests::browser_bridge::browser_updater_bridge','--nocapture'], {
   stdio:['pipe','pipe','inherit'], windowsHide:true,
-  env:{...process.env,DARS_BROWSER_INSTALLED:stage==='before'?'0.9.0':'0.9.1'},
+  env:{...process.env,DARS_BROWSER_INSTALLED:stage==='before'?'0.9.0':'1.0.0'},
 });
 const lines = createInterface({input:child.stdout})[Symbol.asyncIterator]();
 async function receive(){
@@ -66,7 +66,7 @@ try {
     assert(instance);
     assert(Object.keys(args).every(k=>['action','offline','permit'].includes(k)));
     const reply=await call({instance,...args});
-    log.push({instance,action:args.action,offline:args.offline,state:reply.state,blocked:reply.blocked});
+    log.push({instance,action:args.action,offline:args.offline,state:reply.state,blocked:reply.blocked,reason:reply.reason});
     return reply;
   });
   await ctx.addInitScript(()=>{
@@ -144,6 +144,22 @@ try {
     await other.clock.fastForward(31000);
     await expect(other.getByTestId('update-panel')).toContainText(/(Verified update required|New calculations paused)/i);
     await expect(other.getByRole('textbox',{name:'Expression',exact:true})).toHaveValue('12345+');
+    if(stage==='periodic'){
+      await call({action:'outage',value:true});
+      await page.clock.fastForward('06:01:00');
+      const checks=()=>log.filter(entry=>entry.action==='check');
+      await expect.poll(()=>checks().length).toBe(3);
+      assert.equal(checks()[2].reason,'network');
+      assert(checks()[2].blocked);
+      await call({action:'outage',value:false});
+      // The real Rust transport uses a monotonic cooldown independent of browser time.
+      await new Promise(resolve=>setTimeout(resolve,10500));
+      assert.equal(checks().length,3);
+      await page.clock.fastForward(60001);
+      await expect.poll(()=>checks().length).toBe(4);
+      assert(checks()[3].blocked);
+      assert.equal(checks()[3].reason,null);
+    }
     await offline.check();
     await expect.poll(()=>log.some(x=>x.action==='setMode'&&x.offline)).toBe(true);
     await page.locator('details.operations > summary').click();
@@ -170,7 +186,7 @@ try {
     await expect(other.getByTestId('result')).toHaveText('21');
   }
   const requests=await call({action:'requests'});
-  assert.equal(requests.length,stage==='before'?2:stage==='after'?3:4);
+  assert.equal(requests.length,stage==='before'?2:stage==='after'?3:6);
   assert(requests.every(x=>x.startsWith('GET ')&&!/authorization:|cookie:|referer:|6\*7/i.test(x)));
   assert.deepEqual(unexpected,[]);
   const receipt={stage,browser:browser.version(),runtime_sha256:digest,
@@ -178,6 +194,7 @@ try {
     artifact:process.env.DARS_BROWSER_REVIEW_ASSET?'supplied review package':'inert signed fixture',fixture,
     initial_offline_requests:0,manual_update_clicks:0,automatic_discovery:stage!=='before',
     clock:stage==='after'?'immediate on restored connectivity after consent':'6h01m virtual browser time',actions:log,
+    ...(stage==='periodic'?{blocked_http_503_retry_ms:60000,retained_floor:true}:{}),
     requests:requests.map(x=>x.split('\r\n')[0]),
     ...(stage==='before'?{requests_before_positive_control:0,positive_control_blocked:true}:{proof_export:'42',
       admitted_worker_result_delivered_after_block:stage==='after',draft_preserved:'12345+',

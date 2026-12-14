@@ -12,7 +12,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO = "daniloatila/universal-calculator-dars"
-BRANCH = "codex/objective-07-distribution-updates"
+BRANCH = "codex/objective-08-global-audit"
 
 def command(*args, data=None):
     return subprocess.check_output(list(args), input=data, cwd=ROOT)

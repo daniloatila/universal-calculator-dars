@@ -24,8 +24,11 @@ export function startNativeUpdates() {
     },
     async check(permit) {
       const result = await updateAction('check',false,permit);
-      return !result || result.state === 'temporaryFailure' || result.reason === 'busy' ||
-        result.reason === 'storageError' ? 'failure' : 'success';
+      // The local floor survives a failed transfer. A blocked snapshot alone
+      // does not say whether the remote check succeeded.
+      if (!result || result.state === 'temporaryFailure') return 'failure';
+      if (result.reason === 'notPublished' && !result.blocked) return 'success';
+      return result.reason === null ? 'success' : 'failure';
     },
     busy: installerActive,
     changed: notifyUpdateListeners,

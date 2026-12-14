@@ -418,6 +418,13 @@
   "copied": "Copied",
   "copyFailed": "Could not copy. Select the result to copy it manually.",
   "memory": "Memory",
+  "memoryActions": {
+    "clear": "Clear",
+    "recall": "Recall",
+    "store": "Store",
+    "add": "Add",
+    "subtract": "Subtract"
+  },
   "clearMemory": "Clear memory",
   "recallMemory": "Recall memory",
   "storeMemory": "Store in memory",
@@ -470,6 +477,10 @@
   "tools": {
     "navigation": "Choose a tool",
     "search": "Search tools",
+    "skip": "Skip to workspace",
+    "clearSearch": "Clear search",
+    "matches": "Matching tools ({count})",
+    "noMatches": "No tools found. Try a different name.",
     "examples": "Examples",
     "unsupported": "This operation is outside the tool’s supported scope.",
     "convergence": "The method could not produce a result within its bounds.",

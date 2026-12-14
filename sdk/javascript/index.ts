@@ -4,7 +4,7 @@ import { parseCalculationProofFile, serializeCalculationProof } from '../../apps
 import type { ToolRequest } from '../../apps/web/src/tool-runtime';
 
 export { parseCalculationProofFile, serializeCalculationProof };
-export const version = '0.9.1';
+export const version = '1.0.0';
 export function listCapabilities() {
   return structuredClone(capabilities);
 }

@@ -19,7 +19,13 @@ type Policy = Pick<AdaptivePolicy, 'graphicsFrameIntervalMs'>;
 const home: Camera = { scale: 1, x: 0, y: 0, yaw: -0.62, pitch: 0.63 };
 const W = 720;
 const H = 420;
-const colors = ['#55a8ec', '#df784e', '#1caf93', '#b87ed6', '#b48a26', '#e36e9e'];
+// Share line patterns between the canvas, exported PNG and legend. Color alone is ambiguous.
+const seriesStyles = [
+  { color: '#3182c6', dash: [] }, { color: '#ca5e32', dash: [9, 4] },
+  { color: '#13876e', dash: [3, 3] }, { color: '#a45fc2', dash: [9, 4, 3, 4] },
+  { color: '#9f7808', dash: [16, 5] }, { color: '#c04f8c', dash: [6, 3, 2, 3, 2, 3] },
+];
+const seriesStyle = (index: number) => seriesStyles[index % seriesStyles.length]!;
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 const object = (value: unknown): value is Data => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const point = (value: unknown): Point | null => Array.isArray(value) && value.length >= 2 && value.length <= 3
@@ -191,8 +197,10 @@ function render(canvas: HTMLCanvasElement, chart: Chart, camera: Camera, points:
     for (let i = 0; i < columns; i += stride) path(ctx, rows.map((row) => row[i] ?? null));
   }
   chart.lines.forEach((line, index) => {
-    ctx.strokeStyle = ctx.fillStyle = colors[index % colors.length] ?? accent;
-    ctx.lineWidth = 2.3;
+    const { color, dash } = seriesStyle(index);
+    ctx.strokeStyle = ctx.fillStyle = color;
+    ctx.setLineDash(dash);
+    ctx.lineWidth = 2.6;
     if (chart.bins) {
       const baseline = project([0,0])[1];
       for (const { lower, upper, count } of chart.bins) {
@@ -213,10 +221,14 @@ function render(canvas: HTMLCanvasElement, chart: Chart, camera: Camera, points:
   });
   if (selected) {
     const [x,y] = project(selected);
+    ctx.setLineDash([]);
     ctx.fillStyle = accent;
+    ctx.strokeStyle = style.backgroundColor;
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(x, y, 5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
   }
   ctx.restore();
   canvas.dataset.detail = detail;
@@ -251,6 +263,7 @@ export default function ScienceChart({ scope, policy, result, label, title, loca
   const selected = points[Math.min(cursor, Math.max(0, points.length - 1))];
   const state = useRef({ chart, camera, points, dimension, surface, equal, selected, locale, axis: label(chart.axis) });
   const formatter = new Intl.NumberFormat(LOCALES[locale].format, { maximumSignificantDigits: 9 });
+  const coordinates = selected?.map((value,index) => 'xyz'[index] + ' ' + formatter.format(value ?? 0)).join(' · ');
   useEffect(() => {
     const canvas = view.current;
     if (!canvas) return;
@@ -348,7 +361,11 @@ export default function ScienceChart({ scope, policy, result, label, title, loca
     </canvas>
     <figcaption>{label(contextLost ? 'context_lost' : points.length ? 'inspect_hint' : 'no_plot_data')}</figcaption>
     {chart.lines.length > 0 && <ul className="science-legend" aria-label={label('legend')}>
-      {chart.lines.map((line,index) => <li key={index}><i aria-hidden="true" style={{ backgroundColor: colors[index % colors.length] }} />
+      {chart.lines.map((line,index) => <li key={index}>
+        <svg width="38" height="10" aria-hidden="true">
+          <path d="M0 5h38" stroke={seriesStyle(index).color} strokeWidth={chart.bars ? 8 : 3}
+            strokeDasharray={seriesStyle(index).dash.join(' ') || 'none'} />
+        </svg>
         <bdi>{line.label === 'density' ? label('density_probability') : label(line.label)}</bdi></li>)}
     </ul>}
     <div role="group" aria-label={label('view_controls')} className="science-actions">
@@ -366,9 +383,10 @@ export default function ScienceChart({ scope, policy, result, label, title, loca
     </div>
     {selected && <label className="science-inspector">
       <span>{label('plot_point')}</span>
-      <input type="range" min={0} max={points.length - 1} value={Math.min(cursor,points.length-1)}
+      <input type="range" aria-label={label('plot_point')} aria-valuetext={coordinates}
+        min={0} max={points.length - 1} value={Math.min(cursor,points.length-1)}
         onChange={(event) => setCursor(Number(event.currentTarget.value))} />
-      <output dir="ltr">{selected.map((value,index) => 'xyz'[index] + ' ' + formatter.format(value ?? 0)).join(' · ')}</output>
+      <output dir="ltr" aria-live="off">{coordinates}</output>
     </label>}
     <div className="science-actions">
       <button type="button" disabled={contextLost || !points.length} onClick={() => view.current?.toBlob((blob) => {

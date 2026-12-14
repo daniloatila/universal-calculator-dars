@@ -15,7 +15,7 @@ const name = process.argv[2] || 'chromium';
 const types = { chrome:chromium, msedge:chromium, chromium, firefox, webkit };
 assert(Object.hasOwn(types, name));
 const base = '/universal-calculator-dars/candidate/';
-const artifacts = resolve(root, '../../artifacts/objective-07/web-tests');
+const artifacts = resolve(root, '../../artifacts/objective-08/web-tests');
 await mkdir(artifacts, {recursive:true});
 const temporary = await mkdtemp(resolve(artifacts, 'pwa-'));
 const publishedPrior = process.env.DARS_WEB_PREVIOUS_DIST;
@@ -46,7 +46,7 @@ try {
   let priorScript;
   if (publishedPrior) {
     const baseline = JSON.parse(await readFile(resolve(prior,'source.json'),'utf8'));
-    assert.equal(baseline.commit,'50deaefb61cffbbd3b0a7f8369765798c5b0eda7');
+    assert.equal(baseline.commit,'e7088da8af732d4da2050efe400095dc8ac9127c');
     const html = await readFile(resolve(prior,'index.html'),'utf8');
     priorScript = html.match(/<script type="module"[^>]* src="(\.\/assets\/index-[\w-]+\.js)"/u)?.[1];
     assert(priorScript && !(await readFile(resolve(current,'index.html'),'utf8')).includes(priorScript));
