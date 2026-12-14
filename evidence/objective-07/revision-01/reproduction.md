@@ -27,6 +27,12 @@ To check the packages with the retained local SDK and installer files while Acti
 python -B evidence/objective-07/revision-01/distribution/collect.py --source e7088da8af732d4da2050efe400095dc8ac9127c --build 49291027853 --replay 49293802179 --replay 49306352407
 ```
 
+The additional Intel check used the x86_64 simulator and frontend from run `49300626705`. Its [first observation](ios-ipados/intel-supplement/initial.json) records the two archive IDs and digests. The [second observation](distribution/replays/49317655121/ios-ipados/observation.json) records the actual inputs and touch results. To compare these receipts without downloading the archives, run the following from the repository root. This check is independent of the primary ARM simulator rows.
+
+```powershell
+python -B evidence/objective-07/revision-01/distribution/verify-intel.py
+```
+
 ## Verify the evidence commit
 
 On the commit containing this report, use PowerShell with Git and an authenticated GitHub CLI. The commands read the existing Actions run without starting a build, publishing a package or changing the branch.

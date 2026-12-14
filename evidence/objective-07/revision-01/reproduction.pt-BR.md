@@ -27,6 +27,12 @@ Para conferir os pacotes com os arquivos locais de SDK e instaladores preservado
 python -B evidence/objective-07/revision-01/distribution/collect.py --source e7088da8af732d4da2050efe400095dc8ac9127c --build 49291027853 --replay 49293802179 --replay 49306352407
 ```
 
+O ensaio adicional em Mac Intel usou o simulador x86_64 e a interface da execução `49300626705`. A [primeira observação](ios-ipados/intel-supplement/initial.json) registra os dois identificadores de arquivo e seus hashes. A [segunda](distribution/replays/49317655121/ios-ipados/observation.json) registra as entradas utilizadas e os resultados dos toques. Para confrontar esses recibos sem baixar os pacotes, execute o comando abaixo na raiz do repositório. A conferência é independente das linhas dos simuladores ARM na matriz principal.
+
+```powershell
+python -B evidence/objective-07/revision-01/distribution/verify-intel.py
+```
+
 ## Verificação do commit de entrega
 
 No commit que contém este relatório, use o PowerShell com Git e GitHub CLI autenticado. Os comandos consultam a execução existente do Actions sem iniciar compilações, publicar pacotes ou alterar a branch.

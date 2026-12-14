@@ -91,6 +91,17 @@
         "sbom/components.cdx.json",
         "artifact-manifest.json"
       ]
+    },
+    {
+      "area": "Additional Intel iOS simulator run",
+      "observed": "After return to foreground the iPhone SE frame was blank below the system bar. The cause was not established. The iPad frame contained five calculator labels. The Safari driver could not create a session on either simulator.",
+      "change": "Replayed the same x86_64 app and frontend archives on a different Intel runner. No product input changed. Both devices resumed in process, both Safari sessions opened and all four touch checks returned 42. This supplement is independent of the primary Apple Silicon results.",
+      "receipts": [
+        "ios-ipados/intel-supplement/initial.json",
+        "distribution/replays/49317655121/ios-ipados/observation.json",
+        "web-pwa/distribution-comparison.json",
+        "first-evidence-ci.json"
+      ]
     }
   ],
   "initial_corrective_source": "9c8a049f1ec2ef1d15d2d9aac328b68fbf60e9c8",

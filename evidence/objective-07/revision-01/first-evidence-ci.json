@@ -1,0 +1,36 @@
+{
+  "source": "af00fbb077313aab4e2aed56ba5ea290ad1f79a8",
+  "run": 49312068305,
+  "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305",
+  "jobs": {
+    "verify (macos-latest)": {
+      "conclusion": "success",
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151750705273",
+      "attempt": 2,
+      "superseded": {
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151732004614",
+        "conclusion": "cancelled",
+        "reason": "GitHub could not allocate a hosted macOS runner."
+      }
+    },
+    "security": {
+      "conclusion": "success",
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151732003793",
+      "attempt": 1,
+      "carried_forward_as": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151750707956"
+    },
+    "verify (windows-latest)": {
+      "conclusion": "success",
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151732004561",
+      "attempt": 1,
+      "carried_forward_as": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151750709429"
+    },
+    "verify (ubuntu-latest)": {
+      "conclusion": "success",
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151732004410",
+      "attempt": 1,
+      "carried_forward_as": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49312068305/job/151750805304"
+    }
+  },
+  "scope": "First evidence push, before the supplemental Intel simulator observations. See reproduction.md to verify the subsequent delivery commit."
+}

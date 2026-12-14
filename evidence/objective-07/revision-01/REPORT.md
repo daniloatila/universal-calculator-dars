@@ -50,6 +50,12 @@ XCUITest tapped the keys for `6 × 7` in the native app and Safari on both the i
 
 A [second distribution run](https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705) requested Intel simulators during the ARM queue delay. The two frontend archives have different tarball hashes. The [file comparison](web-pwa/distribution-comparison.json) establishes that their 114 runtime files match the live demo byte for byte. All iPhone and iPad claims above use the original ARM simulator package.
 
+### Additional Intel simulator check
+
+On the [first Intel attempt](ios-ipados/intel-supplement/initial.json), the iPhone SE (3rd generation) returned to the foreground in the same process but the [captured app area](ios-ipados/intel-supplement/iPhone-simulator.png) was blank. Five calculator labels were visible on iPad (10th generation). The Safari driver could not create either session.
+
+The [replay on another Intel runner](https://github.com/daniloatila/universal-calculator-dars/actions/runs/49317655121) used the same simulator package and frontend archives from `d77e0da`. The app resumed on both devices. Both iPhone and iPad showed calculator controls, and all four native and Safari touch sequences returned `42`. The first observation did not recur. Its cause remains unknown. [Replay evidence](distribution/replays/49317655121/ios-ipados/observation.json) · [iPhone after resume](distribution/replays/49317655121/ios-ipados/iPhone-simulator.png) · [CI before this supplement](first-evidence-ci.json)
+
 ## Verification state
 
 **READY_FOR_REVIEW**. All 34 historical and 20 corrective scenarios passed. Objective 07 awaits owner review on its own branch. Main remains at 0.6.2. No stable release was published. Objective 08 remains NOT_STARTED. [Acceptance](acceptance.json) · [Updater scenarios](updater-regression.json) · [Regression](tests.json) · [Source CI](source-ci.json) · [Verify the delivery CI](reproduction.md)

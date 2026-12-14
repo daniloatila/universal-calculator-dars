@@ -1,0 +1,243 @@
+{
+  "target": "ios-ipados",
+  "source": {
+    "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+    "run": "49300626705",
+    "artifacts": {
+      "frontend": {
+        "id": 16757118218,
+        "digest": "sha256:4442b140742ab38b12460e41a9148cd32d8e955716f67c4046038ae04da74b79"
+      },
+      "ios-ipados": {
+        "id": 16768216916,
+        "digest": "sha256:9c200894daf086a3f4986e886aea577ba7fead2f1387221f5f5e8a72580c4659"
+      }
+    },
+    "frontend_tar_sha256": "3c288ad0c6b81ce16a56b91c2ef17ed971eddba7a7289f7bdd32b0d720d7cd17",
+    "manifest_target": "ios-simulator-and-arm64-device",
+    "simulator_package": {
+      "name": "dars-simulator-app.zip",
+      "bytes": 21716067,
+      "sha256": "4c757f9b40ddce1d91528246633d8c375a86ad48fae63eba2cc9cfcfe02604d0"
+    },
+    "binary_headers": {
+      "architecture": "x86_64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.1",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "harness_commit": "af00fbb077313aab4e2aed56ba5ea290ad1f79a8",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49317655121/job/151751987676",
+  "conclusion": "success",
+  "archive_id": 16774712200,
+  "archive_sha256": "sha256:3a1f70b4e06968341af27a239012dd734bba6e93a3324313e62c3eb5dbb00aae",
+  "captures": {
+    "iPad-simulator.png": "edbe73950dc207d045ba548d2fd57dae2ce16e1f9c3370caa2cb49f338079dd4",
+    "iPhone-simulator.png": "ade0bfa0604c4a2202f4d1d6a3d74fbc3aea93dcf41140afca06cc21685e4edc",
+    "safari-iPad.png": "71a024d7d964f873b5270e70c0be9d4def7e4126fea49939a4781539660f5877",
+    "safari-iPhone.png": "9cedbeb7abc7af7237e441e91cb611631e092e0205402db32e2bd7b986dcf8dc",
+    "xcui-iPad-native.png": "2f77b07cc5e181e167a55cbf58fb97936a55aaf0e64309b70bec66fc1f3e6ac0",
+    "xcui-iPad-safari.png": "f27c11e466c6b00ae52b3e50552ca05cc3981663cf624e6bf67a59dd5a9d470f",
+    "xcui-iPhone-native.png": "b25ed6056d4ec23c8585ea17d3fb1448a688cb3389086f902f15c96ca943b0f7",
+    "xcui-iPhone-safari.png": "8a79e265d7eebd7d35d856e5f09ba8b1efe4e0d7e73add0c62b3ac618808f17f"
+  },
+  "observations": {
+    "safari-iPad.json": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-keypad-dom-activation",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ],
+      "touch": {
+        "method": "webdriver-single-finger-tap",
+        "keypad_readback": [],
+        "stage": "tap-6",
+        "status": "unconfirmed",
+        "reason": "TimeoutError"
+      }
+    },
+    "safari-iPhone.json": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-keypad-dom-activation",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ],
+      "touch": {
+        "method": "webdriver-single-finger-tap",
+        "keypad_readback": [],
+        "stage": "tap-6",
+        "status": "unconfirmed",
+        "reason": "TimeoutError"
+      }
+    },
+    "smoke.json": {
+      "devices": [
+        {
+          "device": "iPad (10th generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
+          ]
+        },
+        {
+          "device": "iPhone SE (3rd generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
+        }
+      ],
+      "host_architecture": "x86_64",
+      "os": "15.8.3",
+      "xcode": "Xcode 16.4\nBuild version 16F6",
+      "failures": []
+    },
+    "xcui-iPad.json": {
+      "family": "iPad",
+      "method": "Apple XCUITest accessibility and XCUIElement.tap",
+      "surfaces": {
+        "native": {
+          "keys": [
+            "6",
+            "Multiply",
+            "7",
+            "Calculate"
+          ],
+          "surface": "native",
+          "keypad_readback": [
+            "6",
+            "6*",
+            "6*7"
+          ],
+          "accessibility_result": "42",
+          "status": "passed",
+          "screenshot": "xcui-iPad-native.png"
+        },
+        "safari": {
+          "surface": "safari",
+          "keys": [
+            "6",
+            "Multiply",
+            "7",
+            "Calculate"
+          ],
+          "accessibility_result": "42",
+          "keypad_readback": [
+            "6",
+            "6*",
+            "6*7"
+          ],
+          "status": "passed",
+          "screenshot": "xcui-iPad-safari.png"
+        }
+      },
+      "status": "passed",
+      "xcodebuild_exit": 0
+    },
+    "xcui-iPhone.json": {
+      "family": "iPhone",
+      "method": "Apple XCUITest accessibility and XCUIElement.tap",
+      "surfaces": {
+        "native": {
+          "accessibility_result": "42",
+          "surface": "native",
+          "keys": [
+            "6",
+            "Multiply",
+            "7",
+            "Calculate"
+          ],
+          "keypad_readback": [
+            "6",
+            "6*",
+            "6*7"
+          ],
+          "status": "passed",
+          "screenshot": "xcui-iPhone-native.png"
+        },
+        "safari": {
+          "surface": "safari",
+          "keys": [
+            "6",
+            "Multiply",
+            "7",
+            "Calculate"
+          ],
+          "accessibility_result": "42",
+          "keypad_readback": [
+            "6",
+            "6*",
+            "6*7"
+          ],
+          "status": "passed",
+          "screenshot": "xcui-iPhone-safari.png"
+        }
+      },
+      "status": "passed",
+      "xcodebuild_exit": 0
+    }
+  }
+}

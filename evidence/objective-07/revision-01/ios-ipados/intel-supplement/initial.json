@@ -1,0 +1,113 @@
+{
+  "scope": "Additional x86_64 simulators during an ARM runner shortage. The primary matrix uses the separate Apple Silicon build. These observations do not apply to physical devices.",
+  "producer": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705/job/151693063052",
+  "conclusion": "failure",
+  "reason": "After return to foreground the iPhone SE frame was blank below the system bar. The cause was not established. The iPad frame contained five calculator labels. The Safari driver could not create a session on either simulator.",
+  "archives": {
+    "frontend": {
+      "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "run": 49300626705,
+      "artifact_id": 16757118218,
+      "archive_sha256": "sha256:4442b140742ab38b12460e41a9148cd32d8e955716f67c4046038ae04da74b79",
+      "packages": [
+        {
+          "name": "frontend.tar.gz",
+          "bytes": 5266435,
+          "sha256": "3c288ad0c6b81ce16a56b91c2ef17ed971eddba7a7289f7bdd32b0d720d7cd17",
+          "attestation": {
+            "subject": "frontend.tar.gz",
+            "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705/attempts/1"
+          }
+        }
+      ]
+    },
+    "ios-ipados": {
+      "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "run": 49300626705,
+      "artifact_id": 16768216916,
+      "archive_sha256": "sha256:9c200894daf086a3f4986e886aea577ba7fead2f1387221f5f5e8a72580c4659",
+      "packages": [
+        {
+          "name": "dars-device-unsigned.ipa",
+          "bytes": 7463464,
+          "sha256": "d4abed21e48972e55a2ae9ac302c8b8212f318e8bd2d6d98067e6119d2725b54",
+          "attestation": {
+            "subject": "dars-device-unsigned.ipa",
+            "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705/attempts/1"
+          }
+        },
+        {
+          "name": "dars-simulator-app.zip",
+          "bytes": 21716067,
+          "sha256": "4c757f9b40ddce1d91528246633d8c375a86ad48fae63eba2cc9cfcfe02604d0",
+          "attestation": {
+            "subject": "dars-simulator-app.zip",
+            "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705/attempts/1"
+          }
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "iPhone-simulator.png": "f914d55e35ca9ec12dc81c61795139a073c24d4a49c50ec9a4bf6dadd0b475ca",
+    "iPad-simulator.png": "02e3c5e0813b3c51ce8e1613fdd8ea2817c15625b59ab2ea7ad2cf0a18b2bb09"
+  },
+  "devices": [
+    {
+      "device": "iPhone SE (3rd generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "kind": "simulator",
+      "checks": [
+        "install",
+        "launch",
+        "background-via-system-settings",
+        "return-to-foreground",
+        "screenshot",
+        "terminate",
+        "uninstall"
+      ],
+      "same_process_after_background": true,
+      "rendered_labels": []
+    },
+    {
+      "device": "iPad (10th generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "kind": "simulator",
+      "checks": [
+        "install",
+        "launch",
+        "background-via-system-settings",
+        "return-to-foreground",
+        "screenshot",
+        "read-calculator-labels-in-simulator-frame",
+        "terminate",
+        "uninstall"
+      ],
+      "same_process_after_background": true,
+      "rendered_labels": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "history"
+      ]
+    }
+  ],
+  "safari": {
+    "iPhone": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "status": "unavailable",
+      "reason": "Apple driver could not create session: session not created"
+    },
+    "iPad": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
+      "status": "unavailable",
+      "reason": "Apple driver could not create session: session not created"
+    }
+  }
+}

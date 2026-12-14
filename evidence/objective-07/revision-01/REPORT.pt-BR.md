@@ -50,6 +50,12 @@ Nos simuladores de iPhone e iPad, o XCUITest tocou as teclas de `6 × 7` no apli
 
 Uma [segunda execução de distribuição](https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705) solicitou simuladores Intel durante a espera por um Mac ARM. Os dois arquivos compactados da interface têm hashes diferentes. A [comparação dos arquivos](web-pwa/distribution-comparison.json) confirma que os 114 arquivos de execução coincidem byte a byte com a demonstração publicada. Todos os resultados de iPhone e iPad acima usam o pacote original para o simulador ARM.
 
+### Ensaio adicional dos simuladores em Mac Intel
+
+Na [primeira tentativa em Mac Intel](ios-ipados/intel-supplement/initial.json), o iPhone SE de 3ª geração voltou ao primeiro plano no mesmo processo, mas a [área do aplicativo na captura](ios-ipados/intel-supplement/iPhone-simulator.png) estava em branco. No iPad de 10ª geração, cinco rótulos da calculadora ficaram visíveis. O controlador do Safari não conseguiu abrir nenhuma das duas sessões.
+
+A [reexecução em outro Mac Intel](https://github.com/daniloatila/universal-calculator-dars/actions/runs/49317655121) usou os mesmos arquivos da interface e do simulador de `d77e0da`. O app retomou a sessão nos dois dispositivos simulados. Os controles apareceram no iPhone e no iPad e as quatro sequências de toques no aplicativo e no Safari retornaram `42`. A falha inicial não se repetiu. Sua causa permanece desconhecida. [Registro da reexecução](distribution/replays/49317655121/ios-ipados/observation.json) · [iPhone após a retomada](distribution/replays/49317655121/ios-ipados/iPhone-simulator.png) · [CI antes deste complemento](first-evidence-ci.json)
+
 ## Estado da verificação
 
 **READY_FOR_REVIEW**. Os 34 cenários históricos e os 20 corretivos passaram. O Objetivo 07 aguarda a avaliação do proprietário na branch de revisão. A main permanece na 0.6.2. Não houve lançamento estável. O Objetivo 08 permanece em NOT_STARTED. [Aceitação](acceptance.json) · [Cenários do atualizador](updater-regression.json) · [Regressão](tests.json) · [CI da fonte](source-ci.json) · [Conferir o CI da entrega](reproduction.pt-BR.md)
