@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { readUtf8 } from './read-utf8';
 import type { ModuleActivation } from './module-manager';
 import type { ModuleWorkspaceProps, PrimaryModule } from './module-registry';
 import { createCapabilitySession } from './capability-session';
@@ -186,7 +187,7 @@ export function activate(scope:ModuleActivation<NotebookState>):PrimaryModule<No
       const ticket=++fileRevision.current;
       try {
         if(blob.size>(formula?128*1024:notebookLimits.fileBytes)) throw new Error('limit');
-        const raw=await blob.text();
+        const raw=await readUtf8(blob);
         if(ticket!==fileRevision.current)return;
         if(formula){
           const api=await import('./formula-library');

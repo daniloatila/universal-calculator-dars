@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { readUtf8 } from './read-utf8';
 import type { Locale } from './i18n';
 import type { ToolRequest } from './tool-runtime';
 import type { CalculationProof } from './calculation-proof';
@@ -172,7 +173,7 @@ export function IntelligencePanel({locale,offline,onClose,execute}:Props){
     if(!file)return;edit();setRecord(undefined);setProposal(undefined);setSource(null);
     void guarded(async signal=>{
       if(file.size>131072)throw new Error('limit');
-      const parsed=readRecipe(await file.text());signal.throwIfAborted();accept(parsed,null);
+      const parsed=readRecipe(await readUtf8(file));signal.throwIfAborted();accept(parsed,null);
     });
   }
   const disabled=busyState||!native||mode==='disabled'||(mode==='external'&&offline);

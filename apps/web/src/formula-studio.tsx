@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { readUtf8 } from './read-utf8';
 import { createCapabilitySession } from './capability-session';
 import { enterCalculation } from './update-policy';
 import { proofLabels } from './calculation-proof-labels';
@@ -91,7 +92,7 @@ export function activate(scope:ModuleActivation<FormulaState>):PrimaryModule<For
       const revision=++tick.current;active.current?.abort();active.current=undefined;setBusy(false);
       try {
         if (file.size>256*1024) throw new Error('complexity');
-        const text=await file.text();
+        const text=await readUtf8(file);
         if(revision!==tick.current) return;
         if(JSON.parse(text)?.kind==='dars-formula-run') {
           const historical=openFormulaRun(text);

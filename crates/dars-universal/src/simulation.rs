@@ -1,5 +1,8 @@
 use crate::probability::{Model, Parameters, Pcg, Scalar, integer, number};
 use crate::{Computation, Exactness, MathError};
+use num_bigint::BigInt;
+use num_rational::BigRational;
+use num_traits::{Signed, ToPrimitive, Zero};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json, value::RawValue};
 use std::collections::BTreeMap;
@@ -60,7 +63,7 @@ enum Source {
         shock: f64,
         currency: String,
     },
-    Historical(Vec<f64>),
+    Historical(Vec<BigRational>),
 }
 
 struct Draw {
@@ -81,7 +84,7 @@ impl Source {
     fn draw(&self, rng: &mut Pcg, index: usize) -> Checked<Draw> {
         let (outcome, sensitivity_delta, loss) = match self {
             Self::Distribution(model) => (model.sample(rng)?, None, None),
-            Self::Historical(losses) => (losses[index], None, None),
+            Self::Historical(losses) => (display_decimal(&losses[index])?, None, None),
             Self::Walk {
                 start,
                 drift,
@@ -156,11 +159,55 @@ fn default_number(value: &Option<Scalar>, default: f64) -> Checked<f64> {
 }
 
 fn level(value: &Option<Scalar>, default: f64) -> Checked<f64> {
-    let x = default_number(value, default)?;
-    if !(0.5..=0.9999).contains(&x) {
+    let Some(raw) = value else {
+        return Ok(default);
+    };
+    let x = raw.exact()?;
+    if x < BigRational::new(1.into(), 2.into()) || x > BigRational::new(9999.into(), 10000.into()) {
         return Err(MathError::Domain);
     }
-    Ok(x)
+    number(raw)
+}
+
+fn display_decimal(value: &BigRational) -> Checked<f64> {
+    value
+        .to_f64()
+        .filter(|v| v.is_finite() && (*v != 0.0 || value.is_zero()))
+        .ok_or(MathError::Limit)
+}
+
+fn historical_moments(losses: &[BigRational]) -> Checked<(f64, f64)> {
+    let mean = losses.iter().sum::<BigRational>() / BigInt::from(losses.len());
+    let variance = losses
+        .iter()
+        .map(|x| (x - &mean).pow(2))
+        .sum::<BigRational>()
+        / BigInt::from(losses.len() - 1);
+    Ok((display_decimal(&mean)?, display_decimal(&variance)?))
+}
+
+struct Threshold {
+    display: f64,
+    lexeme: String,
+    exact: BigRational,
+}
+
+impl Threshold {
+    fn new(raw: &Scalar) -> Checked<Self> {
+        Ok(Self {
+            display: number(raw)?,
+            lexeme: raw.lexeme().into(),
+            exact: raw.exact()?,
+        })
+    }
+
+    fn includes(&self, source: &Source, index: usize, draw: f64) -> bool {
+        match source {
+            // Two distinct decimal observations may map to the same f64.
+            Source::Historical(losses) => losses[index] >= self.exact,
+            _ => draw >= self.display,
+        }
+    }
 }
 
 struct RiskLevel {
@@ -169,6 +216,7 @@ struct RiskLevel {
     index: usize,
     full_tail: usize,
     fractional_tail: f64,
+    tail_fraction: (u128, u128),
 }
 
 impl RiskLevel {
@@ -234,7 +282,21 @@ impl RiskLevel {
             index,
             full_tail,
             fractional_tail,
+            tail_fraction: (tail % denominator, denominator),
         })
+    }
+
+    fn historical_shortfall(&self, sorted: &[BigRational]) -> Checked<f64> {
+        let mut losses = sorted.iter().rev();
+        let whole = losses.by_ref().take(self.full_tail).sum::<BigRational>();
+        let (remainder, denominator) = self.tail_fraction;
+        let mut weighted = whole * BigInt::from(denominator);
+        if remainder != 0 {
+            weighted += losses.next().ok_or(MathError::Domain)? * BigInt::from(remainder);
+        }
+        let mass =
+            BigInt::from(self.full_tail) * BigInt::from(denominator) + BigInt::from(remainder);
+        display_decimal(&(weighted / mass))
     }
 
     fn shortfall(&self, losses: impl Iterator<Item = f64>) -> f64 {
@@ -303,7 +365,7 @@ pub(super) struct SimulationRun {
     losses: Vec<f64>,
     total: usize,
     bins: usize,
-    threshold: Option<f64>,
+    threshold: Option<Threshold>,
     confidence: f64,
     risk_level: Option<RiskLevel>,
     event_count: usize,
@@ -386,8 +448,14 @@ impl SimulationRun {
                 if initial < 0.0 || contribution < 0.0 || volatility < 0.0 {
                     return Err(MathError::Domain);
                 }
-                if drift.abs() > 2.0 || volatility > 2.0 || shock.abs() > 2.0 {
-                    return Err(MathError::Limit);
+                let limit = BigRational::from_integer(2.into());
+                for raw in [&request.drift, &request.volatility, &request.shock]
+                    .into_iter()
+                    .flatten()
+                {
+                    if raw.exact()?.abs() > limit {
+                        return Err(MathError::Limit);
+                    }
                 }
                 if currency.len() != 3 || !currency.bytes().all(|b| b.is_ascii_uppercase()) {
                     return Err(MathError::InvalidInput);
@@ -403,14 +471,19 @@ impl SimulationRun {
                 }
             }
             "historical_risk" => {
-                let losses = request.losses.ok_or(MathError::InvalidInput)?;
+                let losses = request.losses.as_ref().ok_or(MathError::InvalidInput)?;
                 if losses.len() < 2 {
                     return Err(MathError::Domain);
                 }
                 if losses.len() > 512 {
                     return Err(MathError::Limit);
                 }
-                Source::Historical(losses.iter().map(number).collect::<Checked<Vec<_>>>()?)
+                Source::Historical(
+                    losses
+                        .iter()
+                        .map(Scalar::exact)
+                        .collect::<Checked<Vec<_>>>()?,
+                )
             }
             _ => return Err(MathError::Unsupported),
         };
@@ -435,7 +508,7 @@ impl SimulationRun {
             .map(|v| integer(v, 1, 64))
             .transpose()?
             .unwrap_or(20) as usize;
-        let threshold = request.threshold.as_ref().map(number).transpose()?;
+        let threshold = request.threshold.as_ref().map(Threshold::new).transpose()?;
         let losses = if matches!(&source, Source::Finance { .. }) {
             Vec::with_capacity(total)
         } else {
@@ -478,10 +551,9 @@ impl SimulationRun {
                 .inspect_err(|error| {
                     self.failure = Some(*error);
                 })?;
-            if self
-                .threshold
-                .is_some_and(|threshold| draw.outcome >= threshold)
-            {
+            if self.threshold.as_ref().is_some_and(|threshold| {
+                threshold.includes(&self.source, self.values.len(), draw.outcome)
+            }) {
                 self.event_count += 1;
             }
             if let Some(change) = draw.sensitivity_delta {
@@ -507,19 +579,25 @@ impl SimulationRun {
             return Err(MathError::InvalidInput);
         }
         let n = self.total as f64;
-        let first = self.values[0];
-        let mut shifted = Sum::default();
-        for &x in &self.values {
-            shifted.add(x - first);
-        }
-        let center = shifted.value() / n;
-        let mean = first + center;
-        let mut squares = Sum::default();
-        for &x in &self.values {
-            let delta = (x - first) - center;
-            squares.add(delta * delta);
-        }
-        let variance = squares.value() / (n - 1.0);
+        let (mean, variance) = if let Source::Historical(losses) = &mut self.source {
+            losses.sort_unstable();
+            historical_moments(losses)?
+        } else {
+            let first = self.values[0];
+            let mut shifted = Sum::default();
+            for &x in &self.values {
+                shifted.add(x - first);
+            }
+            let center = shifted.value() / n;
+            let mean = first + center;
+            let mut squares = Sum::default();
+            for &x in &self.values {
+                let delta = (x - first) - center;
+                squares.add(delta * delta);
+            }
+            let variance = squares.value() / (n - 1.0);
+            (mean, variance)
+        };
         let sd = libm::sqrt(variance);
         let published_se = match &self.source {
             Source::Historical(_) => false,
@@ -532,11 +610,11 @@ impl SimulationRun {
             .map(|se| json!({"level":self.confidence,"lower":mean-z*se,"upper":mean+z*se,"method":"clt_normal"}));
         self.values.sort_unstable_by(f64::total_cmp);
         let values = &self.values;
-        let event = self.threshold.map(|threshold| {
+        let event = self.threshold.as_ref().map(|threshold| {
             let p = self.event_count as f64 / n;
             let (lower, upper) = wilson(p, n, z);
             let confidence_interval = self.seed.map(|_| json!({"level":self.confidence,"lower":lower,"upper":upper,"method":"wilson"}));
-            json!({"comparison":">=","threshold":threshold,"count":self.event_count,"probability":p,"confidence_interval":confidence_interval})
+            json!({"comparison":">=","threshold":threshold.display,"threshold_exact":threshold.lexeme,"count":self.event_count,"probability":p,"confidence_interval":confidence_interval})
         });
         let sensitivity = match &self.source {
             Source::Walk { shock, .. } | Source::Finance { shock, .. } => Some(
@@ -547,9 +625,9 @@ impl SimulationRun {
         let mut units = BTreeMap::new();
         let risk = if let Some(level) = &self.risk_level {
             let (value_at_risk, expected_shortfall, basis) = match &self.source {
-                Source::Historical(_) => (
-                    values[level.index],
-                    level.shortfall(values.iter().rev().copied()),
+                Source::Historical(losses) => (
+                    display_decimal(&losses[level.index])?,
+                    level.historical_shortfall(losses)?,
                     "observed_losses",
                 ),
                 Source::Finance { currency, .. } => {
@@ -597,14 +675,29 @@ impl SimulationRun {
             constraints.push("Hypothetical independent lognormal gross returns, fixed end-of-step contributions, no taxes or fees. Signed losses use compensated sums of step losses. Projection is not a forecast or guarantee.".into());
         }
         if matches!(&self.source, Source::Historical(_)) {
-            constraints.push("Historical loss sample is summarized directly; its empirical distribution is not a future loss model.".into());
+            variables.insert("aggregation".into(), "exact_historical_decimals".into());
+            constraints.push("Historical observations, moments and loss ranks use exact decimal inputs. Display values and histogram edges use binary64 and may coincide. The sample does not predict future losses.".into());
+        }
+        if self.threshold.is_some() {
+            constraints.push("Historical events compare source decimals exactly. Simulated events compare generated binary64 values with the binary64 threshold.".into());
         }
         if risk.is_some() {
-            constraints.push("Positive loss is adverse. Exact decimal risk levels determine the empirical rank of VaR and the fractional boundary mass in ES. Path values and loss aggregates use binary64.".into());
+            constraints.push("Positive loss is adverse. Exact decimal risk levels determine the empirical rank of VaR and the fractional boundary mass in ES. Generated path values and simulated loss aggregates use binary64.".into());
         }
+        let percentile = |numerator: usize, denominator: usize| -> Checked<f64> {
+            let Source::Historical(losses) = &self.source else {
+                return Ok(quantile(values, numerator, denominator));
+            };
+            let position = numerator * (losses.len() - 1);
+            let i = position / denominator;
+            let weight = position % denominator;
+            let sum = &losses[i] * BigInt::from(denominator - weight)
+                + &losses[i + 1] * BigInt::from(weight);
+            display_decimal(&(sum / BigInt::from(denominator)))
+        };
         let result = json!({"model":self.model,"distribution":self.distribution,"seed":self.seed.map(|x|x.to_string()),"samples":self.total,
             "mean":mean,"variance":variance,"standard_deviation":sd,"standard_error":standard_error,"confidence_interval":interval,
-            "quantiles":{"p05":quantile(values,1,20),"p25":quantile(values,1,4),"p50":quantile(values,1,2),"p75":quantile(values,3,4),"p95":quantile(values,19,20)},
+            "quantiles":{"p05":percentile(1,20)?,"p25":percentile(1,4)?,"p50":percentile(1,2)?,"p75":percentile(3,4)?,"p95":percentile(19,20)?},
             "histogram":histogram(values,self.bins),"event":event,"loss_risk":risk,"sensitivity":sensitivity,
             "rng":self.seed.map(|_|Pcg::ALGORITHM),"termination":"requested_count"});
         Ok(Computation {
@@ -691,6 +784,51 @@ mod tests {
             run.finish().unwrap().result,
             evaluate("monte_carlo", input, &Map::new()).unwrap().result
         );
+    }
+
+    #[test]
+    fn historical_comparisons_keep_distinct_decimal_observations() {
+        for (losses, threshold, expected) in [
+            ("1,1,1,1", r#""1.000000000000000001""#, 0),
+            ("0.99999999999999999999,1", "1", 1),
+            ("-1,-1.000000000000000001,-0.99999999999999999999", "-1", 2),
+            (r#""0.0001",1e-4,0.000099999999999999999"#, "1e-4", 2),
+        ] {
+            let input = format!(
+                r#"{{"model":"historical_risk","losses":[{losses}],"threshold":{threshold}}}"#
+            );
+            let mut run = SimulationRun::begin(&input, &Map::new()).unwrap();
+            while !run.step(1).unwrap().done {}
+            let raw = run.finish().unwrap().result;
+            assert_eq!(
+                raw,
+                evaluate("monte_carlo", &input, &Map::new()).unwrap().result
+            );
+            let result: Value = serde_json::from_str(&raw).unwrap();
+            assert_eq!(result["event"]["count"], expected, "{input}");
+            assert_eq!(
+                result["event"]["threshold_exact"],
+                threshold.trim_matches('"')
+            );
+            assert!(result["event"]["confidence_interval"].is_null());
+        }
+    }
+
+    #[test]
+    fn historical_moments_do_not_collapse_nearby_source_decimals() {
+        let input = r#"{"model":"historical_risk","losses":[1,1.000000000000000001]}"#;
+        let result = evaluate("monte_carlo", input, &Map::new()).unwrap().result;
+        // Check the emitted decimal before any second binary64 conversion.
+        assert!(result.contains(r#""variance":5e-37"#), "{result}");
+        for level in ["0.49999999999999999", "0.99990000000000001"] {
+            let recipe = format!(
+                r#"{{"model":"historical_risk","losses":[1,2],"confidence_level":{level}}}"#
+            );
+            assert!(matches!(
+                SimulationRun::begin(&recipe, &Map::new()),
+                Err(MathError::Domain)
+            ));
+        }
     }
 
     #[test]

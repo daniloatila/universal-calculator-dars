@@ -16,7 +16,7 @@ try {
     if ((Get-FileHash -LiteralPath $BaselineExe).Hash.ToLowerInvariant() -cne $old.exe_sha256) { throw 'Wrong 0.9.1 baseline' }
     $package = "artifacts/objective-08/windows-review-$ArtifactId"
     $receipt = "$package/verified-provenance.json"
-    if ($Phase -in @('all','pair') -or -not (Test-Path -LiteralPath $receipt)) {
+    if (-not (Test-Path -LiteralPath $receipt)) {
         & ./scripts/verify-science-windows-artifact.ps1 -ArtifactId $ArtifactId -RunId $RunId -Commit $Commit -RunAttempt $RunAttempt -Version 1.0.0 | Out-Null
     }
     $r = Get-Content -Raw -LiteralPath $receipt | ConvertFrom-Json

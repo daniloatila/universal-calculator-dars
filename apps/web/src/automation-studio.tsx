@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { readUtf8 } from './read-utf8';
 import type { ModuleActivation } from './module-manager';
 import type { PrimaryModule, ModuleWorkspaceProps } from './module-registry';
 import { createCapabilitySession } from './capability-session';
@@ -101,7 +102,7 @@ export function activate(scope:ModuleActivation<AutomationState>):PrimaryModule<
     async function open(f?:File) {
       if(!f)return;const current=++serial.current;controller.current?.abort();
       setReceipt(undefined);setHistoric(undefined);
-      try {if(f.size>maxFlowFileBytes)throw new Error('limit');const opened=openFlowFile(await f.text());
+      try {if(f.size>maxFlowFileBytes)throw new Error('limit');const opened=openFlowFile(await readUtf8(f));
         if(current===serial.current){change({...draft,text:format(opened.flow)});setFile(undefined);setHistoric(opened.historic);setStatus(22);}
       }catch(e){if(current===serial.current){setStatus(16);setError(e instanceof Error?e.message:'invalid_input');}}
     }

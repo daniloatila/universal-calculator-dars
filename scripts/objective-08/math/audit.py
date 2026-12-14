@@ -365,6 +365,103 @@ def boundaries(case):
     assert a == b and result(a)["samples"] == 200
 
 
+def decimal_boundaries(case):
+    """Generalized inverses at exact rational jumps, decimal widths and complements."""
+    def binomial(n, p, k):
+        return sum(math.comb(n, i) * p**i * (1-p)**(n-i) for i in range(k + 1))
+
+    # The calls deliberately contain raw JSON numbers, including multiple
+    # decimals that have the same binary64 representation as a CDF jump.
+    jumps = [
+        ("bernoulli", {"p": .1}, 0, Q(9, 10)),
+        ("bernoulli", {"p": .2}, 0, Q(4, 5)),
+        ("bernoulli", {"p": .5}, 0, Q(1, 2)),
+        ("binomial", {"p": .1, "n": 2}, 0, binomial(2, Q(1, 10), 0)),
+        ("binomial", {"p": .1, "n": 2}, 1, binomial(2, Q(1, 10), 1)),
+        ("binomial", {"p": .7, "n": 9}, 5, binomial(9, Q(7, 10), 5)),
+        ("binomial", {"p": .5, "n": 31}, 15, Q(1, 2)),
+        ("geometric", {"p": .2}, 3, 1 - Q(4, 5)**3),
+        ("negative_binomial", {"p": .2, "r": 2}, 1, Q(1, 5)**2 * (1 + 2*Q(4, 5))),
+        ("hypergeometric", {"population": 10, "draws": 1, "successes": 1}, 0, Q(9, 10)),
+        ("discrete_uniform", {"minimum": 1, "maximum": 10}, 9, Q(9, 10)),
+        ("discrete_uniform", {"minimum": -2, "maximum": 1}, -1, Q(1, 2)),
+    ]
+    for i, (law, params, x, cdf) in enumerate(jumps):
+        threshold = D(cdf.numerator) / cdf.denominator
+        assert Q(threshold) == cdf
+        for side, label in [(-1, "below"), (0, "equal"), (1, "above")]:
+            q = threshold + side * D("1e-20")
+            payload = encode(dict(distribution=law, parameters=params, x=x))
+            payload = payload[:-1] + ',"probability":' + str(q) + '}'
+            output = result(case(f"decimal-jump/{i:02}-{law}-{label}", "probability", "distribution", payload))
+            near(output["point"]["cdf"], float(cdf))
+            assert output["quantile"]["value"] == x + (side > 0), (payload, output)
+
+    def distribution(law, params, **kwargs):
+        return result(case("decimal-width/"+law, "probability", "distribution",
+                           dict(distribution=law, parameters=params, **kwargs)))
+
+    width = D("1.2e-16")
+    interval = dict(lower=1, upper=str(1 + width))
+    uniform = distribution("uniform", dict(minimum=1, maximum="1.0000000000000002"), **interval)
+    near(uniform["interval"]["probability"], float(width / D("2e-16")))
+    near(uniform["variance"], float(D("2e-16")**2 / 12))
+    normal = distribution("normal", dict(mean=1, sd="1e-15"), **interval)
+    near(normal["interval"]["probability"], math.erf(float(width / D("1e-15")) / math.sqrt(2)) / 2)
+    cauchy = distribution("student_t", dict(df=1), lower=0, upper="1e-20")
+    near(cauchy["interval"]["probability"], math.atan(1e-20) / math.pi)
+    for exponent in (16, 20):
+        target = 1 - D(10)**(-exponent)
+        payload = dict(distribution="exponential", parameters={"rate": 1}, probability=str(target))
+        output = result(case(f"decimal-complement/exponential-{exponent}", "probability", "distribution", payload))
+        near(output["quantile"]["value"], float(-(1-target).ln()))
+    for law, params, power in [("uniform", dict(minimum=0, maximum=1), 1),
+                               ("beta", dict(alpha=1, beta=1), 1), ("beta", dict(alpha=2, beta=1), 2)]:
+        x = 1 - D("1e-20")
+        payload = dict(distribution=law, parameters=params, x=str(x), lower=str(x), upper=2)
+        output = result(case(f"decimal-complement/{law}-{power}", "probability", "distribution", payload))
+        near(output["point"]["survival"], float(1-x**power))
+        near(output["interval"]["probability"], float(1-x**power))
+    for i, joint in enumerate(("0.25", "0.2500000000000002", "0.2499999999999999999")):
+        output = result(case(f"decimal-independence/{i}", "probability", "events",
+                             dict(p_a=.5, p_b=.5, p_ab=joint)))
+        assert output["independent"] is (Q(joint) == Q(1, 4))
+
+
+def historical_decimals(case):
+    # Source observations with the same binary64 value must stay distinct.
+    # Include both JSON numbers and quoted decimal/exponent spellings.
+    for i, (observations, threshold) in enumerate([
+        ('[1,1]', '"1.000000000000000001"'),
+        ('["0.99999999999999999999",1]', '1'),
+        ('[1,1.000000000000000001]', '1.000000000000000001'),
+        ('[-1,-1.000000000000000001,-0.99999999999999999999]', '-1'),
+        ('["0.0001",1e-4,0.000099999999999999999]', '1e-4'),
+        ('[-1,1.000000000000000001]', '0.0'),
+    ]):
+        losses = [Q(x) for x in json.loads(observations, parse_float=str)]
+        token = threshold.strip('"')
+        count = sum(x >= Q(token) for x in losses)
+        payload = ('{"model":"historical_risk","risk_level":0.5,"losses":'
+                   + observations + ',"threshold":' + threshold + '}')
+        output = result(case(f"decimal-history/{i}", "simulation", "monte_carlo", payload))
+        event = output["event"]
+        assert event["count"] == count and event["threshold_exact"] == token, output
+        assert event["confidence_interval"] is None
+        near(event["probability"], count / len(losses))
+        near(output["mean"], float(statistics.mean(losses)))
+        near(output["variance"], float(statistics.variance(losses)))
+        near(output["quantiles"]["p50"], float(statistics.median(losses)))
+        near(output["loss_risk"]["value_at_risk"], float(statistics.median_low(losses)))
+        tail = sorted(losses, reverse=True)
+        n = Q(len(tail), 2)
+        k = math.floor(n)
+        near(output["loss_risk"]["expected_shortfall"], float((sum(tail[:k]) + (n-k)*tail[k])/n))
+    for i, level in enumerate(("0.49999999999999999", "0.99990000000000001")):
+        case(f"decimal-history/level-{i}", "simulation", "monte_carlo",
+             dict(model="historical_risk", losses=[1, 2], confidence_level=level), error="domain")
+
+
 def bounded_fuzz(case, rng):
     # Grammar-generated rational trees, then a single invalid code-point mutation.
     # Python computes each expected Fraction while constructing the syntax tree.
@@ -406,6 +503,8 @@ def main():
     rng = random.Random(SEED)
     regressions(suite, baseline)
     boundaries(suite.case)
+    decimal_boundaries(suite.case)
+    historical_decimals(suite.case)
     for i in range(ROUNDS):
         algebra_and_units(suite.case, rng, i)
         dates_and_finance(suite.case, rng, i)

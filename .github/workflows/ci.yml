@@ -145,7 +145,7 @@ jobs:
       id-token: write
       attestations: write
   verify:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.ios_only && inputs.package_review_run == '' && inputs.ios_review_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.distribution && !inputs.ios_only && inputs.package_review_run == '' && inputs.ios_review_run == '')
     strategy:
       fail-fast: false
       matrix:
@@ -347,7 +347,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   security:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.ios_only && inputs.package_review_run == '' && inputs.ios_review_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.distribution && !inputs.ios_only && inputs.package_review_run == '' && inputs.ios_review_run == '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

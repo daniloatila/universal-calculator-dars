@@ -1,4 +1,8 @@
+mod decimal_query;
+#[cfg(test)]
+mod decimal_tests;
 use crate::{Computation, Exactness, MathError, discrete_tail};
+use decimal_query::DecimalQuery;
 use num_rational::BigRational;
 use num_traits::{One, Signed, ToPrimitive};
 use serde::{Deserialize, Deserializer, Serialize, de};
@@ -31,7 +35,11 @@ impl<'de> Deserialize<'de> for Scalar {
 }
 
 impl Scalar {
-    fn exact(&self) -> Checked<BigRational> {
+    pub(super) fn lexeme(&self) -> &str {
+        &self.0
+    }
+
+    pub(super) fn exact(&self) -> Checked<BigRational> {
         number(self)?;
         // 96 bytes can shift a nonzero significand by at most 95 places
         // before the 1e-100..1e100 magnitude check becomes decisive.
@@ -49,15 +57,22 @@ impl Scalar {
     fn probability(&self) -> Checked<f64> {
         let value = self.unit()?;
         let rounded = value.to_f64().ok_or(MathError::Limit)?;
-        if rounded == 1.0 && !value.is_one() {
-            return Err(MathError::Limit);
+        // Count laws use both p and 1-p in moments, mass and tails. If the
+        // model cannot represent the complement reliably, reject it.
+        if rounded > 0.5 && !value.is_one() {
+            let complement = (BigRational::one() - value)
+                .to_f64()
+                .ok_or(MathError::Limit)?;
+            if ((1.0 - rounded) / complement - 1.0).abs() > 1e-10 {
+                return Err(MathError::Limit);
+            }
         }
         Ok(rounded)
     }
 }
 
 pub(super) fn number(value: &Scalar) -> Checked<f64> {
-    let text = &value.0;
+    let text = value.lexeme();
     if text.len() > 96 {
         return Err(MathError::Limit);
     }
@@ -380,6 +395,12 @@ impl Model {
             "uniform" => {
                 let (lo, hi) = (v("minimum")?, v("maximum")?);
                 if lo >= hi {
+                    if lo == hi
+                        && required(params, "minimum")?.exact()?
+                            < required(params, "maximum")?.exact()?
+                    {
+                        return Err(MathError::Limit);
+                    }
                     return Err(MathError::Domain);
                 }
                 (real(law!(Uniform(lo, hi)), Sampling::Uniform(lo, hi)), 2)
@@ -589,6 +610,14 @@ impl Model {
                         1.0 - p
                     }
                 }
+                (_, Sampling::Geometric(p)) => {
+                    let log_sf = x.floor() * libm::log1p(-p);
+                    if upper {
+                        libm::exp(log_sf)
+                    } else {
+                        -libm::expm1(log_sf)
+                    }
+                }
                 (Law::Real(law), _) => {
                     if upper {
                         law.sf(x)
@@ -628,50 +657,22 @@ impl Model {
         Ok(x)
     }
 
-    fn interval(&self, lo: f64, hi: f64) -> Checked<f64> {
-        match self.sampling {
-            Sampling::Uniform(min, max) => {
-                return Ok((hi.min(max) - lo.max(min)).max(0.0) / (max - min));
-            }
-            Sampling::Exponential(rate) => {
-                let left = lo.max(0.0);
-                return Ok(libm::exp(-rate * left) * -libm::expm1(-rate * (hi.max(left) - left)));
-            }
-            Sampling::Normal { mean, sd } => {
-                let width = (hi - lo) / sd;
-                let z = (lo.midpoint(hi) - mean) / sd;
-                if width * (1.0 + z.abs()) <= 1e-4 {
-                    // Integrate the normal density about the midpoint. The
-                    // first omitted relative term is O((width * (1+|z|))^4).
-                    // This avoids subtracting two indistinguishable CDFs.
-                    if z.abs() > 40.0 {
-                        return Ok(0.0);
-                    }
-                    let correction = (z * z - 1.0) * width * width / 24.0;
-                    let phi = libm::exp(-0.5 * z * z) / libm::sqrt(2.0 * std::f64::consts::PI);
-                    return Ok(width * phi * (1.0 + correction));
-                }
-            }
-            _ => {}
-        }
-        let before = if self.discrete() { lo.ceil() - 1.0 } else { lo };
-        let lower_cdf = self.tail(before, false)?;
-        if lower_cdf > 0.5 {
-            Ok(self.tail(before, true)? - self.tail(hi, true)?)
-        } else {
-            Ok(self.tail(hi, false)? - lower_cdf)
-        }
+    fn quantile(&self, p: f64) -> Checked<f64> {
+        // Internal stochastic samples already have a binary64 target.
+        self.search_quantile(p > 0.5, p.min(1.0 - p), None)
     }
 
-    fn quantile(&self, p: f64) -> Checked<f64> {
+    fn search_quantile(
+        &self,
+        upper: bool,
+        target: f64,
+        query: Option<(&DecimalQuery<'_>, &BigRational)>,
+    ) -> Checked<f64> {
         let (min, max) = self.bounds();
-        if p == 0.0 {
-            return Ok(min);
+        if target == 0.0 {
+            return Ok(if upper { max } else { min });
         }
-        if p == 1.0 {
-            return Ok(max);
-        }
-        if p == 0.5 {
+        if target == 0.5 {
             match self.sampling {
                 Sampling::Normal { mean, .. } => return Ok(mean),
                 Sampling::Student(_) => return Ok(0.0),
@@ -679,11 +680,21 @@ impl Model {
                 _ => {}
             }
         }
-        let upper = p > 0.5;
-        let target = if upper { 1.0 - p } else { p };
         let reached = |x| {
-            self.tail(x, upper)
-                .map(|q| if upper { q <= target } else { q >= target })
+            let value = self.tail(x, upper)?;
+            if self.discrete()
+                && (value - target).abs() <= 1e-8 * target
+                && let Some((query, probability)) = query
+            {
+                // Closeness only triggers a rational comparison. It never
+                // determines on which side of the jump the request falls.
+                return query.reached(x as i64, probability);
+            }
+            Ok(if upper {
+                value <= target
+            } else {
+                value >= target
+            })
         };
         if self.discrete() {
             let mut low = min as i64;
@@ -904,7 +915,8 @@ fn distribution(input: &str) -> Checked<(Value, Vec<String>, BTreeMap<String, St
     let request: Request = serde_json::from_str(input).map_err(|_| MathError::InvalidInput)?;
     let model = Model::new(&request.distribution, &request.parameters.0)?;
     let mut undefined = Map::new();
-    let (mean, variance) = model.moments();
+    let query = DecimalQuery::new(&model, &request.parameters.0);
+    let (mean, variance) = query.moments()?;
     if mean.is_none() {
         undefined.insert("mean".into(), json!("not_finite_or_undefined"));
     }
@@ -914,14 +926,14 @@ fn distribution(input: &str) -> Checked<(Value, Vec<String>, BTreeMap<String, St
     let mut result = json!({"distribution":request.distribution, "kind":if model.discrete() { "discrete" } else { "continuous" }, "mean":mean, "variance":variance});
     let mut constraints = vec!["CDF = P(X <= x); survival = P(X > x). For continuous laws, a density is not a point probability.".into()];
     let mut variables = BTreeMap::from([("distribution".into(), request.distribution)]);
-    if let Some(x) = request.x.as_ref().map(|x| model.query(x)).transpose()? {
-        let y = model.density(x);
+    if let Some(raw) = &request.x {
+        let x = model.query(raw)?;
+        let (y, cdf, survival) = query.point(raw, x)?;
         let key = if model.discrete() { "mass" } else { "density" };
         if !y.is_finite() {
             undefined.insert(key.into(), json!("not_finite_or_undefined_at_x"));
         }
-        let mut point =
-            json!({"x":x, "cdf":model.tail(x, false)?, "survival":model.tail(x, true)?});
+        let mut point = json!({"x":x, "cdf":cdf, "survival":survival});
         point[key] = json!(y);
         result["point"] = point;
     }
@@ -934,8 +946,8 @@ fn distribution(input: &str) -> Checked<(Value, Vec<String>, BTreeMap<String, St
             if lo_value == hi_value && lo.exact()? != hi.exact()? {
                 return Err(MathError::Limit);
             }
+            let mass = query.interval(lo, hi, lo_value, hi_value)?;
             let (lo, hi) = (lo_value, hi_value);
-            let mass = model.interval(lo, hi)?;
             if !(-1e-12..=1.0 + 1e-12).contains(&mass) {
                 return Err(MathError::NoConvergence);
             }
@@ -948,13 +960,10 @@ fn distribution(input: &str) -> Checked<(Value, Vec<String>, BTreeMap<String, St
         (None, None) => {}
         _ => return Err(MathError::InvalidInput),
     }
-    if let Some(p) = request
-        .probability
-        .as_ref()
-        .map(Scalar::probability)
-        .transpose()?
-    {
-        let x = model.quantile(p)?;
+    if let Some(raw) = &request.probability {
+        let probability = raw.unit()?;
+        let p = probability.to_f64().ok_or(MathError::Limit)?;
+        let x = query.quantile(&probability)?;
         if !x.is_finite() {
             undefined.insert("quantile".into(), json!("infinite_support_endpoint"));
         }
@@ -1045,15 +1054,13 @@ fn events(input: &str) -> Checked<Value> {
     let complement_a = (&one - &a).to_f64().ok_or(MathError::Limit)?;
     let complement_b = (&one - &b).to_f64().ok_or(MathError::Limit)?;
     let union = union.to_f64().ok_or(MathError::Limit)?;
+    let independent = &a * &b == joint;
     let a = a.to_f64().ok_or(MathError::Limit)?;
     let b = b.to_f64().ok_or(MathError::Limit)?;
     let joint = joint.to_f64().ok_or(MathError::Limit)?;
-    let product = a * b;
-    let difference = (product - joint).abs();
-    let scale = product.max(joint);
     Ok(json!({"p_a":a,"p_b":b,"intersection":joint,"union":union,
         "complement_a":complement_a,"complement_b":complement_b,"a_given_b":(b>0.0).then(||joint/b),
-        "b_given_a":(a>0.0).then(||joint/a),"independent":difference <= 4.0*f64::EPSILON*scale,
+        "b_given_a":(a>0.0).then(||joint/a),"independent":independent,
         "bayes_a_given_b":(b>0.0 && a>0.0).then(||(joint/a)*a/b)}))
 }
 
@@ -1070,7 +1077,7 @@ pub(super) fn evaluate(
             let (result, constraints, variables) = distribution(input)?;
             (result, constraints, variables, "distribution_tails_and_bracketed_quantiles", None)
         }
-        "events" => (events(input)?, vec!["Intersection must satisfy the Frechet bounds. Conditionals with a zero-probability condition are undefined. Independence uses a four-epsilon relative equality check.".into()], BTreeMap::new(), "event_probability_identities", Some("P(A|B)=P(A and B)/P(B); P(A or B)=P(A)+P(B)-P(A and B)")),
+        "events" => (events(input)?, vec!["Intersection must satisfy the Frechet bounds. Conditionals with a zero-probability condition are undefined. Independence compares the submitted decimal intersection with the exact product of the two decimal marginals.".into()], BTreeMap::new(), "event_probability_identities", Some("P(A|B)=P(A and B)/P(B); P(A or B)=P(A)+P(B)-P(A and B)")),
         _ => return Err(MathError::Unsupported),
     };
     Ok(Computation {
