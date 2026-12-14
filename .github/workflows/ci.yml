@@ -18,7 +18,7 @@ on:
         type: boolean
         default: true
       ios_review_run:
-        description: Recheck iPhone and iPad with an existing simulator application and matching frontend
+        description: Use a review run ID for app replay or pages for the pinned Safari-only check
         type: string
         default: ''
       ios_native_ipad_only:
@@ -49,7 +49,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check out the development Pages build for the narrow Safari test
+        if: inputs.ios_review_run == 'pages'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: f1b60d0d4ef8f32e9cfd5715f45b4ba00851a1c3
+          path: artifacts/short-pages
+          persist-credentials: false
+      - name: Check the published keypad in a short Safari viewport
+        if: inputs.ios_review_run == 'pages'
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          python3 -B scripts/objective-08/ux/safari-page.py
       - name: Recheck the original simulator application on iPhone and iPad
+        if: inputs.ios_review_run != 'pages'
         env:
           GH_TOKEN: ${{ github.token }}
           DARS_IOS_REVIEW_RUN: ${{ inputs.ios_review_run }}
