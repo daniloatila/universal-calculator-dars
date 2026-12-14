@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md)
 
+## 0.9.1 · Candidata corretiva do Objetivo 07
+
+Ao iniciar, o aplicativo desktop lê o estado local autenticado da atualização. Com autorização para ficar online, também faz consultas periódicas e volta a consultar ao recuperar a conexão. A mudança para offline cancela a consulta ou o download em andamento. Uma atualização obrigatória verificada alcança outras instâncias abertas e permite terminar e exportar os cálculos já admitidos. A atualização isolada da 0.9.0 no Windows preservou seis documentos, a preferência de tema e uma credencial de teste. [Política de consulta](../../evidence/objective-07/revision-01/update-scheduling.pt-BR.md) · [Revisão corretiva](../../evidence/objective-07/revision-01/REPORT.pt-BR.md)
+
 ## 0.6.2 · Correção dimensional do Objetivo 06
 
 A revisão independente da 0.6.1 atribuiu 92/100 e condicionou a aprovação à álgebra das unidades compostas. A validação de potências, produtos e divisões passa a considerar cada expoente da unidade. O Rust continua responsável pelo resultado numérico.

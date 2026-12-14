@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "scope": "DARS 0.6.2 main security hotfix",
+  "state": "VERIFIED_ON_MAIN",
+  "checked_at_utc": "2026-12-14T13:53:44+00:00",
+  "repository": "https://github.com/daniloatila/universal-calculator-dars",
+  "pull_request": "https://github.com/daniloatila/universal-calculator-dars/pull/1",
+  "patch_commit": "6906ac4301d799b6247a6bed4ed70c06e13eb81d",
+  "merged_commit": "abc1f4451421311b5ac16b8ae053d11a1a94f32d",
+  "base": {
+    "commit": "e467101260980beeb3f5f5840e4ba5529a8ca7d1",
+    "application_version": "0.6.2",
+    "sha256": {
+      "Cargo.lock": "ac80ae5809f1c98b92f82139d16c27a4472fd737c38ba508ec6cba2fef979ab0",
+      "apps/desktop/Cargo.toml": "f8443d7e9346210a73d9c4d629700806645caf1daea8fe6e0695a1527861b615"
+    },
+    "desktop_pin": "=1.0.154",
+    "serde_json": {
+      "name": "serde_json",
+      "version": "1.0.154",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "dependencies": [
+        "itoa",
+        "memchr",
+        "serde",
+        "serde_core",
+        "zmij"
+      ]
+    }
+  },
+  "merged": {
+    "commit": "abc1f4451421311b5ac16b8ae053d11a1a94f32d",
+    "application_version": "0.6.2",
+    "sha256": {
+      "Cargo.lock": "013a7332c9ef29a2c5685a0b84a186177022a97d7b4fee5c3dc56102b97c13cf",
+      "apps/desktop/Cargo.toml": "50c213935868a4c4c2c8a6c4ef50dba30ab5314d8f97ab5098effabe005ab7ea"
+    },
+    "desktop_pin": "=1.0.157",
+    "serde_json": {
+      "name": "serde_json",
+      "version": "1.0.157",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "dependencies": [
+        "itoa",
+        "memchr",
+        "serde",
+        "serde_core",
+        "zmij"
+      ]
+    }
+  },
+  "merged_at": "2026-12-07T16:40:25Z",
+  "changed_files": [
+    "Cargo.lock",
+    "apps/desktop/Cargo.toml"
+  ],
+  "lockfile_comparison": "Parsed complete lockfiles match after changing exactly the serde_json version and checksum. All dependency edges are identical.",
+  "registry": {
+    "url": "https://crates.io/api/v1/crates/serde_json/1.0.157",
+    "yanked": false,
+    "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+    "created_at": "2026-12-07T03:08:15.10803Z",
+    "minimum_rust_version": "1.71",
+    "previous_release_url": "https://crates.io/api/v1/crates/serde_json/1.0.154",
+    "previous_minimum_rust_version": "1.71"
+  },
+  "advisories": {
+    "official_sources": [
+      "https://github.com/RustSec/advisory-db/blob/3fb8d8a3cefedbe6f98a6ecea0b2af55080e800b/crates/serde_json/RUSTSEC-2026-0649.md",
+      "https://github.com/RustSec/advisory-db/blob/3fb8d8a3cefedbe6f98a6ecea0b2af55080e800b/crates/serde_json/RUSTSEC-2026-0650.md"
+    ],
+    "records": [
+      {
+        "id": "RUSTSEC-2026-0649",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0649.html",
+        "unaffected": "<1.0.131",
+        "affected": ">=1.0.131, <1.0.157",
+        "patched": ">=1.0.157"
+      },
+      {
+        "id": "RUSTSEC-2026-0650",
+        "url": "https://rustsec.org/advisories/RUSTSEC-2026-0650.html",
+        "unaffected": "<1.0.29",
+        "affected": ">=1.0.29, <1.0.157",
+        "patched": ">=1.0.157"
+      }
+    ],
+    "patched_constraint": ">=1.0.157",
+    "lowest_fixed_release": "1.0.157",
+    "compatibility_evidence": "Both patched ranges start at 1.0.157. Crates.io lists the same Rust 1.71 floor on 1.0.154 and 1.0.157; Cargo kept the exact dependency graph. Locked workspace tests passed on rustc 1.100.0, followed by the three platform jobs on the hotfix."
+  },
+  "audits": {
+    "version": "0.23.0",
+    "policy": "cargo audit --deny yanked",
+    "before_exit": 1,
+    "after_exit": 0,
+    "before": {
+      "database": {
+        "advisory-count": 1627,
+        "last-commit": "3fb8d8a3cefedbe6f98a6ecea0b2af55080e800b",
+        "last-updated": "2026-12-07T14:59:19+01:00"
+      },
+      "audited_packages": 478,
+      "vulnerabilities": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650"
+      ],
+      "vulnerability_count": 2,
+      "yanked_count": 0,
+      "informational": [
+        {
+          "kind": "unmaintained",
+          "id": "RUSTSEC-2026-0543",
+          "package": "chrono",
+          "version": "0.4.45"
+        },
+        {
+          "kind": "unmaintained",
+          "id": "RUSTSEC-2024-0370",
+          "package": "proc-macro-error",
+          "version": "1.0.4"
+        },
+        {
+          "kind": "unsound",
+          "id": "RUSTSEC-2024-0429",
+          "package": "glib",
+          "version": "0.18.5"
+        }
+      ]
+    },
+    "after": {
+      "database": {
+        "advisory-count": 1627,
+        "last-commit": "3fb8d8a3cefedbe6f98a6ecea0b2af55080e800b",
+        "last-updated": "2026-12-07T14:59:19+01:00"
+      },
+      "audited_packages": 478,
+      "vulnerabilities": [],
+      "vulnerability_count": 0,
+      "yanked_count": 0,
+      "informational": [
+        {
+          "kind": "unmaintained",
+          "id": "RUSTSEC-2026-0543",
+          "package": "chrono",
+          "version": "0.4.45"
+        },
+        {
+          "kind": "unmaintained",
+          "id": "RUSTSEC-2024-0370",
+          "package": "proc-macro-error",
+          "version": "1.0.4"
+        },
+        {
+          "kind": "unsound",
+          "id": "RUSTSEC-2024-0429",
+          "package": "glib",
+          "version": "0.18.5"
+        }
+      ]
+    }
+  },
+  "local_regressions": {
+    "workspace": {
+      "command": "cargo test --locked --workspace",
+      "result": {
+        "passed": 192,
+        "failed": 0,
+        "ignored": 1
+      }
+    },
+    "default_rust": {
+      "command": "cargo test --locked",
+      "result": {
+        "passed": 172,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "native_desktop": {
+      "command": "cargo test --locked -p dars-desktop --lib",
+      "result": {
+        "passed": 15,
+        "failed": 0,
+        "ignored": 1
+      },
+      "scope": "Six configured protocol contracts, offline defaults, consent-bound routing, controlled HTTP loopback, redirect/cancel/limits and response handling. The suite uses no external AI accounts."
+    },
+    "web": {
+      "command": "npm test --prefix apps/web",
+      "result": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "proof_import_and_intelligence": {
+      "command": "node --experimental-strip-types --test apps/web/tests/calculation-proof.test.mts apps/web/tests/intelligence.test.mts",
+      "result": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "scope": "Historical imports, JSON schema, round trips, invalid inputs, bounded shapes, UTF-8 limits and proposal contracts."
+    },
+    "math_oracle": {
+      "command": "python -B tests/oracle.py target/release/dars",
+      "result": {
+        "suite": "python-fraction-decimal-oracle",
+        "passed": 157,
+        "failed": 0
+      }
+    },
+    "standard_record": {
+      "command": "node tests/check-standard-record-targets.mjs target/release/dars",
+      "result": {
+        "suite": "standard-record-cli-wasm",
+        "passed": 9,
+        "replays": 5,
+        "failed": 0
+      }
+    },
+    "build_order": "On a clean checkout, generate the native CLI and WebAssembly and build the web distribution before running the web suite and Tauri workspace tests. Initial local invocations reported missing generated outputs and were rerun after the builds."
+  },
+  "checks_before_merge": [
+    {
+      "run_id": 47857125514,
+      "event": "pull_request",
+      "head_sha": "6906ac4301d799b6247a6bed4ed70c06e13eb81d",
+      "attempt": 3,
+      "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514",
+      "conclusion": "success",
+      "earlier_retries": [
+        {
+          "name": "verify (macos-latest)",
+          "attempt": 1,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146760991968",
+          "conclusion": "cancelled",
+          "runner": "",
+          "annotations": [
+            "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+          ]
+        },
+        {
+          "name": "verify (macos-latest)",
+          "attempt": 2,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146773584278",
+          "conclusion": "cancelled",
+          "runner": "",
+          "annotations": [
+            "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+          ]
+        }
+      ],
+      "jobs": [
+        {
+          "name": "verify (macos-latest)",
+          "id": 146787332761,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787332761",
+          "conclusion": "success",
+          "completed_at": "2026-12-07T16:40:01Z",
+          "attempt": 3,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Build the Windows and macOS desktop targets"
+          ]
+        },
+        {
+          "name": "security",
+          "id": 146787408724,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787408724",
+          "conclusion": "success",
+          "completed_at": "2026-12-07T15:44:07Z",
+          "attempt": 3,
+          "executed_regression_steps": [
+            "Run cargo audit --deny yanked"
+          ]
+        },
+        {
+          "name": "verify (windows-latest)",
+          "id": 146787337401,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787337401",
+          "conclusion": "success",
+          "completed_at": "2026-12-07T15:56:23Z",
+          "attempt": 3,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Build the Windows and macOS desktop targets",
+            "Verify Windows release lint and credential round trip"
+          ]
+        },
+        {
+          "name": "verify (ubuntu-latest)",
+          "id": 146787335106,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787335106",
+          "conclusion": "success",
+          "completed_at": "2026-12-07T15:58:02Z",
+          "attempt": 3,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Verify advanced mathematics with independent references",
+            "Browser verification (Linux)"
+          ]
+        }
+      ]
+    }
+  ],
+  "required_run": {
+    "run_id": 47857125514,
+    "event": "pull_request",
+    "head_sha": "6906ac4301d799b6247a6bed4ed70c06e13eb81d",
+    "attempt": 3,
+    "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514",
+    "conclusion": "success",
+    "earlier_retries": [
+      {
+        "name": "verify (macos-latest)",
+        "attempt": 1,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146760991968",
+        "conclusion": "cancelled",
+        "runner": "",
+        "annotations": [
+          "The job was not acquired by Runner of type hosted even after multiple attempts",
+          "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        ]
+      },
+      {
+        "name": "verify (macos-latest)",
+        "attempt": 2,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146773584278",
+        "conclusion": "cancelled",
+        "runner": "",
+        "annotations": [
+          "The job was not acquired by Runner of type hosted even after multiple attempts",
+          "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "name": "verify (macos-latest)",
+        "id": 146787332761,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787332761",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T16:40:01Z",
+        "attempt": 3,
+        "executed_regression_steps": [
+          "Check Rust formatting and core",
+          "Compare native and WebAssembly against independent calculations",
+          "Build the Windows and macOS desktop targets"
+        ]
+      },
+      {
+        "name": "security",
+        "id": 146787408724,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787408724",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T15:44:07Z",
+        "attempt": 3,
+        "executed_regression_steps": [
+          "Run cargo audit --deny yanked"
+        ]
+      },
+      {
+        "name": "verify (windows-latest)",
+        "id": 146787337401,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787337401",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T15:56:23Z",
+        "attempt": 3,
+        "executed_regression_steps": [
+          "Check Rust formatting and core",
+          "Build the Windows and macOS desktop targets",
+          "Verify Windows release lint and credential round trip"
+        ]
+      },
+      {
+        "name": "verify (ubuntu-latest)",
+        "id": 146787335106,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857125514/job/146787335106",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T15:58:02Z",
+        "attempt": 3,
+        "executed_regression_steps": [
+          "Check Rust formatting and core",
+          "Compare native and WebAssembly against independent calculations",
+          "Verify advanced mathematics with independent references",
+          "Browser verification (Linux)"
+        ]
+      }
+    ]
+  },
+  "supplemental_feature_push": {
+    "run_id": 47857056796,
+    "event": "push",
+    "head_sha": "6906ac4301d799b6247a6bed4ed70c06e13eb81d",
+    "attempt": 2,
+    "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857056796",
+    "conclusion": "success",
+    "earlier_retries": [
+      {
+        "name": "verify (macos-latest)",
+        "attempt": 1,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857056796/job/146760753703",
+        "conclusion": "cancelled",
+        "runner": "",
+        "annotations": [
+          "The job was not acquired by Runner of type hosted even after multiple attempts",
+          "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "name": "security",
+        "id": 146775893281,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857056796/job/146775893281",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T15:43:51Z",
+        "attempt": 2,
+        "executed_regression_steps": [
+          "Run cargo audit --deny yanked"
+        ]
+      },
+      {
+        "name": "verify (ubuntu-latest)",
+        "id": 146775892126,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857056796/job/146775892126",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T16:01:16Z",
+        "attempt": 2,
+        "executed_regression_steps": [
+          "Check Rust formatting and core",
+          "Compare native and WebAssembly against independent calculations",
+          "Verify advanced mathematics with independent references",
+          "Browser verification (Linux)"
+        ]
+      },
+      {
+        "name": "verify (windows-latest)",
+        "id": 146776009368,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857056796/job/146776009368",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T15:57:11Z",
+        "attempt": 2,
+        "executed_regression_steps": [
+          "Check Rust formatting and core",
+          "Build the Windows and macOS desktop targets",
+          "Verify Windows release lint and credential round trip"
+        ]
+      },
+      {
+        "name": "verify (macos-latest)",
+        "id": 146775889477,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47857056796/job/146775889477",
+        "conclusion": "success",
+        "completed_at": "2026-12-07T16:23:54Z",
+        "attempt": 2,
+        "executed_regression_steps": [
+          "Check Rust formatting and core",
+          "Compare native and WebAssembly against independent calculations",
+          "Build the Windows and macOS desktop targets"
+        ]
+      }
+    ]
+  },
+  "post_merge_main_ci": {
+    "run_id": 47869362973,
+    "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973",
+    "head_sha": "abc1f4451421311b5ac16b8ae053d11a1a94f32d",
+    "event": "push",
+    "attempt": 2,
+    "observed_status": "completed",
+    "conclusion": "failure",
+    "earlier_attempts": [
+      {
+        "attempt": 1,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/attempts/1",
+        "conclusion": "cancelled",
+        "reason": "Paused at the request of the owner.",
+        "jobs": [
+          {
+            "name": "verify (ubuntu-latest)",
+            "id": 146804301120,
+            "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/146804301120",
+            "conclusion": "cancelled",
+            "completed_at": "2026-12-07T16:47:37Z",
+            "attempt": 1
+          },
+          {
+            "name": "security",
+            "id": 146804301141,
+            "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/146804301141",
+            "conclusion": "success",
+            "completed_at": "2026-12-07T16:43:15Z",
+            "attempt": 1
+          },
+          {
+            "name": "verify (macos-latest)",
+            "id": 146804301155,
+            "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/146804301155",
+            "conclusion": "cancelled",
+            "completed_at": "2026-12-07T16:47:40Z",
+            "attempt": 1
+          },
+          {
+            "name": "verify (windows-latest)",
+            "id": 146804301314,
+            "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/146804301314",
+            "conclusion": "cancelled",
+            "completed_at": "2026-12-07T16:47:26Z",
+            "attempt": 1
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "name": "verify (macos-latest)",
+        "id": 151656381073,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/151656381073",
+        "conclusion": "success",
+        "completed_at": "2026-12-14T13:05:36Z",
+        "attempt": 2
+      },
+      {
+        "name": "verify (ubuntu-latest)",
+        "id": 151656381518,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/151656381518",
+        "conclusion": "success",
+        "completed_at": "2026-12-14T13:09:00Z",
+        "attempt": 2
+      },
+      {
+        "name": "verify (windows-latest)",
+        "id": 151656381575,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/151656381575",
+        "conclusion": "success",
+        "completed_at": "2026-12-14T13:08:02Z",
+        "attempt": 2
+      },
+      {
+        "name": "security",
+        "id": 151656381590,
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/47869362973/job/151656381590",
+        "conclusion": "failure",
+        "completed_at": "2026-12-14T12:55:41Z",
+        "attempt": 2
+      }
+    ],
+    "diagnosis": "The registry withdrew serde, serde_core and serde_derive 1.0.229. The yanked-package check then failed. The follow-up records the three replacements and the fresh audit."
+  },
+  "yanked_followup": {
+    "base": {
+      "commit": "abc1f4451421311b5ac16b8ae053d11a1a94f32d",
+      "application_version": "0.6.2",
+      "sha256": {
+        "Cargo.lock": "013a7332c9ef29a2c5685a0b84a186177022a97d7b4fee5c3dc56102b97c13cf",
+        "apps/desktop/Cargo.toml": "50c213935868a4c4c2c8a6c4ef50dba30ab5314d8f97ab5098effabe005ab7ea"
+      },
+      "desktop_pin": "=1.0.157",
+      "serde_json": {
+        "name": "serde_json",
+        "version": "1.0.157",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      },
+      "serde_pin": "=1.0.229"
+    },
+    "patch_commit": "d0ce0d3411d0e71d1b56e75005a5fe45b4d633cb",
+    "pull_request": "https://github.com/daniloatila/universal-calculator-dars/pull/2",
+    "merged_commit": "ccb15673f2d9013ee32c71770eb89a3da4deee39",
+    "merged_at": "2026-12-14T13:23:31Z",
+    "merged": {
+      "commit": "ccb15673f2d9013ee32c71770eb89a3da4deee39",
+      "application_version": "0.6.2",
+      "sha256": {
+        "Cargo.lock": "3b4d181cbdd6550e065393ce401ba350b51966a10b1c9fdfaa2db759c8b44858",
+        "apps/desktop/Cargo.toml": "2af7660828c7d0564084c836dac6962f0fd397ad6ae1a977a1a959cace44d51a"
+      },
+      "desktop_pin": "=1.0.157",
+      "serde_json": {
+        "name": "serde_json",
+        "version": "1.0.157",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ]
+      },
+      "serde_pin": "=1.0.230"
+    },
+    "changed_files": [
+      "Cargo.lock",
+      "apps/desktop/Cargo.toml"
+    ],
+    "merge_parents": [
+      "abc1f4451421311b5ac16b8ae053d11a1a94f32d",
+      "d0ce0d3411d0e71d1b56e75005a5fe45b4d633cb"
+    ],
+    "identical_patch_and_merge_tree": "3a6c56cf6207e200f591fb4f3ecab15d9140fab1",
+    "lockfile_comparison": "The only changes to the parsed lockfile are three versions and their registry checksums. The dependency edges are identical, including tempfile and getrandom. The desktop manifest changes only its exact serde pin. Rust 1.100.0 meets the updated 1.71 minimum.",
+    "registry": [
+      {
+        "crate": "serde",
+        "index": "https://index.crates.io/se/rd/serde",
+        "before": {
+          "version": "1.0.229",
+          "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+          "yanked": true,
+          "published_at": "2026-07-18T23:05:13Z",
+          "minimum_rust_version": "1.56"
+        },
+        "after": {
+          "version": "1.0.230",
+          "checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+          "yanked": false,
+          "published_at": "2026-12-08T22:29:31Z",
+          "minimum_rust_version": "1.71"
+        }
+      },
+      {
+        "crate": "serde_core",
+        "index": "https://index.crates.io/se/rd/serde_core",
+        "before": {
+          "version": "1.0.229",
+          "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+          "yanked": true,
+          "published_at": "2026-07-18T23:05:10Z",
+          "minimum_rust_version": "1.56"
+        },
+        "after": {
+          "version": "1.0.230",
+          "checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+          "yanked": false,
+          "published_at": "2026-12-08T22:29:27Z",
+          "minimum_rust_version": "1.71"
+        }
+      },
+      {
+        "crate": "serde_derive",
+        "index": "https://index.crates.io/se/rd/serde_derive",
+        "before": {
+          "version": "1.0.229",
+          "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+          "yanked": true,
+          "published_at": "2026-07-18T23:05:07Z",
+          "minimum_rust_version": "1.71"
+        },
+        "after": {
+          "version": "1.0.230",
+          "checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+          "yanked": false,
+          "published_at": "2026-12-08T22:29:05Z",
+          "minimum_rust_version": "1.71"
+        }
+      }
+    ],
+    "audits": {
+      "version": "0.23.0",
+      "policy": "cargo audit --deny yanked",
+      "before_exit": 1,
+      "after_exit": 0,
+      "before": {
+        "database": {
+          "advisory-count": 1643,
+          "last-commit": "2aa72f01d9f4cb3f1a61fc63604a78a6c08caee1",
+          "last-updated": "2026-12-14T12:51:05+01:00"
+        },
+        "audited_packages": 478,
+        "vulnerabilities": [],
+        "vulnerability_count": 0,
+        "yanked_count": 3,
+        "informational": [
+          {
+            "kind": "unmaintained",
+            "id": "RUSTSEC-2026-0543",
+            "package": "chrono",
+            "version": "0.4.45"
+          },
+          {
+            "kind": "unmaintained",
+            "id": "RUSTSEC-2024-0370",
+            "package": "proc-macro-error",
+            "version": "1.0.4"
+          },
+          {
+            "kind": "unsound",
+            "id": "RUSTSEC-2024-0429",
+            "package": "glib",
+            "version": "0.18.5"
+          }
+        ]
+      },
+      "after": {
+        "database": {
+          "advisory-count": 1643,
+          "last-commit": "2aa72f01d9f4cb3f1a61fc63604a78a6c08caee1",
+          "last-updated": "2026-12-14T12:51:05+01:00"
+        },
+        "audited_packages": 478,
+        "vulnerabilities": [],
+        "vulnerability_count": 0,
+        "yanked_count": 0,
+        "informational": [
+          {
+            "kind": "unmaintained",
+            "id": "RUSTSEC-2026-0543",
+            "package": "chrono",
+            "version": "0.4.45"
+          },
+          {
+            "kind": "unmaintained",
+            "id": "RUSTSEC-2024-0370",
+            "package": "proc-macro-error",
+            "version": "1.0.4"
+          },
+          {
+            "kind": "unsound",
+            "id": "RUSTSEC-2024-0429",
+            "package": "glib",
+            "version": "0.18.5"
+          }
+        ]
+      }
+    },
+    "local_regressions": {
+      "workspace": {
+        "command": "cargo test --locked --workspace",
+        "result": {
+          "passed": 192,
+          "failed": 0,
+          "ignored": 1
+        }
+      },
+      "native_desktop": {
+        "command": "cargo test --locked -p dars-desktop --lib -- --include-ignored",
+        "result": {
+          "passed": 16,
+          "failed": 0,
+          "ignored": 0
+        },
+        "scope": "Includes the synthetic Windows credential round trip and tests of the native gateway with controlled fixtures."
+      },
+      "web": {
+        "command": "npm test --prefix apps/web",
+        "result": {
+          "tests": 122,
+          "pass": 122,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "proof_import_and_intelligence": {
+        "command": "node --experimental-strip-types --test apps/web/tests/calculation-proof.test.mts apps/web/tests/intelligence.test.mts",
+        "result": {
+          "tests": 19,
+          "pass": 19,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        }
+      },
+      "math_oracle": {
+        "command": "python -B tests/oracle.py target/release/dars.exe",
+        "result": {
+          "suite": "python-fraction-decimal-oracle",
+          "passed": 157,
+          "failed": 0
+        }
+      },
+      "standard_record": {
+        "command": "node tests/check-standard-record-targets.mjs target/release/dars.exe",
+        "result": {
+          "suite": "standard-record-cli-wasm",
+          "passed": 9,
+          "replays": 5,
+          "failed": 0
+        }
+      },
+      "scope": "The targeted frontend tests are part of the full suite. The isolated worktree retained its prior generated web assets for the local checks. The CLI was rebuilt with the updated lockfile. CI regenerates the WASM and frontend from the reviewed source."
+    },
+    "required_run": {
+      "run_id": 49291196563,
+      "event": "pull_request",
+      "head_sha": "d0ce0d3411d0e71d1b56e75005a5fe45b4d633cb",
+      "attempt": 1,
+      "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291196563",
+      "conclusion": "success",
+      "earlier_retries": [],
+      "jobs": [
+        {
+          "name": "security",
+          "id": 151658778390,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291196563/job/151658778390",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T12:59:29Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Run cargo audit --deny yanked"
+          ]
+        },
+        {
+          "name": "verify (ubuntu-latest)",
+          "id": 151658778994,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291196563/job/151658778994",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:10:59Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Verify advanced mathematics with independent references",
+            "Browser verification (Linux)"
+          ]
+        },
+        {
+          "name": "verify (windows-latest)",
+          "id": 151658779070,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291196563/job/151658779070",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:07:27Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Build the Windows and macOS desktop targets",
+            "Verify Windows release lint and credential round trip"
+          ]
+        },
+        {
+          "name": "verify (macos-latest)",
+          "id": 151658779192,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291196563/job/151658779192",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:23:20Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Build the Windows and macOS desktop targets"
+          ]
+        }
+      ]
+    },
+    "supplemental_feature_push": {
+      "run_id": 49291186321,
+      "event": "push",
+      "head_sha": "d0ce0d3411d0e71d1b56e75005a5fe45b4d633cb",
+      "attempt": 1,
+      "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291186321",
+      "conclusion": "success",
+      "earlier_retries": [],
+      "jobs": [
+        {
+          "name": "verify (macos-latest)",
+          "id": 151658741724,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291186321/job/151658741724",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:16:28Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Build the Windows and macOS desktop targets"
+          ]
+        },
+        {
+          "name": "security",
+          "id": 151658742200,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291186321/job/151658742200",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T12:58:42Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Run cargo audit --deny yanked"
+          ]
+        },
+        {
+          "name": "verify (ubuntu-latest)",
+          "id": 151658742368,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291186321/job/151658742368",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:15:25Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Verify advanced mathematics with independent references",
+            "Browser verification (Linux)"
+          ]
+        },
+        {
+          "name": "verify (windows-latest)",
+          "id": 151658742899,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291186321/job/151658742899",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:08:14Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Build the Windows and macOS desktop targets",
+            "Verify Windows release lint and credential round trip"
+          ]
+        }
+      ]
+    },
+    "post_merge_main_ci": {
+      "run_id": 49296387137,
+      "event": "push",
+      "head_sha": "ccb15673f2d9013ee32c71770eb89a3da4deee39",
+      "attempt": 2,
+      "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137",
+      "conclusion": "success",
+      "earlier_retries": [
+        {
+          "name": "verify (macos-latest)",
+          "attempt": 1,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151676803090",
+          "conclusion": "cancelled",
+          "runner": "",
+          "annotations": [
+            "The job was not acquired by Runner of type hosted even after multiple attempts",
+            "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+          ]
+        }
+      ],
+      "jobs": [
+        {
+          "name": "security",
+          "id": 151676802670,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151676802670",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:26:56Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Run cargo audit --deny yanked"
+          ],
+          "started_at": "2026-12-14T13:23:37Z",
+          "relisted_by_github": [
+            {
+              "attempt": 2,
+              "id": 151687519937,
+              "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151687519937"
+            }
+          ]
+        },
+        {
+          "name": "verify (ubuntu-latest)",
+          "id": 151676803027,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151676803027",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:38:21Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Verify advanced mathematics with independent references",
+            "Browser verification (Linux)"
+          ],
+          "started_at": "2026-12-14T13:23:37Z",
+          "relisted_by_github": [
+            {
+              "attempt": 2,
+              "id": 151687417775,
+              "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151687417775"
+            }
+          ]
+        },
+        {
+          "name": "verify (macos-latest)",
+          "id": 151687414913,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151687414913",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:53:04Z",
+          "attempt": 2,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Compare native and WebAssembly against independent calculations",
+            "Build the Windows and macOS desktop targets"
+          ],
+          "started_at": "2026-12-14T13:39:24Z"
+        },
+        {
+          "name": "verify (windows-latest)",
+          "id": 151676803148,
+          "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151676803148",
+          "conclusion": "success",
+          "completed_at": "2026-12-14T13:38:43Z",
+          "attempt": 1,
+          "executed_regression_steps": [
+            "Check Rust formatting and core",
+            "Build the Windows and macOS desktop targets",
+            "Verify Windows release lint and credential round trip"
+          ],
+          "started_at": "2026-12-14T13:23:38Z",
+          "relisted_by_github": [
+            {
+              "attempt": 2,
+              "id": 151687417044,
+              "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49296387137/job/151687417044"
+            }
+          ]
+        }
+      ],
+      "attempt_accounting": "For a successful job with identical name, start and completion timestamps across attempts, the job ID, URL and attempt refer to its first execution. Later GitHub listings of that result are recorded separately."
+    }
+  },
+  "final_main": "ccb15673f2d9013ee32c71770eb89a3da4deee39"
+}

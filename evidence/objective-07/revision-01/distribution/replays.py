@@ -32,6 +32,26 @@ def compare_inputs(target, source, records):
                 "Replayed package and selected package differ")
 
 
+def verify_rendered_replay(target, observations, captures):
+    smoke = observations.get("smoke.json", {})
+    if target in LINUX:
+        rendered = smoke.get("rendered", {})
+        require(set(rendered) == {"deb", "appimage"} and all(r.get("expression") == "6*7"
+                and r.get("result") == "42" for r in rendered.values())
+                and {"installed-linux.png", "appimage-linux.png"} <= set(captures), "Missing rendered Linux calculation")
+    elif target == "android":
+        require(smoke.get("device") == "emulator" and observations["android-webview.json"].get("result") == "42"
+                and {"install", "launch", "home", "resume", "uninstall", "system-bar-clearance-and-contrast",
+                     "show-keyboard-resize-dismiss-and-restore"} <= set(smoke.get("apk", [])), "Incomplete Android lifecycle")
+        bars = observations["android-insets.json"]
+        baseline, narrowed = bars["webview"], bars["webview_with_keyboard"]
+        require(baseline == bars["restored_webview"] and baseline[1] >= bars["system_bars"]["statusBars"][3]
+                and baseline[3] <= bars["system_bars"]["navigationBars"][1]
+                and narrowed[3] <= bars["keyboard"][1] < baseline[3]
+                and min(v["contrast_ratio"] for v in bars["bar_pixels"].values()) >= 4.5
+                and {"android-system-bars.png", "android-keyboard.png"} <= set(captures), "Android geometry or capture mismatch")
+
+
 def collect_replays(ids, source_commit, records):
     collected = []
     for run_id in dict.fromkeys(ids):
@@ -65,6 +85,8 @@ def collect_replays(ids, source_commit, records):
                     captures[path.name] = digest(path)
                 else:
                     raise ValueError("Unexpected replay file: " + path.name)
+            if job["conclusion"] == "success":
+                verify_rendered_replay(target, observations, captures)
             relative = (dest / "observation.json").relative_to(PUBLIC).as_posix()
             receipt = {"target": target, "source": source, "harness_commit": run["head_sha"],
                        "job": job["html_url"], "conclusion": job["conclusion"], "archive_id": archive["id"],
@@ -77,17 +99,31 @@ def collect_replays(ids, source_commit, records):
     return collected
 
 
-def apply_results(rows, target, result, reference):
-    if target == "x86_64-pc-windows-msvc" and "hosted-upgrade.json" in result:
-        upgrade = result["hosted-upgrade.json"]
-        require(upgrade.get("authenticated_installer") is True and upgrade.get("previous_pe_version") == "0.9.0"
-                and upgrade.get("updated_pe_version") == upgrade.get("target") == "0.9.1"
-                and upgrade.get("previous_binary_sha256") != upgrade.get("updated_binary_sha256"),
-                "Hosted updater evidence does not describe the observed 0.9.0 to 0.9.1 transition")
-        rows["Windows x64"]["hosted_upgrade"] = {"from": "0.9.0", "to": "0.9.1", "receipt": reference}
+def apply_results(rows, target, result, reference, captures=None):
+    if target.endswith("windows-msvc"):
+        row = rows["Windows x64" if target.startswith("x86_64") else "Windows ARM64"]
+        smoke = result.get("smoke.json", {})
+        row["package_lifecycle"] = {"nsis": smoke.get("nsis", []), "msi": smoke.get("msi", []),
+                                    "portable_zip": {"inspected": True, "launch_from_zip_verified": False}}
+        row["limits"] = ["The portable ZIP was inspected. Runtime checks cover the installed application."]
+        if "hosted-upgrade.json" in result:
+            upgrade = result["hosted-upgrade.json"]
+            require(upgrade.get("authenticated_installer") is True and upgrade.get("previous_pe_version") == "0.9.0"
+                    and upgrade.get("updated_pe_version") == upgrade.get("target") == "0.9.1"
+                    and upgrade.get("previous_binary_sha256") != upgrade.get("updated_binary_sha256"),
+                    "Hosted updater evidence does not describe the observed 0.9.0 to 0.9.1 transition")
+            row["hosted_upgrade"] = {"from": "0.9.0", "to": "0.9.1", "receipt": reference}
     elif target in LINUX:
         row = rows[LINUX[target]]
         smoke = result.get("smoke.json", {})
+        lifecycle = row.setdefault("package_lifecycle", {})
+        for name in ("deb", "appimage", "rpm"):
+            if name in smoke:
+                lifecycle[name] = list(dict.fromkeys(lifecycle.get(name, []) + smoke[name]))
+        if "fedora-rpm.json" in result:
+            lifecycle["rpm"] = list(dict.fromkeys(lifecycle.get("rpm", []) + result["fedora-rpm.json"].get("rpm", [])))
+            if {"dnf install", "RPM verification", "dnf remove"} <= set(lifecycle["rpm"]):
+                row["limits"] = ["The RPM lifecycle ran in a Fedora container. Rendered calculations cover DEB and AppImage."]
         rendered = {name: r for name, r in smoke.get("rendered", {}).items()
                     if r.get("expression") == "6*7" and r.get("result") == "42"}
         if rendered:
@@ -104,7 +140,12 @@ def apply_results(rows, target, result, reference):
             row["observed_lifecycle"] = smoke["apk"]
         if result.get("android-webview.json", {}).get("result") == "42":
             row["rendered_result"] = "42"
+        row["package_lifecycle"] = {"apk": row.get("observed_lifecycle", []), "aab": {"store_install_verified": False}}
         row["evidence"].append(reference)
+    elif target.endswith("apple-darwin"):
+        row = rows["macOS Intel x64" if target.startswith("x86_64") else "macOS Apple Silicon ARM64"]
+        row["package_lifecycle"] = {"dmg": result.get("smoke.json", {}).get("dmg", []),
+                                    "app_zip": {"inspected": True, "launch_from_zip_verified": False}}
     elif target == "ios-ipados":
         for family, platform in [("iPhone", "iOS"), ("iPad", "iPadOS")]:
             native, safari = rows[platform + " simulator"], rows["Safari " + family]
@@ -124,10 +165,14 @@ def apply_results(rows, target, result, reference):
             for label, row in (("native", native), ("safari", safari)):
                 sample = touch.get("surfaces", {}).get(label, {})
                 if sample.get("status") == "passed":
-                    require(sample["keypad_readback"] == ["6", "6*", "6*7"] and sample["accessibility_result"] == "42"
-                            and sample["surface"] == label and sample["screenshot"] == f"xcui-{family}-{label}.png"
-                            and (PUBLIC / reference).with_name(sample["screenshot"]).is_file(), "Missing simulator touch evidence")
-                    row.update(tested=True, simulator_touch=sample)
+                    name = f"xcui-{family}-{label}.png"
+                    require(touch["family"] == family and sample["surface"] == label
+                            and sample["keys"] == ["6", "Multiply", "7", "Calculate"]
+                            and sample["keypad_readback"] == ["6", "6*", "6*7"] and sample["accessibility_result"] == "42"
+                            and sample["screenshot"] == name and captures and name in captures
+                            and digest((PUBLIC / reference).with_name(name)) == captures[name], "Missing simulator touch evidence")
+                    row.update(tested=True, simulator_touch={**sample, "method": touch["method"], "receipt": reference,
+                                                              "screenshot_sha256": captures[name]})
                     row["evidence"].append(reference)
 
 
@@ -140,9 +185,25 @@ def revision_matrix(commit, records, replays):
             native = json.loads((PUBLIC / record["receipt"]).read_bytes())
             require(native["commit"] == commit, "Matrix native receipt belongs to another source")
             apply_results(rows, target, native["smoke"], record["receipt"])
+            if target == "ios-ipados":
+                for label in ("iOS simulator", "iPadOS simulator", "Safari iPhone", "Safari iPad"):
+                    rows[label]["architecture"] = native["inspected_binary_headers"]["simulator"]["architecture"]
+                for label in ("iOS device", "iPadOS device"):
+                    rows[label]["architecture"] = native["inspected_binary_headers"]["device"]["architecture"]
     for record in replays:
         replay = json.loads((PUBLIC / record["receipt"]).read_bytes())
-        apply_results(rows, record["target"], replay["observations"], record["receipt"])
+        apply_results(rows, record["target"], replay["observations"], record["receipt"], replay["captures"])
+    physical = PUBLIC / "windows/physical-provenance.json"
+    physical_result = PUBLIC / "windows/physical-upgrade.json"
+    if physical.is_file() and physical_result.is_file():
+        proof, result = [json.loads(p.read_bytes()) for p in (physical, physical_result)]
+        require(proof["source"] == commit and proof["identical_before_after"]
+                and result["previous_pe_version"] == "0.9.0" and result["updated_pe_version"] == "0.9.1",
+                "Physical Windows upgrade receipt source mismatch")
+        row = rows["Windows x64"]
+        row.update(update_verified=True, environment="Physical Windows and hosted native runner",
+                   physical_execution=result["environment"], physical_update_from="0.9.0", physical_update_to="0.9.1")
+        row["evidence"].extend(["windows/physical-provenance.json", "windows/physical-upgrade.json"])
     for target, row in rows.items():
         row["evidence"] = list(dict.fromkeys(row["evidence"]))
         if target in {"Android phone/tablet", "iOS device", "iPadOS device"}:
@@ -163,7 +224,61 @@ def revision_matrix(commit, records, replays):
         require(published["source"] == live["source"] == commit and published["archive_digest"] == frontend["archive_sha256"]
                 and live["service_worker_sha256"] == published["service_worker_sha256"] == frontend["service_worker_sha256"]
                 and live["artifact_sha256"] == frontend["archive_sha256"]
+                and published["runtime"]["live_runtime_files"] == frontend["runtime_files"]
+                and published["runtime"]["live_runtime_digest"] == frontend["sorted_path_nul_raw_sha256_set_sha256"]
                 and live["synthetic_workflow"] == "completed" and live["result"] == "21*2 = 42", "Public demo source or probe mismatch")
         rows["Public web development demo"].update(compiled=True, packaged=True, tested=True, distributed=True,
             url=live["url"], publication_commit=published["published_commit"], evidence=["web-pwa/public-publish.json","web-pwa/public-demo.json"])
+    if "frontend" in records:
+        hosted = records["frontend"]
+        for family in ("macOS", "iPhone", "iPad"):
+            row = rows["Safari " + family]
+            native = records["aarch64-apple-darwin" if family == "macOS" else "ios-ipados"]
+            if row["tested"] and native["run"] == hosted["run"] and hosted["job_conclusion"] == "success":
+                # The Safari jobs restore this run's checked frontend.tar.gz through candidate-assets.
+                row.update(compiled=True, packaged=True, candidate_artifact_id=hosted["artifact_id"])
+        for label, browser in (("Chrome", "chrome"), ("Edge", "msedge"), ("Playwright Firefox", "firefox"),
+                               ("Playwright WebKit", "webkit"), ("PWA", "chrome"), ("Mobile/tablet viewport", "chrome")):
+            path = PUBLIC / "web-pwa" / (browser + ".json")
+            if path.is_file():
+                result = json.loads(path.read_bytes())
+                rows[label]["local_browser_build"] = {"receipt": path.relative_to(PUBLIC).as_posix(),
+                    "service_worker_sha256": result.get("worker_sha256"),
+                    "worker_matches_hosted": result.get("worker_sha256") == hosted["service_worker_sha256"]}
+        exact_path = PUBLIC / "web-pwa/published-artifact-chrome.json"
+        preflight_path = PUBLIC / "web-pwa/pages-preflight.json"
+        if exact_path.is_file() and preflight_path.is_file():
+            exact, preflight = [json.loads(p.read_bytes()) for p in (exact_path, preflight_path)]
+            require(preflight["source"] == commit and preflight["archive_digest"] == hosted["archive_sha256"]
+                    and exact["worker_sha256"] == preflight["service_worker_sha256"] == hosted["service_worker_sha256"]
+                    and exact["results"] and all(t["passed"] for t in exact["results"]),
+                    "Hosted frontend archive differs from the exact-browser test")
+            for label in ("Chrome", "PWA"):
+                rows[label]["exact_hosted_frontend"] = {"archive_id": hosted["artifact_id"], "archive_sha256": hosted["archive_sha256"],
+                    "service_worker_sha256": exact["worker_sha256"], "checks_passed": len(exact["results"]),
+                    "environment": "Chrome on local loopback using the downloaded review archive"}
+                rows[label]["evidence"].append("web-pwa/published-artifact-chrome.json")
+    native_targets = {
+        "Windows x64": "x86_64-pc-windows-msvc", "Windows ARM64": "aarch64-pc-windows-msvc",
+        "Linux x64": "x86_64-unknown-linux-gnu", "Linux ARM64": "aarch64-unknown-linux-gnu",
+        "macOS Intel x64": "x86_64-apple-darwin", "macOS Apple Silicon ARM64": "aarch64-apple-darwin",
+        "Android emulator": "android", "Android phone/tablet": "android",
+        "iOS simulator": "ios-ipados", "iOS device": "ios-ipados",
+        "iPadOS simulator": "ios-ipados", "iPadOS device": "ios-ipados"}
+    for label, row in rows.items():
+        group = native_targets.get(label, "frontend")
+        if group not in records:
+            continue
+        record = records[group]
+        packages = record["packages"]
+        row["package_producer"] = {"job": record["job"], "conclusion": record["job_conclusion"],
+                                   "source": record["source"]}
+        if label == "Android emulator":
+            row["initial_emulator_job"] = record["packaging_smoke_job"]
+            row["runtime_replays"] = record.get("runtime_replays", [])
+        if group == "ios-ipados":
+            extension = ".ipa" if label.endswith(" device") else ".zip"
+            packages = [p for p in packages if p["name"].endswith(extension)]
+        row["candidate_package_signing"] = [{"package": p["name"], "sha256": p["sha256"],
+                "publisher_signature": p["publisher_signature"]} for p in packages]
     return matrix

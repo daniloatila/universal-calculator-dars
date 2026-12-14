@@ -1,0 +1,177 @@
+{
+  "method": "Three successive pairs on physical Windows x64. Each pair starts 0.9.0 then 0.9.1. Median of three session measurements per version. Each UI session uses 12 interactions.",
+  "limits": "Fixed order, short windows and other system activity limit attribution. The system delta is not a per-app counter.",
+  "first_pair": "physical-benchmark.json",
+  "executables": {
+    "baseline": {
+      "sha256": "5cdb3289824bbf29bb006cf64398a4351072be0ad1ddba0bb73ccd6e25011794",
+      "webview": "158.0.4370.61"
+    },
+    "candidate": {
+      "sha256": "2cc8d00c66d1e400da3451550a5f7cb9b068a76aac8c251ddcce15ee89d0abda",
+      "webview": "158.0.4370.61"
+    }
+  },
+  "pairs": [
+    {
+      "baseline": {
+        "startup_ms": 637.9229999999998,
+        "standard_p50_ms": 26.80805000000055,
+        "idle_cpu_one_logical_percent": 0.9234716165507076,
+        "idle_private_resident_bytes": 171970560,
+        "system_idle_delta_bytes": 286142464,
+        "standard_samples_ms": [
+          26.568900000000212,
+          30.07129999999961,
+          24.525299999999334,
+          24.77430000000095,
+          23.569099999998798,
+          24.08729999999923,
+          25.215700000000652,
+          30.485999999998967,
+          29.333999999998923,
+          27.047200000000885,
+          37.10610000000088,
+          27.289699999999357
+        ],
+        "remaining_processes": 0
+      },
+      "candidate": {
+        "startup_ms": 654.6239999999962,
+        "standard_p50_ms": 44.62705000000278,
+        "idle_cpu_one_logical_percent": 1.8476484106587485,
+        "idle_private_resident_bytes": 182738944,
+        "system_idle_delta_bytes": 286961664,
+        "standard_samples_ms": [
+          48.39470000000438,
+          25.705999999998312,
+          25.054199999998673,
+          43.32360000000335,
+          45.93050000000221,
+          46.2248000000036,
+          47.30489999999554,
+          46.441399999996065,
+          24.29370000000199,
+          53.527799999996205,
+          26.416000000004715,
+          23.50390000000334
+        ],
+        "remaining_processes": 0
+      }
+    },
+    {
+      "baseline": {
+        "startup_ms": 512.8648000000003,
+        "standard_p50_ms": 25.88679999999931,
+        "idle_cpu_one_logical_percent": 1.5352716200585064,
+        "idle_private_resident_bytes": 183652352,
+        "system_idle_delta_bytes": 150523904,
+        "standard_samples_ms": [
+          24.646699999999328,
+          24.65020000000004,
+          29.57810000000063,
+          24.434699999999793,
+          24.212900000000445,
+          23.752699999999095,
+          55.63249999999971,
+          46.5617000000002,
+          26.21479999999974,
+          50.76670000000013,
+          27.64770000000135,
+          25.558799999998882
+        ],
+        "remaining_processes": 0
+      },
+      "candidate": {
+        "startup_ms": 576.5224999999991,
+        "standard_p50_ms": 36.05119999999806,
+        "idle_cpu_one_logical_percent": 2.152408869246981,
+        "idle_private_resident_bytes": 185446400,
+        "system_idle_delta_bytes": -617144320,
+        "standard_samples_ms": [
+          27.083099999996193,
+          23.771899999999732,
+          44.010199999996985,
+          47.644500000002154,
+          23.256200000003446,
+          54.32359999999608,
+          46.73200000000361,
+          46.40009999999893,
+          22.697299999999814,
+          56.60809999999765,
+          28.09219999999914,
+          24.31420000000071
+        ],
+        "remaining_processes": 0
+      }
+    },
+    {
+      "baseline": {
+        "startup_ms": 682.4308000000001,
+        "standard_p50_ms": 36.014399999999114,
+        "idle_cpu_one_logical_percent": 1.8414844670834305,
+        "idle_private_resident_bytes": 185757696,
+        "system_idle_delta_bytes": 458493952,
+        "standard_samples_ms": [
+          37.237999999999374,
+          33.072299999999814,
+          39.597999999999956,
+          35.831599999999526,
+          33.06960000000072,
+          41.0015999999996,
+          31.118000000000393,
+          29.04689999999937,
+          36.74459999999999,
+          32.139900000000125,
+          41.5640999999996,
+          36.1971999999987
+        ],
+        "remaining_processes": 0
+      },
+      "candidate": {
+        "startup_ms": 494.85409999999683,
+        "standard_p50_ms": 46.04345000000103,
+        "idle_cpu_one_logical_percent": 1.2302228150037189,
+        "idle_private_resident_bytes": 183492608,
+        "system_idle_delta_bytes": 231768064,
+        "standard_samples_ms": [
+          25.549099999996542,
+          23.27929999999469,
+          24.029999999998836,
+          24.4149000000034,
+          45.343400000005204,
+          46.74349999999686,
+          46.88270000000193,
+          24.65899999999965,
+          54.068700000003446,
+          46.956200000000536,
+          47.134100000002945,
+          47.87550000000192
+        ],
+        "remaining_processes": 0
+      }
+    }
+  ],
+  "medians": {
+    "startup_ms": {
+      "baseline": 637.9229999999998,
+      "candidate": 576.5224999999991
+    },
+    "standard_p50_ms": {
+      "baseline": 26.80805000000055,
+      "candidate": 44.62705000000278
+    },
+    "idle_cpu_one_logical_percent": {
+      "baseline": 1.5352716200585064,
+      "candidate": 1.8476484106587485
+    },
+    "idle_private_resident_bytes": {
+      "baseline": 183652352,
+      "candidate": 183492608
+    },
+    "system_idle_delta_bytes": {
+      "baseline": 286142464,
+      "candidate": 231768064
+    }
+  }
+}

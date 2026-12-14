@@ -1,0 +1,60 @@
+{
+  "method": "cargo audit --deny yanked --json",
+  "before_source": "fed54849d24950e4b820be5a1047048bc227e334",
+  "package_source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "changes": [
+    {
+      "name": "serde",
+      "before": "1.0.229",
+      "after": "1.0.230",
+      "sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+    },
+    {
+      "name": "serde_core",
+      "before": "1.0.229",
+      "after": "1.0.230",
+      "sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+    },
+    {
+      "name": "serde_derive",
+      "before": "1.0.229",
+      "after": "1.0.230",
+      "sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+    }
+  ],
+  "dependency_edges_changed": false,
+  "before": {
+    "database": {
+      "advisory-count": 1643,
+      "last-commit": "2aa72f01d9f4cb3f1a61fc63604a78a6c08caee1",
+      "last-updated": "2026-12-14T12:51:05+01:00"
+    },
+    "locked_dependencies": 486,
+    "vulnerabilities": 0,
+    "yanked": [
+      "serde",
+      "serde_core",
+      "serde_derive"
+    ],
+    "informational": [
+      "RUSTSEC-2026-0543",
+      "RUSTSEC-2024-0370",
+      "RUSTSEC-2024-0429"
+    ]
+  },
+  "after": {
+    "database": {
+      "advisory-count": 1643,
+      "last-commit": "2aa72f01d9f4cb3f1a61fc63604a78a6c08caee1",
+      "last-updated": "2026-12-14T12:51:05+01:00"
+    },
+    "locked_dependencies": 486,
+    "vulnerabilities": 0,
+    "yanked": [],
+    "informational": [
+      "RUSTSEC-2026-0543",
+      "RUSTSEC-2024-0370",
+      "RUSTSEC-2024-0429"
+    ]
+  }
+}

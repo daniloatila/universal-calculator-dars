@@ -1,5 +1,7 @@
 """Reconcile the milestone's scenarios against recorded native, browser and physical receipts."""
+import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1]
@@ -12,6 +14,13 @@ def read(path):
 
 def main():
     tests = read("native/tests.json")
+    hashes = tests["source_sha256_lf"]
+    repo = OUT.parents[2]
+    native_source = tests["source_commit"]
+    subprocess.run(["git", "merge-base", "--is-ancestor", native_source, "HEAD"], cwd=repo, check=True)
+    for filename, measured in hashes.items():
+        blob = subprocess.check_output(["git", "show", f"{native_source}:{filename}"], cwd=repo)
+        assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == measured, filename
     old = read("../updater/tests.json")["scenarios"]
     assert len(old) == 34
     suite = {name.rsplit("::", 1)[-1] for name in tests["tests"]}
@@ -41,6 +50,10 @@ def main():
     def page(data, name, *keys):
         return (data.get("automatic_discovery") is True and data.get("manual_update_clicks") == 0
                 and all(bool(data.get(key)) for key in keys)), f"web/{name}.json"
+    def scheduled(prefix):
+        names = ui.get("scenarios", [])
+        return (ui.get("failed") == 0 and ui.get("passed") == len(names)
+                and any(name.startswith(prefix) for name in names)), "web/scheduler.json"
     def row(number, title, checks):
         return {"id": number, "scenario": title,
                 "status": "passed" if all(passed for passed, _ in checks) else "awaiting_evidence",
@@ -83,13 +96,14 @@ def main():
         ("Missing artifact cannot introduce a block", [corrupt]),
         ("Temporary network failure cannot introduce a block", [native("concurrent_cancel_and_refused_connection")]),
         ("Backoff suppresses extra checks", [native("unsuccessful_transfers_never_create_a_block"), corrupt,
-                                             (bool(ui), "web/scheduler.json")]),
+                                             scheduled("failed checks back off")]),
         ("Online and offline transitions", [socket, immediate]),
         ("Entering offline closes a partial download and removes staging", [socket]),
-        ("Automatic and manual requests share one active check", [socket, (bool(ui), "web/scheduler.json")]),
+        ("Automatic and manual requests share one active check", [socket, scheduled("manual and automatic checks join")]),
         ("Stale permits and signed responses cannot overwrite a newer floor", [socket, process, storage]),
         ("Mandatory floor survives restart", [floor, page(after, "after", "reopened_offline_blocked")]),
-        ("Admitted work drains and data can be exported", [(bool(ui), "web/scheduler.json"), page(after, "after", "proof_export")]),
+        ("Admitted work drains and data can be exported", [scheduled("admitted multi-step computation drains"),
+            page(after, "after", "admitted_worker_result_delivered_after_block", "proof_export", "draft_preserved")]),
         ("Real previous-to-candidate installation", [installed(1, 2)]),
         ("Interrupted update recovery", [installed(24, 25), native("failed_installer_keeps_data_and_lock")]),
         ("Documents, preferences and synthetic credential survive", [installed(4, 5)]),
@@ -99,7 +113,8 @@ def main():
     required = [row(i, title, evidence) for i, (title, evidence) in enumerate(checks, 1)]
     def counts(rows):
         return {"total": len(rows), "passed": sum(item["status"] == "passed" for item in rows)}
-    result = {"schema": 1, "version": "0.9.1", "historical_definition": "../updater/tests.json",
+    result = {"schema": 1, "version": "0.9.1", "native_source_commit": native_source,
+              "historical_definition": "../updater/tests.json",
               "historical_results": counts(historical), "revision_results": counts(required),
               "historical": historical, "revision": required,
               "scope": "Coverage by method is explicit in each referenced receipt. Empty or missing receipts leave a case pending."}

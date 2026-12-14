@@ -1,0 +1,206 @@
+{
+  "target": "ios-ipados",
+  "commit": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853/job/151689419043",
+  "conclusion": "success",
+  "artifact_id": 16761741979,
+  "archive_digest_github": "sha256:3a0f245b88d999990cca97058e876fb303eb0c9ee1e5a3231bb944c59bda6297",
+  "artifact_manifest_sha256": "d214e07b75f5c99e7e0dc50d55b9729446f3a4d879a9ebf68a832e53b23e2c4c",
+  "files": [
+    {
+      "name": "dars-device-unsigned.ipa",
+      "bytes": 7462429,
+      "sha256": "1080dc23f2c6b8f9bf4e6039c9ab43c14c3efab031a81aa933e4a2481d76cb49"
+    },
+    {
+      "name": "dars-simulator-app.zip",
+      "bytes": 23357469,
+      "sha256": "9fd4b747accbe321583b3f5a26063ea59389ca7debf9e13af8845aada9e2ad3c"
+    },
+    {
+      "name": "iPad-simulator.png",
+      "bytes": 264055,
+      "sha256": "3167b48b7b9dcbe9dd98d00d4ab94e1686ca0f7466cce1005cbb9de4d0ba1709"
+    },
+    {
+      "name": "iPhone-simulator.png",
+      "bytes": 194785,
+      "sha256": "d5353043e71be4a1b92afc5a51fb20eadeffa0bfc201f8e85c91caa94d5f0fc6"
+    },
+    {
+      "name": "safari-iPad.json",
+      "bytes": 579,
+      "sha256": "f18997035bedc1e587d6f2f12b6914421556a3feaa02938fffe56b7f2364d4c1"
+    },
+    {
+      "name": "safari-iPad.png",
+      "bytes": 233694,
+      "sha256": "ed3a98fe30ea130f831fa0bd96f2bee4100cf51a9864a17945b7f1423a64c226"
+    },
+    {
+      "name": "safari-iPhone.json",
+      "bytes": 581,
+      "sha256": "c4d56402832e148dabe7597f91867a4afaa389d51b4c61f8f4b183f14a16a057"
+    },
+    {
+      "name": "safari-iPhone.png",
+      "bytes": 258813,
+      "sha256": "9df207c6221a08880f003c3cd2260216c89e0ba17e40dffeac300a6163150c62"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 1259,
+      "sha256": "785454e5a295df1b20d88a3eb2f610bc4e49ce2e1e5e8c995aaa3ae4326e11c3"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "devices": [
+        {
+          "device": "iPhone 16e",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
+        },
+        {
+          "device": "iPad Air 11-inch (M3)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "history"
+          ]
+        }
+      ],
+      "host_architecture": "arm64",
+      "os": "26.7.3",
+      "xcode": "Xcode 26.6\nBuild version 17F113",
+      "failures": []
+    },
+    "safari-iPhone.json": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-keypad-dom-activation",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ],
+      "touch": {
+        "method": "webdriver-single-finger-tap",
+        "keypad_readback": [],
+        "stage": "tap-6",
+        "status": "unconfirmed",
+        "reason": "TimeoutError"
+      }
+    },
+    "safari-iPad.json": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-keypad-dom-activation",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ],
+      "touch": {
+        "method": "webdriver-single-finger-tap",
+        "keypad_readback": [],
+        "stage": "tap-6",
+        "status": "unconfirmed",
+        "reason": "TimeoutError"
+      }
+    }
+  },
+  "inspected_binary_headers": {
+    "simulator": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.1",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    },
+    "device": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.1",
+      "platforms": [
+        "iPhoneOS"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "captures": [
+    {
+      "path": "ios-ipados/captures/ios-ipados/iPad-simulator.png",
+      "sha256": "3167b48b7b9dcbe9dd98d00d4ab94e1686ca0f7466cce1005cbb9de4d0ba1709"
+    },
+    {
+      "path": "ios-ipados/captures/ios-ipados/iPhone-simulator.png",
+      "sha256": "d5353043e71be4a1b92afc5a51fb20eadeffa0bfc201f8e85c91caa94d5f0fc6"
+    },
+    {
+      "path": "ios-ipados/captures/ios-ipados/safari-iPad.png",
+      "sha256": "ed3a98fe30ea130f831fa0bd96f2bee4100cf51a9864a17945b7f1423a64c226"
+    },
+    {
+      "path": "ios-ipados/captures/ios-ipados/safari-iPhone.png",
+      "sha256": "9df207c6221a08880f003c3cd2260216c89e0ba17e40dffeac300a6163150c62"
+    }
+  ]
+}

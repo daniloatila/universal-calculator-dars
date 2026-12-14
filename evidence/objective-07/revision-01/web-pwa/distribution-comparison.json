@@ -1,0 +1,44 @@
+{
+  "scope": "The first producer supplied the public demo and the primary package manifest. The second run requested Intel simulators as a fallback during ARM capacity shortages. Its packages are independent and do not replace the originals.",
+  "archives": [
+    {
+      "source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+      "workflow": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853",
+      "frontend_producer": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853/job/151689504526",
+      "producer_conclusion": "success",
+      "frontend_archive": 16753543109,
+      "archive_digest": "sha256:83c737227cdde7c74ac2d1167c9e1b0f1d3d4ebe13230c7818515b36b218862d",
+      "tarball": {
+        "name": "frontend.tar.gz",
+        "bytes": 5266392,
+        "sha256": "6935a66b527cbc0743183c13b601b52db96b61aaeae053206994c5922a044f7b"
+      },
+      "runtime": {
+        "wasm_modules": 22,
+        "service_worker_sha256": "13ccf463d34f5b56b18eea70a36593e437753541880c5126e6a1a8bb325793d7",
+        "runtime_files": 114,
+        "sorted_path_nul_raw_sha256_set_sha256": "0cc21a457b347b67ddddfb2463db0921a8a4d752318ad8882ce800e3d8deae54"
+      }
+    },
+    {
+      "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "workflow": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705",
+      "frontend_producer": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705/job/151691671475",
+      "producer_conclusion": "success",
+      "frontend_archive": 16757118218,
+      "archive_digest": "sha256:4442b140742ab38b12460e41a9148cd32d8e955716f67c4046038ae04da74b79",
+      "tarball": {
+        "name": "frontend.tar.gz",
+        "bytes": 5266435,
+        "sha256": "3c288ad0c6b81ce16a56b91c2ef17ed971eddba7a7289f7bdd32b0d720d7cd17"
+      },
+      "runtime": {
+        "wasm_modules": 22,
+        "service_worker_sha256": "13ccf463d34f5b56b18eea70a36593e437753541880c5126e6a1a8bb325793d7",
+        "runtime_files": 114,
+        "sorted_path_nul_raw_sha256_set_sha256": "0cc21a457b347b67ddddfb2463db0921a8a4d752318ad8882ce800e3d8deae54"
+      }
+    }
+  ],
+  "live_files": "public-publish.json"
+}

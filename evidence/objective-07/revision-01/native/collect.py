@@ -1,5 +1,6 @@
 """Run in a project toolchain shell: python evidence/objective-07/revision-01/native/collect.py."""
 import hashlib
+import argparse
 import json
 import platform
 import re
@@ -24,6 +25,9 @@ def save(filename, value):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tests-only", action="store_true", help="Preserve an earlier source-bound timing run")
+    args = parser.parse_args()
     suite_cmd = [*BASE, "updater::"]
     suite = run(suite_cmd)
     tests = re.findall(r"^test (updater::\S+) \.\.\. ok$", suite, re.MULTILINE)
@@ -31,16 +35,18 @@ def main():
     assert counts and len(tests) == int(counts[1]) and counts[2] == "0"
     timing_cmd = [*BASE, "--release", "updater::tests::revision::native_timing",
                   "--", "--exact", "--ignored", "--nocapture"]
-    timed = run(timing_cmd)
-    match = re.search(r"^DARS_NATIVE_TIMING (.+)$", timed, re.MULTILINE)
-    assert match and "1 passed; 0 failed;" in timed
     lint_cmd = ["cargo", "clippy", "--locked", "-p", "dars-desktop", "--all-targets", "--", "-D", "warnings"]
     run(lint_cmd)
     src = ROOT / "apps/desktop/src/updater"
     files = sorted([src.with_suffix(".rs"), *src.rglob("*.rs"), src / "trust.json"])
     hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(
         p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in files}
+    source = run(["git", "rev-parse", "HEAD"]).strip()
+    for path, expected in hashes.items():
+        blob = subprocess.check_output(["git", "show", f"{source}:{path}"], cwd=ROOT)
+        assert hashlib.sha256(blob.replace(b"\r\n", b"\n")).hexdigest() == expected, path
     save("tests.json", {
+        "source_commit": source,
         "system": platform.system(), "architecture": platform.machine(),
         "rust": run(["rustc", "--version"]).strip(), "command": " ".join(suite_cmd),
         "passed": len(tests), "failed": 0, "ignored_by_default": int(counts[3]),
@@ -51,7 +57,11 @@ def main():
             "The browser bridge and physical NSIS rehearsal have separately driven integration receipts.",
         ],
     })
-    save("timing.json", {**json.loads(match[1]), "command": " ".join(timing_cmd)})
+    if not args.tests_only:
+        timed = run(timing_cmd)
+        match = re.search(r"^DARS_NATIVE_TIMING (.+)$", timed, re.MULTILINE)
+        assert match and "1 passed; 0 failed;" in timed
+        save("timing.json", {**json.loads(match[1]), "command": " ".join(timing_cmd), "source_commit": source})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,98 @@
+{
+  "independent_score": 91,
+  "version_reviewed": "0.9.0",
+  "previous_delivery": "7ee67b97700c20831b0e92ecb8d55f0ba258443f",
+  "previous_product_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+  "corrective_product_source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "findings": [
+    {
+      "area": "Stable feed discovery",
+      "observed": "0.9.0 read its local status at startup. Granting online consent, advancing six hours and one minute of browser time and dispatching connectivity and focus events produced zero automatic feed requests. A separate positive control authenticated the actual later NSIS package.",
+      "cause": "Only the update panel dispatched a remote check. The local startup read had no scheduling, permission or connectivity lifecycle.",
+      "change": "An explicit online grant starts an asynchronous session scheduler. Startup reads the signed journal locally. Periodic, resume, reconnect and manual checks share a bounded schedule. Installation remains an explicit action.",
+      "receipts": [
+        "web/before-nsis.json",
+        "web/after.json",
+        "web/periodic.json",
+        "web/scheduler.json"
+      ]
+    },
+    {
+      "area": "Revocation during transfer",
+      "observed": "The old offline flag was an argument to individual IPC calls. Changing a UI preference did not revoke a transfer already admitted by the native process.",
+      "change": "A generation-bound native permit controls remote actions. Offline revocation invalidates it before draining the HTTP future, staging handle and transaction. The manager retains the previously resolved installation directory so a later storage failure cannot prevent revocation.",
+      "receipts": [
+        "native/tests.json",
+        "network-policy.json",
+        "updater-regression.json"
+      ]
+    },
+    {
+      "area": "Running instances, recovery and work in progress",
+      "observed": "A window with no update panel open could keep an older view of the mandatory minimum.",
+      "change": "Local polling and resume read the shared authenticated journal. A verified higher root epoch permits recovery. Obsolete responses cannot clear a newer minimum. Admitted work and export remain available.",
+      "receipts": [
+        "web/after.json",
+        "native/tests.json",
+        "windows/physical-upgrade.json"
+      ]
+    },
+    {
+      "area": "Production dependency",
+      "observed": "The audited 0.6.2 main directly pinned serde_json 1.0.154, which falls within RUSTSEC-2026-0649 and RUSTSEC-2026-0650.",
+      "change": "The independent hotfix selects 1.0.157. The 0.6.2 package version and existing dependency edges are retained.",
+      "receipts": [
+        "main-security-hotfix.json"
+      ]
+    },
+    {
+      "area": "Windows CI test discovery",
+      "observed": "The source CI failed on Windows when --include-ignored ran the subprocess fixture directly without a parent-provided temporary directory.",
+      "change": "The fixture returns when invoked standalone. The parent test still starts a separate observer process and checks propagation. All 36 desktop library tests passed locally with the same flag. The Git comparison isolates this change to a cfg(test) module.",
+      "verification_commit": "4c05d8142cea29d3d76a32f51c014fb4ef659fd9",
+      "reproduce_scope": "git diff --numstat 9c8a049f1ec2ef1d15d2d9aac328b68fbf60e9c8 4c05d8142cea29d3d76a32f51c014fb4ef659fd9",
+      "sole_change": "apps/desktop/src/updater/tests/revision.rs (+5/-1)",
+      "receipts": [
+        "initial-ci.json",
+        "native/tests.json"
+      ]
+    },
+    {
+      "area": "Local Windows release build during timing collection",
+      "observed": "The first dars-desktop build script terminated with 0xc0000374 (STATUS_HEAP_CORRUPTION) before the timing run. Other builds were active. The cause was not established.",
+      "change": "Retried with CARGO_BUILD_JOBS=3 on the same source. The build, updater tests, lint and release measurements completed. No failed attempt contributed a timing sample.",
+      "receipts": [
+        "native/tests.json",
+        "native/timing.json"
+      ]
+    },
+    {
+      "area": "Withdrawn serialization dependencies",
+      "observed": "After the initial PR, crates.io withdrew serde, serde_core and serde_derive 1.0.229. The second post-merge verification attempt rejected all three under cargo audit --deny yanked. The two serde_json advisories stayed resolved.",
+      "change": "The desktop pin and the three locked versions and checksums moved to 1.0.230 without changing the dependency edges. Packages were rebuilt from the updated lockfile. The verification push adds only the generated dependency inventory.",
+      "receipts": [
+        "main-security-hotfix.json",
+        "dependency-audit.json",
+        "source-identity.json",
+        "artifact-manifest.json",
+        "sbom/components.cdx.json"
+      ]
+    },
+    {
+      "area": "Component inventory on the package commit",
+      "observed": "The original Ubuntu check rejected the inventory left from Serde 1.0.229. The package-source push was superseded and its companion dispatch retains the failed inventory step.",
+      "step": "Verify distribution CLI, packaged SDK and locked component graph",
+      "failed_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853/job/151658222611",
+      "change": "The verification commit changes only components.cdx.json. It records 562 components and 1,558 edges. The same Ubuntu step and the four required jobs all passed on the verification commit.",
+      "passing_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661301323",
+      "receipts": [
+        "source-ci.json",
+        "source-identity.json",
+        "sbom/components.cdx.json",
+        "artifact-manifest.json"
+      ]
+    }
+  ],
+  "initial_corrective_source": "9c8a049f1ec2ef1d15d2d9aac328b68fbf60e9c8",
+  "verification_commit": "d77e0da44f206489232efefea62de1b4d0d1a820"
+}

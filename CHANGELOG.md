@@ -2,6 +2,10 @@
 
 [Português brasileiro](docs/pt-BR/changelog.md)
 
+## 0.9.1 · Objective 07 corrective candidate
+
+The desktop app reads the authenticated local update state at startup. With online consent, it also checks automatically on a schedule and after connectivity returns. Switching offline cancels an active request or download. A verified mandatory update reaches other running instances while previously admitted calculations can finish and be exported. The isolated Windows upgrade from 0.9.0 retained six documents, a theme preference and a test credential. [Scheduling policy](evidence/objective-07/revision-01/update-scheduling.md) · [Corrective review](evidence/objective-07/revision-01/REPORT.md)
+
 ## 0.6.2 · Objective 06 dimensional correction
 
 The independent assessment rated 0.6.1 at 92/100 and made approval conditional on compound-unit algebra. Powers, products and quotients now check each unit exponent. Rust remains responsible for the numerical result.

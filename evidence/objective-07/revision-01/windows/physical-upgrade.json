@@ -1,0 +1,164 @@
+{
+  "authenticated_installer": true,
+  "authenticated_mandatory": true,
+  "authenticated_manifest": true,
+  "installed_before": "0.9.0",
+  "installer_spawn": "restarting",
+  "local_only_http_gets": 4,
+  "loopback_benchmark_profile": "unoptimized Rust test; one check, including full installer verification and durable lock",
+  "loopback_signed_check_ms": 626.3199000000001,
+  "offline_install": true,
+  "persisted_offline_lock": true,
+  "production_pin_used": false,
+  "recovered_interrupted_staging": true,
+  "synthetic_credential_cleaned": true,
+  "synthetic_credential_preserved": true,
+  "target": "0.9.1",
+  "schema": 1,
+  "environment": "physical Windows, current user, isolated test product",
+  "previous_pe_version": "0.9.0",
+  "updated_pe_version": "0.9.1",
+  "previous_binary_sha256": "7a40c0f481f71c72eb26d0e14ffcc60c63b5b34b65a4c36a1ce5276683f568a0",
+  "updated_binary_sha256": "b79636e6eae5b8914584413a7421f4afa528dc8e4e2e825f20932584c27d6b83",
+  "previous_setup_sha256": "d7e7c63e9ea2fb07d3943603c900ecb00624e5c225d2dbd7256476838312fec7",
+  "updated_setup_sha256": "20e80eb4a66876f6e96850878150aa7bbe76dcd78186b762d9cb5658367531ac",
+  "preserved_math_notebook_sha256": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+  "preserved_document_hashes": {
+    "automation.json": "42bd940cd96c32592881b6d2b3dd793648a031e7b839f15dd07abec99fca483e",
+    "calculation-proof.json": "5cb3be169c858cc2021f24cf47b24c73d8944d39e931aec28fb6205a72d4160d",
+    "c\u00e1lculos \u6f14\u7b97.darsnb": "3f5641047ca8ef6bfae72bbca1fbf99e3fd70eff2e736f6600736a23e1016a44",
+    "formula.json": "42a5aa7cd207e38989e8f331b4dc1c21b16ea8a4d9c5fd50f1485e9b2d6c4a0c",
+    "historical-automation-proof-v2.json": "ebb5d925a82715f74bc045f5df1940d21c0851953e7f8675feabf4346317275c",
+    "pipeline.json": "9c3ebaa9ff8e320e70bb9358172f9d7a451f291b66eba46ba4b49964dcd83728"
+  },
+  "unicode_install_path": true,
+  "uninstall": true,
+  "reinstallation": true,
+  "test_registry_absent": true,
+  "rehearsal_mode": "full",
+  "ui_tested": true,
+  "launches": [
+    {
+      "webview": "158.0.4370.61",
+      "phase": "before",
+      "preference": "oled",
+      "offlineMath": "0.1+0.2 = 0.3",
+      "externalRequestsDuringCalculation": 0,
+      "statusProbe": {
+        "medianMs": 0.6000000005587935,
+        "samplesMs": [
+          0.6999999992549419,
+          0.7000000001862645,
+          2.400000000372529,
+          0.5,
+          0.2999999998137355,
+          0.5,
+          0.40000000037252903,
+          1.699999999254942,
+          1.7000000001862645,
+          0.6000000005587935,
+          0.39999999944120646
+        ],
+        "state": {
+          "state": "incompatible",
+          "blocked": false,
+          "installed": "0.9.0",
+          "version": null,
+          "channel": "experimental",
+          "platform": "windows",
+          "architecture": "x64",
+          "package": "nsis",
+          "reason": "trustUnavailable"
+        }
+      }
+    },
+    {
+      "webview": "158.0.4370.61",
+      "phase": "after",
+      "preference": "oled",
+      "offlineMath": "0.1+0.2 = 0.3",
+      "externalRequestsDuringCalculation": 0,
+      "statusProbe": {
+        "medianMs": 0.39999999944120646,
+        "samplesMs": [
+          0.7000000001862645,
+          0.6000000005587935,
+          0.39999999944120646,
+          0.40000000037252903,
+          0.2999999998137355,
+          0.40000000037252903,
+          0.39999999944120646,
+          0.2999999998137355,
+          0.30000000074505806,
+          0.39999999944120646,
+          0.2999999998137355
+        ],
+        "state": {
+          "state": "incompatible",
+          "blocked": false,
+          "installed": "0.9.1",
+          "version": null,
+          "channel": "experimental",
+          "platform": "windows",
+          "architecture": "x64",
+          "package": "nsis",
+          "reason": "trustUnavailable"
+        }
+      }
+    },
+    {
+      "webview": "158.0.4370.61",
+      "phase": "reinstalled",
+      "preference": "oled",
+      "offlineMath": "0.1+0.2 = 0.3",
+      "externalRequestsDuringCalculation": 0,
+      "statusProbe": {
+        "medianMs": 0.20000000018626451,
+        "samplesMs": [
+          0.5,
+          0.2999999998137355,
+          0.30000000074505806,
+          0.2999999998137355,
+          0.20000000018626451,
+          0.2999999998137355,
+          0.20000000018626451,
+          0.19999999925494194,
+          0.20000000018626451,
+          0.20000000018626451,
+          0.20000000018626451
+        ],
+        "state": {
+          "state": "incompatible",
+          "blocked": false,
+          "installed": "0.9.1",
+          "version": null,
+          "channel": "experimental",
+          "platform": "windows",
+          "architecture": "x64",
+          "package": "nsis",
+          "reason": "trustUnavailable"
+        }
+      }
+    }
+  ],
+  "processes": [
+    {
+      "phase": "before",
+      "exited": true,
+      "observed_tree_processes": 7,
+      "surviving_observed_processes": 0
+    },
+    {
+      "phase": "after",
+      "exited": true,
+      "observed_tree_processes": 7,
+      "surviving_observed_processes": 0
+    },
+    {
+      "phase": "reinstalled",
+      "exited": true,
+      "observed_tree_processes": 7,
+      "surviving_observed_processes": 0
+    }
+  ]
+}

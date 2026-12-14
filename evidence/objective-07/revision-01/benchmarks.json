@@ -1,0 +1,488 @@
+{
+  "schema": 1,
+  "version": "0.9.1",
+  "source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "paired_windows_repeated": {
+    "evidence": "windows/paired-runs.json",
+    "sessions_per_build": 3,
+    "medians": {
+      "startup_ms": {
+        "baseline": 637.9229999999998,
+        "candidate": 576.5224999999991
+      },
+      "standard_p50_ms": {
+        "baseline": 26.80805000000055,
+        "candidate": 44.62705000000278
+      },
+      "idle_cpu_one_logical_percent": {
+        "baseline": 1.5352716200585064,
+        "candidate": 1.8476484106587485
+      },
+      "idle_private_resident_bytes": {
+        "baseline": 183652352,
+        "candidate": 183492608
+      },
+      "system_idle_delta_bytes": {
+        "baseline": 286142464,
+        "candidate": 231768064
+      }
+    },
+    "limits": "Fixed order, short windows and other system activity limit attribution. The system delta is not a per-app counter."
+  },
+  "source_comparison": "source-identity.json",
+  "previous_version": "0.9.0",
+  "paired_windows": {
+    "status": "measured",
+    "evidence": "windows/physical-benchmark.json",
+    "method": "One paired run on one physical Windows x64 host using fresh WebView profiles, offline default and the same WebView runtime. The short idle window measures the bundled application between checks. It does not sample a four-hour online interval. These differences include run-to-run variation and concurrent host activity.",
+    "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+    "webview": "158.0.4370.61",
+    "executables": {
+      "baseline_sha256": "5cdb3289824bbf29bb006cf64398a4351072be0ad1ddba0bb73ccd6e25011794",
+      "candidate_sha256": "2cc8d00c66d1e400da3451550a5f7cb9b068a76aac8c251ddcce15ee89d0abda"
+    },
+    "windows": {
+      "baseline": {
+        "ambient": {
+          "count": 6,
+          "first_to_last_seconds": 5.06939925
+        },
+        "standard_idle": {
+          "count": 6,
+          "first_to_last_seconds": 5.075954599999999
+        }
+      },
+      "candidate": {
+        "ambient": {
+          "count": 6,
+          "first_to_last_seconds": 5.0716336
+        },
+        "standard_idle": {
+          "count": 6,
+          "first_to_last_seconds": 5.074017300000003
+        }
+      }
+    },
+    "startup_to_first_checked_result": {
+      "baseline": 637.9229999999998,
+      "candidate": 654.6239999999962,
+      "change": 16.701,
+      "unit": "ms"
+    },
+    "startup_observations_per_version": 1,
+    "standard_calculation_latency": {
+      "baseline_samples": 12,
+      "candidate_samples": 12,
+      "p50": {
+        "baseline": 26.80805000000055,
+        "candidate": 44.62705000000278,
+        "change": 17.819,
+        "unit": "ms"
+      },
+      "p95_nearest_rank": {
+        "baseline": 37.10610000000088,
+        "candidate": 53.527799999996205,
+        "change": 16.4217,
+        "unit": "ms"
+      }
+    },
+    "process_tree_idle_cpu_one_logical_core": {
+      "baseline": 0.9234716165507076,
+      "candidate": 1.8476484106587485,
+      "change": 0.924177,
+      "unit": "percent of one logical CPU; change in percentage points"
+    },
+    "memory": {
+      "tree_private_resident_p50_bytes": {
+        "baseline": 171970560,
+        "candidate": 182738944,
+        "change": 10768384,
+        "unit": "bytes"
+      },
+      "tree_private_commit_p50_bytes": {
+        "baseline": 240193536,
+        "candidate": 253538304,
+        "change": 13344768,
+        "unit": "bytes"
+      },
+      "tree_working_set_p50_bytes": {
+        "baseline": 479834112,
+        "candidate": 490520576,
+        "change": 10686464,
+        "unit": "bytes"
+      },
+      "tree_shared_working_set_sum_p50_bytes": {
+        "baseline": 307781632,
+        "candidate": 307752960,
+        "change": -28672,
+        "unit": "bytes"
+      },
+      "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": {
+        "baseline": 286142464,
+        "candidate": 286961664,
+        "change": 819200,
+        "unit": "bytes"
+      }
+    },
+    "memory_method": "Each whole-system physical-in-use delta subtracts its own ambient median from its idle median. Private working set counts private resident pages; private commit is a separate allocation counter; shared pages may repeat in summed working sets.",
+    "offline_update_status": {
+      "calls": 11,
+      "p50_ms": 0.2999999998137355,
+      "p95_ms": 1,
+      "reason": "externalPackage"
+    },
+    "remaining_processes": {
+      "baseline": 0,
+      "candidate": 0
+    }
+  },
+  "review_nsis": {
+    "sizes": {
+      "baseline": 4334016,
+      "candidate": 4301678,
+      "change": -32338,
+      "unit": "bytes"
+    },
+    "baseline_sha256": "d7e7c63e9ea2fb07d3943603c900ecb00624e5c225d2dbd7256476838312fec7",
+    "candidate_sha256": "20e80eb4a66876f6e96850878150aa7bbe76dcd78186b762d9cb5658367531ac",
+    "evidence": "windows/physical-provenance.json"
+  },
+  "updater_native": {
+    "evidence": "native/timing.json",
+    "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+    "profile": "release",
+    "empty_store_first_status": {
+      "p50_us": 17.900000000000002,
+      "p95_us": 29.8,
+      "samples": 51
+    },
+    "signed_store_first_status": {
+      "p50_us": 3787.7000000000003,
+      "p95_us": 4676.900000000001,
+      "samples": 31
+    },
+    "signed_store_warm_local_poll": {
+      "p50_us": 3549.8,
+      "p95_us": 4545.0,
+      "samples": 31
+    },
+    "signed_envelope_authentication": {
+      "p50_us": 122.10000000000001,
+      "p95_us": 153.20000000000002,
+      "samples": 31
+    },
+    "loopback_gets_and_durable_commit_us": 23567.100000000002,
+    "artifact_bytes": 30,
+    "loopback_gets": 2,
+    "offline_gets": 0,
+    "request_line_and_headers_bytes": 250,
+    "response_body_bytes": 1402,
+    "scope": "Windows native library methods and real HTTP on loopback; TCP/TLS framing, WebView startup and process working set excluded"
+  },
+  "full_installer_rehearsal": {
+    "evidence": "windows/physical-upgrade.json",
+    "physical_installer_bytes": 4301678,
+    "first_signed_check_to_durable_lock_ms": 626.3199000000001,
+    "timing_profile": "unoptimized Rust test; one check, including full installer verification and durable lock",
+    "loopback_gets_including_recovery": 4,
+    "offline_final_install": true,
+    "external_requests_during_three_calculation_probes": 0,
+    "local_status_ipc": [
+      {
+        "phase": "before",
+        "installed": "0.9.0",
+        "samples": 11,
+        "p50_ms": 0.6000000005587935,
+        "reason": "trustUnavailable"
+      },
+      {
+        "phase": "after",
+        "installed": "0.9.1",
+        "samples": 11,
+        "p50_ms": 0.39999999944120646,
+        "reason": "trustUnavailable"
+      },
+      {
+        "phase": "reinstalled",
+        "installed": "0.9.1",
+        "samples": 11,
+        "p50_ms": 0.20000000018626451,
+        "reason": "trustUnavailable"
+      }
+    ],
+    "latency_scope": "The full-size loopback check includes download, signatures, hashing, re-verification and journal I/O; Internet latency was not measured."
+  },
+  "distribution": {
+    "status": "measured",
+    "source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+    "evidence": "artifact-manifest.json",
+    "historical_evidence": "../artifact-manifest.json",
+    "packages": [
+      {
+        "target": "x86_64-pc-windows-msvc",
+        "name": "dars-portable-x86_64-pc-windows-msvc.zip",
+        "bytes": {
+          "baseline": 8526443,
+          "candidate": 8525856,
+          "change": -587,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "c6958371a82535ddda207bf36ac10808ca87232db3aa99f2c24a132e6ae8927f",
+        "candidate_sha256": "8d137550dbebda6e8b50ba20d375cb7d6be794c8599a4cd87fc83619c27d97b8"
+      },
+      {
+        "target": "x86_64-pc-windows-msvc",
+        "name": "Universal Calculator (DARS)_0.9.1_x64-setup.exe",
+        "bytes": {
+          "baseline": 4334882,
+          "candidate": 4359520,
+          "change": 24638,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "25c60cba48a4ca6ae63f7d328b5a71c2dbb9aae0af8678f43f198310fbc6ffab",
+        "candidate_sha256": "cda554232820854051c084ba973e4be63b2055eb807e6e4629fcb81bb94fcd81"
+      },
+      {
+        "target": "x86_64-pc-windows-msvc",
+        "name": "Universal Calculator (DARS)_0.9.1_x64_en-US.msi",
+        "bytes": {
+          "baseline": 8810496,
+          "candidate": 8818688,
+          "change": 8192,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "6f34ddc5b62a89af49ffe69eca1f0c7b29b65e022beec25974eaf48d20508fe1",
+        "candidate_sha256": "197646b299320c2e5f5fc1edc843346c992c19ac8c2b81dc27926d312f3e5a9c"
+      },
+      {
+        "target": "aarch64-pc-windows-msvc",
+        "name": "dars-portable-aarch64-pc-windows-msvc.zip",
+        "bytes": {
+          "baseline": 8279361,
+          "candidate": 8285101,
+          "change": 5740,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "88375a7420c51b62f676047bcc6ceb794752cde7e45d9c6ad84033bfae80c7e4",
+        "candidate_sha256": "a805b349e146035a4e8b0e51ed378d2e2d4382185cf1ed39a4964fa8598961d2"
+      },
+      {
+        "target": "aarch64-pc-windows-msvc",
+        "name": "Universal Calculator (DARS)_0.9.1_arm64-setup.exe",
+        "bytes": {
+          "baseline": 4025637,
+          "candidate": 4055677,
+          "change": 30040,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "6a01f4acf804697f9dee3accb77e8950d65b21a6e4df7b4bda2d2d285e32bdc0",
+        "candidate_sha256": "a66cc5e5b21fd7f6d727a7e202e354bb8d9e11c08f7acf63287a30cef6498b96"
+      },
+      {
+        "target": "aarch64-pc-windows-msvc",
+        "name": "Universal Calculator (DARS)_0.9.1_arm64_en-US.msi",
+        "bytes": {
+          "baseline": 8572928,
+          "candidate": 8577024,
+          "change": 4096,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "b7ba4514b0e8822999bca3a382175dd4856a7e68827dbd9ec20bc5683e57cbe1",
+        "candidate_sha256": "cd7cb9bda5f9d8971258074bff3522b1fed706b9e6dc70d1e6e1f212ecb5f6b5"
+      },
+      {
+        "target": "x86_64-unknown-linux-gnu",
+        "name": "Universal Calculator (DARS)-0.9.1-1.x86_64.rpm",
+        "bytes": {
+          "baseline": 8484671,
+          "candidate": 8493916,
+          "change": 9245,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "ac2a4e6927929c18cfe44939fe44eb7959980d4bed53ea1badebf8f965f017ed",
+        "candidate_sha256": "f4182ddc234c38c43ff2ebd793b9bfd56084fe1c38d69f3ca51a1f777436af8a"
+      },
+      {
+        "target": "x86_64-unknown-linux-gnu",
+        "name": "Universal Calculator (DARS)_0.9.1_amd64.AppImage",
+        "bytes": {
+          "baseline": 86718968,
+          "candidate": 86743544,
+          "change": 24576,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "c0d1f0f4b583596a58c2f2b1beb15a207822d9893793f3fc8775569c29215fee",
+        "candidate_sha256": "44c2ed2ef26d45700361f044c509e537393867d618fc3cb0a96262aae26b05e8"
+      },
+      {
+        "target": "x86_64-unknown-linux-gnu",
+        "name": "Universal Calculator (DARS)_0.9.1_amd64.deb",
+        "bytes": {
+          "baseline": 8476744,
+          "candidate": 8487836,
+          "change": 11092,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "8fe306f1934fdbc8969a703477ebe95cccbf34fd4de6ea6c3e2df1b6acef4c94",
+        "candidate_sha256": "553462e92c617820e507f9e61b3ea4a679f77c29e237e63867456c471f08c9f0"
+      },
+      {
+        "target": "aarch64-unknown-linux-gnu",
+        "name": "Universal Calculator (DARS)-0.9.1-1.aarch64.rpm",
+        "bytes": {
+          "baseline": 8378520,
+          "candidate": 8391648,
+          "change": 13128,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "97f220b2a0489556048ddff4dafa3444cc12184bc838542609ab94eb8a8e341b",
+        "candidate_sha256": "daa9429979ea5ca4dfc707e5a0b44583d0df596a034658fdcfa95185a6bc899c"
+      },
+      {
+        "target": "aarch64-unknown-linux-gnu",
+        "name": "Universal Calculator (DARS)_0.9.1_aarch64.AppImage",
+        "bytes": {
+          "baseline": 84589064,
+          "candidate": 84605448,
+          "change": 16384,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "b005ee1baba5dac6023615440227f3b9733236fa710205eb8f657d319e957428",
+        "candidate_sha256": "a42e30098f08c2f474a0573fb0056bfa7cfda1c2d76837b38d1f61f1a78ea770"
+      },
+      {
+        "target": "aarch64-unknown-linux-gnu",
+        "name": "Universal Calculator (DARS)_0.9.1_arm64.deb",
+        "bytes": {
+          "baseline": 8373658,
+          "candidate": 8387032,
+          "change": 13374,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "e379577e560405d6a16d9e20187d5677516746ee83b1b2419f3791f0c153b789",
+        "candidate_sha256": "e015dda222d0515662ce34e407933b553b3160486732302249f3f2a7e04887ce"
+      },
+      {
+        "target": "x86_64-apple-darwin",
+        "name": "Universal Calculator (DARS)_0.9.1_x64.dmg",
+        "bytes": {
+          "baseline": 8522335,
+          "candidate": 8523843,
+          "change": 1508,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "ee84597d183949b8420a7844888100a14286028628854517974f4e6012b748a9",
+        "candidate_sha256": "dd09ee5868ca4f729c797d6a1288eb17eadb3cbd5bb440f97f4b7c9f1ea6410c"
+      },
+      {
+        "target": "x86_64-apple-darwin",
+        "name": "dars-app-x86_64-apple-darwin.zip",
+        "bytes": {
+          "baseline": 8486274,
+          "candidate": 8497725,
+          "change": 11451,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "d27ebf813c955c7a325c467abfb30ac4efbfd76b376415693cfe97590c3964ce",
+        "candidate_sha256": "69da349262fb8af6d799bef56ddaf7c2cc6e425452e15d99c3a7c263d299428c"
+      },
+      {
+        "target": "aarch64-apple-darwin",
+        "name": "Universal Calculator (DARS)_0.9.1_aarch64.dmg",
+        "bytes": {
+          "baseline": 8460836,
+          "candidate": 8473343,
+          "change": 12507,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "acc608cd79b68b3e3da544e8e6503013603ceb160ef7b0a6437e1433cec69d15",
+        "candidate_sha256": "58993f5c41646ee0df242f4e6253b45633c718496f3138a358f5ded9a9935dba"
+      },
+      {
+        "target": "aarch64-apple-darwin",
+        "name": "dars-app-aarch64-apple-darwin.zip",
+        "bytes": {
+          "baseline": 8437525,
+          "candidate": 8446291,
+          "change": 8766,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "ffffcc3b45b90ccf8d60a058394f1ab6757f40398685c905605a3638437b5976",
+        "candidate_sha256": "4ab51c273de1d596c1aed81f21abc11d1003774f2f9378f1c0856a3f1e9b0ad5"
+      },
+      {
+        "target": "android",
+        "name": "dars-review-debug.aab",
+        "bytes": {
+          "baseline": 95880737,
+          "candidate": 95942320,
+          "change": 61583,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "cdc67981ac4071898a4b0ec7f215b91e0500f8ce79a498cc4858b3c4c87a0955",
+        "candidate_sha256": "79cdd52d1e829c136385235b42c9494375391e22938cf5dcd0d2a5b96e66664f"
+      },
+      {
+        "target": "android",
+        "name": "dars-review-debug.apk",
+        "bytes": {
+          "baseline": 358458407,
+          "candidate": 358550403,
+          "change": 91996,
+          "unit": "bytes"
+        },
+        "baseline_source": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+        "baseline_sha256": "192f823b79f0230c019c16c4979ac4db05a8a6c2caa427b685682aefddff3b6b",
+        "candidate_sha256": "6ec860d23411d1b7989f3152f9e4e9b55505f4bbde87385e37393f701f6a44d5"
+      },
+      {
+        "target": "ios-ipados",
+        "name": "dars-device-unsigned.ipa",
+        "bytes": {
+          "baseline": 7463079,
+          "candidate": 7462429,
+          "change": -650,
+          "unit": "bytes"
+        },
+        "baseline_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+        "baseline_sha256": "2c81aace26901359bf4dc0937c98000710148ec59eaea942dbdfffe5538321e0",
+        "candidate_sha256": "1080dc23f2c6b8f9bf4e6039c9ab43c14c3efab031a81aa933e4a2481d76cb49"
+      },
+      {
+        "target": "ios-ipados",
+        "name": "dars-simulator-app.zip",
+        "bytes": {
+          "baseline": 23338560,
+          "candidate": 23357469,
+          "change": 18909,
+          "unit": "bytes"
+        },
+        "baseline_source": "a67c5860514a673e77e902000549000d45c2dfa7",
+        "baseline_sha256": "e3f7b233ab626c028da1b40e2a0b3ebd5c78e419075430947497c40651842fa8",
+        "candidate_sha256": "9fd4b747accbe321583b3f5a26063ea59389ca7debf9e13af8845aada9e2ad3c"
+      }
+    ],
+    "scope": "Distribution file size, independent of platform runtime, physical RAM or installed footprint."
+  },
+  "incremental_physical_ram_under_100_MB": {
+    "status": "open",
+    "reason": "A same-host system physical-in-use delta cannot attribute incremental memory to DARS alone. Process private resident bytes and private commit answer different questions. A paired short run does not close the target or establish long-term retention."
+  }
+}

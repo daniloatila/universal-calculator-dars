@@ -1,0 +1,88 @@
+{
+  "target": "aarch64-apple-darwin",
+  "commit": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853/job/151662758237",
+  "conclusion": "success",
+  "artifact_id": 16755907498,
+  "archive_digest_github": "sha256:5a9d96ceb522759f70252bb8b8ec19f13c81874bdfb623b0258e4d626b5780d3",
+  "artifact_manifest_sha256": "40eb2f0cdc61adbc0c660b100dc50a8ca976a6a50004c364a821addba7119a6b",
+  "files": [
+    {
+      "name": "Universal Calculator (DARS)_0.9.1_aarch64.dmg",
+      "bytes": 8473343,
+      "sha256": "58993f5c41646ee0df242f4e6253b45633c718496f3138a358f5ded9a9935dba"
+    },
+    {
+      "name": "dars-app-aarch64-apple-darwin.zip",
+      "bytes": 8446291,
+      "sha256": "4ab51c273de1d596c1aed81f21abc11d1003774f2f9378f1c0856a3f1e9b0ad5"
+    },
+    {
+      "name": "safari-macOS.json",
+      "bytes": 383,
+      "sha256": "152a6552e8edece93b292efc11f1644220f06c6effd0e5afd31fd4c6b158850b"
+    },
+    {
+      "name": "safari-macOS.png",
+      "bytes": 20082,
+      "sha256": "4968eb30880b7751c0968bc47a3b5e34d16ed1b4f4aa3b63042aab5547e4ec82"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 279,
+      "sha256": "f454a024d8a31fd63fc39eb75edd655bb9f6dcbbbe1d8a615b99b5c28155be78"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "dmg": [
+        "read-only-mount",
+        "copy",
+        "bundle-identity",
+        "launch-process",
+        "exit"
+      ],
+      "architecture": "arm64",
+      "host_architecture": "arm64",
+      "os": "26.7.3",
+      "xcode": "Xcode 26.6\nBuild version 17F113",
+      "gatekeeper_notarization": "not verified"
+    },
+    "safari-macOS.json": {
+      "browser": "Safari",
+      "environment": "macOS",
+      "version": "27.2",
+      "input_method": "visible-calculator-keypad",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ]
+    }
+  },
+  "inspected_binary_headers": {
+    "app_bundle": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "0.9.1",
+      "platforms": null,
+      "deployment_floor": "13.0"
+    }
+  },
+  "captures": [
+    {
+      "path": "macos/captures/aarch64-apple-darwin/safari-macOS.png",
+      "sha256": "4968eb30880b7751c0968bc47a3b5e34d16ed1b4f4aa3b63042aab5547e4ec82"
+    }
+  ]
+}

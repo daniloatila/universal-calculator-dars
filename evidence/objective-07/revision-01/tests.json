@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "version": "0.9.1",
+  "source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "verification_commit": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "linux_source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "windows_source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "historical_baseline": "d3c5a95d9c059fceb19e6f4f50e7c4dd38be2fad",
+  "positions": 602,
+  "mapping": [
+    {
+      "suite": "rust_core",
+      "historical_positions": 16,
+      "current_suite_passed": 16,
+      "evidence": "historical-native.json"
+    },
+    {
+      "suite": "cli_independent_oracle",
+      "historical_positions": 157,
+      "current_suite_passed": 157,
+      "evidence": "historical-native.json"
+    },
+    {
+      "suite": "wasm_structured_independent_oracle",
+      "historical_positions": 291,
+      "current_suite_passed": 291,
+      "evidence": "historical-native.json"
+    },
+    {
+      "suite": "cli_wasm_parity",
+      "historical_positions": 20,
+      "current_suite_passed": 20,
+      "evidence": "historical-native.json"
+    },
+    {
+      "suite": "typescript_node",
+      "historical_positions": 57,
+      "current_suite_passed": 130,
+      "evidence": "browser.json"
+    },
+    {
+      "suite": "physical_windows_chrome",
+      "historical_positions": 27,
+      "current_suite_passed": 272,
+      "evidence": "browser.json"
+    },
+    {
+      "suite": "browser_explicit_offline",
+      "historical_positions": 10,
+      "current_suite_passed": 10,
+      "evidence": "browser.json"
+    },
+    {
+      "suite": "native_windows_webview2_ui",
+      "historical_positions": 17,
+      "current_suite_passed": 17,
+      "evidence": "windows/physical-regression.json"
+    },
+    {
+      "suite": "native_windows_provider_credentials",
+      "historical_positions": 2,
+      "current_suite_passed": 2,
+      "evidence": "historical-native.json"
+    },
+    {
+      "suite": "native_windows_sensor_rust",
+      "historical_positions": 5,
+      "current_suite_passed": 5,
+      "evidence": "historical-native.json"
+    }
+  ],
+  "modules": [
+    "standard",
+    "scientific",
+    "algebra",
+    "calculus",
+    "linear-algebra",
+    "geometry",
+    "discrete-mathematics",
+    "programmer",
+    "converter",
+    "date-time",
+    "financial",
+    "investment",
+    "loans",
+    "tax",
+    "business",
+    "statistics",
+    "probability",
+    "simulation",
+    "optimization",
+    "physics-engineering",
+    "graph-lab",
+    "data-lab",
+    "math-notebook",
+    "formula-studio",
+    "automation-studio"
+  ],
+  "advanced_math": 2355,
+  "cli_wasm_math": 305,
+  "independent_finance": 577,
+  "finance_projections": 306,
+  "simulation_replays": 36,
+  "data_lab_groups": 23,
+  "physical_windows_ui_checks": 17,
+  "offline_examples": {
+    "science": 7,
+    "finance": 5
+  },
+  "dimensional": {
+    "valid": 17,
+    "rejected": 13
+  },
+  "browser": {
+    "historical": 272,
+    "local_passed": 272,
+    "hosted_passed": 272,
+    "node": 130,
+    "locales": [
+      "ar",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "pt-BR",
+      "zh-CN"
+    ],
+    "module_comparisons": 1050,
+    "intelligence_comparisons": 42,
+    "automation": {
+      "finance": "verified",
+      "business": "verified",
+      "statistics": "verified",
+      "science": "verified"
+    }
+  },
+  "line_coverage": {
+    "science": {
+      "covered": 6823,
+      "total": 7107,
+      "percent": 96.0
+    },
+    "finance": {
+      "covered": 6068,
+      "total": 6239,
+      "percent": 97.26
+    }
+  },
+  "update_scenarios": {
+    "historical": 34,
+    "revision": 20
+  },
+  "method": "Original positions are mapped into the maintained suites. Overlapping results are not summed."
+}

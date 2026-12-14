@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "version": "0.9.1",
+  "native_source_commit": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "historical_definition": "../updater/tests.json",
+  "historical_results": {
+    "total": 34,
+    "passed": 34
+  },
+  "revision_results": {
+    "total": 20,
+    "passed": 20
+  },
+  "historical": [
+    {
+      "id": 1,
+      "scenario": "Clean installation",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scenario": "Real update between versions",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scenario": "Authenticated mandatory update",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scenario": "Document preservation",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scenario": "Preference preservation",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "scenario": "No newer update",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#current_optional_and_persisted_key_recovery",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "scenario": "Tampered artifact",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#unsuccessful_transfers_never_create_a_block",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "scenario": "Tampered metadata",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#distinct_signatures_and_target_identity",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "scenario": "Invalid artifact signature",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#distinct_signatures_and_target_identity",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "scenario": "Untrusted signing key",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#distinct_signatures_and_target_identity",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "scenario": "Metadata replay",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#replay_downgrade_rotation_and_revocation",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "scenario": "Downgrade",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#current_optional_and_persisted_key_recovery",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "scenario": "Incompatible version or package",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#distinct_signatures_and_target_identity",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "scenario": "Incompatible architecture",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#distinct_signatures_and_target_identity",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "scenario": "Experimental channel",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#current_optional_and_persisted_key_recovery",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "scenario": "Incomplete release",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#distinct_signatures_and_target_identity",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "scenario": "DNS failure",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#unavailable_space_and_name_resolution",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "scenario": "Refused connection",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#concurrent_cancel_and_refused_connection",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "scenario": "Timeout",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#unsuccessful_transfers_never_create_a_block",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "scenario": "Interrupted download",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#unsuccessful_transfers_never_create_a_block",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "scenario": "Cancellation",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#concurrent_cancel_and_refused_connection",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "scenario": "Insufficient space",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#unavailable_space_and_name_resolution",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "scenario": "Failed installation",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#failed_installer_keeps_data_and_lock",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "scenario": "Restart during update",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "scenario": "Safe recovery",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "scenario": "Offline without authenticated block",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#signed_check_restart_offline_and_version_confirmation",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "scenario": "Offline with authenticated block",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "scenario": "Export under blocked policy",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "scenario": "Signing-key rotation",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#current_optional_and_persisted_key_recovery",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "scenario": "Revocation and trusted recovery",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#current_optional_and_persisted_key_recovery",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "scenario": "PWA update",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "web-pwa/chrome.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "scenario": "Version/cache consistency",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "web-pwa/chrome.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "scenario": "No mathematical transmission",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "scenario": "Network and security policies",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#redirects_are_confined",
+          "verified": true
+        },
+        {
+          "evidence": "native/tests.json#revoke_closes_metadata_and_partial_download_sockets",
+          "verified": true
+        },
+        {
+          "evidence": "network-policy.json",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "revision": [
+    {
+      "id": 1,
+      "scenario": "Offline startup without a remote request",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#revoke_closes_metadata_and_partial_download_sockets",
+          "verified": true
+        },
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scenario": "Offline startup with an authenticated mandatory floor",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#signed_check_restart_offline_and_version_confirmation",
+          "verified": true
+        },
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scenario": "Automatic discovery on granting online consent",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scenario": "Publication discovered during an active session",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "web/periodic.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scenario": "Mandatory update without a manual check",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        },
+        {
+          "evidence": "web/periodic.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "scenario": "Altered manifest cannot introduce a block",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#altered_manifest_and_unavailable_asset_have_distinct_results",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "scenario": "Missing artifact cannot introduce a block",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#altered_manifest_and_unavailable_asset_have_distinct_results",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "scenario": "Temporary network failure cannot introduce a block",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#concurrent_cancel_and_refused_connection",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "scenario": "Backoff suppresses extra checks",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#unsuccessful_transfers_never_create_a_block",
+          "verified": true
+        },
+        {
+          "evidence": "native/tests.json#altered_manifest_and_unavailable_asset_have_distinct_results",
+          "verified": true
+        },
+        {
+          "evidence": "web/scheduler.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "scenario": "Online and offline transitions",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#revoke_closes_metadata_and_partial_download_sockets",
+          "verified": true
+        },
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "scenario": "Entering offline closes a partial download and removes staging",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#revoke_closes_metadata_and_partial_download_sockets",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "scenario": "Automatic and manual requests share one active check",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#revoke_closes_metadata_and_partial_download_sockets",
+          "verified": true
+        },
+        {
+          "evidence": "web/scheduler.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "scenario": "Stale permits and signed responses cannot overwrite a newer floor",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#revoke_closes_metadata_and_partial_download_sockets",
+          "verified": true
+        },
+        {
+          "evidence": "native/tests.json#concurrent_processes_observe_new_floor",
+          "verified": true
+        },
+        {
+          "evidence": "native/tests.json#storage_failure_preserves_only_a_previously_verified_floor",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "scenario": "Mandatory floor survives restart",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#signed_check_restart_offline_and_version_confirmation",
+          "verified": true
+        },
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "scenario": "Admitted work drains and data can be exported",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "web/scheduler.json",
+          "verified": true
+        },
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "scenario": "Real previous-to-candidate installation",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "scenario": "Interrupted update recovery",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        },
+        {
+          "evidence": "native/tests.json#failed_installer_keeps_data_and_lock",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "scenario": "Documents, preferences and synthetic credential survive",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "scenario": "Fixed GETs omit mathematical data and unnecessary identifiers",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#signed_check_restart_offline_and_version_confirmation",
+          "verified": true
+        },
+        {
+          "evidence": "windows/physical-upgrade.json",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "scenario": "A second live offline instance observes the authenticated minimum",
+      "status": "passed",
+      "checks": [
+        {
+          "evidence": "native/tests.json#concurrent_processes_observe_new_floor",
+          "verified": true
+        },
+        {
+          "evidence": "web/after.json",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "scope": "Coverage by method is explicit in each referenced receipt. Empty or missing receipts leave a case pending."
+}

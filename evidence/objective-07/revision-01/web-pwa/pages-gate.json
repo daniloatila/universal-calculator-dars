@@ -1,0 +1,41 @@
+{
+  "package_source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "verification_commit": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "source_difference": [
+    "evidence/objective-07/revision-01/sbom/components.cdx.json"
+  ],
+  "workflow": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792",
+  "required_checks": [
+    {
+      "name": "security",
+      "conclusion": "success",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661300511",
+      "completed_at": "2026-12-14T13:03:38Z"
+    },
+    {
+      "name": "verify (ubuntu-latest)",
+      "conclusion": "success",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661301323",
+      "completed_at": "2026-12-14T13:20:56Z"
+    },
+    {
+      "name": "verify (macos-latest)",
+      "conclusion": "success",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661301005",
+      "completed_at": "2026-12-14T13:15:54Z"
+    },
+    {
+      "name": "verify (windows-latest)",
+      "conclusion": "success",
+      "html_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661301247",
+      "completed_at": "2026-12-14T13:12:07Z"
+    }
+  ],
+  "signed_browser_step": {
+    "name": "Verify automatic signed discovery on consent and during an active session",
+    "conclusion": "success",
+    "completed_at": "2026-12-14T13:12:02Z"
+  },
+  "review_installation": "../windows/physical-upgrade.json",
+  "exact_frontend_preflight": "pages-preflight.json"
+}

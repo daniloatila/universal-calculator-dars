@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "repository": "daniloatila/universal-calculator-dars",
+  "branch": "codex/objective-07-distribution-updates",
+  "commit": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "run_id": 49291863792,
+  "run_attempt": 1,
+  "windows_job_id": 151661301247,
+  "windows_job_conclusion": "success",
+  "artifact_id": 16755705090,
+  "archive_sha256": "7873acd82f5ec51a0dd9aff9a279f4e9c197573a95944f4a7247e9cde4aeaabe",
+  "archive_bytes": 8696511,
+  "retention_expires_utc": "2026-12-15T13:12:03Z",
+  "target": "windows-x64",
+  "exe_sha256": "2cc8d00c66d1e400da3451550a5f7cb9b068a76aac8c251ddcce15ee89d0abda",
+  "exe_bytes": 26853376,
+  "exe_version": "0.9.1",
+  "pe_machine": "AMD64 (0x8664)",
+  "signature_status": "NotSigned",
+  "packaged_wasm_receipt_count": 22,
+  "packaged_wasm_receipt": [
+    {
+      "name": "dars_tool_wasm_bg-BiIs4bAI.wasm",
+      "sha256": "516ac6b1d1659fe36ac93f6a8fc009e122af0cad480472d825ddc588035c130d"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BR09oZeG.wasm",
+      "sha256": "03394cd5fd1150794f718ce37248e226bcca5e7302ec792ffdf666460607bada"
+    },
+    {
+      "name": "dars_tool_wasm_bg-BtCdIG6x.wasm",
+      "sha256": "197ce8b5b9f9a9e117078641c5db0bd2a000b6f66a51869cbe2827737b0da4cd"
+    },
+    {
+      "name": "dars_tool_wasm_bg-C7EW_1ho.wasm",
+      "sha256": "bb1898a342c606ca74ac43d4e841b6f2e1459aa05927719e974aa10b17f09233"
+    },
+    {
+      "name": "dars_tool_wasm_bg-C9CnrJYt.wasm",
+      "sha256": "f8fd742c84d53b514ed0c6554087decdd8c4286cd70d7134e5ea7a57ca804629"
+    },
+    {
+      "name": "dars_tool_wasm_bg-Cbd-fTcW.wasm",
+      "sha256": "24e2c5348133ed41927d25a48b780c51af167b13e403fe65913e6bab2f8a3c54"
+    },
+    {
+      "name": "dars_tool_wasm_bg-Cd8Qrpq6.wasm",
+      "sha256": "7b407216e08171c546560c7cabe788e08e6f8024785359ad5ba50e15cd1b9258"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CDmnV0Rs.wasm",
+      "sha256": "8e71ae864153c7fc506d12eaa9b11d1767a983fa1c4f19c422c47df579c7fed1"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CgfoTAOj.wasm",
+      "sha256": "0a9cced3f92d44220ad00809754f5fb94d45c35ecf8c2848ca2c2e49cd2ed0f7"
+    },
+    {
+      "name": "dars_tool_wasm_bg-CIHN16rn.wasm",
+      "sha256": "61375f827d31b807c77c1ffbf06fba6262954ddfa3a415d28a9897c7500fb2b7"
+    },
+    {
+      "name": "dars_tool_wasm_bg-COFH9cNR.wasm",
+      "sha256": "cabcba6514dd0c685d774123fda7d4d94df8f77c6a5b3658a8ab64436f858129"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DjW0c1ip.wasm",
+      "sha256": "7d1abe275ce27b6065202fefb6c7856525b477f43ce99cf10e572d8e487d8e6a"
+    },
+    {
+      "name": "dars_tool_wasm_bg-dn76C-9B.wasm",
+      "sha256": "f80513ce2160e4f5acbe6e971baf835527fe3e8437fd7b2932f3b376af57c76a"
+    },
+    {
+      "name": "dars_tool_wasm_bg-Dp73GHLZ.wasm",
+      "sha256": "4252deb0685f11fc7bef7a3f636fcb30adfeea72be9c01f7e6be206f951378df"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DPQMjSx8.wasm",
+      "sha256": "0af0a44c4dce46415d38f42aa505faa099ad392750c07ad5540c4a45e11fbd10"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DSEr3VJp.wasm",
+      "sha256": "b386432452338fe03f1704bc67d6ca908b2a31f68ed2ece5d016363924c8ee68"
+    },
+    {
+      "name": "dars_tool_wasm_bg-DTILyX9h.wasm",
+      "sha256": "140c999981771aefb339c9bb8efefebdf9c620f84dc9676f94b8ad6172d2d6b6"
+    },
+    {
+      "name": "dars_tool_wasm_bg-EMU-gycl.wasm",
+      "sha256": "24597cb6d6a8e36eca448432e35406328b3edca5e54892dbcf29f02bb20c25b1"
+    },
+    {
+      "name": "dars_tool_wasm_bg-uvRW86K9.wasm",
+      "sha256": "2be87c49ca491600de324d16afe683a94411116cf0c0afd9f0c3cc898753a114"
+    },
+    {
+      "name": "dars_tool_wasm_bg-wcQtYKKV.wasm",
+      "sha256": "913dc9995ea4bb3a87aec0c418239fd7ae500b330879dc4f390b306017ac4520"
+    },
+    {
+      "name": "dars_tool_wasm_bg-X8fIyBuh.wasm",
+      "sha256": "4651268a49200994908b1fd94f21d6d73ee1fd3dc7aff9f9241159ec6fb6cc91"
+    },
+    {
+      "name": "dars_wasm_bg--pSH2kVM.wasm",
+      "sha256": "6195c6344c9b150e657b1069a353525add69ce61e34f80d4009cddddaeb25f7d"
+    }
+  ],
+  "checked_at_utc": "2026-12-14T13:12:14.7328317Z"
+}

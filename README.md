@@ -6,7 +6,7 @@
 
 DARS is a local-first computation platform by Danilo Átila. The 0.9.1 development candidate packages 25 workspaces for desktop, mobile and web verification. Rust computes the results, including exact rational table aggregates and reproducible seeded simulations. Each record carries the method, inputs and applicable limits. [Data Lab revision](evidence/objective-05/revision-01/REPORT.md) · [Objective 05](evidence/objective-05/REPORT.md)
 
-The finance demo runs its sample calculations in the browser. [Open the development demo](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance) · [Distribution tests and platform matrix](evidence/objective-07/REPORT.md)
+The finance demo runs its sample calculations in the browser. The desktop app starts offline. On an installation with a provisioned update channel, granting online access enables periodic checks for signed updates. [Open the development demo](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance) · [0.9.1 corrective review](evidence/objective-07/revision-01/REPORT.md) · [Update timing and consent](evidence/objective-07/revision-01/update-scheduling.md)
 
 Search for a workspace by name or description. In a science workspace, select an operation and load its example to inspect the result and Calculation Proof.
 

@@ -1,0 +1,22 @@
+{
+  "package_source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "verification_commit": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "difference": [
+    "evidence/objective-07/revision-01/sbom/components.cdx.json"
+  ],
+  "scoped_paths": [
+    "apps",
+    "crates",
+    "Cargo.toml",
+    "Cargo.lock",
+    "rust-toolchain.toml",
+    "schemas",
+    "sdk",
+    "scripts",
+    ".github"
+  ],
+  "identical_git_entries": 418,
+  "identical_tree_entries_sha256": "2d7ea249e0aedca699ccdb89454d75557af4f175a4bbfb0c114000cce04814a3",
+  "method": "Only the generated dependency inventory differs between the package and verification commits. Both use the same Serde 1.0.230 lockfile. The digest covers the scoped Git paths, object types, modes and blob IDs.",
+  "limits": "Package and runtime measurements retain their original archive, byte hash and source. Separate builds can produce different bytes."
+}

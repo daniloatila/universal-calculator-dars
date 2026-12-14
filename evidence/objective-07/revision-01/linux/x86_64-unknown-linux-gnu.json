@@ -1,0 +1,140 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "commit": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291027853/job/151662758859",
+  "conclusion": "success",
+  "artifact_id": 16754460352,
+  "archive_digest_github": "sha256:8ed8246e6b20bd579758dc9bd4ae9be08ecf551a1d5dc3cc691bbdb93ab8d532",
+  "artifact_manifest_sha256": "815a535ca439bb9e2395e00a897f34c9ad07a75cef1fda6726767a2fd37bdafc",
+  "files": [
+    {
+      "name": "Universal Calculator (DARS)-0.9.1-1.x86_64.rpm",
+      "bytes": 8493916,
+      "sha256": "f4182ddc234c38c43ff2ebd793b9bfd56084fe1c38d69f3ca51a1f777436af8a"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.1_amd64.AppImage",
+      "bytes": 86743544,
+      "sha256": "44c2ed2ef26d45700361f044c509e537393867d618fc3cb0a96262aae26b05e8"
+    },
+    {
+      "name": "Universal Calculator (DARS)_0.9.1_amd64.deb",
+      "bytes": 8487836,
+      "sha256": "553462e92c617820e507f9e61b3ea4a679f77c29e237e63867456c471f08c9f0"
+    },
+    {
+      "name": "appimage-linux-screen.png",
+      "bytes": 56900,
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "name": "appimage-linux.json",
+      "bytes": 163,
+      "sha256": "3314c125c0b5c57154ca7021234399f496c46ad45e361d215531f98cbea8cf92"
+    },
+    {
+      "name": "appimage-linux.png",
+      "bytes": 54789,
+      "sha256": "6f3e804a12e833d7b87cb843529e5cec493cd1da63d136ad402ba94e25a42ceb"
+    },
+    {
+      "name": "fedora-rpm.json",
+      "bytes": 378,
+      "sha256": "0a8fc91f8cce8a89bb7dc62e81e5195af165001603acf052819de1dbe0d078b2"
+    },
+    {
+      "name": "installed-linux-screen.png",
+      "bytes": 56900,
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "name": "installed-linux.json",
+      "bytes": 166,
+      "sha256": "6f7ec970bf5b9e616610d773caf20e148afd458836c78150e8ac04d5dbc35b26"
+    },
+    {
+      "name": "installed-linux.png",
+      "bytes": 54799,
+      "sha256": "14ffa5b83c4c44179abee687f0d99a709c9599e3d2a05b57bc979476c9005f77"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 699,
+      "sha256": "ebd9bcdce49a76278fadb71e62c38a1aec544df0a506d6aa2c12723e0761db02"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "deb": [
+        "install",
+        "native-window",
+        "calculate-6-times-7",
+        "desktop-entry",
+        "uninstall"
+      ],
+      "rpm": [
+        "metadata"
+      ],
+      "appimage": [
+        "extract",
+        "native-window",
+        "calculate-6-times-7"
+      ],
+      "rendered": {
+        "deb": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "root-crop"
+        },
+        "appimage": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        }
+      },
+      "distribution": "Ubuntu 24.04.5 LTS"
+    },
+    "fedora-rpm.json": {
+      "schema": 1,
+      "userspace": "Fedora Linux 44",
+      "isolation": "OCI container on hosted Ubuntu",
+      "image": "registry.fedoraproject.org/fedora@sha256:d679bc1a27b03f6ef411f3dc3864ee5823c5ef4275a6992fe59e1d38e58547d3",
+      "machine": "x86_64",
+      "rpm": [
+        "package identity",
+        "dnf install",
+        "RPM verification",
+        "dynamic libraries resolved",
+        "dnf remove"
+      ]
+    }
+  },
+  "inspected_binary_headers": {
+    "appimage_launcher": {
+      "architecture": "x86_64"
+    }
+  },
+  "captures": [
+    {
+      "path": "linux/captures/x86_64-unknown-linux-gnu/appimage-linux-screen.png",
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "path": "linux/captures/x86_64-unknown-linux-gnu/appimage-linux.png",
+      "sha256": "6f3e804a12e833d7b87cb843529e5cec493cd1da63d136ad402ba94e25a42ceb"
+    },
+    {
+      "path": "linux/captures/x86_64-unknown-linux-gnu/installed-linux-screen.png",
+      "sha256": "07f548bae9c38c844598956107875044491dc02f0e3c88958c69a5f8ead8ce14"
+    },
+    {
+      "path": "linux/captures/x86_64-unknown-linux-gnu/installed-linux.png",
+      "sha256": "14ffa5b83c4c44179abee687f0d99a709c9599e3d2a05b57bc979476c9005f77"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 
 PUBLIC = Path(__file__).resolve().parents[1]
@@ -33,7 +34,11 @@ def digest(path):
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    content = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    with tempfile.TemporaryDirectory(dir=path.parent) as staging:
+        pending = Path(staging) / path.name
+        pending.write_text(content, encoding="utf-8", newline="\n")
+        pending.replace(path)
 
 
 def run_metadata(run_id):

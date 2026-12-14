@@ -1,0 +1,137 @@
+{
+  "stage": "after",
+  "browser": "158.0.8127.109",
+  "runtime_sha256": "989d6bea44ee8d22461adf5eab49e65d5917d0d21c7c0b565d645bcb7825dab0",
+  "method": "Chromium, exact frontend assets and real Rust updater. Test-only stdio substitutes for Tauri IPC. Ephemeral Ed25519 delegation, loopback HTTP, temporary journal. No installer execution.",
+  "artifact": "inert signed fixture",
+  "fixture": {
+    "available": "0.9.2",
+    "bytes": 30,
+    "installed": "0.9.1",
+    "ready": true,
+    "sha256": "e22ef6d07e273a2c92add7e35063cb9345bf0e18e2e83e49935c9dd37987481e"
+  },
+  "initial_offline_requests": 0,
+  "manual_update_clicks": 0,
+  "automatic_discovery": true,
+  "clock": "immediate on restored connectivity after consent",
+  "actions": [
+    {
+      "instance": 1,
+      "action": "status",
+      "offline": true,
+      "state": "current",
+      "blocked": false
+    },
+    {
+      "instance": 1,
+      "action": "setMode",
+      "offline": true,
+      "state": "current",
+      "blocked": false
+    },
+    {
+      "instance": 2,
+      "action": "status",
+      "offline": true,
+      "state": "current",
+      "blocked": false
+    },
+    {
+      "instance": 2,
+      "action": "setMode",
+      "offline": true,
+      "state": "current",
+      "blocked": false
+    },
+    {
+      "instance": 1,
+      "action": "setMode",
+      "offline": false,
+      "state": "current",
+      "blocked": false
+    },
+    {
+      "instance": 1,
+      "action": "check",
+      "offline": false,
+      "state": "mandatory",
+      "blocked": true
+    },
+    {
+      "instance": 1,
+      "action": "status",
+      "offline": true,
+      "state": "blocked",
+      "blocked": true
+    },
+    {
+      "instance": 2,
+      "action": "status",
+      "offline": true,
+      "state": "blocked",
+      "blocked": true
+    },
+    {
+      "instance": 1,
+      "action": "setMode",
+      "offline": true,
+      "state": "blocked",
+      "blocked": true
+    },
+    {
+      "instance": 3,
+      "action": "status",
+      "offline": true,
+      "state": "blocked",
+      "blocked": true
+    },
+    {
+      "instance": 3,
+      "action": "setMode",
+      "offline": true,
+      "state": "blocked",
+      "blocked": true
+    },
+    {
+      "instance": 3,
+      "action": "setMode",
+      "offline": false,
+      "state": "blocked",
+      "blocked": true
+    },
+    {
+      "instance": 3,
+      "action": "check",
+      "offline": false,
+      "state": "current",
+      "blocked": false
+    },
+    {
+      "instance": 3,
+      "action": "status",
+      "offline": true,
+      "state": "current",
+      "blocked": false
+    },
+    {
+      "instance": 2,
+      "action": "status",
+      "offline": true,
+      "state": "current",
+      "blocked": false
+    }
+  ],
+  "requests": [
+    "GET /latest/download/dars-stable-update-v1.json HTTP/1.1",
+    "GET /download/v0.9.2/dars-0.9.2-windows-x64-setup.exe HTTP/1.1",
+    "GET /latest/download/dars-stable-update-v1.json HTTP/1.1"
+  ],
+  "proof_export": "42",
+  "admitted_worker_result_delivered_after_block": true,
+  "draft_preserved": "12345+",
+  "second_offline_instance_observed_block": true,
+  "reopened_offline_blocked": true,
+  "higher_epoch_recovery_result": "21",
+  "external_origins": []
+}

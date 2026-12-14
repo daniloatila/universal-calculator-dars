@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "objective": "07",
+  "version": "0.9.1",
+  "status": "READY_FOR_REVIEW",
+  "review_branch": "codex/objective-07-distribution-updates",
+  "audited_source_commit": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "verification_commit": "d77e0da44f206489232efefea62de1b4d0d1a820",
+  "source_equivalence": "source-identity.json",
+  "source_checks": {
+    "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+    "run": 49291863792,
+    "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792",
+    "jobs": {
+      "security": {
+        "conclusion": "success",
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661300511"
+      },
+      "verify (macos-latest)": {
+        "conclusion": "success",
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661301005"
+      },
+      "verify (windows-latest)": {
+        "conclusion": "success",
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661301247"
+      },
+      "verify (ubuntu-latest)": {
+        "conclusion": "success",
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49291863792/job/151661301323"
+      }
+    }
+  },
+  "previous_main": "e467101260980beeb3f5f5840e4ba5529a8ca7d1",
+  "security_main": "ccb15673f2d9013ee32c71770eb89a3da4deee39",
+  "sync_from_main": {
+    "merge_commit": "e772f3b8d00cd60b6a373303d2ee4cc84f0f18bf",
+    "unchanged_verified_tree": "f5c59f75a8b9807b1521833a78e2c23394b436c5"
+  },
+  "main_pull_request": "https://github.com/daniloatila/universal-calculator-dars/pull/1",
+  "withdrawn_dependencies_pull_request": "https://github.com/daniloatila/universal-calculator-dars/pull/2",
+  "previous_objectives": {
+    "01": {
+      "status": "APPROVED",
+      "score": 95
+    },
+    "02": {
+      "status": "APPROVED",
+      "score": 95
+    },
+    "03": {
+      "status": "APPROVED",
+      "score": 95
+    },
+    "04": {
+      "status": "APPROVED",
+      "score": 95
+    },
+    "05": {
+      "status": "APPROVED",
+      "score": 95
+    },
+    "06": {
+      "status": "APPROVED",
+      "score": 95
+    }
+  },
+  "objective_08": "NOT_STARTED",
+  "acceptance_evidence": [
+    "findings.json",
+    "main-security-hotfix.json",
+    "updater-regression.json",
+    "network-policy.json",
+    "tests.json",
+    "benchmarks.json",
+    "artifact-manifest.json",
+    "platform-matrix.json",
+    "security.md",
+    "compatibility.md"
+  ],
+  "delivery_checks": "On the delivered commit run python -B evidence/objective-07/revision-01/verify-acceptance.py --delivery RUN_ID. See reproduction.md for the Actions lookup.",
+  "external_or_open_criteria": [
+    "official updater roots and private custody",
+    "production OS signatures, notarization and store enrollment",
+    "physical mobile and ChromeOS hardware",
+    "under 100 MB incremental physical RAM",
+    "trained-model AI inference"
+  ],
+  "stable_release_published": false
+}
