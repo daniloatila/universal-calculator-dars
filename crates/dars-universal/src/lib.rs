@@ -41,6 +41,8 @@ mod simulation;
 mod statistics;
 
 #[cfg(any(feature = "statistics", feature = "probability"))]
+mod decimal_input;
+#[cfg(any(feature = "statistics", feature = "probability"))]
 mod discrete_tail;
 
 const SCHEMA: u8 = 1;

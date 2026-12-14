@@ -1,6 +1,6 @@
 [package]
 name = "dars-universal"
-version = "0.9.1"
+version = "1.0.0"
 edition = "2024"
 repository = "https://github.com/daniloatila/universal-calculator-dars"
 license = "Apache-2.0"
@@ -27,7 +27,7 @@ business = ["finance"]
 finance = ["dep:jiff", "dep:num-bigint", "dep:num-integer", "dep:num-rational", "dep:num-traits"]
 
 statistics = ["serde_json/raw_value", "dep:nalgebra", "dep:num-bigint", "dep:num-rational", "dep:num-traits", "dep:statrs"]
-probability = ["dep:statrs", "dep:libm"]
+probability = ["dep:statrs", "dep:libm", "serde_json/raw_value", "dep:num-bigint", "dep:num-rational", "dep:num-traits"]
 simulation = ["probability", "dep:libm", "serde_json/raw_value"]
 optimization = ["calculus"]
 physics-engineering = ["converter"]

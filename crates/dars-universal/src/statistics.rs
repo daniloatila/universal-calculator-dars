@@ -61,48 +61,7 @@ fn decimal(source: &str) -> Checked<Rational> {
     if source.len() > 72 {
         return Err(MathError::Limit);
     }
-    let negative = source.starts_with('-');
-    let text = source.strip_prefix(['+', '-']).unwrap_or(source);
-    let (body, exponent) = if let Some((body, exponent)) = text.split_once(['e', 'E']) {
-        if exponent.is_empty()
-            || !exponent
-                .trim_start_matches(['+', '-'])
-                .bytes()
-                .all(|b| b.is_ascii_digit())
-        {
-            return Err(MathError::InvalidInput);
-        }
-        (body, exponent.parse::<i32>().map_err(|_| MathError::Limit)?)
-    } else {
-        (text, 0)
-    };
-    let (whole, fraction) = body.split_once('.').unwrap_or((body, ""));
-    let count = whole.len() + fraction.len();
-    if count == 0
-        || !whole
-            .bytes()
-            .chain(fraction.bytes())
-            .all(|b| b.is_ascii_digit())
-    {
-        return Err(MathError::InvalidInput);
-    }
-    if count > 48 || exponent.unsigned_abs() > 100 {
-        return Err(MathError::Limit);
-    }
-    let numerator = BigInt::parse_bytes(format!("{whole}{fraction}").as_bytes(), 10)
-        .ok_or(MathError::InvalidInput)?;
-    let signed = if negative { -numerator } else { numerator };
-    let power = exponent - fraction.len() as i32;
-    let factor = BigInt::from(10).pow(power.unsigned_abs());
-    let value = if power < 0 {
-        Rational::new(signed, factor)
-    } else {
-        Rational::from_integer(signed * factor)
-    };
-    if value.abs() > Rational::from_integer(BigInt::from(10).pow(100)) {
-        return Err(MathError::Limit);
-    }
-    Ok(value)
+    crate::decimal_input::decimal(source, 48, 100)
 }
 
 fn scalar(raw: &RawValue) -> Checked<Rational> {

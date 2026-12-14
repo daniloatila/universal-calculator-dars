@@ -1,6 +1,8 @@
 use crate::{Computation, Exactness, MathError, discrete_tail};
+use num_rational::BigRational;
+use num_traits::{One, Signed, ToPrimitive};
 use serde::{Deserialize, Deserializer, Serialize, de};
-use serde_json::{Map, Value, json};
+use serde_json::{Map, Value, json, value::RawValue};
 use statrs::{distribution as d, statistics::Distribution};
 use std::collections::BTreeMap;
 
@@ -12,16 +14,54 @@ const SEARCH_INTEGER: i64 = 1_000_000_000_000_000;
 const MAX_OUTPUT_SAMPLES: usize = 128;
 const MAX_PLOT_POINTS: usize = 129;
 
-pub(super) fn number(value: &Value) -> Checked<f64> {
-    let number = value
-        .as_f64()
-        .or_else(|| {
-            let text = value.as_str()?;
-            (text.len() <= 96)
-                .then(|| text.parse::<f64>().ok())
-                .flatten()
-        })
-        .ok_or(MathError::InvalidInput)?;
+/// Preserve the submitted decimal token. Deserializing into Value first can
+/// silently turn a nonzero JSON number such as 1e-500 into 0.0.
+pub(super) struct Scalar(String);
+
+impl<'de> Deserialize<'de> for Scalar {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let raw = Box::<RawValue>::deserialize(deserializer)?;
+        let text = if raw.get().starts_with('"') {
+            serde_json::from_str(raw.get()).map_err(de::Error::custom)?
+        } else {
+            raw.get().to_owned()
+        };
+        Ok(Self(text))
+    }
+}
+
+impl Scalar {
+    fn exact(&self) -> Checked<BigRational> {
+        number(self)?;
+        // 96 bytes can shift a nonzero significand by at most 95 places
+        // before the 1e-100..1e100 magnitude check becomes decisive.
+        crate::decimal_input::decimal(&self.0, 96, 196)
+    }
+
+    fn unit(&self) -> Checked<BigRational> {
+        let value = self.exact()?;
+        if value.is_negative() || value > BigRational::one() {
+            return Err(MathError::Domain);
+        }
+        Ok(value)
+    }
+
+    fn probability(&self) -> Checked<f64> {
+        let value = self.unit()?;
+        let rounded = value.to_f64().ok_or(MathError::Limit)?;
+        if rounded == 1.0 && !value.is_one() {
+            return Err(MathError::Limit);
+        }
+        Ok(rounded)
+    }
+}
+
+pub(super) fn number(value: &Scalar) -> Checked<f64> {
+    let text = &value.0;
+    if text.len() > 96 {
+        return Err(MathError::Limit);
+    }
+    let number = text.parse::<f64>().map_err(|_| MathError::InvalidInput)?;
     if !number.is_finite() {
         return Err(MathError::Domain);
     }
@@ -29,22 +69,24 @@ pub(super) fn number(value: &Value) -> Checked<f64> {
         return Err(MathError::Limit);
     }
     if number == 0.0
-        && value.as_str().is_some_and(|text| {
-            text.split(['e', 'E'])
-                .next()
-                .is_some_and(|digits| digits.bytes().any(|b| (b'1'..=b'9').contains(&b)))
-        })
+        && text
+            .split(['e', 'E'])
+            .next()
+            .is_some_and(|digits| digits.bytes().any(|b| (b'1'..=b'9').contains(&b)))
     {
         return Err(MathError::Limit);
     }
     Ok(number)
 }
 
-pub(super) fn integer(value: &Value, min: u64, max: u64) -> Checked<u64> {
+pub(super) fn integer(value: &Scalar, min: u64, max: u64) -> Checked<u64> {
+    if value.0.len() > 20 {
+        return Err(MathError::InvalidInput);
+    }
     let value = value
-        .as_u64()
-        .or_else(|| value.as_str().filter(|text| text.len() <= 20)?.parse().ok())
-        .ok_or(MathError::InvalidInput)?;
+        .0
+        .parse::<u64>()
+        .map_err(|_| MathError::InvalidInput)?;
     if value < min {
         return Err(MathError::Domain);
     }
@@ -54,15 +96,8 @@ pub(super) fn integer(value: &Value, min: u64, max: u64) -> Checked<u64> {
     Ok(value)
 }
 
-fn required<'a>(values: &'a Map<String, Value>, key: &str) -> Checked<&'a Value> {
+fn required<'a>(values: &'a BTreeMap<String, Scalar>, key: &str) -> Checked<&'a Scalar> {
     values.get(key).ok_or(MathError::InvalidInput)
-}
-
-pub(super) fn probability(value: f64) -> Checked<f64> {
-    (0.0..=1.0)
-        .contains(&value)
-        .then_some(value)
-        .ok_or(MathError::Domain)
 }
 
 fn positive(value: f64) -> Checked<f64> {
@@ -78,7 +113,7 @@ fn shape(value: f64) -> Checked<f64> {
 }
 
 /// The nested recipe is replayable and must not depend on duplicate-key precedence.
-pub(super) struct Parameters(pub(super) Map<String, Value>);
+pub(super) struct Parameters(pub(super) BTreeMap<String, Scalar>);
 
 impl<'de> Deserialize<'de> for Parameters {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -89,7 +124,7 @@ impl<'de> Deserialize<'de> for Parameters {
                 f.write_str("unique distribution parameters")
             }
             fn visit_map<M: de::MapAccess<'de>>(self, mut map: M) -> Result<Parameters, M::Error> {
-                let mut result = Map::new();
+                let mut result = BTreeMap::new();
                 while let Some((key, value)) = map.next_entry()? {
                     if result.len() >= 3 || result.insert(key, value).is_some() {
                         return Err(de::Error::custom(
@@ -219,9 +254,9 @@ impl Model {
         }
     }
 
-    pub(super) fn new(name: &str, params: &Map<String, Value>) -> Checked<Self> {
+    pub(super) fn new(name: &str, params: &BTreeMap<String, Scalar>) -> Checked<Self> {
         let v = |key| number(required(params, key)?);
-        let p = || probability(v("p")?);
+        let p = || required(params, "p")?.probability();
         let i = |key, max| integer(required(params, key)?, 0, max);
         let real = |law: Box<dyn RealLaw>, sampling| Self {
             law: Law::Real(law),
@@ -322,7 +357,10 @@ impl Model {
             }
             "discrete_uniform" => {
                 let (lo, hi) = (v("minimum")?, v("maximum")?);
-                if lo.fract() != 0.0 || hi.fract() != 0.0 || lo > hi {
+                if !required(params, "minimum")?.exact()?.is_integer()
+                    || !required(params, "maximum")?.exact()?.is_integer()
+                    || lo > hi
+                {
                     return Err(MathError::Domain);
                 }
                 if lo.abs().max(hi.abs()) > 1e9 {
@@ -509,6 +547,18 @@ impl Model {
             f64::from(!upper)
         } else {
             match (&self.law, &self.sampling) {
+                (_, Sampling::Exponential(rate)) => {
+                    if upper {
+                        libm::exp(-rate * x)
+                    } else {
+                        -libm::expm1(-rate * x)
+                    }
+                }
+                // Pr[X > k] = P(k+1, lambda). Compute this lower regularized
+                // gamma directly, even when Pr[X <= k] rounds to one.
+                (_, Sampling::Poisson(rate)) if *rate <= 1e-4 => {
+                    small_gamma_tail(x.floor() + 1.0, *rate, !upper)
+                }
                 (_, Sampling::Weibull { shape, scale }) => {
                     let power = libm::pow(x / scale, *shape);
                     if upper {
@@ -567,6 +617,50 @@ impl Model {
             return Err(MathError::NoConvergence);
         }
         Ok(y.clamp(0.0, 1.0))
+    }
+
+    fn query(&self, raw: &Scalar) -> Checked<f64> {
+        let x = number(raw)?;
+        if self.discrete() && x.fract() == 0.0 && !raw.exact()?.is_integer() {
+            // Rounding across a CDF jump can change the event itself.
+            return Err(MathError::Limit);
+        }
+        Ok(x)
+    }
+
+    fn interval(&self, lo: f64, hi: f64) -> Checked<f64> {
+        match self.sampling {
+            Sampling::Uniform(min, max) => {
+                return Ok((hi.min(max) - lo.max(min)).max(0.0) / (max - min));
+            }
+            Sampling::Exponential(rate) => {
+                let left = lo.max(0.0);
+                return Ok(libm::exp(-rate * left) * -libm::expm1(-rate * (hi.max(left) - left)));
+            }
+            Sampling::Normal { mean, sd } => {
+                let width = (hi - lo) / sd;
+                let z = (lo.midpoint(hi) - mean) / sd;
+                if width * (1.0 + z.abs()) <= 1e-4 {
+                    // Integrate the normal density about the midpoint. The
+                    // first omitted relative term is O((width * (1+|z|))^4).
+                    // This avoids subtracting two indistinguishable CDFs.
+                    if z.abs() > 40.0 {
+                        return Ok(0.0);
+                    }
+                    let correction = (z * z - 1.0) * width * width / 24.0;
+                    let phi = libm::exp(-0.5 * z * z) / libm::sqrt(2.0 * std::f64::consts::PI);
+                    return Ok(width * phi * (1.0 + correction));
+                }
+            }
+            _ => {}
+        }
+        let before = if self.discrete() { lo.ceil() - 1.0 } else { lo };
+        let lower_cdf = self.tail(before, false)?;
+        if lower_cdf > 0.5 {
+            Ok(self.tail(before, true)? - self.tail(hi, true)?)
+        } else {
+            Ok(self.tail(hi, false)? - lower_cdf)
+        }
     }
 
     fn quantile(&self, p: f64) -> Checked<f64> {
@@ -791,13 +885,13 @@ impl Pcg {
 struct Request {
     distribution: String,
     parameters: Parameters,
-    x: Option<Value>,
-    lower: Option<Value>,
-    upper: Option<Value>,
-    probability: Option<Value>,
-    sample_count: Option<Value>,
-    seed: Option<Value>,
-    plot_points: Option<Value>,
+    x: Option<Scalar>,
+    lower: Option<Scalar>,
+    upper: Option<Scalar>,
+    probability: Option<Scalar>,
+    sample_count: Option<Scalar>,
+    seed: Option<Scalar>,
+    plot_points: Option<Scalar>,
 }
 
 #[derive(Serialize)]
@@ -820,7 +914,7 @@ fn distribution(input: &str) -> Checked<(Value, Vec<String>, BTreeMap<String, St
     let mut result = json!({"distribution":request.distribution, "kind":if model.discrete() { "discrete" } else { "continuous" }, "mean":mean, "variance":variance});
     let mut constraints = vec!["CDF = P(X <= x); survival = P(X > x). For continuous laws, a density is not a point probability.".into()];
     let mut variables = BTreeMap::from([("distribution".into(), request.distribution)]);
-    if let Some(x) = request.x.as_ref().map(number).transpose()? {
+    if let Some(x) = request.x.as_ref().map(|x| model.query(x)).transpose()? {
         let y = model.density(x);
         let key = if model.discrete() { "mass" } else { "density" };
         if !y.is_finite() {
@@ -833,35 +927,34 @@ fn distribution(input: &str) -> Checked<(Value, Vec<String>, BTreeMap<String, St
     }
     match (&request.lower, &request.upper) {
         (Some(lo), Some(hi)) => {
-            let (lo, hi) = (number(lo)?, number(hi)?);
-            if lo > hi {
+            let (lo_value, hi_value) = (model.query(lo)?, model.query(hi)?);
+            if lo_value > hi_value {
                 return Err(MathError::Domain);
             }
-            let before = if model.discrete() {
-                lo.ceil() - 1.0
-            } else {
-                lo
-            };
-            let lower_cdf = model.tail(before, false)?;
-            let mass = if lower_cdf > 0.5 {
-                model.tail(before, true)? - model.tail(hi, true)?
-            } else {
-                model.tail(hi, false)? - lower_cdf
-            };
+            if lo_value == hi_value && lo.exact()? != hi.exact()? {
+                return Err(MathError::Limit);
+            }
+            let (lo, hi) = (lo_value, hi_value);
+            let mass = model.interval(lo, hi)?;
             if !(-1e-12..=1.0 + 1e-12).contains(&mass) {
                 return Err(MathError::NoConvergence);
             }
             result["interval"] = json!({"lower":lo,"upper":hi,"probability":mass.clamp(0.0,1.0)});
             constraints.push(
-                "Interval bounds are inclusive. Upper-tail intervals subtract survival functions."
+                "Interval bounds are inclusive. Direct interval formulas or survival differences reduce cancellation."
                     .into(),
             );
         }
         (None, None) => {}
         _ => return Err(MathError::InvalidInput),
     }
-    if let Some(p) = request.probability.as_ref().map(number).transpose()? {
-        let x = model.quantile(probability(p)?)?;
+    if let Some(p) = request
+        .probability
+        .as_ref()
+        .map(Scalar::probability)
+        .transpose()?
+    {
+        let x = model.quantile(p)?;
         if !x.is_finite() {
             undefined.insert("quantile".into(), json!("infinite_support_endpoint"));
         }
@@ -932,33 +1025,36 @@ fn events(input: &str) -> Checked<Value> {
     #[derive(Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Events {
-        p_a: Value,
-        p_b: Value,
-        p_ab: Value,
+        p_a: Scalar,
+        p_b: Scalar,
+        p_ab: Scalar,
     }
     let request: Events = serde_json::from_str(input).map_err(|_| MathError::InvalidInput)?;
     let (a, b, joint) = (
-        probability(number(&request.p_a)?)?,
-        probability(number(&request.p_b)?)?,
-        probability(number(&request.p_ab)?)?,
+        request.p_a.unit()?,
+        request.p_b.unit()?,
+        request.p_ab.unit()?,
     );
-    let floor = (a - (1.0 - b)).max(0.0);
-    let ceil = a.min(b);
-    if joint < floor - 4.0 * f64::EPSILON
-        || joint > ceil
-        || (joint == 0.0 && floor > 4.0 * f64::EPSILON)
-    {
+    let one = BigRational::one();
+    let union = &a + &b - &joint;
+    if joint > a || joint > b || union > one {
         return Err(MathError::Domain);
     }
+    // Evaluate complements before rounding. Even when a rounds to 1.0 its
+    // complement can remain a perfectly representable positive probability.
+    let complement_a = (&one - &a).to_f64().ok_or(MathError::Limit)?;
+    let complement_b = (&one - &b).to_f64().ok_or(MathError::Limit)?;
+    let union = union.to_f64().ok_or(MathError::Limit)?;
+    let a = a.to_f64().ok_or(MathError::Limit)?;
+    let b = b.to_f64().ok_or(MathError::Limit)?;
+    let joint = joint.to_f64().ok_or(MathError::Limit)?;
     let product = a * b;
     let difference = (product - joint).abs();
     let scale = product.max(joint);
-    Ok(
-        json!({"p_a":a,"p_b":b,"intersection":joint,"union":(a + (b - joint)).min(1.0),
-        "complement_a":1.0-a,"complement_b":1.0-b,"a_given_b":(b>0.0).then(||joint/b),
+    Ok(json!({"p_a":a,"p_b":b,"intersection":joint,"union":union,
+        "complement_a":complement_a,"complement_b":complement_b,"a_given_b":(b>0.0).then(||joint/b),
         "b_given_a":(a>0.0).then(||joint/a),"independent":difference <= 4.0*f64::EPSILON*scale,
-        "bayes_a_given_b":(b>0.0 && a>0.0).then(||(joint/a)*a/b)}),
-    )
+        "bayes_a_given_b":(b>0.0 && a>0.0).then(||(joint/a)*a/b)}))
 }
 
 pub(super) fn evaluate(
@@ -1009,9 +1105,66 @@ mod tests {
     }
 
     #[test]
+    fn event_bounds_precede_rounding() {
+        for invalid in [
+            r#"{"p_a":1,"p_b":1e-20,"p_ab":0}"#,
+            r#"{"p_a":"1.000000000000000000001","p_b":0,"p_ab":0}"#,
+            r#"{"p_a":1e-20,"p_b":1,"p_ab":"0.0000000000000000000099999999999999999999"}"#,
+        ] {
+            assert!(matches!(events(invalid), Err(MathError::Domain)));
+        }
+        let value = events(r#"{"p_a":0.99999999999999999999,"p_b":1e-20,"p_ab":0}"#).unwrap();
+        assert_eq!(value["complement_a"], 1e-20);
+        assert_eq!(value["union"], 1.0);
+        assert!(events(r#"{"p_a":0.7,"p_b":0.6,"p_ab":0.3}"#).is_ok());
+    }
+
+    #[test]
+    fn numeric_tokens_cannot_cross_domain_boundaries() {
+        for invalid in [
+            r#"{"distribution":"poisson","parameters":{"lambda":1e-500},"x":0}"#,
+            r#"{"distribution":"bernoulli","parameters":{"p":0.9999999999999999999}}"#,
+            r#"{"distribution":"bernoulli","parameters":{"p":0.5},"x":0.9999999999999999999}"#,
+            r#"{"distribution":"normal","parameters":{"mean":0,"sd":1},"lower":1,"upper":"1.000000000000000001"}"#,
+        ] {
+            assert!(matches!(distribution(invalid), Err(MathError::Limit)));
+        }
+    }
+
+    #[test]
+    fn small_representable_probabilities_survive() {
+        for (request, field, expected) in [
+            (
+                r#"{"distribution":"poisson","parameters":{"lambda":1e-20},"x":0}"#,
+                "/point/survival",
+                1e-20,
+            ),
+            (
+                r#"{"distribution":"exponential","parameters":{"rate":1e-20},"x":1}"#,
+                "/point/cdf",
+                1e-20,
+            ),
+            (
+                r#"{"distribution":"normal","parameters":{"mean":0,"sd":1},"lower":0,"upper":1e-20}"#,
+                "/interval/probability",
+                3.989_422_804_014_327e-21,
+            ),
+            (
+                r#"{"distribution":"uniform","parameters":{"minimum":-1,"maximum":1},"lower":0,"upper":1e-20}"#,
+                "/interval/probability",
+                5e-21,
+            ),
+        ] {
+            let result = distribution(request).unwrap().0;
+            let actual = result.pointer(field).unwrap().as_f64().unwrap();
+            assert!((actual / expected - 1.0).abs() < 1e-12);
+        }
+    }
+
+    #[test]
     fn normal_tail_does_not_subtract_from_one() {
-        let params = json!({"mean":0,"sd":1});
-        let model = Model::new("normal", params.as_object().unwrap()).unwrap();
+        let params: Parameters = serde_json::from_str(r#"{"mean":0,"sd":1}"#).unwrap();
+        let model = Model::new("normal", &params.0).unwrap();
         assert_eq!(model.tail(0.0, false).unwrap(), 0.5);
         assert_eq!(model.tail(12.0, false).unwrap(), 1.0);
         assert!((model.tail(12.0, true).unwrap() / 1.776_482_112_077_679e-33 - 1.0).abs() < 1e-10);

@@ -1,4 +1,4 @@
-use crate::probability::{Model, Parameters, Pcg, integer, number};
+use crate::probability::{Model, Parameters, Pcg, Scalar, integer, number};
 use crate::{Computation, Exactness, MathError};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json, value::RawValue};
@@ -15,23 +15,23 @@ const MAX_MAGNITUDE: f64 = 1e140;
 #[serde(deny_unknown_fields)]
 struct Recipe {
     model: String,
-    seed: Option<Value>,
-    samples: Option<Value>,
-    threshold: Option<Value>,
-    confidence_level: Option<Value>,
-    bins: Option<Value>,
+    seed: Option<Scalar>,
+    samples: Option<Scalar>,
+    threshold: Option<Scalar>,
+    confidence_level: Option<Scalar>,
+    bins: Option<Scalar>,
     distribution: Option<String>,
     parameters: Option<Parameters>,
-    start: Option<Value>,
-    initial: Option<Value>,
-    contribution: Option<Value>,
-    drift: Option<Value>,
-    sd: Option<Value>,
-    volatility: Option<Value>,
-    shock: Option<Value>,
-    steps: Option<Value>,
+    start: Option<Scalar>,
+    initial: Option<Scalar>,
+    contribution: Option<Scalar>,
+    drift: Option<Scalar>,
+    sd: Option<Scalar>,
+    volatility: Option<Scalar>,
+    shock: Option<Scalar>,
+    steps: Option<Scalar>,
     risk_level: Option<Box<RawValue>>,
-    losses: Option<Vec<Value>>,
+    losses: Option<Vec<Scalar>>,
     currency: Option<String>,
 }
 
@@ -143,11 +143,11 @@ fn valid_outcome(x: f64) -> bool {
     x.is_finite() && x.abs() <= MAX_MAGNITUDE
 }
 
-fn required(value: &Option<Value>) -> Checked<&Value> {
+fn required(value: &Option<Scalar>) -> Checked<&Scalar> {
     value.as_ref().ok_or(MathError::InvalidInput)
 }
 
-fn default_number(value: &Option<Value>, default: f64) -> Checked<f64> {
+fn default_number(value: &Option<Scalar>, default: f64) -> Checked<f64> {
     value
         .as_ref()
         .map(number)
@@ -155,7 +155,7 @@ fn default_number(value: &Option<Value>, default: f64) -> Checked<f64> {
         .map(|x| x.unwrap_or(default))
 }
 
-fn level(value: &Option<Value>, default: f64) -> Checked<f64> {
+fn level(value: &Option<Scalar>, default: f64) -> Checked<f64> {
     let x = default_number(value, default)?;
     if !(0.5..=0.9999).contains(&x) {
         return Err(MathError::Domain);
@@ -317,7 +317,7 @@ impl SimulationRun {
             return Err(MathError::InvalidInput);
         }
         let request: Recipe = serde_json::from_str(input).map_err(|_| MathError::InvalidInput)?;
-        let active = serde_json::from_str::<Map<String, Value>>(input)
+        let active = serde_json::from_str::<BTreeMap<String, Box<RawValue>>>(input)
             .map_err(|_| MathError::InvalidInput)?;
         let allowed = match request.model.as_str() {
             "distribution" => &["distribution", "parameters"][..],
