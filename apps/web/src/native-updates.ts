@@ -11,7 +11,7 @@ export function startNativeUpdates() {
   if (!hasNativeUpdater() || schedule) return;
   void refreshLocalStatus();
   const controller = new UpdateSchedule({
-    now: () => Date.now(),
+    now: () => window.performance.now(),
     later(task,delay) {
       const id=window.setTimeout(task,delay);
       return () => window.clearTimeout(id);
@@ -28,6 +28,10 @@ export function startNativeUpdates() {
       // does not say whether the remote check succeeded.
       if (!result || result.state === 'temporaryFailure') return 'failure';
       if (result.reason === 'notPublished' && !result.blocked) return 'success';
+      // The signed journal may still require confirmation of an older
+      // installation after a successful remote check.
+      if (result.reason === 'installNotConfirmed' &&
+          (result.state === 'mandatory' || result.state === 'recovery')) return 'success';
       return result.reason === null ? 'success' : 'failure';
     },
     busy: installerActive,

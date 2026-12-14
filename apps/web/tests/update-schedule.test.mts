@@ -110,3 +110,22 @@ test('a new document revokes an inherited permit; missing acknowledgement keeps 
   assert.equal(schedule.networkPermit,7);assert.equal(schedule.changingMode,false);
   assert.deepEqual(checks,[2*t.minimum]);
 });
+
+test('an early timer in a retry window re-arms once without another request', async () => {
+  const {schedule,checks,advance,timers}=fixture(async ()=>'failure');
+  await schedule.setOnline(true);
+  await setImmediate();
+  await advance(t.minimum-1000);
+  const pending=timers.values().next();
+  assert(!pending.done);
+  timers.delete(pending.value);
+  pending.value.task();
+  await schedule.check();
+  assert.equal(timers.size,1);
+  await advance(999);
+  assert.deepEqual(checks,[0]);
+  await advance(1);
+  assert.deepEqual(checks,[0,t.minimum]);
+  await schedule.setOnline(false);
+  assert.equal(timers.size,0);
+});

@@ -84,7 +84,14 @@ export class UpdateSchedule {
 
   private schedule(time: number) {
     this.stopTimer?.();
-    this.stopTimer = this.host.later(() => { void this.check(); }, Math.max(1,time-this.host.now()));
+    const generation = this.generation;
+    this.stopTimer = this.host.later(() => {
+      if (generation !== this.generation) return;
+      // Timers can fire just before a fractional deadline. Preserve the
+      // remaining delay without allowing an early request or losing the loop.
+      if (this.host.now() < time) this.schedule(time);
+      else void this.check();
+    }, Math.max(1,Math.ceil(time-this.host.now())));
   }
 
   wake(resumed: boolean) {

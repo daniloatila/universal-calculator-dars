@@ -14,18 +14,23 @@ test('an authenticated floor survives network failure and retries without a manu
   let time = 1000, sequence = 0, checks = 0;
   const floor = { blocked: true, installed: '1.0.0', epoch: '1', version: '1.0.1', state: 'blocked', reason: null };
   try {
-    Date.now = () => time;
+    Date.now = () => 100000000 - time; // Reversed wall time must not affect elapsed intervals.
     const browser = {
+      performance: { now: () => time },
       location: new URL('https://tauri.localhost'), addEventListener() {}, setInterval() {},
       setTimeout(task: () => void, delay: number) { timers.set(++sequence, {delay, task}); return sequence; },
       clearTimeout(id: number) { timers.delete(id); },
       __TAURI_INTERNALS__: {
         async invoke(_: string, args: {action: string; offline: boolean}) {
-          if (args.action === 'status' || args.offline) return floor;
+          if (args.action === 'status' || args.offline) return checks === reasons.length + 3
+            ? {...floor, state: 'recovery', blocked: false, epoch: '2', reason: 'installNotConfirmed'} : floor;
           if (args.action === 'setMode') return {...floor, permit: 17};
           assert.equal(args.action, 'check');
           const reason = reasons[checks++];
-          return reason ? {...floor, reason} : {...floor, state: 'mandatory'};
+          if (reason) return {...floor, reason};
+          if (checks === reasons.length + 2) return {...floor, state: 'mandatory', reason: 'installNotConfirmed'};
+          if (checks === reasons.length + 3) return {...floor, state: 'recovery', blocked: false, epoch: '2', reason: 'installNotConfirmed'};
+          return {...floor, state: 'mandatory'};
         },
       },
     };
@@ -52,6 +57,18 @@ test('an authenticated floor survives network failure and retries without a manu
     assert.equal(checks, reasons.length + 1);
     assert.equal(getUpdateStatus().blocked, true);
     assert.equal([...timers.values()][0]?.delay, updateTiming.regular);
+    for (const state of ['mandatory','recovery']) {
+      const pending = timers.entries().next();
+      assert(!pending.done);
+      const [id, {delay, task}] = pending.value;
+      timers.delete(id);
+      time += delay;
+      task();
+      await setImmediate();
+      assert.equal(getUpdateStatus().state, state);
+      assert.equal(getUpdateStatus().reason, 'installNotConfirmed');
+      assert.equal([...timers.values()][0]?.delay, updateTiming.regular);
+    }
     await authorizeNativeNetwork(false);
     assert.equal(timers.size, 0);
   } finally {

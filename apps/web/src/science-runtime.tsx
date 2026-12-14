@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, useSyncExt
 import type { FormEvent } from 'react';
 import type { AdaptivePolicy } from './adaptive';
 import { CalculationProofPanel } from './calculation-proof-panel';
+import { proofLabels } from './calculation-proof-labels';
 import { withExpressionLocale } from './calculation-proof';
 import type { CalculationProof } from './calculation-proof';
 import InputNotation from './input-notation';
@@ -346,7 +347,7 @@ export function activateScience(module: CalculationScienceModule, scope: ModuleA
       </section>
       <section className="science-region science-output" aria-labelledby={id + '-result'}>
         <header><h2 id={id + '-result'}>{messages.result}</h2>
-          {proof && <span>{proof.exactness === 'exact' ? messages.exact : label(proof.exactness)}</span>}
+          {proof && <span>{proofLabels[locale].exactness[proof.exactness]}</span>}
         </header>
         {showChart && result && <Suspense fallback={<p>{messages.working}</p>}>
           <ScienceChart scope={scope} policy={framePolicy} result={result} locale={locale}
