@@ -8,10 +8,12 @@ final class ShortScreenTests: XCTestCase {
         var observations: [[String: Any]] = []
         var values: [String] = []
         var tipActions: [String] = []
+        var frames: [[String: Any]] = []
         var success = false
         func report() {
             let path = FileManager.default.temporaryDirectory.appendingPathComponent("dars-safari-se.png")
-            let receipt: [String: Any] = ["observations": observations, "readback": values, "tipActions":tipActions,
+            let receipt: [String: Any] = ["observations": observations, "readback": values, "tipActions": tipActions,
+                "frames": frames,
                 "success": success, "screenshot": path.path]
             if let bytes = try? JSONSerialization.data(withJSONObject: receipt) {
                 print("DARS_SAFARI_SE " + String(decoding: bytes, as: UTF8.self))
@@ -87,7 +89,29 @@ final class ShortScreenTests: XCTestCase {
         guard answer.waitForExistence(timeout: 30) else { return XCTFail("Missing accessible result") }
         values.append("42")
         report()
-        if !answer.isHittable { view.swipeDown() }
+        // Keep the original post-result gesture. Collect pixels separately from the accessibility tree.
+        let swipe = !answer.isHittable
+        let origin = ProcessInfo.processInfo.systemUptime
+        @MainActor func capture(_ name: String) throws {
+            let dir = FileManager.default.temporaryDirectory
+            let path = dir.appendingPathComponent("dars-" + name + ".png")
+            let start = ProcessInfo.processInfo.systemUptime - origin
+            try XCUIScreen.main.screenshot().pngRepresentation.write(to: path, options: .atomic)
+            let end = ProcessInfo.processInfo.systemUptime - origin
+            let present = answer.exists
+            let rect: CGRect = present ? answer.frame : .zero
+            frames.append(["name": name, "start": start, "end": end, "swipeRequested": swipe,
+                           "resultExists": present, "resultFrame": String(describing: rect)])
+            report()
+        }
+        try capture("readback")
+        if swipe { view.swipeDown() }
+        try capture("first")
+        Thread.sleep(forTimeInterval: 4)
+        try capture("settled")
+        guard answer.exists && view.buttons["Calculate"].exists else {
+            return XCTFail("Result or keypad disappeared after reading the answer")
+        }
         success = true
     }
 }

@@ -102,12 +102,24 @@ def run():
         shutil.copyfile(frame, fallback)
     elif record and record.with_suffix(".png").resolve().is_relative_to(device_home) and record.with_suffix(".png").is_file():
         shutil.copyfile(record.with_suffix(".png"), fallback)
+    for item in data.get("frames", []):
+        if item["name"] not in ("readback", "first", "settled"):
+            raise ValueError("Unknown screenshot stage")
+        name = "dars-" + item["name"] + ".png"
+        locations = [frame.with_name(name)]
+        if record:
+            locations.append(record.with_name(name))
+        original = next(p for p in locations if p.resolve().is_relative_to(device_home) and p.is_file())
+        shutil.copyfile(original, OUT / name)
+        item["sha256"] = sha256((OUT / name).read_bytes()).hexdigest()
     data.update(device=dev["name"], os=runtime, arch=platform.machine(), pages=PAGES, source=SOURCE,
                 harness=os.environ["GITHUB_SHA"], exit=test.returncode, files=114, runtime_sha256=EXPECTED,
                 screenshot_sha256=sha256(fallback.read_bytes()).hexdigest(), xcode=capture("xcodebuild","-version"))
     (OUT / "safari-se.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     if test.returncode != 0 or not data["success"] or data["readback"] != ["6", "6*", "6*7", "42"]:
         raise RuntimeError("The Safari touch sequence was incomplete")
+    if [item["name"] for item in data["frames"]] != ["readback", "first", "settled"]:
+        raise RuntimeError("Incomplete frame sequence")
 
 
 if __name__ == "__main__":
