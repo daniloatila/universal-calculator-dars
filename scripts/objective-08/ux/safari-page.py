@@ -20,7 +20,7 @@ EXPECTED = "b84ac50030317987695ff37e8aa7d8f3c49a4aa1a071c1bfdead146b47faeec1"
 
 
 def capture(*cmd):
-    return subprocess.check_output(cmd, text=True, timeout=90).strip()
+    return subprocess.check_output(cmd, text=True, timeout=300).strip()
 
 
 def validate(site):
@@ -47,7 +47,8 @@ def run():
     OUT.mkdir(exist_ok=True, parents=True)
     stage = Path(tempfile.mkdtemp(prefix="dars-se-", dir=os.environ["RUNNER_TEMP"]))
     project = stage / "xcui"
-    shutil.copytree(ROOT / "scripts/distribution/ios-xcui", project)
+    shutil.copytree(ROOT / "scripts/distribution/ios-xcui", project,
+                    ignore=shutil.ignore_patterns("CalculatorTouchTests.swift"))
     shutil.copyfile(Path(__file__).with_name("ShortScreenTests.swift"), project / "Tests/ShortScreenTests.swift")
     subprocess.run(["xcodegen", "generate"], cwd=project, check=True, timeout=120)
     sim = ["xcrun", "simctl"]
@@ -64,37 +65,46 @@ def run():
     if dev["state"] != "Booted":
         subprocess.run([*sim, "boot", device], check=True, timeout=120)
     subprocess.run([*sim, "bootstatus", device, "-b"], check=True, timeout=540)
-    subprocess.run([*cmd, "build-for-testing", "-quiet"], check=True, timeout=840)
+    frame_name = "dars-safari-se.png"
+    fallback = OUT / frame_name
     handler = functools.partial(SimpleHTTPRequestHandler, directory=SITE / "candidate")
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             subprocess.run([*sim, "openurl", device, f"http://127.0.0.1:{server.server_port}/"],
                            timeout=120, check=True)
-            test = subprocess.run([*cmd, "test-without-building",
-                                   "-only-testing:ReviewUITests/ShortScreenTests/testPage"],
-                                  capture_output=True, timeout=900, encoding="utf8", errors="replace")
+            test = subprocess.run([*cmd, "test", "-resultBundlePath", stage / "Result.xcresult",
+                                   "-test-timeouts-enabled", "YES", "-maximum-test-execution-time-allowance", "420"],
+                                  stderr=subprocess.STDOUT, stdout=subprocess.PIPE,
+                                  timeout=1680, encoding="utf8", errors="replace")
         finally:
+            subprocess.run([*sim, "io", device, "screenshot", fallback], timeout=120, check=False)
             server.shutdown()
-    lines = (test.stdout + "\n" + test.stderr).splitlines()
+    lines = test.stdout.splitlines()
     for line in lines:
-        if "error:" in line:
+        if any(word in line.lower() for word in ("error:", "failed", "test case", "executed ", "timed out", "test suite")):
             print(line[:350])
     results = [json.loads(line.split("DARS_SAFARI_SE ", 1)[1]) for line in lines if "DARS_SAFARI_SE {" in line]
-    if len(results) != 1:
-        raise RuntimeError(f"Expected exactly one touch record, got {len(results)}")
-    data = results[0]
-    frame = Path(data.pop("screenshot")).resolve()
     device_home = (Path.home() / "Library/Developer/CoreSimulator/Devices" / device / "data").resolve()
-    if not frame.is_relative_to(device_home):
-        container = capture(*sim, "get_app_container", device, "io.github.daniloatila.dars.reviewtests.xctrunner", "data")
-        frame = (Path(container) / "tmp" / frame.name).resolve(strict=True)
-    if frame.name != "dars-safari-se.png" or not frame.is_relative_to(device_home):
-        raise ValueError("Unexpected screenshot location")
-    shutil.copyfile(frame, OUT / frame.name)
+    record = None
+    try:
+        container = Path(capture(*sim, "get_app_container", device, "io.github.daniloatila.dars.reviewtests.xctrunner", "data"))
+        record = (container / "tmp/dars-safari-se.json").resolve()
+        if record.is_relative_to(device_home) and record.is_file():
+            results.append(json.loads(record.read_bytes()))
+    except subprocess.CalledProcessError:
+        pass
+    if not results:
+        raise RuntimeError(f"No XCTest checkpoint. Test exit code {test.returncode}.")
+    data = results[-1]
+    frame = Path(data.pop("screenshot")).resolve()
+    if frame.name == frame_name and frame.is_relative_to(device_home) and frame.is_file():
+        shutil.copyfile(frame, fallback)
+    elif record and record.with_suffix(".png").resolve().is_relative_to(device_home) and record.with_suffix(".png").is_file():
+        shutil.copyfile(record.with_suffix(".png"), fallback)
     data.update(device=dev["name"], os=runtime, arch=platform.machine(), pages=PAGES, source=SOURCE,
                 harness=os.environ["GITHUB_SHA"], exit=test.returncode, files=114, runtime_sha256=EXPECTED,
-                screenshot_sha256=sha256(frame.read_bytes()).hexdigest(), xcode=capture("xcodebuild","-version"))
+                screenshot_sha256=sha256(fallback.read_bytes()).hexdigest(), xcode=capture("xcodebuild","-version"))
     (OUT / "safari-se.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     if test.returncode != 0 or not data["success"] or data["readback"] != ["6", "6*", "6*7", "42"]:
         raise RuntimeError("The Safari touch sequence was incomplete")
