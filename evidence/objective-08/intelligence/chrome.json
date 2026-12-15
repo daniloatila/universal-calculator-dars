@@ -1,0 +1,79 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "worker": "d05be8d1966dbf3074b3a32d48cec30091b425a0427181a904cd671e2beb9359",
+  "channel": "chrome",
+  "browser": "158.0.8127.109",
+  "expressions": [
+    {
+      "font": "Arial",
+      "expr": "12+30",
+      "negative": false
+    },
+    {
+      "font": "monospace",
+      "expr": "6*7",
+      "negative": true
+    },
+    {
+      "font": "serif",
+      "expr": "40+2",
+      "negative": false
+    }
+  ],
+  "result": 42,
+  "availability": [
+    {
+      "locale": "en-US",
+      "recognition": "downloadable",
+      "localVoices": 0
+    },
+    {
+      "locale": "pt-BR",
+      "recognition": "downloadable",
+      "localVoices": 2
+    },
+    {
+      "locale": "es-ES",
+      "recognition": "downloadable",
+      "localVoices": 0
+    },
+    {
+      "locale": "ar-SA",
+      "recognition": "unavailable",
+      "localVoices": 0
+    },
+    {
+      "locale": "hi-IN",
+      "recognition": "downloadable",
+      "localVoices": 0
+    },
+    {
+      "locale": "zh-CN",
+      "recognition": "downloadable",
+      "localVoices": 0
+    },
+    {
+      "locale": "fr-FR",
+      "recognition": "downloadable",
+      "localVoices": 0
+    }
+  ],
+  "microphone": false,
+  "attempted": true,
+  "events": [
+    {
+      "type": "start",
+      "elapsed": 125.9000015258789,
+      "local": true,
+      "expected": true
+    },
+    {
+      "type": "end",
+      "elapsed": 2248.89990234375,
+      "local": true,
+      "expected": true
+    }
+  ],
+  "remote": 0,
+  "limits": "Synthetic single-line arithmetic only. Speech events are API evidence, not a human listening test or acoustic measurement."
+}

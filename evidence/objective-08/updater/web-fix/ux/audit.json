@@ -1,0 +1,4420 @@
+{
+  "version": "1.0.0",
+  "buildIndex": "691d57451a0cbb03b3a6a3c5f4f74d9dedd0ed344cc9bfb91b061a05aad9c2b2",
+  "worker": "dc7ab0ff6078c6ae9379147f5a646bd387ff060c17d7d2c73dcff4c34d7443d6",
+  "playwright": "1.65.1",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "scans": [
+    {
+      "state": "standard/error",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "standard/keyboard-and-history",
+      "passedRules": 28,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "graph-lab/two-series",
+      "passedRules": 32,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "light/dark/settings",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "light/dark/workspace",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "dark/light/settings",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "dark/light/workspace",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "oled/light/settings",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "oled/light/workspace",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "system/light/settings",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "system/light/workspace",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "system/dark/settings",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "system/dark/workspace",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "en/standard/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "en/standard/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "en/scientific/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/scientific/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/algebra/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/algebra/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/calculus/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/calculus/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/linear-algebra/1280/100",
+      "passedRules": 29,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/linear-algebra/320/100",
+      "passedRules": 28,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/geometry/1280/100",
+      "passedRules": 28,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/geometry/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/discrete-mathematics/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/discrete-mathematics/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/programmer/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/programmer/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/converter/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "en/converter/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "en/date-time/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/date-time/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/financial/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/financial/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/investment/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/investment/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/loans/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/loans/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/tax/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/tax/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/business/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/business/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/statistics/1280/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/statistics/320/100",
+      "passedRules": 25,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/probability/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/probability/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/simulation/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/simulation/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/optimization/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/optimization/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/physics-engineering/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/physics-engineering/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/graph-lab/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/graph-lab/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/data-lab/1280/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/data-lab/320/100",
+      "passedRules": 25,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/math-notebook/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/math-notebook/320/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/formula-studio/1280/100",
+      "passedRules": 26,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/formula-studio/320/100",
+      "passedRules": 25,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/automation-studio/1280/100",
+      "passedRules": 25,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "en/automation-studio/320/100",
+      "passedRules": 24,
+      "violations": 0,
+      "review": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "pt-BR/standard/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "pt-BR/standard/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "zh-CN/standard/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "zh-CN/standard/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "hi/standard/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "hi/standard/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "es/standard/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "es/standard/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "ar/standard/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "ar/standard/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "fr/standard/1280/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "state": "fr/standard/320/100",
+      "passedRules": 27,
+      "violations": 0,
+      "review": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "language": "en",
+      "module": "standard",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "scientific",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "calculus",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "linear-algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "geometry",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "discrete-mathematics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "programmer",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "converter",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "date-time",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "financial",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "investment",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "loans",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "tax",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "business",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "statistics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "probability",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "simulation",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "optimization",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "physics-engineering",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "graph-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ],
+      "graphExactness": "Approximate"
+    },
+    {
+      "language": "en",
+      "module": "data-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "math-notebook",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "formula-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "en",
+      "module": "automation-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "standard",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "scientific",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "calculus",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "linear-algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "geometry",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "discrete-mathematics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "programmer",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "converter",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "date-time",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "financial",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "investment",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "loans",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "tax",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "business",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "statistics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "probability",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "simulation",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "optimization",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "physics-engineering",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "graph-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ],
+      "graphExactness": "Aproximado"
+    },
+    {
+      "language": "pt-BR",
+      "module": "data-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "math-notebook",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "formula-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "pt-BR",
+      "module": "automation-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "standard",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "scientific",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "calculus",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "linear-algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "geometry",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "discrete-mathematics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "programmer",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "converter",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "date-time",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "financial",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "investment",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "loans",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "tax",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "business",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "statistics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "probability",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "simulation",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "optimization",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "physics-engineering",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "graph-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ],
+      "graphExactness": "近似"
+    },
+    {
+      "language": "zh-CN",
+      "module": "data-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "math-notebook",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "formula-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "zh-CN",
+      "module": "automation-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "standard",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "scientific",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "calculus",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "linear-algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "geometry",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "discrete-mathematics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "programmer",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "converter",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "date-time",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "financial",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "investment",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "loans",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "tax",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "business",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "statistics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "probability",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "simulation",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "optimization",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "physics-engineering",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "graph-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ],
+      "graphExactness": "अनुमानित"
+    },
+    {
+      "language": "hi",
+      "module": "data-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "math-notebook",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "formula-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "hi",
+      "module": "automation-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "standard",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "scientific",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "calculus",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "linear-algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "geometry",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "discrete-mathematics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "programmer",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "converter",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "date-time",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "financial",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "investment",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "loans",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "tax",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "business",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "statistics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "probability",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "simulation",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "optimization",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "physics-engineering",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "graph-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ],
+      "graphExactness": "Aproximado"
+    },
+    {
+      "language": "es",
+      "module": "data-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "math-notebook",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "formula-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "es",
+      "module": "automation-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "standard",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "scientific",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "calculus",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "linear-algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "geometry",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "discrete-mathematics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "programmer",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "converter",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "date-time",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "financial",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "investment",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "loans",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "tax",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "business",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "statistics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "probability",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "simulation",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "optimization",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "physics-engineering",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "graph-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ],
+      "graphExactness": "تقريبي"
+    },
+    {
+      "language": "ar",
+      "module": "data-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "math-notebook",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "formula-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "ar",
+      "module": "automation-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "standard",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "scientific",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "calculus",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "linear-algebra",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "geometry",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "discrete-mathematics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "programmer",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "converter",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "date-time",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "financial",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "investment",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "loans",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "tax",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "business",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "statistics",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "probability",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "simulation",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "optimization",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "physics-engineering",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "graph-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ],
+      "graphExactness": "Approximatif"
+    },
+    {
+      "language": "fr",
+      "module": "data-lab",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "math-notebook",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "formula-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    },
+    {
+      "language": "fr",
+      "module": "automation-studio",
+      "widths": [
+        [
+          1280,
+          100,
+          0
+        ],
+        [
+          640,
+          200,
+          0
+        ],
+        [
+          320,
+          100,
+          0
+        ]
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "theme": "light",
+      "os": "dark",
+      "background": "#eff4fb",
+      "minimumContrast": {
+        "text": 12.45,
+        "secondary": 6.95,
+        "focus": 5.85,
+        "fieldBorders": 3.06,
+        "error": 6.8
+      }
+    },
+    {
+      "theme": "dark",
+      "os": "light",
+      "background": "#0a1427",
+      "minimumContrast": {
+        "text": 10.69,
+        "secondary": 6.66,
+        "focus": 6.79,
+        "fieldBorders": 3.13,
+        "error": 8.46
+      }
+    },
+    {
+      "theme": "oled",
+      "os": "light",
+      "background": "#000000",
+      "minimumContrast": {
+        "text": 11.31,
+        "secondary": 7.05,
+        "focus": 7.19,
+        "fieldBorders": 3.31,
+        "error": 9.91
+      }
+    },
+    {
+      "theme": "system",
+      "os": "light",
+      "background": "#eff4fb",
+      "minimumContrast": {
+        "text": 12.45,
+        "secondary": 6.95,
+        "focus": 5.85,
+        "fieldBorders": 3.06,
+        "error": 6.8
+      }
+    },
+    {
+      "theme": "system",
+      "os": "dark",
+      "background": "#0a1427",
+      "minimumContrast": {
+        "text": 10.69,
+        "secondary": 6.66,
+        "focus": 6.79,
+        "fieldBorders": 3.13,
+        "error": 8.46
+      }
+    }
+  ],
+  "journeys": [
+    "skip-focus",
+    "end-resume",
+    "settings-escape-tab",
+    "search-shortcut-arrows-ime",
+    "history-recall",
+    "error-recovery",
+    "browser-AX-tree-live-output",
+    "chart-keyboard-inspector",
+    "series-line-patterns",
+    "touch-calculation",
+    "touch-targets-keypad-lifecycle",
+    "accent-and-space-folding",
+    "system-theme-switch",
+    "reduced-motion",
+    "forced-color-focus"
+  ],
+  "manualReview": {
+    "color-contrast": {
+      "Element's background color could not be determined due to a background gradient": 501,
+      "Element content contains only non-text characters": 61,
+      "Element's background color could not be determined because it partially overlaps other elements": 5,
+      "Element's background color could not be determined because it is overlapped by another element": 10
+    },
+    "label-content-name-mismatch": {
+      "Unable to determine if the visible text is part of the accessible name": 334
+    }
+  },
+  "browser": "158.0.8127.109",
+  "axe": "4.14.1"
+}

@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "target": "x86_64-pc-windows-msvc",
+  "environment": "physical Windows, current user, isolated test product",
+  "pair_manifest_sha256": "b06f9073a0001ca251cb2fce26d735d079d4cb746126f818d76be029e29f5270",
+  "files": [
+    {
+      "name": "dars-upgrade-review-0.9.1-setup.exe",
+      "bytes": 4301678,
+      "sha256": "20e80eb4a66876f6e96850878150aa7bbe76dcd78186b762d9cb5658367531ac"
+    },
+    {
+      "name": "dars-upgrade-review-1.0.0-setup.exe",
+      "bytes": 4377075,
+      "sha256": "84c205d73b52849fecf0ee1765d415de57cce217763ca0fe26f63fe3b04de9e9"
+    }
+  ],
+  "baseline": {
+    "version": "0.9.1",
+    "audited_source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+    "archived_sha256": "20e80eb4a66876f6e96850878150aa7bbe76dcd78186b762d9cb5658367531ac",
+    "record": "../../../objective-07/revision-01/windows/physical-provenance.json"
+  },
+  "before_snapshot_sha256": "f4b534720fce74ac44944ce8553dc1db89df62546faf8018da17d9c2a4de5327",
+  "after_snapshot_sha256": "f4b534720fce74ac44944ce8553dc1db89df62546faf8018da17d9c2a4de5327",
+  "identical_before_after": true,
+  "build_inputs": {
+    "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "tracked_scopes": [
+      "apps/desktop",
+      "apps/web",
+      "crates",
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml",
+      "scripts/distribution/package.py",
+      "scripts/distribution/probe-review-webview.mjs",
+      "scripts/distribution/updater-review-windows.py"
+    ],
+    "scope_paths": 351,
+    "scope_git_tree_sha256": "b1a56819b7dba4609894ad44f56b47d3ddb1203829e503ba59fe9bed0f9c104a",
+    "missing_or_changed_inputs": [],
+    "current_checkout": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "web_generation_sha256": "d05be8d1966dbf3074b3a32d48cec30091b425a0427181a904cd671e2beb9359",
+    "web_resource_count": 114,
+    "web_resource_set_sha256": "2b13bcd06694d89cd9f784a7889cdada324570ecdac5bb20da4a86669310379a",
+    "packed_wasm": {
+      "assets/dars_tool_wasm_bg-44hatRbi.wasm": "aaf096ad25a9c0aadeb560e43deede539bf08b3c4970308f4dd87b84270a08fa",
+      "assets/dars_tool_wasm_bg-BBSsOamh.wasm": "a7cf510b02e7143b40cec70840dc5300acb3dbd182a3069114c3c39fadb85c8f",
+      "assets/dars_tool_wasm_bg-BR7LBo8l.wasm": "20381daf5d0f23e97f4821c946cfd6a28a335b1cf9a8b5b8a2bdb18f98b731e9",
+      "assets/dars_tool_wasm_bg-BSWmhyoR.wasm": "739024e34b991193fb0200845049c6eb1b37635cdff6a7a463e550eafbc591e6",
+      "assets/dars_tool_wasm_bg-BvidX3_l.wasm": "a1dcacf7be76707da93751c61a2abbb3b39b13f825d9c61a1b732c353fd1eacd",
+      "assets/dars_tool_wasm_bg-C6speeh1.wasm": "c903dce22681f987e183a602c41c0ec949ca1d9c2b364585c00f98086e82be53",
+      "assets/dars_tool_wasm_bg-CO2jwktj.wasm": "3e7a9dd4f9b2d6ec32e76b99b1d13631a7b520326b212a333e4a6f0d7e91caf7",
+      "assets/dars_tool_wasm_bg-CWh12rPZ.wasm": "d60360de8c8654aead21d65c6af094c5bdf4fe96db9fcec2642a2fc6f05a01db",
+      "assets/dars_tool_wasm_bg-Cfs6Jxzt.wasm": "e859ce200aa211b8caca41f1d3d7a4ab3166d618d9d1c93f7d6f17e60bae8b5e",
+      "assets/dars_tool_wasm_bg-Cl6RbBST.wasm": "c96d0f10db53acba95d513655c4348497b7fc70dc809c744fbf496e531901c92",
+      "assets/dars_tool_wasm_bg-Cm9l0l9y.wasm": "82ba89819095e8b3cb317f5a7819f9572dc3f1c768806b4db1e91254731ca470",
+      "assets/dars_tool_wasm_bg-Ctzhx-dW.wasm": "d826bad6d2b14c1c44073c3b601c2cb5f108443a5e3be11f21a5c01c70b6c88b",
+      "assets/dars_tool_wasm_bg-CuBTvr76.wasm": "1483246bdb5416050b53bbb25580c1daf927db7a2f619548e1f9cf64d6677b83",
+      "assets/dars_tool_wasm_bg-D08BUM5g.wasm": "17ed76bd5c709320b3b5626072c3f8e352e1385b7277c9cf5c355416e3950244",
+      "assets/dars_tool_wasm_bg-DQ3gfp8A.wasm": "b0087a58b5770f8071ec3fbccc6795206449970b59d57c471059406a1dbe5a51",
+      "assets/dars_tool_wasm_bg-DUL-Z5_-.wasm": "19efd6872616aa34e8339e27d1eed8383c14a6c97b744dfdc713a77e28da939e",
+      "assets/dars_tool_wasm_bg-DzqxKb_b.wasm": "724dec0814fa2c42041b4318e203becaf914a365c421ec35a0c1edddc39e6481",
+      "assets/dars_tool_wasm_bg-FNLMGBjA.wasm": "d90442621235ca99ce0693bb43c72455b1e7966d198dca4280f2b42f6438ae00",
+      "assets/dars_tool_wasm_bg-JsZg_S3B.wasm": "db5defc16701a488c86e2e45748187186da632291a5663d017b850a58adf53e2",
+      "assets/dars_tool_wasm_bg-Mgh5MWG_.wasm": "90d451a75c0db4def47e53e2bef385cbb0516c8be8b94d1d8ca1ad72e13556ff",
+      "assets/dars_tool_wasm_bg-UOJbVStn.wasm": "8297bf32badacaa34c05099d41ab6e4b2fdda1e1eaf0db355ba14dddf3ac7f8c",
+      "assets/dars_wasm_bg-BDYnOVA9.wasm": "1dec638b027052e9b577362bb218704e1f6625a70412c4d595a4fcaf8ec175bf"
+    }
+  },
+  "source_verification": "Scoped tracked source tree and generated WebView input hashes matched before and after packaging; unrelated working-tree changes preclude a clean-checkout manifest declaration.",
+  "installation_identity": "io.github.daniloatila.dars.upgradereview",
+  "signing": "Only the Rust review manager held ephemeral updater trust. The three launched programs reported trustUnavailable for the unprovisioned experimental root.",
+  "scope": "Physical update launched with an explicit action from the native test manager. Automatic discovery via the browser-to-Rust integration has separate receipts in web/."
+}

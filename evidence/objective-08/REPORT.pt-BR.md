@@ -1,0 +1,56 @@
+# Universal Calculator (DARS) 1.0.0 · Auditoria da candidata
+
+[English](REPORT.md) · [Testar a demonstração de desenvolvimento](https://daniloatila.github.io/universal-calculator-dars/candidate/) · [Reproduzir](reproduction.pt-BR.md) · [Pendências](release-blockers.json)
+
+**O Objetivo 08 está em `BLOCKED_EXTERNAL_DEPENDENCY`.** A candidata está disponível para testes independentes. Faltam a assinatura de produção, as identidades oficiais do atualizador e uma decisão sobre o modelo treinado. O proprietário aprovou os Objetivos 01 a 07 com 95/100 cada. O Objetivo 08 continua sem nota. A [matriz de avaliação](acceptance.json) mantém o mínimo de 95/100 e os pesos por categoria.
+
+A 0.9.1 e seu [registro de aprovação](../objective-07/approval.json) estão na [main em 806ad3a](https://github.com/daniloatila/universal-calculator-dars/commit/806ad3aeb6d1c9ca899749e3f55679d1171a9119). O [código da 1.0.0](https://github.com/daniloatila/universal-calculator-dars/commit/11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8) está na [branch de revisão](https://github.com/daniloatila/universal-calculator-dars/tree/codex/objective-08-global-audit). O [registro de origem](release-readiness/source-identity.json) separa o código empacotado das verificações e da documentação posteriores. Não houve tag estável, lançamento, envio a registries, ativação do canal oficial, alteração de perfil ou publicação em rede social.
+
+## O que mudou para quem usa a calculadora
+
+| Antes | Comportamento da candidata | Evidência |
+| --- | --- | --- |
+| Com probabilidade de sucesso de 0,1 em uma Bernoulli, o percentil 90 podia resultar em 1. | Retorna 0. A probabilidade acumulada em zero já é 0,9. As decisões decimais ocorrem antes do arredondamento binário. | [Referências independentes, caudas extremas e risco histórico](mathematical-audit/README.pt-BR.md) |
+| Uma importação de texto inválido podia apagar a prova anterior. A interface esperava o tipo incorreto de entrada em nove métodos de otimização. | O texto inválido é rejeitado antes da substituição. Expressões e dados estruturados seguem os respectivos contratos. | [Revisão de importações](security-audit/input-review.pt-BR.md) · [Testes dos clientes](cli-sdk/README.pt-BR.md) |
+| Uma falha de rede durante bloqueio autenticado podia adiar a nova consulta por quatro horas. | O bloqueio continua em vigor e a exportação permanece disponível. No teste controlado, a nova tentativa ocorre após um minuto. Uma falha de rede isolada não cria bloqueio. | [Agendamento e recuperação](updater/update-scheduling.pt-BR.md) · [34 cenários históricos e 20 corretivos](updater/updater-regression.json) |
+| Alguns controles eram difíceis de identificar ou operar em telas estreitas. | O azul-marinho escuro continua como padrão. Foram revistos a busca, a navegação por teclado, o foco, os contornos dos campos e a inspeção de gráficos. | [Testes e capturas da interface](accessibility/README.pt-BR.md) · [Revisão dos idiomas](internationalization/README.pt-BR.md) |
+
+A [comparação por versão](changes.pt-BR.md) cobre todos os objetivos. O [registro de achados](findings.json) inclui as correções no produto e as interrupções nos ensaios. A [revisão tributária brasileira](mathematical-audit/brazil.pt-BR.md) identifica fontes oficiais, vigências e limitações.
+
+A [versão web a2722b8](updater/web-fix/README.pt-BR.md) corrige duas falhas identificadas durante os [testes de tela curta](accessibility/short-screen.pt-BR.md). A primeira instalação podia exibir um aviso de atualização inexistente. A escolha do modo offline feita com uma atualização em espera podia se perder na ativação. A web corrigida passou nas quatro suítes de navegador, na migração entre compilações da mesma versão e em uma nova [auditoria de interface](updater/web-fix/ux/README.pt-BR.md). Os hashes dos 22 arquivos WASM coincidem com os da compilação empacotada. Os resultados de instalação e desempenho nativo se referem aos pacotes originais.
+
+## Resultados medidos
+
+[Índice de desempenho](benchmarks.json) · [Tempos e memória](performance/README.pt-BR.md) · [Controles de latência no desktop](performance/latency.pt-BR.md) · [Critérios para memória](memory/protocol.pt-BR.md)
+
+| Windows x64 e WebView2 | 0.9.1 | 1.0.0 |
+| --- | ---: | ---: |
+| Mediana da abertura ao primeiro resultado conferido (seis aberturas) | 458,948 ms | 486,503 ms |
+| Mediana do clique até a confirmação no Padrão (72 por versão) | 46,550 ms | 29,777 ms |
+| Mediana do clique até a atualização do DOM | 4,800 ms | 4,750 ms |
+
+Nos [seis pares alternados](performance/candidate.json), todas as aberturas da candidata terminaram em até 521 ms. As 216 interações medidas ficaram abaixo de 100 ms, inclusive sob desaceleração de quatro vezes no renderizador. Essa simulação cobre apenas a restrição de CPU. Para [8.000 entradas no WASM do desktop](performance/core.json) executado em Node, o percentil 95 foi de 0,009 ms e o máximo de 2,978 ms.
+
+**A meta de menos de 100 MB de RAM física incremental segue sem comprovação.** Em três [aberturas individuais](performance/single.json), as medianas foram de 135,25 MB de memória privada residente, 199,45 MB de memória privada comprometida e 0,82% de um processador lógico no repouso curto. A variação mediana de +209,94 MB na máquina inteira inclui atividades em segundo plano. As páginas compartilhadas tornam imprecisa a soma simples.
+
+O [ensaio prolongado](memory/README.pt-BR.md) reuniu 18 sessões, 360 ciclos e 11.736 leituras das árvores de processos. Os 762 workers encerraram. Em repouso longo, cada árvore usou de 0,023% a 0,050% de um processador lógico. As três sessões mistas com perfis já usados mostraram crescimento sustentado sob carga. Após 1.815 segundos de inatividade, a memória privada comprometida ainda estava de 20,66 a 55,60 MB acima da base. Um [diagnóstico controlado](memory/renderer.pt-BR.md) mostrou que a conexão do observador afetava a contagem de nós do DOM. Reconectá-lo antes da coleta de lixo reduziu a contagem de 17.571 para 1.451, preservando o resultado e o histórico. A memória comprometida do renderizador continuou elevada. Isso não comprova vazamento no produto. Consulte a [decisão sobre memória e alternativas](memory/decision.pt-BR.md).
+
+Ao comparar 0.9.0 e 0.9.1 em seis pares alternados, a diferença mediana foi de +16,198 ms até a confirmação, +16,091 ms na verificação e +0,175 ms entre o evento e a atualização do DOM. As medianas foram calculadas separadamente. A espera pela verificação influenciou o ensaio. Não há evidência suficiente para atribuir o atraso ao agendador. Em um [controle separado no navegador](performance/standard-render.json), a reutilização das 32 linhas do histórico reduziu a mediana de execução de scripts para 132 caracteres de 28,997 para 20,498 ms. Com o histórico vazio, passou de 20,855 para 21,203 ms.
+
+O [primeiro resultado do módulo Padrão](updater/web-fix/chrome.json) usou um arquivo WASM e 283.171 bytes em gzip, contando cada recurso uma vez. Os 114 arquivos de execução da [demonstração publicada](updater/web-fix/public-publish.json) coincidiram com os da candidata e somam 17.109.450 bytes sem compressão. O [inventário de pacotes](platform-compatibility/artifact-manifest.json) cobre 21 arquivos distintos. Instaladores do Windows, DMGs, DEBs e RPMs ficaram abaixo de 30 MB. Os [AppImages do Linux](platform-compatibility/appimage-size.json) ficaram em 86,85 e 84,72 MB incluindo o WebKitGTK. A biblioteca WebKitGTK comprimida já supera 30 MB em cada arquitetura.
+
+## Resultados e limites da revisão
+
+- A [regressão](regression.pt-BR.md) e o [registro de testes](tests.json) preservam 602 posições históricas em dez suítes. As mesmas 925 entradas passaram pelo motor nativo e por WASM. Houve 913 resultados idênticos e 12 dentro das tolerâncias numéricas. A CLI e os SDKs Rust e JavaScript/TypeScript exercitaram 191 operações cada. Há sobreposição entre as contagens.
+- A [cobertura de linhas](coverage.json) chegou a 99,73% no núcleo e 97,26% no financeiro. Em [ciência](integrated-audit/extra-coverage.json), passou de 7.267 para 7.379 das 7.597 linhas (95,66% para 97,13%). As 179 requisições adicionais da CLI cobriram mais 112 linhas no Ubuntu, mantendo os arquivos de produção e os filtros. O resultado supera a proporção de 6.822/7.106 da 0.5.1.
+- Os 25 módulos foram observados no [Windows](integrated-audit/windows/physical-regression.json). A troca de idioma foi validada em 1.050 transições dos módulos e 42 da Inteligência. Os testes automáticos de acessibilidade e a navegação manual por teclado deixam em aberto a fala dos leitores de tela nativos e a conformidade integral com WCAG.
+- As revisões de [segurança](security.pt-BR.md) e [privacidade](privacy.pt-BR.md) cobrem importações, privilégios, fluxos de integração, armazenamento, segredos e comunicação. As bases atualizadas não apontaram vulnerabilidades correspondentes. Três advertências de dependências têm análises individuais. Consulte a [SBOM](security-audit/components.cdx.json) e os [avisos de terceiros](../../docs/pt-BR/third-party-notices.md).
+- A [matriz de plataformas](compatibility.pt-BR.md) distingue compilação, instalação, execução, atualização e suporte. A [atualização no Windows x64](updater/windows/physical-upgrade.json) usou identidade isolada e preservou os hashes de seis documentos. A causa do incidente de compilação Windows e da tela em branco no simulador Intel continua desconhecida. Faltam aparelhos móveis físicos e ChromeOS.
+- O [complemento da Apple](updater/web-fix/apple/README.pt-BR.md) confirmou quatro sequências do XCTest e 12 retomadas na compilação corrigida. Na compilação dos pacotes, os simuladores confirmaram 30 retomadas. Duas tentativas Intel não conseguiram tocar na tecla 6 no Safari do iPhone SE. Os [testes de tela curta](accessibility/short-screen.pt-BR.md) preservam essa limitação e os resultados posteriores. Na web corrigida, a [repetição específica no simulador](accessibility/safari-se.json) confirmou os quatro toques e o [42 no visor](accessibility/dars-settled.png). A causa de um quadro escuro anterior segue desconhecida.
+- A [Inteligência](intelligence/README.pt-BR.md) continua desativada por padrão. Não havia provedor autorizado com modelo treinado disponível. A proposta é manter a inferência experimental e fora do suporte oficial até validar todo o percurso do modelo à prova. Essa mudança de escopo requer decisão explícita. Os 25 módulos funcionam sem inferência.
+
+## Antes do lançamento
+
+1. Resolver a decisão sobre o modelo e os [requisitos de assinatura de produção](release-readiness/signing.pt-BR.md). Conferir os termos de redistribuição dos componentes nativos nos artefatos assinados e testar a rotação e a recuperação com custódia autorizada.
+2. Submeter o [manifesto de evidências](release-manifest.json) e os [critérios](acceptance.json) à auditoria independente. Uma nota não compensa um defeito impeditivo ou a ausência de identidades de produção.
+3. Manter a integração, a versão estável e a ativação das políticas sob aprovação explícita do proprietário. Estão disponíveis as [notas da versão](release-readiness/release-notes.pt-BR.md), os [rascunhos para perfil e LinkedIn](documentation/showcase.pt-BR.md), o [manual](../../docs/pt-BR/user-guide.md) e o [procedimento de manutenção](../../docs/pt-BR/maintenance.md).

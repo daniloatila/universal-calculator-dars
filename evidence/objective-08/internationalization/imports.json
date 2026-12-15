@@ -1,0 +1,201 @@
+{
+  "version": "1.0.0",
+  "buildIndex": "d97639c0292e3f85bf3756e8ee3be7d44b7ac4cedacd50be025f486c0ca1940c",
+  "worker": "d05be8d1966dbf3074b3a32d48cec30091b425a0427181a904cd671e2beb9359",
+  "invalidSequencesRejected": [
+    "continuation",
+    "truncated",
+    "overlong",
+    "surrogate",
+    "outsideUnicode",
+    "illegalLead"
+  ],
+  "validCases": [
+    "UTF-8",
+    "BOM",
+    "interior BOM",
+    "empty",
+    "literal U+FFFD"
+  ],
+  "imports": [
+    "math-notebook",
+    "math-notebook.embedded-formula",
+    "formula-studio",
+    "automation-studio",
+    "intelligence-panel"
+  ],
+  "retainedAfterFailure": [
+    "automation-proof-v1",
+    "automation-proof-v2",
+    "automation-proof-v3",
+    "automation-verified-result",
+    "intelligence-proposal-and-verified-result"
+  ],
+  "externalRequests": 0,
+  "simulation": [
+    {
+      "locale": "en",
+      "threshold": "0.100000000000000001",
+      "label": "Exact event threshold"
+    },
+    {
+      "locale": "pt-BR",
+      "threshold": "0,100000000000000001",
+      "label": "Limiar exato do evento"
+    },
+    {
+      "locale": "es",
+      "threshold": "0,100000000000000001",
+      "label": "Umbral exacto del evento"
+    },
+    {
+      "locale": "fr",
+      "threshold": "0,100000000000000001",
+      "label": "Seuil exact de l’événement"
+    },
+    {
+      "locale": "ar",
+      "threshold": "٠٫١٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠١",
+      "label": "عتبة الحدث الدقيقة"
+    },
+    {
+      "locale": "hi",
+      "threshold": "०.१००००००००००००००००१",
+      "label": "घटना की सटीक सीमा"
+    },
+    {
+      "locale": "zh-CN",
+      "threshold": "0.100000000000000001",
+      "label": "事件精确阈值"
+    }
+  ],
+  "probability": [
+    {
+      "locale": "en",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.3",
+      "independent": true,
+      "label": "Independent events",
+      "verdict": "Yes"
+    },
+    {
+      "locale": "en",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.300000000000000001",
+      "independent": false,
+      "label": "Independent events",
+      "verdict": "No"
+    },
+    {
+      "locale": "pt-BR",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.3",
+      "independent": true,
+      "label": "Eventos independentes",
+      "verdict": "Sim"
+    },
+    {
+      "locale": "pt-BR",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.300000000000000001",
+      "independent": false,
+      "label": "Eventos independentes",
+      "verdict": "Não"
+    },
+    {
+      "locale": "es",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.3",
+      "independent": true,
+      "label": "Eventos independientes",
+      "verdict": "Sí"
+    },
+    {
+      "locale": "es",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.300000000000000001",
+      "independent": false,
+      "label": "Eventos independientes",
+      "verdict": "No"
+    },
+    {
+      "locale": "fr",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.3",
+      "independent": true,
+      "label": "Événements indépendants",
+      "verdict": "Oui"
+    },
+    {
+      "locale": "fr",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.300000000000000001",
+      "independent": false,
+      "label": "Événements indépendants",
+      "verdict": "Non"
+    },
+    {
+      "locale": "ar",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.3",
+      "independent": true,
+      "label": "حدثان مستقلان",
+      "verdict": "نعم"
+    },
+    {
+      "locale": "ar",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.300000000000000001",
+      "independent": false,
+      "label": "حدثان مستقلان",
+      "verdict": "لا"
+    },
+    {
+      "locale": "hi",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.3",
+      "independent": true,
+      "label": "स्वतंत्र घटनाएँ",
+      "verdict": "हाँ"
+    },
+    {
+      "locale": "hi",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.300000000000000001",
+      "independent": false,
+      "label": "स्वतंत्र घटनाएँ",
+      "verdict": "नहीं"
+    },
+    {
+      "locale": "zh-CN",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.3",
+      "independent": true,
+      "label": "事件相互独立",
+      "verdict": "是"
+    },
+    {
+      "locale": "zh-CN",
+      "p_a": "0.6",
+      "p_b": "0.5",
+      "p_ab": "0.300000000000000001",
+      "independent": false,
+      "label": "事件相互独立",
+      "verdict": "否"
+    }
+  ],
+  "browser": "158.0.8127.109"
+}

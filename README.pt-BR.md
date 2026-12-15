@@ -1,40 +1,53 @@
-# Universal Calculator (DARS)
+# Universal Calculator (DARS) — Compute anything. Anywhere.
 
-*Compute anything. Anywhere.*
+[Experimentar](https://daniloatila.github.io/universal-calculator-dars/candidate/) · [Manual](docs/pt-BR/user-guide.md) · [Compilar](docs/pt-BR/build.md) · [English](README.md)
 
-[English](README.md)
+O DARS é uma calculadora de Danilo Átila que prioriza o processamento local. Some frações, trace uma função ou compare o custo de dois empréstimos. Abra o **Registro de cálculo** para conferir as entradas, o método e a precisão do resultado. Salve o registro para verificá-lo mais tarde.
 
-O DARS é uma plataforma de computação local de Danilo Átila. A candidata de desenvolvimento 0.9.1 reúne 25 ferramentas e prepara sua distribuição para desktop, dispositivos móveis e web. O Rust calcula os resultados, incluindo agregações racionais exatas e simulações reproduzíveis por semente. Cada registro identifica o método, as entradas e os limites aplicáveis. [Revisão do Data Lab](evidence/objective-05/revision-01/REPORT.pt-BR.md) · [Objetivo 05](evidence/objective-05/REPORT.pt-BR.md)
+**Candidata 1.0.0 em revisão.** A demonstração é uma compilação de desenvolvimento. A distribuição estável, a assinatura de produção e o canal oficial de atualizações continuam fechados. [Relatório](evidence/objective-08/REPORT.pt-BR.md) · [Evidências por plataforma](evidence/objective-08/compatibility.pt-BR.md)
 
-A demonstração financeira executa os exemplos no navegador. O aplicativo desktop inicia offline. Em uma instalação que tenha uma chave pública de atualização configurada, autorizar o modo online ativa as consultas periódicas a atualizações assinadas. [Abrir a demonstração de desenvolvimento](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance) · [Revisão corretiva 0.9.1](evidence/objective-07/revision-01/REPORT.pt-BR.md) · [Intervalos e consentimento](evidence/objective-07/revision-01/update-scheduling.pt-BR.md)
+![Laboratório de gráficos no tema padrão azul-marinho](docs/images/objective-08/pt-BR/graph-lab.png)
 
-Use a busca de ferramentas para encontrar o módulo pelo nome ou pela descrição. Na seção científica, escolha uma operação e carregue o exemplo para conferir o resultado e a prova de cálculo.
+## Experimente em um minuto
 
-- **Produtividade** — Math Notebook, Formula Studio e Automation Studio.
-- **Ciência, engenharia e dados** — Estatística, Probabilidade, Simulação, Otimização, Física e Engenharia, Laboratório de Gráficos e Laboratório de Dados.
-- **Finanças e negócios** — Financeira, Investimentos, Empréstimos, Tributos e Negócios, incluindo o Comparador de Cenários aprovado na 0.4.1.
-- **Aritmética e análise** — Standard, Scientific, Álgebra, Cálculo e Álgebra Linear.
-- **Ferramentas especializadas** — Geometria, Matemática Discreta, Programador, Conversor e Data e Hora.
+1. Abra o módulo **Padrão**, escolha a saída exata, digite `1/3+1/6` e pressione Enter. Confira a fração `1/2` e sua prova.
+2. Pressione Ctrl+K ou ⌘K e procure pelo módulo de gráficos. Consulte os valores individuais junto ao gráfico.
+3. Abra o [exemplo financeiro](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance). Confira o período, a moeda e a convenção da taxa antes de alterar as premissas.
 
-A ferramenta ativa carrega seus próprios recursos matemáticos. Os registros de cálculo podem ser consultados e baixados localmente. A Standard funciona offline após a preparação da interface web, e as ferramentas avançadas ficam disponíveis offline quando seus recursos entram no cache. [Auditoria de idioma da 0.3.1](evidence/objective-03/revision-01/REPORT.pt-BR.md) · [Auditoria da 0.3.0](evidence/objective-03/REPORT.pt-BR.md) · [Registros de cálculo](evidence/objective-03/calculation-proof/contract.pt-BR.md)
+O perfil novo usa azul-marinho escuro e um módulo selecionado. Os motores são carregados sob demanda. A calculadora dispensa conta e IA. Entre os sete idiomas está o árabe, com leitura da direita para a esquerda. A troca do idioma da interface preserva a notação de origem.
 
-A 0.6.2 verifica as dimensões de potências, produtos e divisões de unidades compostas. A 0.6.1 preserva a moeda e a precisão nos cálculos encadeados. Uma condição cujo resultado depende da faixa de incerteza admite o estado indeterminado. A versão 0.6.0 introduziu Math Notebook, Formula Studio e Automation Studio. Os três funcionam localmente com a IA desativada. O painel opcional DARS Intelligence para desktop consulta modelos no endereço de loopback selecionado. Consulte o [relatório de revisão](evidence/objective-06/revision-02/REPORT.pt-BR.md) e a [biblioteca de fórmulas](community/formulas/README.pt-BR.md).
+## Escolha o ambiente
 
-A 0.6.2 foi aprovada com 95/100. Consulte a instalação, os limites de cada plataforma e os exemplos de integração da candidata. [Distribuição](docs/pt-BR/distribution.md) · [CLI e SDK](docs/pt-BR/cli-sdk.md) · [Aprovação da 0.6.2](evidence/objective-06/approval.json)
+| Objetivo | Ferramentas | O que conferir |
+| --- | --- | --- |
+| Avaliar uma expressão ou resolver um sistema | Padrão, Científica, Álgebra, Cálculo, Álgebra Linear, Geometria e Matemática Discreta | Frações exatas, domínios, convergência e indicação de aproximações |
+| Comparar valores ao longo do tempo | Financeira, Investimentos, Empréstimos, Tributos, Negócios e Comparador de Cenários | Moeda, capitalização, datas, arredondamento e limites das estimativas brasileiras de 2026 |
+| Explorar um modelo | Estatística, Probabilidade, Simulação, Otimização, Física e Engenharia, laboratórios de gráficos e de dados | Amostra e população, unidades, semente aleatória, tolerâncias e dados ausentes |
+| Trabalhar com representações | Programador, Conversor e Data e Hora | Largura da palavra, dimensões, fusos e horários locais ambíguos |
+| Reutilizar um cálculo | Caderno Matemático, Estúdio de Fórmulas e Estúdio de Automação | Dependências, operações registradas e reprodução por versão |
 
-## Fundação
+| Aritmética exata | Premissas financeiras |
+| --- | --- |
+| ![Padrão](docs/images/objective-08/pt-BR/standard.png) | ![Financeira](docs/images/objective-08/pt-BR/financial.png) |
+| **Examinar dados** | **Reutilizar uma fórmula** |
+| ![Dados](docs/images/objective-08/pt-BR/data-lab.png) | ![Estúdio de Fórmulas](docs/images/objective-08/pt-BR/formula-studio.png) |
 
-O proprietário aprovou a revisão 01 do Objetivo 01 (0.1.1). A calculadora Standard usa o mesmo núcleo matemático Rust no aplicativo Windows x64, no navegador e na interface de linha de comando. Ela oferece aritmética, porcentagens, frações, potências e raízes, expressões editáveis, histórico temporário e memória de valores avaliados. O tema Escuro em azul-marinho abre por padrão em perfis novos.
+## Executar localmente
 
-- [Compilar a partir do código-fonte](docs/pt-BR/build.md)
-- [Usar a calculadora Padrão](docs/pt-BR/standard.md)
-- [Operação, privacidade e diagnóstico](docs/pt-BR/operations.md)
-- [Arquitetura e contrato numérico](docs/pt-BR/architecture.md)
-- [Projeto de privacidade e segurança](docs/pt-BR/security.md)
-- [Roteiro](docs/pt-BR/roadmap.md) e [estado do projeto](docs/pt-BR/project-state.md)
-- [Revisão 01 do Objetivo 01](evidence/objective-01/revision-01/REPORT.md) e [linha de base 0.1.0](evidence/objective-01/REPORT.md)
-- [Missão original](PROJECT_SPEC.md) e [tradução para o inglês](docs/en/mission.md)
+Consulte as [instruções por plataforma](docs/pt-BR/distribution.md) para os pacotes temporários de revisão. Verifique a arquitetura, o hash, a procedência e a política do sistema. Para compilar a fonte revisada, consulte os [pré-requisitos](docs/pt-BR/build.md). Com o Rust instalado, comece pela CLI.
 
-A versão aprovada 0.2.2 do Objetivo 02 recupera a capacidade do agendador quando uma tarefa isolada deixa de responder e serve de referência para a regressão. [Revisão 02 do Objetivo 02](evidence/objective-02/revision-02/REPORT.pt-BR.md) · [Capacidades nativas e desempenho](evidence/objective-02/revision-01/REPORT.pt-BR.md)
+```sh
+cargo run --locked --release -p dars-cli -- "1/3+1/6"
+cargo run --locked --release -p dars-cli -- proof "1/3"
+```
 
-O DARS usa a [licença Apache 2.0](LICENSE).
+A CLI, o SDK Rust e o cliente TypeScript compartilham um catálogo de 191 operações. A interface web também gerencia cadernos, fórmulas e fluxos. Consulte o [guia de integração](docs/pt-BR/cli-sdk.md) para escolher o contrato e tratar erros. Não é preciso instalar pacotes de um registro público do DARS.
+
+## Confiança e limites
+
+- O Rust calcula os resultados. Consulte as [convenções matemáticas](docs/pt-BR/mathematics.md) antes de interpretar aproximações ou estimativas. Os exemplos financeiros têm finalidade educativa.
+- Salve o trabalho antes de fechar. A [política de privacidade](docs/pt-BR/privacy.md) explica preferências, recursos offline, exportações e requisições opcionais. A Inteligência é experimental, vem desativada e [aguarda validação com modelo treinado](evidence/objective-08/intelligence/README.pt-BR.md).
+- [Arquitetura](docs/pt-BR/architecture.md) · [Desempenho](evidence/objective-08/benchmarks.json) · [Reprodução](evidence/objective-08/reproduction.pt-BR.md) · [Regressões](evidence/objective-08/regression.pt-BR.md) · [Segurança](docs/pt-BR/security-policy.md)
+- [Contribuir](docs/pt-BR/contributing.md) · [Código de conduta](docs/pt-BR/code-of-conduct.md) · [Suporte](docs/pt-BR/support.md) · [Manutenção](docs/pt-BR/maintenance.md) · [Roteiro](docs/pt-BR/roadmap.md) · [Histórico](docs/pt-BR/changelog.md) · [Missão original](PROJECT_SPEC.md)
+
+[Apache 2.0](LICENSE) · [Avisos de terceiros](docs/pt-BR/third-party-notices.md) · [SBOM](evidence/objective-08/security-audit/components.cdx.json)

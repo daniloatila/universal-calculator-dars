@@ -1,0 +1,108 @@
+{
+  "source_commit": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+  "build": 49416426242,
+  "attestation_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/job/152123470819",
+  "build_attempt": 1,
+  "replay": 49421767235,
+  "replay_attempt": 1,
+  "nonpassing_jobs": [],
+  "artifacts": [
+    {
+      "target": "frontend",
+      "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+      "run": 49416426242,
+      "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/job/152105109916",
+      "job_conclusion": "success",
+      "artifact_id": 16821200544,
+      "archive_sha256": "sha256:9bfcf0d650e20196b329be560419c4867fd5b8b2c10005c5fc28ad045bc657ec",
+      "packages": [
+        {
+          "name": "frontend.tar.gz",
+          "bytes": 5396390,
+          "sha256": "145f1ed6660b22b111382c2522afad490a4f38cf9ff9fe101c19d5b0470190c8",
+          "attestation": {
+            "subject": "frontend.tar.gz",
+            "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/attempts/1"
+          },
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ],
+      "wasm_modules": 22,
+      "service_worker_sha256": "dc7ab0ff6078c6ae9379147f5a646bd387ff060c17d7d2c73dcff4c34d7443d6",
+      "runtime_files": 114,
+      "sorted_path_nul_raw_sha256_set_sha256": "b84ac50030317987695ff37e8aa7d8f3c49a4aa1a071c1bfdead146b47faeec1"
+    },
+    {
+      "target": "ios-ipados",
+      "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+      "run": 49416426242,
+      "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/job/152106218233",
+      "job_conclusion": "success",
+      "artifact_id": 16824051994,
+      "archive_sha256": "sha256:3d3d7eb7a09cd5a3e525fd852ed3ef02d433ad2483dd090655b9d0be1b9d7151",
+      "packages": [
+        {
+          "name": "dars-device-unsigned.ipa",
+          "bytes": 7592700,
+          "sha256": "f8f6bd804cf069a12810c05ef0cb11fef610839b9c7ec364b0d3297ad06fdb6f",
+          "attestation": {
+            "subject": "dars-device-unsigned.ipa",
+            "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/attempts/1"
+          },
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": false,
+            "signature_slots": [],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        },
+        {
+          "name": "dars-simulator-app.zip",
+          "bytes": 23495008,
+          "sha256": "38b87d393188bf6ccc60a3dacb487224adebc0a2338767f23882f679e1525be9",
+          "attestation": {
+            "subject": "dars-simulator-app.zip",
+            "invocation": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/attempts/1"
+          },
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": true,
+            "signature_slots": [
+              {
+                "slot": 0,
+                "ad_hoc": true
+              }
+            ],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        }
+      ],
+      "receipt": "ios-ipados/ios-ipados.json",
+      "runtime_replays": [
+        {
+          "target": "ios-ipados",
+          "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+          "harness_commit": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+          "run": 49421767235,
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49421767235/job/152123759027",
+          "conclusion": "success",
+          "receipt": "distribution/replays/49421767235/ios-ipados/observation.json"
+        }
+      ]
+    }
+  ],
+  "scope": "Additional Safari replay inputs only. Excluded from the native package inventory."
+}

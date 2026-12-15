@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "scope": "Native Windows NSIS updater. PWA caches and OS-managed external packages use their own update paths.",
+  "default": "Offline per process. A local status read never constructs a network client. A valid session permit from explicit online consent is required for every remote check or retrieval.",
+  "consent": {
+    "command": "dars_update",
+    "grant": "setMode(false) returns an in-memory generation. A check or online install must present it. Grants are not stored on disk.",
+    "revoke": "setMode(true) clears the generation, signals the active transfer and waits for its HTTP future, staging file and transaction to drain. A later grant gets another generation.",
+    "manual_cancel": "Cancels the active transfer and awaits completion. The session consent remains in effect.",
+    "storage_failure": "Revocation drains an admitted connection even if the journal becomes unreadable mid-transfer. The runtime keeps a previously verified floor for this installation; when no receipt has ever been verified, a read error reports temporaryFailure/storageError and supplies no mandatory floor.",
+    "scope": "Separate running processes control their own network permission and read the same authenticated installation journal.",
+    "install": "Only an explicit install action can launch an installer. Offline installation rechecks a previously cached artifact and validity; no network fallback is available."
+  },
+  "destinations": {
+    "stable_metadata": "https://github.com/daniloatila/universal-calculator-dars/releases/latest/download/dars-stable-update-v1.json",
+    "experimental_metadata": "https://github.com/daniloatila/universal-calculator-dars/releases/download/experimental-update-feed/dars-experimental-update-v1.json",
+    "artifacts": "Exact HTTPS GitHub release path bound to signed version, platform, architecture and package; validated before use.",
+    "redirects": "At most three redirects, limited to the GitHub production release-asset CDN path or, for stable metadata only, the versioned stable GitHub release manifest. OS TLS validation applies."
+  },
+  "data": {
+    "method": "GET",
+    "fixed_user_agent": "DARS-Updater/1",
+    "request_data": "Channel from release configuration and version/architecture from the signed asset URL. The server also receives the ordinary network and TLS connection metadata.",
+    "application_payload": "No request body, cookies, authorization, document, calculation, preference, credential or per-user identifier. No account sign-in.",
+    "local_storage": "Signed public receipts, target installer bytes, transaction lock and recovery marker under a channel- and architecture-specific application data directory."
+  },
+  "limits": {
+    "connect_timeout_seconds": 8,
+    "read_timeout_seconds": 15,
+    "request_timeout_seconds": 120,
+    "max_metadata_bytes": 65536,
+    "max_artifact_bytes": 268435456,
+    "transport_backoff_seconds": "10, 20, 40, 80, 160, 320, 640 maximum for transient errors. Automatic scheduling also enforces its independent minimum interval.",
+    "schedule": "update-scheduling.md",
+    "stock_roots": {
+      "stable": null,
+      "experimental": null
+    }
+  },
+  "review": {
+    "methods": "Controlled loopback TCP endpoints, ephemeral Ed25519 root and delegate, exact HTTP header/path assertions, peer EOF/reset during metadata and a partial artifact, and a second executable polling the committed floor offline.",
+    "observed_request_header_names": [
+      "accept",
+      "host",
+      "user-agent"
+    ],
+    "source": "native/tests.json",
+    "traffic_bytes": "native/timing.json",
+    "system_network_policy": "Uses system proxy and TLS in production. Per-request clients keep zero idle connections in their pool. The test-only loopback builder disables proxy use for its local fixture. No changes to host network or security settings are part of the protocol.",
+    "coverage_limits": "Application-layer assertions and loopback peer observations. No public signed feed or whole-system packet capture."
+  },
+  "source_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "retries": "A blocked snapshot carrying a transfer error schedules backoff from one to sixty minutes. Successful checks with an unconfirmed installation retain the regular four-hour cadence. A monotonic timer re-arms on early wake. Signature validity still uses native wall time."
+}

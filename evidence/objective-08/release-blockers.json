@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+  "stable_authorized": false,
+  "owner_decisions": [],
+  "blocking": [
+    {
+      "id": "B01",
+      "subject": "Trained inference",
+      "external": "Authorized provider, trained model and permitted run",
+      "current": "No authorized provider was available. Experimental and off by default.",
+      "exit": "Pass the reviewed request → structured proposal → validation → Rust → proof → separate explanation path. Alternatively, obtain an explicit scope decision excluding inference from official support.",
+      "evidence": "intelligence/README.md"
+    },
+    {
+      "id": "B02",
+      "subject": "Official signed updater",
+      "external": "Owner-designated offline custody, recovery quorum and independent fingerprints",
+      "current": "No official roots. Isolated review upgrade only.",
+      "exit": "Verify each public root, separately delegated release keys and recovery on exact signed targets. Require an explicit channel activation decision.",
+      "evidence": "release-readiness/signing.md"
+    },
+    {
+      "id": "B03",
+      "subject": "OS and store distribution",
+      "external": "Publisher identity, account eligibility, permissions and approved signing infrastructure",
+      "current": "Review packages do not authorize production distribution.",
+      "exit": "Validate intended publisher, signing and timestamp chain, Apple entitlement and notarization, Android signing lineage, approved stores and upgrade paths. Attach reconciled notices to final materials and review exact native dependencies.",
+      "evidence": "compatibility.md"
+    },
+    {
+      "id": "B04",
+      "subject": "Independent acceptance and launch",
+      "external": "Independent auditor and explicit owner decision",
+      "current": "No Objective 08 score or launch decision.",
+      "exit": "Document an independent score of at least 95/100 and close each mandatory gate. Owner explicitly approves merge, release and any separate channel or profile changes.",
+      "evidence": "acceptance.json"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "L01",
+      "subject": "Platform and accessibility coverage",
+      "detail": "Hosted Safari smoke and Apple simulators are limited to recorded configurations. Physical mobile use, native screen-reader speech, dictation and subjective audio quality are unconfirmed. Limit support to verified paths.",
+      "evidence": "compatibility.md"
+    },
+    {
+      "id": "L02",
+      "subject": "Private input and artifact availability",
+      "detail": "Private source snapshots are not public evidence. CI artifacts expire. A rebuild needs fresh byte-level receipts.",
+      "evidence": "reproduction.md"
+    },
+    {
+      "id": "L03",
+      "subject": "Physical memory",
+      "detail": "Incremental physical memory below 100 MB remains unverified. Single-launch median private resident memory was 135.25 MB. Repeated growth in warmed mixed sessions needs follow-up.",
+      "evidence": "memory/README.md"
+    },
+    {
+      "id": "L04",
+      "subject": "Distribution review",
+      "detail": "The candidate notice bundle is supplied separately. Review actual shipped native/runtime files, optional dependencies and applicable Apple and WebView2 terms at signing.",
+      "evidence": "../../THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "id": "L05",
+      "subject": "Runtime-inclusive size",
+      "detail": "Both portable Linux AppImages exceed 30 MB including the bundled WebKitGTK runtime. DEB and RPM are below 30 MB with system dependencies.",
+      "evidence": "platform-compatibility/appimage-size.json"
+    }
+  ],
+  "web_source": "a2722b8a5c0390441436f0a4c7748c14be114ad3"
+}

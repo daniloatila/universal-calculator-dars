@@ -1,0 +1,222 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "scope": "Engineering and independent internal review. Severity is the impact before the indicated control, not a vulnerability score.",
+  "findings": [
+    {
+      "id": "M01",
+      "severity": "high",
+      "observation": "Tiny nonzero exponents and probability tails could collapse during conversion. The first correction was insufficient at decimal jumps.",
+      "action": "Retain tokens until comparisons, use directed tail formulas and reject nonrepresentable inputs.",
+      "evidence": "mathematical-audit/native.json",
+      "status": "corrected"
+    },
+    {
+      "id": "M02",
+      "severity": "high",
+      "observation": "Bernoulli p=0.1 q=0.9 returned 1 instead of 0. Discrete jumps, exact independence and narrow continuous intervals needed separate controls.",
+      "action": "Use bounded rational comparisons, complementary probabilities and centered intervals. Assert the boundary and each side.",
+      "evidence": "mathematical-audit/wasm.json",
+      "status": "corrected"
+    },
+    {
+      "id": "M03",
+      "severity": "high",
+      "observation": "Historical values that rounded to the same binary64 could alter threshold counts and suppress variance.",
+      "action": "Keep historical comparisons, order, moments, quantiles and fractional shortfall in rationals before display. The paired decimal example has variance 5e-41.",
+      "evidence": "mathematical-audit/native.json",
+      "status": "corrected"
+    },
+    {
+      "id": "M04",
+      "severity": "high",
+      "observation": "At log_sd=1e-20 and x=1.00000000000000004 the lognormal CDF was 0.5 and variance was zero. Rounded shapes could change a singularity or make a moment disappear.",
+      "action": "Use bounded fixed-point log offsets, expm1 for variance and an explicit limit for unresolved shape boundaries. The corrected case yields CDF 1 at display precision and variance near 1e-40.",
+      "evidence": "mathematical-audit/native.json",
+      "status": "corrected"
+    },
+    {
+      "id": "F01",
+      "severity": "high",
+      "observation": "The catalog directed nine expression-based optimization methods through the object input path, resulting in invalid_input.",
+      "action": "Restore the supported expression contract and compare the same catalog in separate clients.",
+      "evidence": "cli-sdk/README.md",
+      "status": "corrected"
+    },
+    {
+      "id": "F02",
+      "severity": "high",
+      "observation": "Invalid text could be repaired before parsing. A failed import could clear a previous proof or remove its legacy migration requirement.",
+      "action": "Reject damaged bytes, revoke pending grants, commit verified drafts together and retain prior evidence on failure.",
+      "evidence": "internationalization/imports.json",
+      "status": "corrected"
+    },
+    {
+      "id": "U01",
+      "severity": "high",
+      "observation": "An authenticated lock with a network error could wait four hours, delaying recovery.",
+      "action": "Identify transport failure independently of lock state. HTTP 503 now schedules a 60-second retry, preserving the authenticated floor.",
+      "evidence": "updater/web/ci-frontend/periodic.json",
+      "status": "corrected"
+    },
+    {
+      "id": "U02",
+      "severity": "medium",
+      "observation": "A warning about an unconfirmed installation, clock reversal or early timer could distort the schedule.",
+      "action": "Use monotonic elapsed time and rearm early wakes. Keep native verification of wall-clock validity.",
+      "evidence": "updater/web/scheduler.json",
+      "status": "corrected"
+    },
+    {
+      "id": "UX01",
+      "severity": "medium",
+      "observation": "Contrast, chart labelling, constrained widths, keyboard selection and missing proof labels affected review.",
+      "action": "Keep navy default and improve contrast, accessible labels, responsive layouts and localized proof fields.",
+      "evidence": "accessibility/README.md",
+      "status": "corrected"
+    },
+    {
+      "id": "P01",
+      "severity": "medium",
+      "observation": "The historic 0.9.0 to 0.9.1 Standard delay depended on how the test observed a rendered result.",
+      "action": "Separate click-to-DOM timing from assertion polling. Measure rendering with and without history-row memoization.",
+      "evidence": "performance/standard-render.json",
+      "status": "corrected"
+    },
+    {
+      "id": "T01",
+      "severity": "medium",
+      "observation": "One intermediate browser test observed 0 instead of 42. Three immediate repetitions passed. Delaying the initial WASM transfer reproduced a disabled calculation with retained input.",
+      "action": "Wait for the enabled calculate button. Preserve the original failed observation and the separate delayed-worker control. The original cause was not uniquely established.",
+      "evidence": "integrated-audit/review-controls.json",
+      "status": "corrected"
+    },
+    {
+      "id": "T02",
+      "severity": "medium",
+      "observation": "An external Rust consumer initially reused an older dependency build despite new packaged sources.",
+      "action": "Rebuild in an isolated target and check all 85 Rust source files before comparing the 191 proofs.",
+      "evidence": "cli-sdk/README.md",
+      "status": "corrected"
+    },
+    {
+      "id": "T03",
+      "severity": "low",
+      "observation": "An integration control used noncanonical 2/100. An initial decimal variance assertion reparsed serialized 5e-37 one binary step away.",
+      "action": "Check both canonical and rejected rationals. Check the emitted decimal and cross-check it with independent decimal arithmetic.",
+      "evidence": "mathematical-audit/core-coverage.json",
+      "status": "corrected"
+    },
+    {
+      "id": "OPS01",
+      "severity": "medium",
+      "observation": "The prior Windows 0xc0000374 incident affected a build script. The cause is unknown.",
+      "action": "Keep bounded build parallelism and record the event-log scope and current build evidence.",
+      "evidence": "platform-compatibility/windows-build.json",
+      "status": "not_reproduced"
+    },
+    {
+      "id": "OPS02",
+      "severity": "medium",
+      "observation": "One earlier Intel simulator foreground return had a uniform view with no labels.",
+      "action": "Preserve original failure and same-package replay separately. Record the fresh simulator results. No proven root cause.",
+      "evidence": "compatibility.md",
+      "status": "monitored"
+    },
+    {
+      "id": "AI01",
+      "severity": "high",
+      "observation": "No authorized trained provider was available.",
+      "action": "Keep disabled by default, propose experimental status outside official support, require real validation before launch.",
+      "evidence": "intelligence/README.md",
+      "status": "blocked_external"
+    },
+    {
+      "id": "SEC01",
+      "severity": "high",
+      "observation": "Review identities cannot authorize an official distribution.",
+      "action": "Separate custody, delegation, OS signing, attestation, store provisioning and notarization.",
+      "evidence": "release-readiness/signing.md",
+      "status": "blocked_external"
+    },
+    {
+      "id": "T04",
+      "severity": "medium",
+      "observation": "During a preliminary session, all nine process trees disappeared before the last idle reading. No exit code was captured.",
+      "action": "Preserve the incomplete series. Use independent process witnesses and require complete idle coverage for both candidate cohorts. The cause remains unknown.",
+      "evidence": "memory/preliminary.json",
+      "status": "inconclusive"
+    },
+    {
+      "id": "T05",
+      "severity": "medium",
+      "observation": "The first candidate trial reached cycle 19 without a canonical result after a direct DOM click. The button state at dispatch was unobserved.",
+      "action": "Keep the failed attempt. Observe readiness before dispatch, click only once and require the exact answer. Record all readiness delays on the repeat.",
+      "evidence": "memory/attempt-01.json",
+      "status": "harness_revised"
+    },
+    {
+      "id": "PKG01",
+      "severity": "medium",
+      "observation": "Both AppImages exceed 30 decimal MB as delivered. In each, the compressed WebKitGTK runtime alone exceeds the threshold.",
+      "action": "Retain the tested runtime. Use the smaller DEB or RPM where supported. Report the actual size separately for each packaging format.",
+      "evidence": "platform-compatibility/appimage-size.json",
+      "status": "documented_limit"
+    },
+    {
+      "id": "P02",
+      "severity": "medium",
+      "observation": "Three warmed mixed profiles repeated growth in the renderer under load. After 1,815 seconds above-baseline private commit persisted in all six mixed sessions.",
+      "action": "Keep the production measurements separate from the renderer diagnostic. Track repeated retained commit and require resource attribution before classifying a leak.",
+      "evidence": "memory/README.md",
+      "status": "open"
+    },
+    {
+      "id": "P03",
+      "severity": "medium",
+      "observation": "The 100 MB physical increment target is unverified. Visible private resident memory was 135.25 MB at the median of three individual trials.",
+      "action": "Review sharing bounds and OS activity separately from private memory. Preserve rendering and precision. Keep the budget open.",
+      "evidence": "performance/README.md",
+      "status": "open"
+    },
+    {
+      "id": "T06",
+      "severity": "medium",
+      "observation": "The original science suite covered more lines but a smaller proportion than its approved reference after the boundary corrections.",
+      "action": "Add 179 CLI edge cases. LLVM coverage increased from 7,267 to 7,379 of the same 7,597 lines. The reference ratio was exceeded without changing production code or measurement filters.",
+      "evidence": "integrated-audit/extra-coverage.json",
+      "status": "corrected"
+    },
+    {
+      "id": "U03",
+      "severity": "medium",
+      "observation": "On first install WebKit could treat the installing worker as its own controller and report a pending update where none existed.",
+      "action": "Require an active generation and a distinct installed replacement, observe activation and check cold visits for a false notification.",
+      "evidence": "accessibility/short-screen.md",
+      "status": "corrected_web"
+    },
+    {
+      "id": "U04",
+      "severity": "high",
+      "observation": "A Web update that was already waiting could activate with the earlier online policy after an explicit switch to offline.",
+      "action": "Read the saved policy again before activation. Guard deferred hints and fail closed on unreadable policy. Repeat the previous failure and validate the new behavior in four browser engines or channels.",
+      "evidence": "updater/web-fix/comparison.json",
+      "status": "corrected_web"
+    },
+    {
+      "id": "OPS03",
+      "severity": "medium",
+      "observation": "The second Intel replay confirmed 42 through Safari WebDriver but XCTest could not tap the 6 key in a different iPhone tab.",
+      "action": "Separate the package replay from the corrected web build. After dismissing the Safari tip and adjusting the drag, two dedicated runs read back 42. One last frame was dark. The timed repeat showed 42 in history and then twice in the result field. The earlier failures have no proven cause.",
+      "evidence": "accessibility/short-screen.md",
+      "status": "monitored"
+    },
+    {
+      "id": "OPS04",
+      "severity": "low",
+      "observation": "An older checkout lacked the later audit script and the original notices checker rejected the reviewed web changes.",
+      "action": "Document how to restore the collector, bind each output to its revision and recheck three revisions. Permit comparison with the two exact web changes. Both notice files matched byte for byte. An altered offline file and generation under the web identity were rejected.",
+      "evidence": "security.md",
+      "status": "corrected"
+    }
+  ]
+}

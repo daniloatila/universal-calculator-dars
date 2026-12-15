@@ -1,0 +1,6144 @@
+{
+  "status": "interrupted_before_final_idle_observation",
+  "qualification": false,
+  "build": {
+    "commit": "22526c69ef15e8ea82a4176870950d91fea3c8eb",
+    "run_id": 49378162186,
+    "artifact_id": 16802943126,
+    "exe_version": "1.0.0",
+    "exe_sha256": "82baed4b0981260371e83a92630ff4fd1e11ab5008470adaedb5f0a77a8a8717",
+    "exe_bytes": 27045888
+  },
+  "environment": {
+    "began": "2026-12-14T20:07:28.935Z",
+    "platform": "Windows x64",
+    "os": "10.0.26200",
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logical": 20,
+    "totalBytes": 33752997888,
+    "sourceHashes": {
+      "windows-process-sampler.ps1": "6cc6c4c3b5a051e81fc08893ea5d016b908e3f16dd0df1df6042a98061a07aaf",
+      "observe.ps1": "d8797187047618520133a03b5dff8f8781c6c6243e79edc38ceaf0d8c5876436",
+      "desktop.mjs": "a024c9ffc6812494f4445bbb0bd336fca7f6f8b5fdad4e39e3e532f2fb5a9bd2",
+      "protocol.mjs": "f72480c894a62eef19572a6751230411d288413024308b788e931a153b0b833a",
+      "stats.mjs": "e424b3da76d314dcd2221902cf817446ccb78d1ff60b1f32ca9310b1c89a6600",
+      "sustained.mjs": "8b4e8bef7eb6f5f37de1ddd28ead45b07e9ac5f40cc964ed288aa8afea76f6a5"
+    }
+  },
+  "ambient": {
+    "elapsedMs": 60999.895,
+    "totalCpuPct": 4.53,
+    "physical": {
+      "n": 62,
+      "min": 19412193280,
+      "p50": 19630569472,
+      "p95": 20158885888,
+      "max": 20326662144
+    },
+    "committed": {
+      "n": 62,
+      "min": 23876669440,
+      "p50": 24065118208,
+      "p95": 24268693504,
+      "max": 24288604160
+    }
+  },
+  "tolerance": {
+    "tree.privateWorkingSetBytes": {
+      "n": 54,
+      "madBytes": 89088,
+      "toleranceBytes": 5242880
+    },
+    "tree.privateBytes": {
+      "n": 54,
+      "madBytes": 216064,
+      "toleranceBytes": 5242880
+    },
+    "tree.workingSetBytes": {
+      "n": 54,
+      "madBytes": 93696,
+      "toleranceBytes": 5242880
+    },
+    "tree.sharedCommitBytes": {
+      "n": 54,
+      "madBytes": 0,
+      "toleranceBytes": 5242880
+    },
+    "host.privateWorkingSetBytes": {
+      "n": 54,
+      "madBytes": 2048,
+      "toleranceBytes": 5242880
+    },
+    "host.privateBytes": {
+      "n": 54,
+      "madBytes": 2048,
+      "toleranceBytes": 5242880
+    },
+    "host.workingSetBytes": {
+      "n": 54,
+      "madBytes": 2048,
+      "toleranceBytes": 5242880
+    },
+    "host.sharedCommitBytes": {
+      "n": 54,
+      "madBytes": 0,
+      "toleranceBytes": 5242880
+    },
+    "helpers.privateWorkingSetBytes": {
+      "n": 54,
+      "madBytes": 89088,
+      "toleranceBytes": 5242880
+    },
+    "helpers.privateBytes": {
+      "n": 54,
+      "madBytes": 215040,
+      "toleranceBytes": 5242880
+    },
+    "helpers.workingSetBytes": {
+      "n": 54,
+      "madBytes": 91648,
+      "toleranceBytes": 5242880
+    },
+    "helpers.sharedCommitBytes": {
+      "n": 54,
+      "madBytes": 0,
+      "toleranceBytes": 5242880
+    }
+  },
+  "unavailable": [
+    {
+      "slot": 3,
+      "cycle": 6,
+      "phase": "loaded",
+      "ordinal": 4,
+      "records": 8,
+      "errors": [
+        {
+          "role": "helper",
+          "code": 87
+        }
+      ]
+    }
+  ],
+  "simultaneousAbsence": {
+    "firstMissingSample": 68,
+    "emptySamples": 55,
+    "systemAfterLoss": {
+      "elapsedMs": 810005.325,
+      "totalCpuPct": 11.553,
+      "physical": {
+        "n": 55,
+        "min": 18767962112,
+        "p50": 19069304832,
+        "p95": 22073921536,
+        "max": 22181126144
+      },
+      "committed": {
+        "n": 55,
+        "min": 23564783616,
+        "p50": 23864168448,
+        "p95": 29490262016,
+        "max": 29626380288
+      }
+    },
+    "cause": "undetermined"
+  },
+  "sessions": [
+    {
+      "slot": 1,
+      "workload": "control",
+      "replica": 1,
+      "webview": "158.0.4370.61",
+      "checkedMs": 659.5660999999964,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 147326976,
+          "privateBytes": 221806592,
+          "workingSetBytes": 471992320,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.358,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4669440,
+          "privateBytes": 6393856,
+          "workingSetBytes": 46653440,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 142655488,
+          "privateBytes": 215408640,
+          "workingSetBytes": 425342976,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.358,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 77619200,
+          "privateBytes": 108769280,
+          "workingSetBytes": 135602176,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 24592384,
+          "privateBytes": 45506560,
+          "workingSetBytes": 62472192,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.102,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30533.867,
+          "totalCpuPct": 6.335,
+          "physical": {
+            "n": 36,
+            "min": 21076328448,
+            "p50": 21181227008,
+            "p95": 21460393984,
+            "max": 21641916416
+          },
+          "committed": {
+            "n": 36,
+            "min": 26205065216,
+            "p50": 26434476032,
+            "p95": 26582548480,
+            "max": 26911715328
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 476,
+          "p50": 476,
+          "p95": 476,
+          "max": 476
+        },
+        "wasmBytes": {
+          "n": 19,
+          "min": 1114112,
+          "p50": 1114112,
+          "p95": 1114112,
+          "max": 1114112
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              168794112,
+              172439552,
+              171802624
+            ],
+            "deltaBytes": 3008512,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              252540928,
+              257548288,
+              258240512
+            ],
+            "deltaBytes": 5699584,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              489644032,
+              498651136,
+              494518272
+            ],
+            "deltaBytes": 4874240,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              5009408,
+              5025792,
+              5017600
+            ],
+            "deltaBytes": 8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6782976,
+              6811648,
+              6774784
+            ],
+            "deltaBytes": -8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              47022080,
+              47259648,
+              47357952
+            ],
+            "deltaBytes": 335872,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              163784704,
+              167413760,
+              166785024
+            ],
+            "deltaBytes": 3000320,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              245757952,
+              250654720,
+              251441152
+            ],
+            "deltaBytes": 5683200,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              442621952,
+              451391488,
+              447160320
+            ],
+            "deltaBytes": 4538368,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              151302144,
+              149471232,
+              150216704
+            ],
+            "deltaBytes": -1085440,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              229677056,
+              226705408,
+              227237888
+            ],
+            "deltaBytes": -2439168,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              475021312,
+              472442880,
+              479715328
+            ],
+            "deltaBytes": 4694016,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48283648,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              5009408,
+              5025792,
+              5017600
+            ],
+            "deltaBytes": 8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6782976,
+              6811648,
+              6774784
+            ],
+            "deltaBytes": -8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              47022080,
+              47259648,
+              47357952
+            ],
+            "deltaBytes": 335872,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              146292736,
+              144494592,
+              145199104
+            ],
+            "deltaBytes": -1093632,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              222894080,
+              220043264,
+              220372992
+            ],
+            "deltaBytes": -2521088,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              427999232,
+              425449472,
+              432357376
+            ],
+            "deltaBytes": 4358144,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42741760,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -32768,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              148523008,
+              149524480,
+              152162304
+            ],
+            "deltaBytes": 3639296,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              242892800,
+              244819968,
+              247398400
+            ],
+            "deltaBytes": 4505600,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              453593088,
+              457582592,
+              458428416
+            ],
+            "deltaBytes": 4835328,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              5009408,
+              5025792,
+              5017600
+            ],
+            "deltaBytes": 8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6782976,
+              6811648,
+              6774784
+            ],
+            "deltaBytes": -8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              47022080,
+              47259648,
+              47357952
+            ],
+            "deltaBytes": 335872,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              143546368,
+              144517120,
+              147144704
+            ],
+            "deltaBytes": 3598336,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              236163072,
+              238354432,
+              240683008
+            ],
+            "deltaBytes": 4519936,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              406603776,
+              410589184,
+              411070464
+            ],
+            "deltaBytes": 4466688,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              165216256,
+              162504704,
+              164335616
+            ],
+            "deltaBytes": -880640,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              249757696,
+              252829696,
+              255602688
+            ],
+            "deltaBytes": 5844992,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              484440064,
+              482566144,
+              485259264
+            ],
+            "deltaBytes": 819200,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              5005312,
+              5021696,
+              5013504
+            ],
+            "deltaBytes": 8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6778880,
+              6807552,
+              6770688
+            ],
+            "deltaBytes": -8192,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              47017984,
+              47255552,
+              47353856
+            ],
+            "deltaBytes": 335872,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              160210944,
+              157478912,
+              159342592
+            ],
+            "deltaBytes": -868352,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              242978816,
+              245991424,
+              248866816
+            ],
+            "deltaBytes": 5888000,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              437422080,
+              435156992,
+              437923840
+            ],
+            "deltaBytes": 501760,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 155062272,
+          "privateBytes": 241815552,
+          "workingSetBytes": 477282304,
+          "sharedCommitBytes": 48783360,
+          "oneLogicalPct": 0.047,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4976640,
+          "privateBytes": 6705152,
+          "workingSetBytes": 47333376,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.005,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 150077440,
+          "privateBytes": 235110400,
+          "workingSetBytes": 429948928,
+          "sharedCommitBytes": 43134976,
+          "oneLogicalPct": 0.043,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 89067520,
+          "privateBytes": 119988224,
+          "workingSetBytes": 148750336,
+          "sharedCommitBytes": 14172160,
+          "oneLogicalPct": 0.005,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 22675456,
+          "privateBytes": 55488512,
+          "workingSetBytes": 57270272,
+          "sharedCommitBytes": 4677632,
+          "oneLogicalPct": 0.006,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990009.237,
+          "totalCpuPct": 30.112,
+          "physical": {
+            "n": 67,
+            "min": 20596355072,
+            "p50": 22647914496,
+            "p95": 25340174336,
+            "max": 25729511424
+          },
+          "committed": {
+            "n": 67,
+            "min": 25956683776,
+            "p50": 28937543680,
+            "p95": 32299556864,
+            "max": 32598171648
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005004.3530000001,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 2,
+      "workload": "standard",
+      "replica": 1,
+      "webview": "158.0.4370.61",
+      "checkedMs": 482.73829999999725,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 159756288,
+          "privateBytes": 235376640,
+          "workingSetBytes": 479645696,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.461,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4546560,
+          "privateBytes": 6221824,
+          "workingSetBytes": 43724800,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 155209728,
+          "privateBytes": 229154816,
+          "workingSetBytes": 435920896,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.461,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 87560192,
+          "privateBytes": 118759424,
+          "workingSetBytes": 145498112,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 26259456,
+          "privateBytes": 47099904,
+          "workingSetBytes": 64290816,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30533.14,
+          "totalCpuPct": 6.325,
+          "physical": {
+            "n": 36,
+            "min": 21075931136,
+            "p50": 21182908416,
+            "p95": 21453819904,
+            "max": 21644115968
+          },
+          "committed": {
+            "n": 36,
+            "min": 26205065216,
+            "p50": 26435194880,
+            "p95": 26579144704,
+            "max": 26902134784
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 468,
+          "p50": 468,
+          "p95": 468,
+          "max": 468
+        },
+        "wasmBytes": {
+          "n": 20,
+          "min": 1179648,
+          "p50": 1179648,
+          "p95": 1179648,
+          "max": 1179648
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          32,
+          32,
+          32,
+          32,
+          32
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              190242816,
+              191549440,
+              190834688
+            ],
+            "deltaBytes": 591872,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              272306176,
+              273143808,
+              272709632
+            ],
+            "deltaBytes": 403456,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              512751616,
+              515770368,
+              516771840
+            ],
+            "deltaBytes": 4020224,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4558848,
+              4915200,
+              4935680
+            ],
+            "deltaBytes": 376832,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6217728,
+              6615040,
+              6639616
+            ],
+            "deltaBytes": 421888,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43765760,
+              44335104,
+              44462080
+            ],
+            "deltaBytes": 696320,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              185690112,
+              186589184,
+              185899008
+            ],
+            "deltaBytes": 208896,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              265826304,
+              266541056,
+              266121216
+            ],
+            "deltaBytes": 294912,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              468994048,
+              471435264,
+              472291328
+            ],
+            "deltaBytes": 3297280,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              169971712,
+              171792384,
+              173041664
+            ],
+            "deltaBytes": 3069952,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              250578944,
+              252979200,
+              252151808
+            ],
+            "deltaBytes": 1572864,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              491008000,
+              497698816,
+              499445760
+            ],
+            "deltaBytes": 8437760,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48283648,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4558848,
+              4915200,
+              4935680
+            ],
+            "deltaBytes": 376832,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6217728,
+              6615040,
+              6639616
+            ],
+            "deltaBytes": 421888,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43765760,
+              44335104,
+              44462080
+            ],
+            "deltaBytes": 696320,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              165064704,
+              166877184,
+              168087552
+            ],
+            "deltaBytes": 3022848,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              244035584,
+              246030336,
+              245479424
+            ],
+            "deltaBytes": 1443840,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              446894080,
+              453363712,
+              454983680
+            ],
+            "deltaBytes": 8089600,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42741760,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -32768,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              157915136,
+              163487744,
+              165289984
+            ],
+            "deltaBytes": 7374848,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              256813056,
+              263067648,
+              264206336
+            ],
+            "deltaBytes": 7393280,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              462487552,
+              468455424,
+              470892544
+            ],
+            "deltaBytes": 8404992,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4558848,
+              4915200,
+              4935680
+            ],
+            "deltaBytes": 376832,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6217728,
+              6615040,
+              6639616
+            ],
+            "deltaBytes": 421888,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43765760,
+              44335104,
+              44462080
+            ],
+            "deltaBytes": 696320,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              153356288,
+              158572544,
+              160317440
+            ],
+            "deltaBytes": 6961152,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              249985024,
+              256487424,
+              257628160
+            ],
+            "deltaBytes": 7643136,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              418721792,
+              424120320,
+              426395648
+            ],
+            "deltaBytes": 7673856,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              181370880,
+              182237184,
+              181870592
+            ],
+            "deltaBytes": 499712,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              270770176,
+              268441600,
+              271300608
+            ],
+            "deltaBytes": 530432,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              499939328,
+              500344832,
+              499877888
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4870144,
+              4911104,
+              4931584
+            ],
+            "deltaBytes": 61440,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6541312,
+              6610944,
+              6635520
+            ],
+            "deltaBytes": 94208,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44077056,
+              44331008,
+              44457984
+            ],
+            "deltaBytes": 380928,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              176482304,
+              177297408,
+              176939008
+            ],
+            "deltaBytes": 456704,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              264255488,
+              261691392,
+              265103360
+            ],
+            "deltaBytes": 847872,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              455862272,
+              456013824,
+              455444480
+            ],
+            "deltaBytes": -417792,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 167682048,
+          "privateBytes": 243892224,
+          "workingSetBytes": 486326272,
+          "sharedCommitBytes": 48783360,
+          "oneLogicalPct": 0.039,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4546560,
+          "privateBytes": 6164480,
+          "workingSetBytes": 44093440,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 163135488,
+          "privateBytes": 237727744,
+          "workingSetBytes": 442232832,
+          "sharedCommitBytes": 43134976,
+          "oneLogicalPct": 0.038,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 86929408,
+          "privateBytes": 117813248,
+          "workingSetBytes": 146427904,
+          "sharedCommitBytes": 14172160,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 38440960,
+          "privateBytes": 60952576,
+          "workingSetBytes": 75276288,
+          "sharedCommitBytes": 4677632,
+          "oneLogicalPct": 0.005,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990022.369,
+          "totalCpuPct": 30.112,
+          "physical": {
+            "n": 67,
+            "min": 20596101120,
+            "p50": 22647476224,
+            "p95": 25352908800,
+            "max": 25732792320
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957814272,
+            "p50": 28952809472,
+            "p95": 32301948928,
+            "max": 32604930048
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005011.2796499999,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 3,
+      "workload": "mixed",
+      "replica": 1,
+      "webview": "158.0.4370.61",
+      "checkedMs": 474.32730000000447,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 161564672,
+          "privateBytes": 237582336,
+          "workingSetBytes": 483833856,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.256,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4894720,
+          "privateBytes": 6598656,
+          "workingSetBytes": 44204032,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 156665856,
+          "privateBytes": 230979584,
+          "workingSetBytes": 439625728,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.205,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 89354240,
+          "privateBytes": 120475648,
+          "workingSetBytes": 147288064,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 26198016,
+          "privateBytes": 47378432,
+          "workingSetBytes": 64090112,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30532.1,
+          "totalCpuPct": 6.323,
+          "physical": {
+            "n": 36,
+            "min": 21075517440,
+            "p50": 21185157120,
+            "p95": 21439389696,
+            "max": 21634981888
+          },
+          "committed": {
+            "n": 36,
+            "min": 26205065216,
+            "p50": 26435194880,
+            "p95": 26577604608,
+            "max": 26902958080
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 468,
+          "p50": 468,
+          "p95": 468,
+          "max": 468
+        },
+        "wasmBytes": {
+          "n": 20,
+          "min": 1179648,
+          "p50": 1179648,
+          "p95": 1179648,
+          "max": 1179648
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          32,
+          32,
+          32,
+          32,
+          32
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              235175936,
+              237137920,
+              240896000
+            ],
+            "deltaBytes": 5720064,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              315580416,
+              318064640,
+              321945600
+            ],
+            "deltaBytes": 6365184,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              570257408,
+              573476864,
+              577245184
+            ],
+            "deltaBytes": 6987776,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4661248,
+              5054464,
+              4706304
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6352896,
+              7028736,
+              6397952
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45469696,
+              46071808,
+              45830144
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              230514688,
+              232159232,
+              236189696
+            ],
+            "deltaBytes": 5675008,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              309227520,
+              311269376,
+              315547648
+            ],
+            "deltaBytes": 6320128,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              524787712,
+              527405056,
+              531415040
+            ],
+            "deltaBytes": 6627328,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              213258240,
+              216909824,
+              218419200
+            ],
+            "deltaBytes": 5160960,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              292126720,
+              297390080,
+              299800576
+            ],
+            "deltaBytes": 7673856,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              548732928,
+              552511488,
+              554739712
+            ],
+            "deltaBytes": 6006784,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56934400,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4661248,
+              5054464,
+              4706304
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6352896,
+              7028736,
+              6397952
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45469696,
+              46071808,
+              45830144
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              208596992,
+              211855360,
+              213678080
+            ],
+            "deltaBytes": 5081088,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              285470720,
+              290361344,
+              293339136
+            ],
+            "deltaBytes": 7868416,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              503267328,
+              506439680,
+              508874752
+            ],
+            "deltaBytes": 5607424,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51392512,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -32768,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              194863104,
+              198225920,
+              220686336
+            ],
+            "deltaBytes": 25823232,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              301109248,
+              306126848,
+              326420480
+            ],
+            "deltaBytes": 25311232,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              501975040,
+              509937664,
+              534022144
+            ],
+            "deltaBytes": 32047104,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4661248,
+              5054464,
+              4706304
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6352896,
+              7028736,
+              6397952
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45469696,
+              46071808,
+              45830144
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              190201856,
+              193171456,
+              216061952
+            ],
+            "deltaBytes": 25860096,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              294756352,
+              299098112,
+              320022528
+            ],
+            "deltaBytes": 25266176,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              456534016,
+              463865856,
+              488224768
+            ],
+            "deltaBytes": 31690752,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              220829696,
+              232146944,
+              236072960
+            ],
+            "deltaBytes": 15243264,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              309207040,
+              317218816,
+              333742080
+            ],
+            "deltaBytes": 24535040,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              546934784,
+              558063616,
+              559382528
+            ],
+            "deltaBytes": 12447744,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4657152,
+              4964352,
+              4702208
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6348800,
+              6901760,
+              6393856
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45465600,
+              45903872,
+              45826048
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              216172544,
+              227229696,
+              231370752
+            ],
+            "deltaBytes": 15198208,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              302583808,
+              310194176,
+              327409664
+            ],
+            "deltaBytes": 24825856,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              501469184,
+              512026624,
+              513556480
+            ],
+            "deltaBytes": 12087296,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 186372096,
+          "privateBytes": 283004928,
+          "workingSetBytes": 510554112,
+          "sharedCommitBytes": 57434112,
+          "oneLogicalPct": 0.057,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4644864,
+          "privateBytes": 6295552,
+          "workingSetBytes": 45789184,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 181727232,
+          "privateBytes": 276709376,
+          "workingSetBytes": 464764928,
+          "sharedCommitBytes": 51785728,
+          "oneLogicalPct": 0.055,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 107945984,
+          "privateBytes": 138993664,
+          "workingSetBytes": 168845312,
+          "sharedCommitBytes": 18497536,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 33345536,
+          "privateBytes": 75837440,
+          "workingSetBytes": 68444160,
+          "sharedCommitBytes": 9003008,
+          "oneLogicalPct": 0.009,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990040.474,
+          "totalCpuPct": 30.113,
+          "physical": {
+            "n": 67,
+            "min": 20595900416,
+            "p50": 22647103488,
+            "p95": 25366511616,
+            "max": 25733349376
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957834752,
+            "p50": 28982185984,
+            "p95": 32304664576,
+            "max": 32625065984
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005020.7701500002,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 4,
+      "workload": "standard",
+      "replica": 2,
+      "webview": "158.0.4370.61",
+      "checkedMs": 489.01640000000043,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 156413952,
+          "privateBytes": 231694336,
+          "workingSetBytes": 476327936,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.205,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4542464,
+          "privateBytes": 6213632,
+          "workingSetBytes": 43687936,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 151867392,
+          "privateBytes": 225476608,
+          "workingSetBytes": 432635904,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.154,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 87875584,
+          "privateBytes": 118956032,
+          "workingSetBytes": 145793024,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 23367680,
+          "privateBytes": 44038144,
+          "workingSetBytes": 61407232,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30528.787,
+          "totalCpuPct": 6.323,
+          "physical": {
+            "n": 36,
+            "min": 21075091456,
+            "p50": 21185699840,
+            "p95": 21419909120,
+            "max": 21528489984
+          },
+          "committed": {
+            "n": 36,
+            "min": 26200805376,
+            "p50": 26435467264,
+            "p95": 26557566976,
+            "max": 26750439424
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 468,
+          "p50": 468,
+          "p95": 468,
+          "max": 468
+        },
+        "wasmBytes": {
+          "n": 20,
+          "min": 1179648,
+          "p50": 1179648,
+          "p95": 1179648,
+          "max": 1179648
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          32,
+          32,
+          32,
+          32,
+          32
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              188129280,
+              195514368,
+              189872128
+            ],
+            "deltaBytes": 1742848,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              267468800,
+              274728960,
+              269524992
+            ],
+            "deltaBytes": 2056192,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              509184000,
+              518873088,
+              515596288
+            ],
+            "deltaBytes": 6412288,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48320512,
+              48254976,
+              48254976
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4542464,
+              4841472,
+              4575232
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6201344,
+              6471680,
+              6234112
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43741184,
+              44040192,
+              44089344
+            ],
+            "deltaBytes": 348160,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              183418880,
+              190877696,
+              185157632
+            ],
+            "deltaBytes": 1738752,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              261009408,
+              268191744,
+              263290880
+            ],
+            "deltaBytes": 2281472,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              465274880,
+              474640384,
+              471375872
+            ],
+            "deltaBytes": 6100992,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42778624,
+              42713088,
+              42713088
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              172152832,
+              169398272,
+              170055680
+            ],
+            "deltaBytes": -2097152,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              253603840,
+              249667584,
+              250537984
+            ],
+            "deltaBytes": -3065856,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              495595520,
+              493654016,
+              494276608
+            ],
+            "deltaBytes": -1318912,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48320512,
+              48254976,
+              48254976
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4542464,
+              4841472,
+              4575232
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6201344,
+              6471680,
+              6234112
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43741184,
+              44040192,
+              44089344
+            ],
+            "deltaBytes": 348160,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              167458816,
+              164556800,
+              165480448
+            ],
+            "deltaBytes": -1978368,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              247250944,
+              243097600,
+              244353024
+            ],
+            "deltaBytes": -2897920,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              451538944,
+              449613824,
+              450232320
+            ],
+            "deltaBytes": -1306624,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42778624,
+              42713088,
+              42713088
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              165056512,
+              165816320,
+              165912576
+            ],
+            "deltaBytes": 856064,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              259921920,
+              263243776,
+              257785856
+            ],
+            "deltaBytes": -2136064,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              468774912,
+              472219648,
+              469192704
+            ],
+            "deltaBytes": 417792,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48320512,
+              48254976,
+              48254976
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4538368,
+              4841472,
+              4575232
+            ],
+            "deltaBytes": 36864,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6197248,
+              6471680,
+              6234112
+            ],
+            "deltaBytes": 36864,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43737088,
+              44040192,
+              44089344
+            ],
+            "deltaBytes": 352256,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              160526336,
+              160917504,
+              161337344
+            ],
+            "deltaBytes": 811008,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              253732864,
+              256765952,
+              251551744
+            ],
+            "deltaBytes": -2181120,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              425037824,
+              428244992,
+              425103360
+            ],
+            "deltaBytes": 65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42778624,
+              42713088,
+              42713088
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              182401024,
+              185636864,
+              181182464
+            ],
+            "deltaBytes": -1218560,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              264800256,
+              276490240,
+              271468544
+            ],
+            "deltaBytes": 6668288,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              499083264,
+              502925312,
+              497981440
+            ],
+            "deltaBytes": -1101824,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48320512,
+              48254976,
+              48254976
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4538368,
+              4628480,
+              4571136
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6197248,
+              6328320,
+              6230016
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43737088,
+              44036096,
+              44085248
+            ],
+            "deltaBytes": 348160,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              177694720,
+              181073920,
+              176594944
+            ],
+            "deltaBytes": -1099776,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              258420736,
+              270139392,
+              265336832
+            ],
+            "deltaBytes": 6916096,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              455178240,
+              458788864,
+              453896192
+            ],
+            "deltaBytes": -1282048,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42778624,
+              42713088,
+              42713088
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 159145984,
+          "privateBytes": 244924416,
+          "workingSetBytes": 477634560,
+          "sharedCommitBytes": 48787456,
+          "oneLogicalPct": 0.052,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4521984,
+          "privateBytes": 6135808,
+          "workingSetBytes": 44056576,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 154624000,
+          "privateBytes": 238764032,
+          "workingSetBytes": 433565696,
+          "sharedCommitBytes": 43139072,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 88604672,
+          "privateBytes": 119504896,
+          "workingSetBytes": 148185088,
+          "sharedCommitBytes": 14176256,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 28028928,
+          "privateBytes": 60223488,
+          "workingSetBytes": 63512576,
+          "sharedCommitBytes": 4677632,
+          "oneLogicalPct": 0.008,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990058.348,
+          "totalCpuPct": 30.114,
+          "physical": {
+            "n": 67,
+            "min": 20596858880,
+            "p50": 22648004608,
+            "p95": 25365782528,
+            "max": 25763708928
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957593088,
+            "p50": 28961902592,
+            "p95": 32306487296,
+            "max": 32644284416
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005035.537,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 5,
+      "workload": "mixed",
+      "replica": 2,
+      "webview": "158.0.4370.61",
+      "checkedMs": 491.405700000003,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 156446720,
+          "privateBytes": 230686720,
+          "workingSetBytes": 476332032,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.307,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4521984,
+          "privateBytes": 6197248,
+          "workingSetBytes": 43790336,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 151920640,
+          "privateBytes": 224489472,
+          "workingSetBytes": 432541696,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.307,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 88113152,
+          "privateBytes": 119111680,
+          "workingSetBytes": 146071552,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 23633920,
+          "privateBytes": 44470272,
+          "workingSetBytes": 61702144,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.102,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30525.3,
+          "totalCpuPct": 6.323,
+          "physical": {
+            "n": 36,
+            "min": 21082849280,
+            "p50": 21185298432,
+            "p95": 21419913216,
+            "max": 21473583104
+          },
+          "committed": {
+            "n": 36,
+            "min": 26200805376,
+            "p50": 26435487744,
+            "p95": 26559774720,
+            "max": 26705248256
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 468,
+          "p50": 468,
+          "p95": 468,
+          "max": 468
+        },
+        "wasmBytes": {
+          "n": 20,
+          "min": 1179648,
+          "p50": 1179648,
+          "p95": 1179648,
+          "max": 1179648
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          32,
+          32,
+          32,
+          32,
+          32
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              228247552,
+              233558016,
+              234504192
+            ],
+            "deltaBytes": 6256640,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              307324928,
+              314429440,
+              315895808
+            ],
+            "deltaBytes": 8570880,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              560478208,
+              566472704,
+              568244224
+            ],
+            "deltaBytes": 7766016,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4915200,
+              4919296,
+              3936256
+            ],
+            "deltaBytes": -978944,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6881280,
+              6885376,
+              5611520
+            ],
+            "deltaBytes": -1269760,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45699072,
+              45916160,
+              45039616
+            ],
+            "deltaBytes": -659456,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              223332352,
+              228837376,
+              230567936
+            ],
+            "deltaBytes": 7235584,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              300443648,
+              307902464,
+              310284288
+            ],
+            "deltaBytes": 9840640,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              514779136,
+              520747008,
+              523204608
+            ],
+            "deltaBytes": 8425472,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              208652288,
+              208959488,
+              210911232
+            ],
+            "deltaBytes": 2258944,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              287582208,
+              289546240,
+              292050944
+            ],
+            "deltaBytes": 4468736,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              540504064,
+              542941184,
+              544915456
+            ],
+            "deltaBytes": 4411392,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4915200,
+              4919296,
+              3936256
+            ],
+            "deltaBytes": -978944,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6881280,
+              6885376,
+              5611520
+            ],
+            "deltaBytes": -1269760,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45699072,
+              45916160,
+              45039616
+            ],
+            "deltaBytes": -659456,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              203737088,
+              204904448,
+              206960640
+            ],
+            "deltaBytes": 3223552,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              280700928,
+              283602944,
+              286408704
+            ],
+            "deltaBytes": 5707776,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              494804992,
+              497727488,
+              499865600
+            ],
+            "deltaBytes": 5060608,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              190181376,
+              193290240,
+              192352256
+            ],
+            "deltaBytes": 2170880,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              292888576,
+              300707840,
+              303800320
+            ],
+            "deltaBytes": 10911744,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              495927296,
+              499050496,
+              499064832
+            ],
+            "deltaBytes": 3137536,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4915200,
+              4919296,
+              3936256
+            ],
+            "deltaBytes": -978944,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6881280,
+              6885376,
+              5611520
+            ],
+            "deltaBytes": -1269760,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45699072,
+              45916160,
+              45039616
+            ],
+            "deltaBytes": -659456,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              185266176,
+              188370944,
+              188416000
+            ],
+            "deltaBytes": 3149824,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              286007296,
+              293822464,
+              298266624
+            ],
+            "deltaBytes": 12259328,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              450228224,
+              453134336,
+              454025216
+            ],
+            "deltaBytes": 3796992,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              207884288,
+              216109056,
+              215472128
+            ],
+            "deltaBytes": 7587840,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              299108352,
+              311832576,
+              313067520
+            ],
+            "deltaBytes": 13959168,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              526422016,
+              536739840,
+              535814144
+            ],
+            "deltaBytes": 9392128,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4882432,
+              4886528,
+              4595712
+            ],
+            "deltaBytes": -286720,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6610944,
+              6615040,
+              6270976
+            ],
+            "deltaBytes": -339968,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45666304,
+              45883392,
+              45699072
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              203184128,
+              211349504,
+              210876416
+            ],
+            "deltaBytes": 7692288,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              292943872,
+              305217536,
+              306796544
+            ],
+            "deltaBytes": 13852672,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              480937984,
+              490930176,
+              490115072
+            ],
+            "deltaBytes": 9177088,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 209268736,
+          "privateBytes": 290099200,
+          "workingSetBytes": 530825216,
+          "sharedCommitBytes": 57434112,
+          "oneLogicalPct": 0.049,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 3878912,
+          "privateBytes": 5750784,
+          "workingSetBytes": 44994560,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.003,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 205377536,
+          "privateBytes": 284352512,
+          "workingSetBytes": 485830656,
+          "sharedCommitBytes": 51785728,
+          "oneLogicalPct": 0.046,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 119857152,
+          "privateBytes": 150749184,
+          "workingSetBytes": 180297728,
+          "sharedCommitBytes": 18497536,
+          "oneLogicalPct": 0.006,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 45965312,
+          "privateBytes": 72765440,
+          "workingSetBytes": 82575360,
+          "sharedCommitBytes": 9003008,
+          "oneLogicalPct": 0.013,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990072.725,
+          "totalCpuPct": 30.115,
+          "physical": {
+            "n": 67,
+            "min": 20600926208,
+            "p50": 22647631872,
+            "p95": 25387646976,
+            "max": 25786654720
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957711872,
+            "p50": 29064216576,
+            "p95": 32316981248,
+            "max": 32653324288
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005050.62265,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 6,
+      "workload": "control",
+      "replica": 2,
+      "webview": "158.0.4370.61",
+      "checkedMs": 564.244000000006,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 159635456,
+          "privateBytes": 235124736,
+          "workingSetBytes": 479717376,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.563,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4558848,
+          "privateBytes": 6217728,
+          "workingSetBytes": 43741184,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 155072512,
+          "privateBytes": 228902912,
+          "workingSetBytes": 435972096,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.512,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 91131904,
+          "privateBytes": 122249216,
+          "workingSetBytes": 149106688,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 23732224,
+          "privateBytes": 44662784,
+          "workingSetBytes": 61808640,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.256,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30524.185,
+          "totalCpuPct": 6.316,
+          "physical": {
+            "n": 36,
+            "min": 21077012480,
+            "p50": 21184509952,
+            "p95": 21419913216,
+            "max": 21421985792
+          },
+          "committed": {
+            "n": 36,
+            "min": 26200440832,
+            "p50": 26434353152,
+            "p95": 26542002176,
+            "max": 26559778816
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 476,
+          "p50": 476,
+          "p95": 476,
+          "max": 476
+        },
+        "wasmBytes": {
+          "n": 19,
+          "min": 1114112,
+          "p50": 1114112,
+          "p95": 1114112,
+          "max": 1114112
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              174639104,
+              169097216,
+              173137920
+            ],
+            "deltaBytes": -1501184,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              255559680,
+              255467520,
+              257845248
+            ],
+            "deltaBytes": 2285568,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              491620352,
+              485722112,
+              490369024
+            ],
+            "deltaBytes": -1251328,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4919296,
+              4628480,
+              4616192
+            ],
+            "deltaBytes": -303104,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6856704,
+              6291456,
+              6250496
+            ],
+            "deltaBytes": -606208,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44130304,
+              44048384,
+              44142592
+            ],
+            "deltaBytes": 12288,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              169711616,
+              164462592,
+              168521728
+            ],
+            "deltaBytes": -1189888,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              248702976,
+              249176064,
+              251594752
+            ],
+            "deltaBytes": 2891776,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              447477760,
+              441501696,
+              446226432
+            ],
+            "deltaBytes": -1251328,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              149659648,
+              152410112,
+              149473280
+            ],
+            "deltaBytes": -186368,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              225820672,
+              232908800,
+              227016704
+            ],
+            "deltaBytes": 1196032,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              467832832,
+              471949312,
+              471144448
+            ],
+            "deltaBytes": 3311616,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4919296,
+              4628480,
+              4616192
+            ],
+            "deltaBytes": -303104,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6856704,
+              6291456,
+              6250496
+            ],
+            "deltaBytes": -606208,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44130304,
+              44048384,
+              44142592
+            ],
+            "deltaBytes": 12288,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              144723968,
+              147810304,
+              144828416
+            ],
+            "deltaBytes": 104448,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              218963968,
+              226666496,
+              220766208
+            ],
+            "deltaBytes": 1802240,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              423686144,
+              428034048,
+              426973184
+            ],
+            "deltaBytes": 3287040,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              160327680,
+              150532096,
+              152938496
+            ],
+            "deltaBytes": -7389184,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              248180736,
+              244221952,
+              248066048
+            ],
+            "deltaBytes": -114688,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              461395968,
+              452214784,
+              454406144
+            ],
+            "deltaBytes": -6989824,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4919296,
+              4628480,
+              4616192
+            ],
+            "deltaBytes": -303104,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6856704,
+              6291456,
+              6250496
+            ],
+            "deltaBytes": -606208,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44130304,
+              44048384,
+              44142592
+            ],
+            "deltaBytes": 12288,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              155408384,
+              145903616,
+              148264960
+            ],
+            "deltaBytes": -7143424,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              241324032,
+              237780992,
+              241815552
+            ],
+            "deltaBytes": 491520,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              417265664,
+              408166400,
+              410206208
+            ],
+            "deltaBytes": -7059456,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              170629120,
+              161992704,
+              174411776
+            ],
+            "deltaBytes": 3782656,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              254164992,
+              250578944,
+              259999744
+            ],
+            "deltaBytes": 5834752,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              484052992,
+              476420096,
+              490276864
+            ],
+            "deltaBytes": 6223872,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4915200,
+              4624384,
+              4612096
+            ],
+            "deltaBytes": -303104,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6852608,
+              6287360,
+              6246400
+            ],
+            "deltaBytes": -606208,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44126208,
+              44044288,
+              44138496
+            ],
+            "deltaBytes": 12288,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              165713920,
+              157425664,
+              169799680
+            ],
+            "deltaBytes": 4085760,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              247312384,
+              244340736,
+              253753344
+            ],
+            "deltaBytes": 6440960,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              439926784,
+              432347136,
+              446138368
+            ],
+            "deltaBytes": 6211584,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 153731072,
+          "privateBytes": 239689728,
+          "workingSetBytes": 470102016,
+          "sharedCommitBytes": 48783360,
+          "oneLogicalPct": 0.03,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4575232,
+          "privateBytes": 6180864,
+          "workingSetBytes": 44122112,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.006,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 149151744,
+          "privateBytes": 233508864,
+          "workingSetBytes": 425988096,
+          "sharedCommitBytes": 43134976,
+          "oneLogicalPct": 0.024,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 87994368,
+          "privateBytes": 118910976,
+          "workingSetBytes": 147304448,
+          "sharedCommitBytes": 14172160,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 23396352,
+          "privateBytes": 55640064,
+          "workingSetBytes": 58277888,
+          "sharedCommitBytes": 4677632,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990086.749,
+          "totalCpuPct": 30.116,
+          "physical": {
+            "n": 67,
+            "min": 20615065600,
+            "p50": 22656139264,
+            "p95": 25386430464,
+            "max": 25773703168
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957711872,
+            "p50": 29067108352,
+            "p95": 32313323520,
+            "max": 32663662592
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005066.25585,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 7,
+      "workload": "mixed",
+      "replica": 3,
+      "webview": "158.0.4370.61",
+      "checkedMs": 524.9780000000028,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 157184000,
+          "privateBytes": 233488384,
+          "workingSetBytes": 477159424,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.563,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4548608,
+          "privateBytes": 6223872,
+          "workingSetBytes": 43698176,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 152637440,
+          "privateBytes": 227262464,
+          "workingSetBytes": 433461248,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.563,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 87732224,
+          "privateBytes": 118910976,
+          "workingSetBytes": 145666048,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 23666688,
+          "privateBytes": 45383680,
+          "workingSetBytes": 61714432,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.154,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30523.686,
+          "totalCpuPct": 6.32,
+          "physical": {
+            "n": 36,
+            "min": 21076070400,
+            "p50": 21184147456,
+            "p95": 21418614784,
+            "max": 21419884544
+          },
+          "committed": {
+            "n": 36,
+            "min": 26200440832,
+            "p50": 26434353152,
+            "p95": 26538975232,
+            "max": 26558926848
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 468,
+          "p50": 468,
+          "p95": 468,
+          "max": 468
+        },
+        "wasmBytes": {
+          "n": 20,
+          "min": 1179648,
+          "p50": 1179648,
+          "p95": 1179648,
+          "max": 1179648
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          32,
+          32,
+          32,
+          32,
+          32
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              231143424,
+              234878976,
+              233652224
+            ],
+            "deltaBytes": 2508800,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              311889920,
+              316538880,
+              315353088
+            ],
+            "deltaBytes": 3463168,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              563310592,
+              568725504,
+              567617536
+            ],
+            "deltaBytes": 4306944,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4579328,
+              4558848,
+              4608000
+            ],
+            "deltaBytes": 28672,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6250496,
+              6299648,
+              6266880
+            ],
+            "deltaBytes": 16384,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45248512,
+              45228032,
+              45592576
+            ],
+            "deltaBytes": 344064,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              226560000,
+              230780928,
+              229343232
+            ],
+            "deltaBytes": 2783232,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              305639424,
+              310566912,
+              309362688
+            ],
+            "deltaBytes": 3723264,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              518060032,
+              524032000,
+              522323968
+            ],
+            "deltaBytes": 4263936,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              205920256,
+              213925888,
+              215496704
+            ],
+            "deltaBytes": 9576448,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              286193664,
+              297322496,
+              297101312
+            ],
+            "deltaBytes": 10907648,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              537835520,
+              548016128,
+              549558272
+            ],
+            "deltaBytes": 11722752,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4579328,
+              4558848,
+              4608000
+            ],
+            "deltaBytes": 28672,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6250496,
+              6299648,
+              6266880
+            ],
+            "deltaBytes": 16384,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45248512,
+              45228032,
+              45592576
+            ],
+            "deltaBytes": 344064,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              201340928,
+              209915904,
+              210880512
+            ],
+            "deltaBytes": 9539584,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              279943168,
+              290981888,
+              290856960
+            ],
+            "deltaBytes": 10913792,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              492587008,
+              503025664,
+              503957504
+            ],
+            "deltaBytes": 11370496,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              193640448,
+              195971072,
+              193384448
+            ],
+            "deltaBytes": -256000,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              296826880,
+              305666048,
+              301674496
+            ],
+            "deltaBytes": 4847616,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              500496384,
+              502966272,
+              502169600
+            ],
+            "deltaBytes": 1673216,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4579328,
+              4558848,
+              4608000
+            ],
+            "deltaBytes": 28672,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6250496,
+              6299648,
+              6266880
+            ],
+            "deltaBytes": 16384,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45248512,
+              45228032,
+              45592576
+            ],
+            "deltaBytes": 344064,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              189065216,
+              191346688,
+              189329408
+            ],
+            "deltaBytes": 264192,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              290580480,
+              299354112,
+              295387136
+            ],
+            "deltaBytes": 4806656,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              455251968,
+              457463808,
+              456577024
+            ],
+            "deltaBytes": 1325056,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              219611136,
+              210960384,
+              208865280
+            ],
+            "deltaBytes": -10745856,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              305596416,
+              313180160,
+              306110464
+            ],
+            "deltaBytes": 514048,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              539795456,
+              530778112,
+              529211392
+            ],
+            "deltaBytes": -10584064,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              56967168,
+              56901632,
+              56901632
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4579328,
+              4567040,
+              4624384
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6250496,
+              6209536,
+              6283264
+            ],
+            "deltaBytes": 32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              45248512,
+              45236224,
+              45608960
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              215031808,
+              206352384,
+              204228608
+            ],
+            "deltaBytes": -10803200,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              299345920,
+              306884608,
+              299827200
+            ],
+            "deltaBytes": 481280,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              494546944,
+              485292032,
+              483590144
+            ],
+            "deltaBytes": -10956800,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              51425280,
+              51359744,
+              51359744
+            ],
+            "deltaBytes": -65536,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 195772416,
+          "privateBytes": 292831232,
+          "workingSetBytes": 516550656,
+          "sharedCommitBytes": 57434112,
+          "oneLogicalPct": 0.044,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4624384,
+          "privateBytes": 6815744,
+          "workingSetBytes": 45629440,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 191160320,
+          "privateBytes": 286093312,
+          "workingSetBytes": 470933504,
+          "sharedCommitBytes": 51785728,
+          "oneLogicalPct": 0.043,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 120279040,
+          "privateBytes": 151183360,
+          "workingSetBytes": 180797440,
+          "sharedCommitBytes": 18497536,
+          "oneLogicalPct": 0.003,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 31309824,
+          "privateBytes": 72994816,
+          "workingSetBytes": 66904064,
+          "sharedCommitBytes": 9003008,
+          "oneLogicalPct": 0.009,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990103.27,
+          "totalCpuPct": 30.117,
+          "physical": {
+            "n": 67,
+            "min": 20614922240,
+            "p50": 22686257152,
+            "p95": 25314893824,
+            "max": 25757122560
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957711872,
+            "p50": 28930732032,
+            "p95": 32316678144,
+            "max": 32685821952
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005081.6982499999,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 8,
+      "workload": "control",
+      "replica": 3,
+      "webview": "158.0.4370.61",
+      "checkedMs": 527.9723000000085,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 160821248,
+          "privateBytes": 236462080,
+          "workingSetBytes": 480481280,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.921,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4853760,
+          "privateBytes": 6799360,
+          "workingSetBytes": 44011520,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0.051,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 155969536,
+          "privateBytes": 229662720,
+          "workingSetBytes": 436471808,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.87,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 90902528,
+          "privateBytes": 122073088,
+          "workingSetBytes": 148836352,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 23539712,
+          "privateBytes": 44138496,
+          "workingSetBytes": 61304832,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.768,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30522.842,
+          "totalCpuPct": 6.314,
+          "physical": {
+            "n": 36,
+            "min": 21075128320,
+            "p50": 21183750144,
+            "p95": 21418717184,
+            "max": 21419884544
+          },
+          "committed": {
+            "n": 36,
+            "min": 26200440832,
+            "p50": 26433931264,
+            "p95": 26544742400,
+            "max": 26559995904
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 476,
+          "p50": 476,
+          "p95": 476,
+          "max": 476
+        },
+        "wasmBytes": {
+          "n": 19,
+          "min": 1114112,
+          "p50": 1114112,
+          "p95": 1114112,
+          "max": 1114112
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              177020928,
+              174112768,
+              176988160
+            ],
+            "deltaBytes": -32768,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              256036864,
+              257957888,
+              260722688
+            ],
+            "deltaBytes": 4685824,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              496611328,
+              493750272,
+              495673344
+            ],
+            "deltaBytes": -937984,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48250880,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4497408,
+              4861952,
+              4538368
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6152192,
+              6807552,
+              6193152
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43683840,
+              44261376,
+              44044288
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              172523520,
+              169216000,
+              172417024
+            ],
+            "deltaBytes": -106496,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              249884672,
+              251150336,
+              254627840
+            ],
+            "deltaBytes": 4743168,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              452927488,
+              449402880,
+              451487744
+            ],
+            "deltaBytes": -1439744,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42708992,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              148606976,
+              150900736,
+              151683072
+            ],
+            "deltaBytes": 3076096,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              224432128,
+              229371904,
+              229203968
+            ],
+            "deltaBytes": 4771840,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              468512768,
+              475344896,
+              476053504
+            ],
+            "deltaBytes": 7540736,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48250880,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4497408,
+              4861952,
+              4538368
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6152192,
+              6807552,
+              6193152
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43683840,
+              44261376,
+              44044288
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              144109568,
+              146038784,
+              147144704
+            ],
+            "deltaBytes": 3035136,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              218279936,
+              222564352,
+              222791680
+            ],
+            "deltaBytes": 4511744,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              424824832,
+              431083520,
+              432033792
+            ],
+            "deltaBytes": 7208960,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42708992,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              160450560,
+              154404864,
+              153135104
+            ],
+            "deltaBytes": -7315456,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              250169344,
+              249575424,
+              249622528
+            ],
+            "deltaBytes": -546816,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              463067136,
+              457719808,
+              454260736
+            ],
+            "deltaBytes": -8806400,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48250880,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4497408,
+              4861952,
+              4538368
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6152192,
+              6807552,
+              6193152
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43683840,
+              44261376,
+              44044288
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              155953152,
+              149874688,
+              148404224
+            ],
+            "deltaBytes": -7548928,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              244017152,
+              242767872,
+              243228672
+            ],
+            "deltaBytes": -788480,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              419383296,
+              413790208,
+              410050560
+            ],
+            "deltaBytes": -9332736,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42708992,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              175321088,
+              167059456,
+              174434304
+            ],
+            "deltaBytes": -886784,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              261627904,
+              256792576,
+              257087488
+            ],
+            "deltaBytes": -4540416,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              491917312,
+              485062656,
+              491438080
+            ],
+            "deltaBytes": -479232,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48250880,
+              48250880,
+              48250880
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4493312,
+              4857856,
+              4534272
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6148096,
+              6803456,
+              6189056
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              43679744,
+              44257280,
+              44040192
+            ],
+            "deltaBytes": 360448,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              170844160,
+              162201600,
+              169900032
+            ],
+            "deltaBytes": -944128,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              255479808,
+              249989120,
+              250898432
+            ],
+            "deltaBytes": -4581376,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              448266240,
+              440805376,
+              447397888
+            ],
+            "deltaBytes": -868352,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42708992,
+              42708992,
+              42708992
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 154390528,
+          "privateBytes": 241139712,
+          "workingSetBytes": 472182784,
+          "sharedCommitBytes": 48783360,
+          "oneLogicalPct": 0.038,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4812800,
+          "privateBytes": 6692864,
+          "workingSetBytes": 44339200,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 149577728,
+          "privateBytes": 234446848,
+          "workingSetBytes": 427843584,
+          "sharedCommitBytes": 43134976,
+          "oneLogicalPct": 0.038,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 88117248,
+          "privateBytes": 119095296,
+          "workingSetBytes": 147804160,
+          "sharedCommitBytes": 14172160,
+          "oneLogicalPct": 0.003,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 23535616,
+          "privateBytes": 56213504,
+          "workingSetBytes": 58277888,
+          "sharedCommitBytes": 4677632,
+          "oneLogicalPct": 0.005,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990119.241,
+          "totalCpuPct": 30.118,
+          "physical": {
+            "n": 67,
+            "min": 20615049216,
+            "p50": 22721359872,
+            "p95": 25332146176,
+            "max": 25737687040
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957711872,
+            "p50": 28839911424,
+            "p95": 32316502016,
+            "max": 32711864320
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005092.13595,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    },
+    {
+      "slot": 9,
+      "workload": "standard",
+      "replica": 3,
+      "webview": "158.0.4370.61",
+      "checkedMs": 504.2986000000092,
+      "pre": {
+        "tree": {
+          "privateWorkingSetBytes": 157802496,
+          "privateBytes": 233357312,
+          "workingSetBytes": 477794304,
+          "sharedCommitBytes": 52510720,
+          "oneLogicalPct": 0.41,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4534272,
+          "privateBytes": 6193152,
+          "workingSetBytes": 43798528,
+          "sharedCommitBytes": 5541888,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 153268224,
+          "privateBytes": 227164160,
+          "workingSetBytes": 433995776,
+          "sharedCommitBytes": 46968832,
+          "oneLogicalPct": 0.41,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 88145920,
+          "privateBytes": 119173120,
+          "workingSetBytes": 146104320,
+          "sharedCommitBytes": 14065664,
+          "oneLogicalPct": 0,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 24363008,
+          "privateBytes": 45187072,
+          "workingSetBytes": 62353408,
+          "sharedCommitBytes": 8937472,
+          "oneLogicalPct": 0.154,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 30521.74,
+          "totalCpuPct": 6.32,
+          "physical": {
+            "n": 36,
+            "min": 21074653184,
+            "p50": 21183371264,
+            "p95": 21419057152,
+            "max": 21419880448
+          },
+          "committed": {
+            "n": 36,
+            "min": 26200440832,
+            "p50": 26434541568,
+            "p95": 26551648256,
+            "max": 26559995904
+          }
+        },
+        "samples": 36,
+        "visible": 36,
+        "foreground": 0
+      },
+      "work": {
+        "proofVisibleBytes": {
+          "n": 20,
+          "min": 468,
+          "p50": 468,
+          "p95": 468,
+          "max": 468
+        },
+        "wasmBytes": {
+          "n": 20,
+          "min": 1179648,
+          "p50": 1179648,
+          "p95": 1179648,
+          "max": 1179648
+        },
+        "maxMinimizedWorkers": 0,
+        "restoredHistory": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          32,
+          32,
+          32,
+          32,
+          32
+        ]
+      },
+      "results": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              190564352,
+              193345536,
+              190543872
+            ],
+            "deltaBytes": -20480,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              274104320,
+              276336640,
+              271032320
+            ],
+            "deltaBytes": -3072000,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              512268288,
+              516390912,
+              515350528
+            ],
+            "deltaBytes": 3082240,
+            "bounded": true,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48254976,
+              48254976
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4849664,
+              4898816,
+              4575232
+            ],
+            "deltaBytes": -274432,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6807552,
+              6840320,
+              6217728
+            ],
+            "deltaBytes": -589824,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44146688,
+              44404736,
+              44187648
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              185710592,
+              188409856,
+              185989120
+            ],
+            "deltaBytes": 278528,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              267300864,
+              269496320,
+              264853504
+            ],
+            "deltaBytes": -2447360,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              468133888,
+              472289280,
+              471158784
+            ],
+            "deltaBytes": 3024896,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42713088,
+              42713088
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              167702528,
+              170770432,
+              175167488
+            ],
+            "deltaBytes": 7464960,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              248150016,
+              251287552,
+              255860736
+            ],
+            "deltaBytes": 7710720,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              489701376,
+              494571520,
+              501606400
+            ],
+            "deltaBytes": 11905024,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48250880,
+              48254976
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4849664,
+              4898816,
+              4575232
+            ],
+            "deltaBytes": -274432,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6807552,
+              6840320,
+              6217728
+            ],
+            "deltaBytes": -589824,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44146688,
+              44404736,
+              44187648
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              162848768,
+              165820416,
+              170584064
+            ],
+            "deltaBytes": 7735296,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              241350656,
+              244447232,
+              249634816
+            ],
+            "deltaBytes": 8284160,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              445552640,
+              450381824,
+              457410560
+            ],
+            "deltaBytes": 11857920,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42708992,
+              42713088
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              165957632,
+              165894144,
+              198995968
+            ],
+            "deltaBytes": 33038336,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              260298752,
+              263763968,
+              281931776
+            ],
+            "deltaBytes": 21633024,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              470446080,
+              470575104,
+              509317120
+            ],
+            "deltaBytes": 38871040,
+            "bounded": false,
+            "increasing": true
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48254976,
+              48254976
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4845568,
+              4898816,
+              4575232
+            ],
+            "deltaBytes": -270336,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6803456,
+              6840320,
+              6217728
+            ],
+            "deltaBytes": -585728,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44142592,
+              44404736,
+              44187648
+            ],
+            "deltaBytes": 45056,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              161116160,
+              160995328,
+              194371584
+            ],
+            "deltaBytes": 33255424,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              253499392,
+              257009664,
+              275619840
+            ],
+            "deltaBytes": 22120448,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              426311680,
+              426776576,
+              465080320
+            ],
+            "deltaBytes": 38768640,
+            "bounded": false,
+            "increasing": true
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42713088,
+              42713088
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          }
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": {
+            "valuesBytes": [
+              195444736,
+              183740416,
+              213352448
+            ],
+            "deltaBytes": 17907712,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.privateBytes": {
+            "valuesBytes": [
+              275314688,
+              272087040,
+              295641088
+            ],
+            "deltaBytes": 20326400,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.workingSetBytes": {
+            "valuesBytes": [
+              511995904,
+              502372352,
+              532826112
+            ],
+            "deltaBytes": 20830208,
+            "bounded": false,
+            "increasing": false
+          },
+          "tree.sharedCommitBytes": {
+            "valuesBytes": [
+              48316416,
+              48254976,
+              48254976
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateWorkingSetBytes": {
+            "valuesBytes": [
+              4845568,
+              4894720,
+              4571136
+            ],
+            "deltaBytes": -274432,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.privateBytes": {
+            "valuesBytes": [
+              6803456,
+              6836224,
+              6213632
+            ],
+            "deltaBytes": -589824,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.workingSetBytes": {
+            "valuesBytes": [
+              44142592,
+              44400640,
+              44183552
+            ],
+            "deltaBytes": 40960,
+            "bounded": true,
+            "increasing": false
+          },
+          "host.sharedCommitBytes": {
+            "valuesBytes": [
+              5541888,
+              5541888,
+              5541888
+            ],
+            "deltaBytes": 0,
+            "bounded": true,
+            "increasing": false
+          },
+          "helpers.privateWorkingSetBytes": {
+            "valuesBytes": [
+              190607360,
+              179243008,
+              208781312
+            ],
+            "deltaBytes": 18173952,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.privateBytes": {
+            "valuesBytes": [
+              268601344,
+              265250816,
+              289427456
+            ],
+            "deltaBytes": 20826112,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.workingSetBytes": {
+            "valuesBytes": [
+              467865600,
+              458496000,
+              488642560
+            ],
+            "deltaBytes": 20776960,
+            "bounded": false,
+            "increasing": false
+          },
+          "helpers.sharedCommitBytes": {
+            "valuesBytes": [
+              42774528,
+              42713088,
+              42713088
+            ],
+            "deltaBytes": -61440,
+            "bounded": true,
+            "increasing": false
+          }
+        }
+      },
+      "visible": {
+        "tree": {
+          "privateWorkingSetBytes": 139751424,
+          "privateBytes": 227524608,
+          "workingSetBytes": 457465856,
+          "sharedCommitBytes": 48787456,
+          "oneLogicalPct": 0.077,
+          "unmatched": 0
+        },
+        "host": {
+          "privateWorkingSetBytes": 4538368,
+          "privateBytes": 6737920,
+          "workingSetBytes": 44347392,
+          "sharedCommitBytes": 5648384,
+          "oneLogicalPct": 0.016,
+          "unmatched": 0
+        },
+        "helpers": {
+          "privateWorkingSetBytes": 135204864,
+          "privateBytes": 220762112,
+          "workingSetBytes": 413118464,
+          "sharedCommitBytes": 43139072,
+          "oneLogicalPct": 0.062,
+          "unmatched": 0
+        },
+        "gpu-process": {
+          "privateWorkingSetBytes": 71487488,
+          "privateBytes": 102326272,
+          "workingSetBytes": 131121152,
+          "sharedCommitBytes": 14176256,
+          "oneLogicalPct": 0.002,
+          "unmatched": 0
+        },
+        "renderer": {
+          "privateWorkingSetBytes": 25554944,
+          "privateBytes": 58904576,
+          "workingSetBytes": 61116416,
+          "sharedCommitBytes": 4677632,
+          "oneLogicalPct": 0.016,
+          "unmatched": 0
+        },
+        "system": {
+          "elapsedMs": 990133.916,
+          "totalCpuPct": 30.119,
+          "physical": {
+            "n": 67,
+            "min": 20614541312,
+            "p50": 22761598976,
+            "p95": 25333727232,
+            "max": 25733832704
+          },
+          "committed": {
+            "n": 67,
+            "min": 25957711872,
+            "p50": 28885344256,
+            "p95": 32305311744,
+            "max": 32736399360
+          }
+        },
+        "samples": 67,
+        "visible": 67,
+        "foreground": 0
+      },
+      "firstAbsentMs": 1005101.5012,
+      "recovery": null,
+      "exitCode": null,
+      "finalWorkers": null
+    }
+  ]
+}

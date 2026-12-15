@@ -1,0 +1,170 @@
+{
+  "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "environment": {
+    "os": "win32",
+    "arch": "x64",
+    "browser": "159.0.8154.6",
+    "node": "v24.22.3",
+    "typescript": "5.9.3"
+  },
+  "package_sha256": "2ecc4fbad26180ea4c310dadf558b11fa60b106c40fcf145598a6d76c310d279",
+  "vectors_sha256": "b0edd04870a295ebf53e039d7b07487a22028c0d5db64a4b49240514c9bae773",
+  "external_requests": 0,
+  "typed_example": "27021597764222980/3",
+  "strict_typecheck": true,
+  "proof_round_trips": 191,
+  "wasm_modules": 22,
+  "passed": 191,
+  "result_differences": [
+    {
+      "path": "statistics/mean_test.confidence_interval.lower",
+      "browser": 1.0367568385224428,
+      "cli": 1.0367568385224426
+    },
+    {
+      "path": "statistics/difference_test.confidence_interval.lower",
+      "browser": -6.167042903823711,
+      "cli": -6.16704290382371
+    },
+    {
+      "path": "statistics/difference_test.confidence_interval.upper",
+      "browser": 0.9670429038237107,
+      "cli": 0.9670429038237094
+    },
+    {
+      "path": "statistics/anova.p_value",
+      "browser": 0.03900320539163299,
+      "cli": 0.039003205391632975
+    },
+    {
+      "path": "probability/distribution.plot.points.3.y",
+      "browser": 0.026160031773976737,
+      "cli": 0.02616003177397673
+    },
+    {
+      "path": "probability/distribution.plot.points.10.y",
+      "browser": 0.08316312766626785,
+      "cli": 0.08316312766626786
+    },
+    {
+      "path": "probability/distribution.plot.points.21.y",
+      "browser": 0.2695660860277528,
+      "cli": 0.2695660860277527
+    },
+    {
+      "path": "probability/distribution.plot.points.25.y",
+      "browser": 0.3403830704185594,
+      "cli": 0.34038307041855936
+    },
+    {
+      "path": "probability/distribution.plot.points.27.y",
+      "browser": 0.3679048539274653,
+      "cli": 0.36790485392746536
+    },
+    {
+      "path": "probability/distribution.plot.points.37.y",
+      "browser": 0.3679048539274653,
+      "cli": 0.36790485392746536
+    },
+    {
+      "path": "probability/distribution.plot.points.39.y",
+      "browser": 0.3403830704185594,
+      "cli": 0.34038307041855936
+    },
+    {
+      "path": "probability/distribution.plot.points.43.y",
+      "browser": 0.2695660860277528,
+      "cli": 0.2695660860277527
+    },
+    {
+      "path": "graph-lab/explicit.series.0.points.24.1",
+      "browser": 0.5569349130563547,
+      "cli": 0.5569349130563546
+    },
+    {
+      "path": "graph-lab/explicit.series.0.points.39.1",
+      "browser": -0.7356542245490695,
+      "cli": -0.7356542245490694
+    },
+    {
+      "path": "graph-lab/explicit.series.0.points.52.1",
+      "browser": -0.8850559400425588,
+      "cli": -0.8850559400425587
+    },
+    {
+      "path": "graph-lab/explicit.series.0.points.75.1",
+      "browser": 0.8850559400425588,
+      "cli": 0.8850559400425587
+    },
+    {
+      "path": "graph-lab/explicit.series.0.points.122.1",
+      "browser": -0.6857446158006358,
+      "cli": -0.6857446158006357
+    },
+    {
+      "path": "graph-lab/explicit.series.1.points.68.1",
+      "browser": 0.9109575497949296,
+      "cli": 0.9109575497949295
+    },
+    {
+      "path": "graph-lab/parametric.series.0.points.48.1",
+      "browser": 0.6947335201434209,
+      "cli": 0.6947335201434208
+    },
+    {
+      "path": "graph-lab/parametric.series.0.points.110.1",
+      "browser": -0.7471842174542677,
+      "cli": -0.7471842174542676
+    },
+    {
+      "path": "graph-lab/parametric.series.0.points.112.1",
+      "browser": -0.6779112300331019,
+      "cli": -0.6779112300331018
+    },
+    {
+      "path": "graph-lab/polar.series.0.points.48.1",
+      "browser": 0.19503447139565294,
+      "cli": 0.19503447139565291
+    },
+    {
+      "path": "graph-lab/polar.series.0.points.110.1",
+      "browser": -1.2437755440407505,
+      "cli": -1.2437755440407503
+    },
+    {
+      "path": "graph-lab/polar.series.0.points.112.1",
+      "browser": -1.1762734481543082,
+      "cli": -1.176273448154308
+    },
+    {
+      "path": "graph-lab/space_curve.series.0.points.24.1",
+      "browser": 0.5569349130563547,
+      "cli": 0.5569349130563546
+    },
+    {
+      "path": "graph-lab/space_curve.series.0.points.39.1",
+      "browser": -0.7356542245490695,
+      "cli": -0.7356542245490694
+    },
+    {
+      "path": "graph-lab/space_curve.series.0.points.52.1",
+      "browser": -0.8850559400425588,
+      "cli": -0.8850559400425587
+    },
+    {
+      "path": "graph-lab/space_curve.series.0.points.68.0",
+      "browser": 0.9109575497949296,
+      "cli": 0.9109575497949295
+    },
+    {
+      "path": "graph-lab/space_curve.series.0.points.75.1",
+      "browser": 0.8850559400425588,
+      "cli": 0.8850559400425587
+    },
+    {
+      "path": "graph-lab/space_curve.series.0.points.122.1",
+      "browser": -0.6857446158006358,
+      "cli": -0.6857446158006357
+    }
+  ]
+}

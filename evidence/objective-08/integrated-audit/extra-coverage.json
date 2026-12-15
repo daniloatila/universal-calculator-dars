@@ -1,0 +1,289 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "verification_commit": "e5a7704e145213e9b4c58e7b5fcec1a2ce55d069",
+  "changed": [
+    ".github/workflows/ci.yml",
+    "scripts/objective-08/math/coverage.py"
+  ],
+  "method": "Ubuntu hosted LLVM line summaries with identical path and line denominators. Additional CLI requests can overlap other suites.",
+  "reference": {
+    "source_commit": "cda90d89ada0be4974655ccf746c78e3e61bc3bc",
+    "covered": 6822,
+    "total": 7106,
+    "percent": 96.0,
+    "run_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/45889156643"
+  },
+  "before": {
+    "suite": "science-rust-line-coverage",
+    "covered": 7267,
+    "total": 7597,
+    "percent": 95.66,
+    "target_percent": 95,
+    "files": [
+      {
+        "module": "shared-expression",
+        "path": "calculus/numerical_expression.rs",
+        "covered": 256,
+        "total": 258
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/analysis.rs",
+        "covered": 85,
+        "total": 86
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/budget.rs",
+        "covered": 161,
+        "total": 165
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/cell.rs",
+        "covered": 350,
+        "total": 363
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/import.rs",
+        "covered": 225,
+        "total": 241
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/mod.rs",
+        "covered": 383,
+        "total": 396
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/pipeline.rs",
+        "covered": 393,
+        "total": 415
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/workbook.rs",
+        "covered": 531,
+        "total": 565
+      },
+      {
+        "module": "shared-distribution",
+        "path": "discrete_tail.rs",
+        "covered": 139,
+        "total": 150
+      },
+      {
+        "module": "graph_lab",
+        "path": "graph_lab.rs",
+        "covered": 473,
+        "total": 478
+      },
+      {
+        "module": "optimization",
+        "path": "optimization.rs",
+        "covered": 440,
+        "total": 488
+      },
+      {
+        "module": "optimization",
+        "path": "optimization/linear.rs",
+        "covered": 184,
+        "total": 186
+      },
+      {
+        "module": "optimization",
+        "path": "optimization/multivariate.rs",
+        "covered": 282,
+        "total": 293
+      },
+      {
+        "module": "physics_engineering",
+        "path": "physics_engineering.rs",
+        "covered": 551,
+        "total": 569
+      },
+      {
+        "module": "probability",
+        "path": "probability.rs",
+        "covered": 773,
+        "total": 806
+      },
+      {
+        "module": "probability",
+        "path": "probability/decimal_query.rs",
+        "covered": 254,
+        "total": 288
+      },
+      {
+        "module": "simulation",
+        "path": "simulation.rs",
+        "covered": 604,
+        "total": 623
+      },
+      {
+        "module": "statistics",
+        "path": "statistics.rs",
+        "covered": 445,
+        "total": 455
+      },
+      {
+        "module": "statistics",
+        "path": "statistics/inference.rs",
+        "covered": 603,
+        "total": 631
+      },
+      {
+        "module": "statistics",
+        "path": "statistics/regression.rs",
+        "covered": 135,
+        "total": 141
+      }
+    ],
+    "job_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385710668/job/151996074501",
+    "run": 49385710668,
+    "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+  },
+  "after": {
+    "suite": "science-rust-line-coverage",
+    "covered": 7379,
+    "total": 7597,
+    "percent": 97.13,
+    "target_percent": 95,
+    "files": [
+      {
+        "module": "shared-expression",
+        "path": "calculus/numerical_expression.rs",
+        "covered": 256,
+        "total": 258
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/analysis.rs",
+        "covered": 85,
+        "total": 86
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/budget.rs",
+        "covered": 161,
+        "total": 165
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/cell.rs",
+        "covered": 350,
+        "total": 363
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/import.rs",
+        "covered": 232,
+        "total": 241
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/mod.rs",
+        "covered": 384,
+        "total": 396
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/pipeline.rs",
+        "covered": 393,
+        "total": 415
+      },
+      {
+        "module": "data_lab",
+        "path": "data_lab/workbook.rs",
+        "covered": 531,
+        "total": 565
+      },
+      {
+        "module": "shared-distribution",
+        "path": "discrete_tail.rs",
+        "covered": 141,
+        "total": 150
+      },
+      {
+        "module": "graph_lab",
+        "path": "graph_lab.rs",
+        "covered": 473,
+        "total": 478
+      },
+      {
+        "module": "optimization",
+        "path": "optimization.rs",
+        "covered": 484,
+        "total": 488
+      },
+      {
+        "module": "optimization",
+        "path": "optimization/linear.rs",
+        "covered": 184,
+        "total": 186
+      },
+      {
+        "module": "optimization",
+        "path": "optimization/multivariate.rs",
+        "covered": 284,
+        "total": 293
+      },
+      {
+        "module": "physics_engineering",
+        "path": "physics_engineering.rs",
+        "covered": 551,
+        "total": 569
+      },
+      {
+        "module": "probability",
+        "path": "probability.rs",
+        "covered": 791,
+        "total": 806
+      },
+      {
+        "module": "probability",
+        "path": "probability/decimal_query.rs",
+        "covered": 285,
+        "total": 288
+      },
+      {
+        "module": "simulation",
+        "path": "simulation.rs",
+        "covered": 611,
+        "total": 623
+      },
+      {
+        "module": "statistics",
+        "path": "statistics.rs",
+        "covered": 445,
+        "total": 455
+      },
+      {
+        "module": "statistics",
+        "path": "statistics/inference.rs",
+        "covered": 603,
+        "total": 631
+      },
+      {
+        "module": "statistics",
+        "path": "statistics/regression.rs",
+        "covered": 135,
+        "total": 141
+      }
+    ],
+    "job_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403820726/job/152060502307",
+    "run": 49403820726,
+    "commit": "e5a7704e145213e9b4c58e7b5fcec1a2ce55d069"
+  },
+  "additional_cli_requests": 179,
+  "outcomes": {
+    "probability": 119,
+    "simulation": 25,
+    "optimization": 17,
+    "data-lab": 18
+  },
+  "additional_lines": 112,
+  "preserves_reference_exact_ratio": true
+}

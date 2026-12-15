@@ -1,0 +1,57 @@
+{
+  "first": "f2cbb5755ba5e871e428c15ba83e81e1ccc3af7c",
+  "second": "22526c69ef15e8ea82a4176870950d91fea3c8eb",
+  "original_matching_builds": {
+    "commit": "22526c69ef15e8ea82a4176870950d91fea3c8eb",
+    "git_objects": {
+      "Cargo.toml": "cb7e3c89dbc59502ab2280d1e0593960cf8ffa07",
+      "Cargo.lock": "7602d896cda4b927793223e684a37bba99a4939f",
+      "crates": "c6b4a6c2fb2d2bc80b7ea559e697d14c3ab786fd",
+      "sdk/javascript": "6a959dc997442bcc76f1c45c19348fc43b627485",
+      "scripts/build-sdk.mjs": "150774a2d6d253757de47a6061a2bd0515cda98c",
+      "scripts/build-wasm.mjs": "f0f7f23a720eab758133fc59a0f6fa643eec1eb3",
+      "apps/web/package-lock.json": "23e5b42d7b9a027d4b4ca21329b2447c0395e462",
+      "apps/web/src/capability-catalog.ts": "aa1349d2710284a4e8b79f04b7e8347bbb6942c0",
+      "schemas/cli-capabilities-v1.json": "8c031560df4967c59ac0c3f6e4e8d5de780a96bc"
+    },
+    "math_engine_commit_with_identical_crates": "452a7dcaf078e3cab43205dc3183974c4eaeae83",
+    "cli_sha256": "33ceebb8c2bd2964457713cc3fbcbcc9fda4011eceabc0e504fe10998297c284",
+    "npm_archive_sha256": "a06e7b653fceb2d240627d247ffb3efb1dcd4138d9a8e3d2486d1d00e3e93623",
+    "catalog_vectors_sha256": "fd1c783150622db096a5da0cdc30db18da1793997f9f28abb886b510742092be",
+    "browser_numeric_differences": 30,
+    "max_relative_difference": 1.3776716878665587e-15
+  },
+  "changed_web_sources": [
+    "apps/web/src/native-updates.ts",
+    "apps/web/src/science-runtime.tsx",
+    "apps/web/src/update-schedule.ts"
+  ],
+  "corrected_build": {
+    "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "git_objects": {
+      "Cargo.toml": "cb7e3c89dbc59502ab2280d1e0593960cf8ffa07",
+      "Cargo.lock": "7602d896cda4b927793223e684a37bba99a4939f",
+      "crates": "2ca8da6897e6846cfb2cb50da7909acfa09b85a5",
+      "sdk/javascript": "6a959dc997442bcc76f1c45c19348fc43b627485",
+      "scripts/build-sdk.mjs": "150774a2d6d253757de47a6061a2bd0515cda98c",
+      "scripts/build-wasm.mjs": "f0f7f23a720eab758133fc59a0f6fa643eec1eb3",
+      "apps/web/package-lock.json": "23e5b42d7b9a027d4b4ca21329b2447c0395e462",
+      "apps/web/src/capability-catalog.ts": "aa1349d2710284a4e8b79f04b7e8347bbb6942c0",
+      "schemas/cli-capabilities-v1.json": "8c031560df4967c59ac0c3f6e4e8d5de780a96bc"
+    },
+    "math_engine_commit_with_identical_crates": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "cli_sha256": "932fdcf56b38f8f0d61bcd60fe3cd353df1fd053f99831f107372079e160ad0c",
+    "npm_archive_sha256": "2ecc4fbad26180ea4c310dadf558b11fa60b106c40fcf145598a6d76c310d279",
+    "catalog_vectors_sha256": "b0edd04870a295ebf53e039d7b07487a22028c0d5db64a4b49240514c9bae773",
+    "browser_numeric_differences": 30,
+    "max_relative_difference": 1.3776716878665587e-15
+  },
+  "matching_operation_descriptors": 191,
+  "changed_inputs_since_second": [
+    "crates/dars-core/tests/preflight.rs",
+    "crates/dars-universal/src/probability.rs",
+    "crates/dars-universal/src/probability/decimal_query.rs",
+    "crates/dars-universal/src/probability/decimal_tests.rs",
+    "crates/dars-universal/src/simulation.rs"
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "deployment": {
+    "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+    "pages_commit": "f1b60d0d4ef8f32e9cfd5715f45b4ba00851a1c3",
+    "runtime_files": 114,
+    "runtime_sha256": "b84ac50030317987695ff37e8aa7d8f3c49a4aa1a071c1bfdead146b47faeec1",
+    "service_worker_sha256": "dc7ab0ff6078c6ae9379147f5a646bd387ff060c17d7d2c73dcff4c34d7443d6",
+    "archive_id": 16821200544,
+    "archive_sha256": "sha256:9bfcf0d650e20196b329be560419c4867fd5b8b2c10005c5fc28ad045bc657ec",
+    "frontend_tar_sha256": "145f1ed6660b22b111382c2522afad490a4f38cf9ff9fe101c19d5b0470190c8"
+  },
+  "observations": {
+    "architecture": "aarch64",
+    "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+    "initial_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/job/152106218233",
+    "initial_conclusion": "success",
+    "initial_frames": 4,
+    "initial_safari": {
+      "iPhone": {
+        "status": "passed",
+        "input_method": "visible-keypad-dom-activation",
+        "rendered_result": "42",
+        "reason": null,
+        "web_driver_touch": "unconfirmed",
+        "touch_stage": "tap-6",
+        "touch_reason": "TimeoutError"
+      },
+      "iPad": {
+        "status": "passed",
+        "input_method": "visible-keypad-dom-activation",
+        "rendered_result": "42",
+        "reason": null,
+        "web_driver_touch": "unconfirmed",
+        "touch_stage": "tap-6",
+        "touch_reason": "TimeoutError"
+      }
+    },
+    "physical_device_verified": false,
+    "replays": [
+      {
+        "receipt": "distribution/replays/49421767235/ios-ipados/observation.json",
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49421767235/job/152123759027",
+        "conclusion": "success",
+        "archive_id": 16825962289,
+        "xcui_suites": {
+          "iPhone": {
+            "status": "passed",
+            "xcodebuild_exit": 0
+          },
+          "iPad": {
+            "status": "passed",
+            "xcodebuild_exit": 0
+          }
+        },
+        "safari": {
+          "iPhone": {
+            "status": "passed",
+            "input_method": "visible-keypad-dom-activation",
+            "rendered_result": "42",
+            "reason": null,
+            "web_driver_touch": "unconfirmed",
+            "touch_stage": "tap-6",
+            "touch_reason": "TimeoutError"
+          },
+          "iPad": {
+            "status": "unavailable",
+            "input_method": null,
+            "rendered_result": null,
+            "reason": "Apple driver could not create session: session not created",
+            "web_driver_touch": null,
+            "touch_stage": null,
+            "touch_reason": null
+          }
+        },
+        "verified_frames": 7,
+        "verified_lifecycle": [
+          "iPhone",
+          "iPad"
+        ],
+        "touch_confirmed": [
+          "iPad/native",
+          "iPad/safari",
+          "iPhone/native",
+          "iPhone/safari"
+        ],
+        "touch_unconfirmed": []
+      }
+    ],
+    "touch_confirmed": [
+      "iPad/native",
+      "iPad/safari",
+      "iPhone/native",
+      "iPhone/safari"
+    ],
+    "touch_unconfirmed_in_any_replay": [],
+    "xcui_observations": {
+      "confirmed": 4,
+      "unconfirmed": 0
+    }
+  },
+  "returns": [
+    {
+      "stage": "candidate-initial",
+      "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/job/152106218233",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPhone 16e",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 15.27
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 6.02
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 3.81
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/updater/web-fix/apple/ios-ipados/captures/ios-ipados/iPhone-simulator.png",
+        "sha256": "941df5034704371fe9f7eb76857e4412442003ee3c7b768f60fa72169ad30ae5",
+        "width": 1170,
+        "height": 2532,
+        "samples": 2304,
+        "distinct_rgb": 47,
+        "most_frequent_count": 1021
+      }
+    },
+    {
+      "stage": "candidate-initial",
+      "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416426242/job/152106218233",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPad Air 11-inch (M3)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "calculate",
+        "history"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 5.94
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 3.97
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 4.3
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/updater/web-fix/apple/ios-ipados/captures/ios-ipados/iPad-simulator.png",
+        "sha256": "7fe41042e25436df6395170b94be5ab17b27afc464c57e17e55d210bcfdd0e0a",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 940
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49421767235/job/152123759027",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPad Air 11-inch (M3)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "calculate",
+        "history"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 18.02
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 14.49
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 4.68
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/updater/web-fix/apple/distribution/replays/49421767235/ios-ipados/iPad-simulator.png",
+        "sha256": "b8de41c41d9f4061e07b35485b3f6c57e32da3eeb751e663ce372b01eb4bad8f",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 940
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49421767235/job/152123759027",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPhone 16e",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 5.51
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 4.81
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 4.48
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/updater/web-fix/apple/distribution/replays/49421767235/ios-ipados/iPhone-simulator.png",
+        "sha256": "5fad1a7cf9c9b0139850adf6b9e9fe81c30a0ec82bbc0f79a6cf1dd3cf04a86a",
+        "width": 1170,
+        "height": 2532,
+        "samples": 2304,
+        "distinct_rgb": 47,
+        "most_frequent_count": 1021
+      }
+    }
+  ],
+  "scope": "Simulator loopback test. The public demo and update transitions have separate receipts."
+}

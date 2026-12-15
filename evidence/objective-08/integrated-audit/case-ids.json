@@ -1,0 +1,1498 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "method": "Passed identities by surface, no cross-surface sum. Debug tests include preflight.rs. Release includes ignored tests and overlaps debug.",
+  "rust_debug_workspace": [
+    "legacy_errors_and_control_whitespace_behavior_stay_intact",
+    "exact_proof_keeps_parser_input_and_replays_canonical_expression",
+    "approximate_proof_reports_a_certified_absolute_display_error",
+    "proof_replays_only_the_used_opaque_values_without_rounding_them",
+    "oversized_replay_context_keeps_the_result_and_reports_why_context_is_absent",
+    "root_degree_requires_a_proven_integer",
+    "reject_exponents_outside_machine_ranges_before_narrowing",
+    "repeated_bindings_reuse_the_decoded_rational_without_rounding",
+    "uncertain_zero_or_sign_cannot_prove_a_real_root_or_zero_power",
+    "decimals_and_fractions_are_exact",
+    "percentages_apply_relative_to_a_direct_additive_operand",
+    "parser_precedence_and_unicode_aliases",
+    "powers_and_roots_preserve_real_exact_values",
+    "errors_are_distinct_for_domains_syntax_and_limits",
+    "native_serialization_contract",
+    "rounds_half_to_even_and_never_claims_an_uncertain_result",
+    "bounded_generated_rational_and_root_identities",
+    "irrational_results_match_independent_decimal_reference",
+    "bounded_mutation_fuzz_preserves_json_and_never_panics",
+    "legacy_json_schema_and_reference_syntax_stay_unchanged",
+    "rejects_missing_malformed_duplicate_and_oversized_input",
+    "recalled_intervals_keep_domain_checks_in_roots_and_powers",
+    "stores_percent_values_without_reinterpreting_their_context",
+    "round_trips_internal_intervals_beyond_the_display_digits",
+    "retains_exact_fractions_negative_values_and_large_operands",
+    "credentials::tests::accepts_only_bounded_ids_and_blobs",
+    "intelligence::tests::empty_invalid_and_remote_inventories_are_distinct",
+    "intelligence::tests::factory_off_and_offline_refuse_external_calls_and_cross_mode_routes",
+    "intelligence::tests::model_cannot_set_url_credentials_or_return_verified_data",
+    "intelligence::tests::extended_deadline_is_exclusive_to_local_generation_and_keeps_discovery_bounded",
+    "intelligence::tests::six_protocols_fixed_destinations_and_response_shapes",
+    "intelligence::tests::local_inventory_refuses_cloud_alias_and_missing_weights_before_disclosing_content",
+    "intelligence::tests::editing_destination_content_or_provider_replaces_the_grant_and_expiry_prevents_sending",
+    "intelligence::tests::replacing_credentials_or_enabling_offline_revokes_the_previous_grant_before_io",
+    "intelligence::tests::consent_bound_to_body_origin_and_one_use_with_output_and_context_limits",
+    "intelligence::tests::window_limits_and_cancellation_do_not_retry",
+    "intelligence::tests::cancelling_an_inflight_request_drops_transport_and_recovers",
+    "updater::transport::tests::redirects_are_confined",
+    "intelligence::tests::real_loopback_http_mock_transmits_only_the_reviewed_payload_after_grant",
+    "updater::tests::unavailable_space_and_name_resolution",
+    "updater::tests::creation_guard_denies_replacement_of_verified_bytes",
+    "intelligence::tests::host_selected_ipv4_ipv6_inventory_is_get_only_and_secrets_are_opt_in",
+    "updater::tests::revision::abandoned_request_releases_runtime_and_transaction",
+    "updater::tests::revision::consent_and_revocation_keep_a_single_store_after_resolution",
+    "updater::tests::revision::altered_manifest_and_unavailable_asset_have_distinct_results",
+    "updater::tests::replay_downgrade_rotation_and_revocation",
+    "updater::tests::revision::revoke_closes_metadata_and_partial_download_sockets",
+    "updater::tests::revision::storage_failure_preserves_only_a_previously_verified_floor",
+    "updater::tests::distinct_signatures_and_target_identity",
+    "updater::tests::size_hash_atomic_persistence_and_process_lock",
+    "updater::tests::signed_check_restart_offline_and_version_confirmation",
+    "updater::tests::revision::concurrent_processes_observe_new_floor",
+    "updater::tests::failed_installer_keeps_data_and_lock",
+    "updater::tests::current_optional_and_persisted_key_recovery",
+    "updater::tests::concurrent_cancel_and_refused_connection",
+    "updater::tests::unsuccessful_transfers_never_create_a_block",
+    "intelligence::tests::controlled_redirect_http_limit_and_external_failure_return_stable_errors",
+    "capabilities::windows::tests::unavailable_and_absent_battery_are_not_reported_as_charged",
+    "capabilities::tests::capabilities_origin_is_local_to_the_packaged_origin",
+    "capabilities::windows::tests::windows_idle_is_excluded_and_invalid_counters_remain_unavailable",
+    "capabilities::tests::cached_sample_is_bounded_and_current_window_state_is_reported",
+    "capabilities::tests::win32_counters_observe_the_local_host_with_normal_permissions",
+    "algebra::tests::cancelled_domain_exclusions_survive_and_replay",
+    "algebra::tests::exact_polynomial_transforms",
+    "calculus::numerical_expression::tests::checks_analytic_derivatives_and_rejects_cusps",
+    "algebra::tests::substitution_uses_exact_values_and_verifies_the_original_domain",
+    "calculus::numerical_expression::tests::evaluates_safe_functions_and_interval_support",
+    "algebra::tests::equation_roots_are_complete_for_admitted_residuals",
+    "algebra::tests::inequality_endpoints_keep_multiplicities_and_holes",
+    "calculus::tests::differentiates_symbolically_and_keeps_original_domain",
+    "calculus::tests::rejects_unknown_grammar_options_and_resource_excess",
+    "calculus::tests::primitives_and_finite_integrals_respect_orientation",
+    "converter::tests::aliases_keep_canonical_units_and_data_rates_stay_distinct",
+    "converter::tests::angle_pi_cancels_only_when_dimension_scale_allows_it",
+    "calculus::numerical_expression::tests::rejects_unrepresentable_numbers_and_domain_crossings",
+    "algebra::tests::systems_exactly_parameterize_free_variables_and_restrictions",
+    "calculus::tests::series_report_coefficients_center_and_convergence",
+    "converter::tests::currency_quotes_replay_with_inclusive_dated_validity",
+    "converter::tests::fuel_reciprocity_keeps_efficiency_and_consumption_domains",
+    "converter::tests::temperature_distinguishes_offsets_and_differences",
+    "converter::tests::physical_definitions_produce_exact_fractional_results",
+    "converter::tests::validation_rejects_invalid_dimensions_rates_and_gregorian_dates",
+    "converter::tests::rounded_nominal_factor_has_explicit_precision_and_no_bound",
+    "data_lab::budget_tests::csv_preflight_accepts_quoted_multiline_records_and_literal_quotes",
+    "data_lab::budget_tests::includes_browser_responses_in_later_stage_reservations",
+    "data_lab::budget_tests::grouping_charges_new_buckets_before_retaining_them",
+    "data_lab::budget_tests::keeps_dataset_recoverable_after_page_and_export_allocation_refusals",
+    "data_lab::contract_tests::malformed_and_bounded_sources",
+    "data_lab::budget_tests::charges_cumulative_table_growth_and_casing_output_without_changing_result",
+    "data_lab::budget_tests::rejects_fill_and_join_before_appending_many_repeated_ordinary_texts",
+    "data_lab::budget_tests::validates_input_limit_and_preserves_canonical_replay_admission",
+    "data_lab::contract_tests::incompatible_transformation_schema_is_explicit",
+    "data_lab::contract_tests::missing_keys_sort_and_join_without_multiplying_rows",
+    "data_lab::budget_tests::workbook_charges_each_reference_to_an_ordinary_shared_note",
+    "data_lab::contract_tests::profile_only_and_degenerate_distributions",
+    "data_lab::contract_tests::safe_integer_math_and_missing_semantics",
+    "data_lab::semantic_tests::native_json_and_regional_text_are_exact_across_successive_casts",
+    "calculus::tests::directional_limits_classify_cancellation_poles_and_end_behavior",
+    "data_lab::semantic_tests::replay_rejects_incompatible_policy_and_checks_bound_before_hashing",
+    "data_lab::tests::all_transformations_and_exact_profile",
+    "data_lab::semantic_tests::canonical_numeric_pipeline_keys_and_derived_values_keep_separate_grammars",
+    "data_lab::tests::manifest_binds_source_and_export_keeps_literals_explicit",
+    "data_lab::tests::exact_integers_null_empty_invalid_and_fractional_precision",
+    "data_lab::budget_tests::sort_and_analysis_require_room_for_temporary_numeric_data",
+    "data_lab::tests::operations_handle_degeneracies",
+    "data_lab::tests::bounds_and_typed_errors",
+    "data_lab::semantic_tests::canonical_v2_recipe_reproduces_proof_and_rejects_v1_and_divergence",
+    "date_time::tests::calendar_and_age_keep_iso_week_and_clamped_anniversary_rules",
+    "date_time::tests::date_differences_use_signed_civil_days",
+    "data_lab::tests::notation_decoding_and_header_rules",
+    "date_time::tests::business_calendar_deduplicates_and_counts_in_both_directions",
+    "date_time::tests::durations_use_explicit_offsets_and_preserve_nanoseconds",
+    "data_lab::workbook_tests::styles_blank_rows_iso_and_uncached_strings",
+    "data_lab::workbook_tests::calendar_keys_order_normalized_instants_and_preserve_source_basis",
+    "date_time::tests::periods_keep_order_signed_components_and_end_of_month_policy",
+    "date_time::tests::deadlines_skip_start_and_find_the_exact_target",
+    "data_lab::workbook_tests::unsupported_calendar_values_preserve_literals_and_cache_presence",
+    "data_lab::workbook_tests::rejects_unsupported_xml_declarations_and_parallel_roots",
+    "date_time::tests::date_input_guard_differentiates_invalid_domain_and_limits",
+    "discrete_mathematics::tests::errors_separate_syntax_domain_and_resource_bounds",
+    "discrete_mathematics::tests::finite_sets_use_value_identity_and_stable_order",
+    "discrete_mathematics::tests::sequences_keep_zero_based_exact_arithmetic_and_geometric_edges",
+    "discrete_mathematics::tests::gcd_lcm_and_modular_arithmetic_respect_sign_and_zero",
+    "discrete_tail::tests::binomial_center_converges_for_large_symmetric_shape",
+    "data_lab::workbook_tests::worksheet_distinguishes_formula_cache_states_and_time",
+    "data_lab::workbook_tests::direct_and_cached_dates_share_semantics_under_both_epochs",
+    "finance::comparison::tests::bounded_normalization_refuses_large_annual_growth_without_rounded_fallback",
+    "discrete_mathematics::tests::typed_logic_precedence_and_complete_truth_rows",
+    "discrete_mathematics::tests::deterministic_bound_and_probable_labels_are_distinct",
+    "finance::comparison::tests::business_undefined_markup_does_not_become_a_zero_delta",
+    "data_lab::workbook_tests::rejects_unsupported_and_inconsistent_sheet_records",
+    "date_time::tests::timezone_conversion_uses_actual_bundled_transitions_and_offsets",
+    "finance::comparison::tests::bounded_replay_rejects_forged_scalar_nested_or_invalid_recipes",
+    "discrete_mathematics::tests::factorization_recomposes_signed_inputs_and_full_width_semiprime",
+    "date_time::tests::gap_and_fold_are_different_results",
+    "finance::financial::tests::cash_flow_roots_preserve_multiple_and_repeated_solutions",
+    "finance::comparison::tests::tax_uses_tax_period_and_statutory_value_basis",
+    "finance::metric_catalog::tests::business_preserves_exact_quote_and_distinguishes_undefined_markup",
+    "finance::loans::tests::per_row_ledger_reconciles_capitalization_fees_and_extra_principal",
+    "finance::metric_catalog::tests::catalog_keeps_high_precision_factor_and_marks_opaque_unbounded_fallback",
+    "finance::comparison::tests::missing_frequencies_and_dated_conventions_do_not_invent_equivalence",
+    "finance::comparison::tests::compares_canonical_money_below_minor_unit_and_treats_zero_and_negative_references",
+    "finance::comparison::tests::loans_with_different_terms_expose_only_legitimate_partial_comparisons",
+    "finance::metric_catalog::tests::investment_accumulated_return_retains_precision_and_actual_terminal_date",
+    "finance::metric_catalog::tests::tax_carries_legal_event_and_current_rule_basis",
+    "discrete_mathematics::tests::counts_distinguish_order_repetition_and_empty_selections",
+    "finance::tax::tests::consumption_tax_proofs_keep_nominal_values_and_payment_status_distinct",
+    "finance::financial::tests::financial_factors_keep_exactness_and_domain_constraints",
+    "finance::tax::tests::annual_adjustment_uses_calendar_year_and_pre_deduction_income_for_relief",
+    "finance::tax::tests::unsupported_period_regime_and_non_cent_inputs_return_stable_errors",
+    "finance::tests::bounded_decimal_grammar_and_exact_sign",
+    "finance::metric_catalog::tests::loans_use_amounts_before_presentation_but_after_ledger_rounding",
+    "finance::loans::tests::nominal_cost_minimum_requires_matched_disbursement_and_schedule",
+    "finance::loans::tests::price_and_sac_follow_contractual_rates_and_month_anchors",
+    "finance::comparison::tests::reproduces_equivalent_and_nominal_rates_from_their_exact_origins",
+    "finance::tax::tests::payroll_uses_calculated_contribution_and_not_the_receita_example_input",
+    "finance::tax::tests::fixed_income_tests_all_rate_changes_and_exemption",
+    "finance::tests::three_currency_scales_round_positive_and_negative_ties",
+    "finance::tax::tests::short_redemption_uses_both_iof_limits_before_ir_and_preserves_losses",
+    "geometry::tests::planar_measures_keep_exact_values_and_dimensional_units",
+    "finance::tax::tests::monthly_income_tax_matches_receita_examples_and_cents_waiver",
+    "geometry::tests::distance_and_angles_cover_planes_and_space",
+    "finance::financial::tests::irrational_root_has_certified_rational_enclosure",
+    "linear_algebra::tests::bounded_input_and_options_report_structured_errors",
+    "geometry::tests::surfaces_volumes_and_slant_measures_are_consistent",
+    "linear_algebra::tests::exact_shapes_and_vector_orientation",
+    "geometry::tests::triangle_classification_uses_exact_side_comparison",
+    "finance::tax::tests::inss_truncates_each_band_and_caps_the_contribution",
+    "linear_algebra::tests::linear_system_states_include_free_coordinates",
+    "optimization::multivariate::tests::rejects_nonpositive_or_overflowing_inverse_hessian_updates",
+    "optimization::tests::bracket_endpoints_and_machine_resolution_are_reported",
+    "geometry::tests::rejects_outside_domain_malformed_and_oversize_requests",
+    "geometry::tests::segment_topology_distinguishes_proper_and_boundary_contacts",
+    "linear_algebra::tests::thin_qr_identifies_conditioning_and_rank",
+    "geometry::tests::polygon_closure_orientation_and_invalid_contacts",
+    "linear_algebra::tests::spectral_results_verify_repeated_and_exact_cases",
+    "optimization::tests::reject_mismatched_operation_and_bound_options",
+    "linear_algebra::tests::square_pivoting_and_exact_singular_distinction",
+    "linear_algebra::tests::rectangular_and_singular_lu_recompose_exactly",
+    "probability::decimal_tests::event_independence_uses_the_exact_decimal_product",
+    "optimization::tests::multidimensional_diagnostics_distinguish_stalls_and_bounds",
+    "optimization::tests::unbracketed_search_handles_hazards_and_iteration_limits",
+    "probability::decimal_tests::rounded_shape_does_not_change_a_pole_or_endpoint",
+    "probability::decimal_tests::unresolved_precision_is_explicit",
+    "programmer::tests::bitwise_and_modular_negation_preserve_width",
+    "probability::tests::small_representable_probabilities_survive",
+    "probability::tests::normal_tail_does_not_subtract_from_one",
+    "probability::tests::pcg_matches_reference_words",
+    "probability::tests::event_bounds_precede_rounding",
+    "probability::tests::numeric_tokens_cannot_cross_domain_boundaries",
+    "programmer::tests::named_words_pad_in_each_base",
+    "probability::decimal_tests::distribution_preserves_decimal_complements_and_widths",
+    "programmer::tests::rotations_use_non_machine_decimal_counts_and_replay",
+    "programmer::tests::shifts_use_the_selected_word_boundary",
+    "programmer::tests::signed_range_distinguishes_values_and_bit_patterns",
+    "programmer::tests::validation_distinguishes_domain_syntax_and_limits",
+    "programmer::tests::thousand_bit_words_do_not_use_host_word_size",
+    "probability::decimal_tests::lognormal_keeps_the_log_offset_and_nonzero_variance",
+    "simulation::tests::finance_preserves_loss_when_displayed_wealth_rounds_to_funding",
+    "probability::decimal_tests::discrete_inverse_straddles_each_decimal_jump",
+    "data_lab::semantic_tests::exact_derivation_limits_fail_explicitly_after_successful_smaller_values",
+    "scientific::tests::degree_suffix_overrides_mode_and_angle_arithmetic_preserves_units",
+    "scientific::tests::rational_and_symbolic_fields_remain_distinct",
+    "scientific::tests::complex_principal_acosh_on_real_cut_has_no_spurious_real_component",
+    "simulation::tests::historical_empirical_tail_integrates_fractional_boundary",
+    "scientific::tests::decimal_settings_do_not_certify_precision_or_round_exact_fractions",
+    "scientific::tests::required_identities_preserve_exactness",
+    "simulation::tests::exact_risk_level_keeps_adjacent_decimal_ranks_distinct",
+    "tests::rejects_malformed_oversized_and_incompatible_requests",
+    "simulation::tests::historical_moments_do_not_collapse_nearby_source_decimals",
+    "finance::comparison::tests::accumulation_of_different_horizons_does_not_become_a_rate_comparison",
+    "simulation::tests::historical_comparisons_keep_distinct_decimal_observations",
+    "statistics::tests::rank_ties_use_average_position",
+    "statistics::tests::large_decimal_offsets_keep_exact_dispersion",
+    "simulation::tests::same_seed_and_different_batches_have_byte_identical_proofs",
+    "scientific::tests::unresolved_rounding_boundaries_never_look_like_exact_endpoints",
+    "scientific::tests::approved_domains_distinguish_singularities_and_valid_nearby_input",
+    "algebra::tests::stable_errors_bound_problem_classes_and_work",
+    "scientific::tests::bounded_parsing_and_intermediate_growth_fail_explicitly",
+    "finance::financial::tests::dated_conventions_round_trip_and_expose_uncertified_root_sets",
+    "calculus::tests::numerical_integration_tests_aliasing_roundoff_and_guarded_shapes",
+    "finance::loans::tests::prepayment_variants_and_cost_use_actual_cash_flows",
+    "finance::metric_catalog::compatibility_matrix_matches_live_metrics_in_all_five_modules",
+    "finance::comparison::tests::approximate_loan_cost_comparisons_respect_solver_resolution"
+  ],
+  "rust_release_desktop": [
+    "credentials::tests::accepts_only_bounded_ids_and_blobs",
+    "intelligence::tests::factory_off_and_offline_refuse_external_calls_and_cross_mode_routes",
+    "intelligence::tests::window_limits_and_cancellation_do_not_retry",
+    "intelligence::tests::extended_deadline_is_exclusive_to_local_generation_and_keeps_discovery_bounded",
+    "intelligence::tests::consent_bound_to_body_origin_and_one_use_with_output_and_context_limits",
+    "intelligence::tests::local_inventory_refuses_cloud_alias_and_missing_weights_before_disclosing_content",
+    "intelligence::tests::model_cannot_set_url_credentials_or_return_verified_data",
+    "intelligence::tests::editing_destination_content_or_provider_replaces_the_grant_and_expiry_prevents_sending",
+    "intelligence::tests::empty_invalid_and_remote_inventories_are_distinct",
+    "intelligence::tests::six_protocols_fixed_destinations_and_response_shapes",
+    "updater::tests::browser_bridge::browser_updater_bridge",
+    "intelligence::tests::replacing_credentials_or_enabling_offline_revokes_the_previous_grant_before_io",
+    "updater::tests::replay_downgrade_rotation_and_revocation",
+    "updater::tests::revision::observer_process",
+    "updater::tests::distinct_signatures_and_target_identity",
+    "intelligence::tests::real_loopback_http_mock_transmits_only_the_reviewed_payload_after_grant",
+    "intelligence::tests::cancelling_an_inflight_request_drops_transport_and_recovers",
+    "updater::transport::tests::redirects_are_confined",
+    "intelligence::tests::host_selected_ipv4_ipv6_inventory_is_get_only_and_secrets_are_opt_in",
+    "credentials::tests::windows_credential_manager_round_trip",
+    "updater::tests::creation_guard_denies_replacement_of_verified_bytes",
+    "updater::tests::unavailable_space_and_name_resolution",
+    "updater::tests::revision::consent_and_revocation_keep_a_single_store_after_resolution",
+    "updater::tests::revision::altered_manifest_and_unavailable_asset_have_distinct_results",
+    "updater::tests::revision::abandoned_request_releases_runtime_and_transaction",
+    "updater::tests::revision::revoke_closes_metadata_and_partial_download_sockets",
+    "updater::tests::revision::storage_failure_preserves_only_a_previously_verified_floor",
+    "updater::tests::size_hash_atomic_persistence_and_process_lock",
+    "updater::tests::failed_installer_keeps_data_and_lock",
+    "updater::tests::signed_check_restart_offline_and_version_confirmation",
+    "updater::tests::revision::concurrent_processes_observe_new_floor",
+    "updater::tests::current_optional_and_persisted_key_recovery",
+    "updater::tests::revision::native_timing",
+    "updater::tests::concurrent_cancel_and_refused_connection",
+    "updater::tests::unsuccessful_transfers_never_create_a_block",
+    "intelligence::tests::controlled_redirect_http_limit_and_external_failure_return_stable_errors"
+  ],
+  "node": [
+    "missing capability data leads to a conservative default and stays unknown",
+    "manual profiles impose distinct operational budgets and never modify arithmetic",
+    "pressure bands and sustained readings avoid rapid profile oscillation",
+    "critical memory or temperature reduces operational demand even under manual Maximum",
+    "limited devices, charged and depleted batteries, and contention use the observed inputs",
+    "automatic high profiles require demand and known headroom for meaningful gains",
+    "a hidden window has immediate protection and restores the selected mode when shown",
+    "sensor polling is sparse and only detailed while diagnostics is open",
+    "visibility turns scheduled polling off and waking the page restores it",
+    "a delayed scheduler indicates observed contention without reporting CPU utilization",
+    "recent measurement requires repeated slow interactions and ages out",
+    "decodes real native fields separately from browser capability hints",
+    "unknown native sensors and malformed metrics never become synthetic readings",
+    "actual physical memory and AC power outrank limited browser hints",
+    "sustained native CPU pressure requires independent samples and a dwell period",
+    "Data Lab imports historical proof records with their original digest and version",
+    "Data Lab v2 recipes round-trip as settings and v2 replay charges the descriptor and embedded limit",
+    "Data Lab has complete localized source, validity, migration and resource labels in all seven languages",
+    "a valid local record round-trips through the published JSON fields",
+    "optional source-locale metadata preserves the original and normalized proof fields",
+    "schema, fields, module and operation use bounded exact shapes",
+    "options and maps contain bounded scalar values and exclude reserved keys",
+    "duplicate names in uploaded JSON are rejected even when escapes hide the duplication",
+    "nested or invalid raw JSON cannot produce a record",
+    "expression sizes and the total file cap use UTF-8 bytes",
+    "a record preserves literal labels without interpreting markup or URLs",
+    "only Standard evaluation can carry bounded opaque value bindings",
+    "all seven locales include labels for the full record and exactness",
+    "four offline community formulas agree between Rust CLI and WASM, with exact integer and rational cases",
+    "formula records are version-pinned, detached, and reproducible offline in a fresh library",
+    "failed tests, schema violations, oversized input and undefined references never register a formula",
+    "pinned dependencies validate input and output dimensions, detect cycles and retain child proof",
+    "bounds and dimensional expression grammar use exact validation, typed roots and certified tolerances",
+    "refuse an unaudited answer, respect cancellation, discard stale session writes, and recover",
+    "chained irrational formulas replay the child expression and retain the original Rust proof",
+    "affine temperatures require an explicit difference and matching scale",
+    "Only a registered proposal can reach an engine and monetary lexemes survive the boundary",
+    "Untrusted direct and document-sourced instructions do not become tool grants",
+    "Imported proof only supplies a fresh calculation proposal and malformed outputs fail closed",
+    "Registered proposals validate each operation, dimensions, bounds and raw numeric strings before replay",
+    "Seven localized views retain the same canonical request for all directed language transitions",
+    "Proposal and replay read the original numeric and key tokens before conversion",
+    "module code is lazy and only one primary module is active at each lifecycle snapshot",
+    "suspension restores compact state, termination discards it, and repeated activation is idempotent",
+    "a lazy import abandoned by a newer selection never activates",
+    "a loader deadline recovers without activating late imports or retaining a timer",
+    "an activation deadline aborts resources and disposes the old completion after retry",
+    "global clear remains a barrier when a new selection arrives and removes all retained values",
+    "switching cancels a pending activation and retires resources acquired by a late generation",
+    "load, activation, runtime, snapshot and disposal failures stay local and recoverable",
+    "terminating an inactive or queued module preserves the unrelated active session",
+    "closing is idempotent, supersedes a stalled load, and blocks future allocations",
+    "aborting activation cannot reopen a manager during shutdown",
+    "switching interrupts an actual worker thread with long work and releases all fixture resources",
+    "repeated light and heavy cycles do not carry worker, cache or graphics ownership into idle",
+    "background work defers in Ultra Light, admits configured parallelism, and cancels on suspension",
+    "background work has a bounded queue, isolates failures, and never launches after close",
+    "scientific batches forward progress without decoding it as a terminal reply, and the watchdog restores admission",
+    "Ultra Light admits essential, interactive and rendering workers while optional work defers",
+    "an essential timeout terminates an unresponsive worker and a queued essential request returns a valid result",
+    "a stalled secondary worker times out and the next secondary uses its recovered lane",
+    "background saturation reserves admission and essentials outrank queued rendering work",
+    "request cancellation frees a queued slot, invalidates old replies and permits a new task",
+    "cancellation during worker creation terminates the returned worker before the successor is admitted",
+    "timeout and cancellation recover essential admission under all five adaptive profiles",
+    "foreground saturation rejects overflow without allocating extra workers",
+    "repeated transport, decode, creation and post failures dispose workers without growing active ownership",
+    "a termination failure retains physical ownership and stops admission rather than overcommitting",
+    "the dependency graph orders reversed input, identifies cycles and missing dependencies independently",
+    "a rate change only invalidates its descendants; document reordering does not recalculate",
+    "notebook import is closed, bounded and inert; the documented ASCII draft migrates explicitly",
+    "temporary graph work enforces abort, cumulative document budget and dependency failure without a value",
+    "numeric dependencies refuse incompatible units and preserve uncertain scientific inputs",
+    "repeated JSON records are charged before serialization, with exact UTF-8 quoting cost",
+    "financial transfer uses the actual Rust metric catalog, lifetime and currency",
+    "exchange uses a declared positive rate, destination, source and valid calendar date",
+    "monthly and annual rates, nominal and effective rates, margin and markup, gross and net cannot be interchanged",
+    "Standard retains the certified sqrt enclosure, and branches distinguish a representative square from mathematical certainty",
+    "length and duration remain distinct, scaled units require a target, affine temperatures retain their nature",
+    "sampling uncertainty, stopping tolerance and working precision do not supply a certified interval",
+    "historical transfer metadata has a bounded structural validator and opaque projections fail closed",
+    "dimensional Rust proof: (5 m/s) ^ (2 1) = 25 m^2/s^2",
+    "dimensional Rust proof: (6 m) / (2 m/s) = 3 s",
+    "dimensional Rust proof: (2 m) * (3 m) = 6 m^2",
+    "dimensional Rust proof: (10 m^2) / (2 m) = 5 m",
+    "dimensional Rust proof: (2 kg) * (3 m/s^2) = 6 kg*m/s^2",
+    "dimensional Rust proof: (12 m/s) / (3 m/s) = 4 1",
+    "dimensional Rust proof: (4 m) * (2 s) = 8 m*s",
+    "dimensional Rust proof: (1 m) + (20 cm) = 120 cm",
+    "dimensional Rust proof: (3 kg*m/s) * (4 m/s) = 12 m^2*kg/s^2",
+    "dimensional Rust proof: (18 kg*m^2/s^3) / (3 m^2/s^2) = 6 kg/s",
+    "dimensional Rust proof: (2 m^2/s^3) ^ (3 1) = 8 m^6/s^9",
+    "dimensional Rust proof: (2 m^2/s) ^ (-2 1) = 1/4 s^2/m^4",
+    "dimensional Rust proof: (2 m/s) ^ (0 1) = 1 1",
+    "dimensional Rust proof: (1 1) / (2 m/s) = 1/2 s/m",
+    "dimensional Rust proof: (2 delta_degC) / (4 s) = 1/2 delta_degC/s",
+    "dimensional Rust proof: (12 cm/s) / (3 cm/s) = 4 1",
+    "dimensional Rust proof: (2 m) * (3 cm) = 6 cm*m",
+    "dimensional preflight rejects false targets, incompatible scales, currencies and affine temperatures",
+    "equivalent reordered and canceled units survive subsequent arithmetic and comparison",
+    "a re-labeled product or quotient retains its physical dimension on subsequent use",
+    "an engine physical domain survives addition of a compatible literal in either order",
+    "a declared single-currency formula rate computes in Rust and remains opaque to generic value arithmetic",
+    "localized expressions retain mathematical symbols and function separators",
+    "a nonempty draft and its undo history retain the originating notation",
+    "symbolic token normalization keeps identifier spellings and each grammar’s delimiters",
+    "localized display preserves values far beyond Number precision",
+    "an exact decimal is distinguished from a rounded or undefined expansion",
+    "browser language resolution has explicit regional fallback and rejects unknown saved tags",
+    "the seven locale catalogs provide each Standard and operational message",
+    "undo, redo and a subsequent edit preserve the history branch",
+    "editing history has a hard limit and an empty history is stable",
+    "sign toggle respects expression boundaries and unary wrappers",
+    "an edit at the caret can replace a selection or insert a function",
+    "admitted multi-step computation drains under an authenticated block, while new work waits",
+    "offline is silent, consent checks immediately, periodic timer runs even with no panels open",
+    "resume is throttled; transient network loss preserves consent at the host and never bypasses cooldown",
+    "manual and automatic checks join one operation; stale completion after revocation cannot arm another timer",
+    "rapid toggles serialize transitions; an old grant cannot authorize a check",
+    "failed checks back off 1, 2, 4, 8, 16, 32, 60 and 60 minutes; successful checks restore the normal interval",
+    "a missing production root or unsupported package does not retry a permanent denial",
+    "a new document revokes an inherited permit; missing acknowledgement keeps grants closed and visible as pending",
+    "an early timer in a retry window re-arms once without another request",
+    "an authenticated floor survives network failure and retries without a manual check",
+    "operations are serialized and pending value bindings are snapshotted",
+    "deadline terminates the active worker, rejects its late result and dispatches queued work after recovery",
+    "pre-aborted, queued, and active signals release resources without returning stale work",
+    "startup constructor errors, initialization failures, and hangs exhaust a bounded recovery budget",
+    "transport and malformed result faults recover, and healthy responses reset the consecutive retry budget",
+    "repeated runtime hangs exhaust the recovery budget when handshakes never yield a valid calculation",
+    "queue cap and closing prevent orphaned timers and settle every pending operation",
+    "closing during retry backoff cancels delayed worker creation"
+  ],
+  "browser": [
+    [
+      "algebra.spec.ts",
+      "Algebra changes solution domains and keeps restrictions when verifying excluded values"
+    ],
+    [
+      "algebra.spec.ts",
+      "Algebra controls are localized in seven languages and retain an accessible 320 px RTL layout"
+    ],
+    [
+      "algebra.spec.ts",
+      "Algebra prepares only its own resources and calculates after offline reload"
+    ],
+    [
+      "algebra.spec.ts",
+      "Algebra runs its nine operations, exposes domain restrictions and preserves module state"
+    ],
+    [
+      "algebra.spec.ts",
+      "switching modules terminates an admitted Algebra worker and allows a fresh calculation"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "A saved automation proof opens for review and requires an exact replay"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation opens files inertly, completes four local flows and rejects a forward reference"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation preserves the ar notation across remaining languages"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation preserves the en notation across remaining languages"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation preserves the es notation across remaining languages"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation preserves the fr notation across remaining languages"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation preserves the hi notation across remaining languages"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation preserves the pt-BR notation across remaining languages"
+    ],
+    [
+      "automation-flow.spec.ts",
+      "Automation preserves the zh-CN notation across remaining languages"
+    ],
+    [
+      "automation-semantics.spec.ts",
+      "A pre-correction v2 dimensional proof opens as history before the new rules are applied"
+    ],
+    [
+      "automation-semantics.spec.ts",
+      "A speed from a pinned formula retains its unit in references, branches and iterations"
+    ],
+    [
+      "automation-semantics.spec.ts",
+      "A version 1 saved flow shows its old outputs and requires a deliberate migration before execution"
+    ],
+    [
+      "automation-semantics.spec.ts",
+      "An irrational projection carries its interval through arithmetic, arrays, iteration, branches and replay"
+    ],
+    [
+      "automation-semantics.spec.ts",
+      "Compound velocity powers and distance divided by velocity require the correct target dimensions"
+    ],
+    [
+      "automation-semantics.spec.ts",
+      "Money retains its currency across projections, aliases, comparisons and an explicit FX conversion"
+    ],
+    [
+      "automation-semantics.spec.ts",
+      "Typed literals, nested paths and formulas retain their dimensions and exact fractions"
+    ],
+    [
+      "calculation-proof.spec.ts",
+      "a real Scientific result exports a versioned local calculation record and reopens it as an import"
+    ],
+    [
+      "calculation-proof.spec.ts",
+      "the local proof viewer rejects malformed or oversized bytes and treats imported markup as text"
+    ],
+    [
+      "calculus.spec.ts",
+      "Calculus distinguishes limits, unsupported primitives and undefined integrals"
+    ],
+    [
+      "calculus.spec.ts",
+      "Calculus exposes numerical tolerance and an uncertified estimate in its downloadable proof"
+    ],
+    [
+      "calculus.spec.ts",
+      "Calculus localizes operation controls, numeric parameters and the narrow RTL layout"
+    ],
+    [
+      "calculus.spec.ts",
+      "Calculus performs higher and partial derivatives, integrals and a Taylor expansion"
+    ],
+    [
+      "calculus.spec.ts",
+      "Calculus prepares one isolated WASM lazily and calculates after offline reload"
+    ],
+    [
+      "calculus.spec.ts",
+      "switching modules stops a pending Calculus worker and keeps the draft"
+    ],
+    [
+      "converter.spec.ts",
+      "Converter applies manual currency rates with four date statuses and no provider request"
+    ],
+    [
+      "converter.spec.ts",
+      "Converter distinguishes exact and approximate factors, offsets and fuel reciprocals"
+    ],
+    [
+      "converter.spec.ts",
+      "Converter exports exact manual-rate provenance and captures an explicitly expired result"
+    ],
+    [
+      "converter.spec.ts",
+      "Converter loads one isolated WASM on demand and supports manual currency offline"
+    ],
+    [
+      "converter.spec.ts",
+      "Converter retains independently localized currency amount and rate with literal quote metadata"
+    ],
+    [
+      "converter.spec.ts",
+      "Converter supports all seventeen unit categories and retains selections when returning"
+    ],
+    [
+      "converter.spec.ts",
+      "Converter supports seven locales and accessible narrow RTL unit and currency forms"
+    ],
+    [
+      "converter.spec.ts",
+      "cancels unfinished work and retains the amount after switching modules"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "Data Lab applies one cumulative budget to joins and successive text transforms"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "Data Lab enforces the profile resource ceiling before reading and preserves a successful result after a bounded transformation rejection"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "Data Lab migrates historical v1 records explicitly and verifies the original hash and replayed v2 proof"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "Data Lab preserves literal XLSX types, direct and cached dates, both epochs and successive casts"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "Data Lab retires pending work when Adaptive lowers its budget and accepts a new profile-safe run"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "Data Lab separates JSON native numbers, localized text, exact exponents and missing states"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "Data Lab suspension, switching, in-flight language changes and offline replay release workers and preserve canonical values"
+    ],
+    [
+      "data-lab-revision.spec.ts",
+      "cancels actual local import preparation while WASM initialization is pending and restarts"
+    ],
+    [
+      "data-lab.spec.ts",
+      "Data Lab accepts TSV, precision-preserving tabular JSON and an XLSX sheet with a stored formula cache"
+    ],
+    [
+      "data-lab.spec.ts",
+      "Data Lab applies explicit import conventions, replays native steps and exports protected and literal CSV"
+    ],
+    [
+      "data-lab.spec.ts",
+      "Data Lab cancels a live import Worker and starts a healthy successor on the same page"
+    ],
+    [
+      "date-time.spec.ts",
+      "Date & Time applies supplied weekdays, holidays and deadline counting bases"
+    ],
+    [
+      "date-time.spec.ts",
+      "Date & Time exports bundled time-zone provenance with exact offsets and DST flags"
+    ],
+    [
+      "date-time.spec.ts",
+      "Date & Time handles all eight operations and restores both workspaces"
+    ],
+    [
+      "date-time.spec.ts",
+      "Date & Time loads one isolated bundled WASM on demand and converts zones offline"
+    ],
+    [
+      "date-time.spec.ts",
+      "Date & Time resolves repeated local times and rejects skipped local times for every policy"
+    ],
+    [
+      "date-time.spec.ts",
+      "Date & Time separates signed civil periods and absolute nanosecond durations"
+    ],
+    [
+      "date-time.spec.ts",
+      "Date & Time supports seven locales and accessible 320 px RTL calendar controls"
+    ],
+    [
+      "date-time.spec.ts",
+      "cancels pending work and restores the date draft after switching modules"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "Discrete Mathematics distinguishes deterministic and probable primality and exports the record"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "Discrete Mathematics handles repetition, modular inverse and exact sequence modes"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "Discrete Mathematics loads its worker and WASM on demand and works offline"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "Discrete Mathematics renders safe truth tables, inserts operators and pages 256 assignments"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "Discrete Mathematics retains exact integer tokens and recognizes an empty set"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "Discrete Mathematics runs all sixteen operations and restores state after switching modules"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "Discrete Mathematics supports seven languages and an accessible narrow RTL workspace"
+    ],
+    [
+      "discrete-mathematics.spec.ts",
+      "cancels a pending worker explicitly and restores a draft on switching modules"
+    ],
+    [
+      "export-network.spec.ts",
+      "Export network observer records a cross-origin application request even when its destination is intercepted"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "a catalog separates contextual durations from comparable counts and preserves undefined indicators"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "a nonzero exact difference rounded to the display resolution is shown as approximately zero"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "business markup and margin keep their distinct bases and equal labels do not establish compatibility"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "comparator preserves differences below a cent and forbids currency-equivalent monetary deltas"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "dated loan costs surface solver tolerances and suppress differences inside their combined resolution"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "equivalent semiannual and annual rates produce three zero differences and an exportable semantic proof"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "historical comparisons replay canonical inputs, reject tampering, and survive Arabic locale and suspension"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "loan package and tax period differences remain contextual without suppressing every available metric"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "periodic and dated annual modified internal returns do not produce an equivalent delta"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "rates distinguish fractional differences, percentage points, signed negative references, and zero references"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "suspending a pending comparison terminates its Worker and a resumed comparison completes"
+    ],
+    [
+      "finance-comparison.spec.ts",
+      "unknown compounding periods remain contextual and an effective and nominal quote can share a supported annual basis"
+    ],
+    [
+      "finance.spec.ts",
+      "business projections expose sensitivity and later pages"
+    ],
+    [
+      "finance.spec.ts",
+      "cash-flow roots, currency scales, loan ledgers, and markup survive the complete UI"
+    ],
+    [
+      "finance.spec.ts",
+      "dated flows keep monetary values paired through reorder and deletion"
+    ],
+    [
+      "finance.spec.ts",
+      "finance drafts retain their source notation across six destinations from ar"
+    ],
+    [
+      "finance.spec.ts",
+      "finance drafts retain their source notation across six destinations from en"
+    ],
+    [
+      "finance.spec.ts",
+      "finance drafts retain their source notation across six destinations from es"
+    ],
+    [
+      "finance.spec.ts",
+      "finance drafts retain their source notation across six destinations from fr"
+    ],
+    [
+      "finance.spec.ts",
+      "finance drafts retain their source notation across six destinations from hi"
+    ],
+    [
+      "finance.spec.ts",
+      "finance drafts retain their source notation across six destinations from pt-BR"
+    ],
+    [
+      "finance.spec.ts",
+      "finance drafts retain their source notation across six destinations from zh-CN"
+    ],
+    [
+      "finance.spec.ts",
+      "five financial workspaces calculate under all adaptive profiles without simultaneous workers"
+    ],
+    [
+      "finance.spec.ts",
+      "mixed-source fields survive digit paste, module suspension and preference reset"
+    ],
+    [
+      "finance.spec.ts",
+      "scenario differences exclude undefined percentages and replay exported drafts locally"
+    ],
+    [
+      "finance.spec.ts",
+      "the narrow RTL finance workspace keeps forms and ledger accessible"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "0.6.1 formula receipts preserve the stored Rust proof and distinguish current replay eligibility"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio preserves exact source notation and version from ar to all six other languages"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio preserves exact source notation and version from en to all six other languages"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio preserves exact source notation and version from es to all six other languages"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio preserves exact source notation and version from fr to all six other languages"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio preserves exact source notation and version from hi to all six other languages"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio preserves exact source notation and version from pt-BR to all six other languages"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio preserves exact source notation and version from zh-CN to all six other languages"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "Formula Studio stages imports, rejects failed verification, allows editing, duplication and exact versioned execution"
+    ],
+    [
+      "formula-studio.spec.ts",
+      "a 0.6.0 formula run opens as history and reproduces only after a user action"
+    ],
+    [
+      "geometry.spec.ts",
+      "Geometry draws one-shot adaptive diagrams and releases the canvas when switching modules"
+    ],
+    [
+      "geometry.spec.ts",
+      "Geometry exports power-aware unit metadata with exact symbolic values"
+    ],
+    [
+      "geometry.spec.ts",
+      "Geometry loads one dedicated WASM on demand and calculates after offline reload"
+    ],
+    [
+      "geometry.spec.ts",
+      "Geometry localizes dimension inputs and diagrams across seven accessible locales"
+    ],
+    [
+      "geometry.spec.ts",
+      "Geometry preserves 3D distance, exact radians, segment relations and domain errors"
+    ],
+    [
+      "geometry.spec.ts",
+      "Geometry preserves coordinate block delimiters and independent dimension notation through a language change"
+    ],
+    [
+      "geometry.spec.ts",
+      "Geometry runs eleven planar, solid and Cartesian operations with exact results"
+    ],
+    [
+      "geometry.spec.ts",
+      "switching modules terminates unfinished work and retains the geometry draft"
+    ],
+    [
+      "integrated-mathematics.spec.ts",
+      "All ten workspaces calculate individually across five profiles with one worker and searchable navigation"
+    ],
+    [
+      "integrated-mathematics.spec.ts",
+      "Standard exports localized originals and retained @ bindings and imports as inert text"
+    ],
+    [
+      "integrated-mathematics.spec.ts",
+      "Standard opens the shared Proof viewer offline on first use without loading advanced engines"
+    ],
+    [
+      "integrated-mathematics.spec.ts",
+      "Standard record and navigation are available in seven languages with touch and accessible RTL"
+    ],
+    [
+      "intelligence.spec.ts",
+      "A fresh Rust replay survives the 42 directed language transitions"
+    ],
+    [
+      "intelligence.spec.ts",
+      "A well-formed proposal still needs Rust to validate its mathematical expression"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Five allowlisted calculations replay through local Rust and export their mathematical context"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Imported suggestion, clarification and model explanation stay unverified; unregistered effects get no controls"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Installed voice availability is observed without capturing or playing audio; invalid images cannot produce a calculation"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Intelligence is off by default; synthetic financial proposal replays with the real Rust engine and zero external calls"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Local OCR on selected synthetic PNG requires human review before Rust computation"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "Linear algebra distinguishes incompatible, indeterminate, singular and invalid input"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "Linear algebra edits, pastes and resizes matrices by keyboard while retaining exact integer text"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "Linear algebra keeps pasted cell notation across locale changes and supports mixed-origin cells"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "Linear algebra loads one isolated WASM on demand and recalculates offline"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "Linear algebra localizes controls and decimal cells with accessible 320 px RTL and wide grids"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "Linear algebra runs all fourteen operations and preserves Standard and adaptive behavior"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "Linear algebra shows observed numerical diagnostics and exports canonical proof"
+    ],
+    [
+      "linear-algebra.spec.ts",
+      "switching modules terminates unfinished work and retains the matrix draft"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "an explicitly suspended Scientific draft survives language changes, preference reset and warm offline catalogs"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "incomplete notation and an ambiguous civil time remain explicit errors across language changes"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "independently edited currency amount retains the rate notation, dates and unmodified source text"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "language changes before first evaluation and during a held real request preserve Scientific notation and portable proof"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix ar → en: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix ar → es: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix ar → fr: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix ar → hi: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix ar → pt-BR: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix ar → zh-CN: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix en → ar: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix en → es: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix en → fr: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix en → hi: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix en → pt-BR: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix en → zh-CN: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix es → ar: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix es → en: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix es → fr: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix es → hi: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix es → pt-BR: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix es → zh-CN: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix fr → ar: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix fr → en: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix fr → es: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix fr → hi: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix fr → pt-BR: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix fr → zh-CN: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix hi → ar: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix hi → en: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix hi → es: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix hi → fr: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix hi → pt-BR: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix hi → zh-CN: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix pt-BR → ar: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix pt-BR → en: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix pt-BR → es: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix pt-BR → fr: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix pt-BR → hi: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix pt-BR → zh-CN: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix zh-CN → ar: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix zh-CN → en: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix zh-CN → es: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix zh-CN → fr: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix zh-CN → hi: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "locale matrix zh-CN → pt-BR: all ten mathematical requests and proofs are invariant"
+    ],
+    [
+      "locale-transitions.spec.ts",
+      "numeric set members and working-calendar dates preserve their grammar while malformed names remain invalid"
+    ],
+    [
+      "math-notebook.spec.ts",
+      "42 Math Notebook source-to-presentation transitions preserve exact operands and proof"
+    ],
+    [
+      "math-notebook.spec.ts",
+      "a notebook can cancel a live financial projection, release its worker and recover with new data"
+    ],
+    [
+      "math-notebook.spec.ts",
+      "financial notebook replays the exact Rust plan and selectively recalculates the changed rate"
+    ],
+    [
+      "math-notebook.spec.ts",
+      "notebook cell editing, reorder, keyboard undo/redo, type errors and cycles remain local"
+    ],
+    [
+      "math-notebook.spec.ts",
+      "notebook computes pinned community formulas, scientific expressions, tables and charts offline"
+    ],
+    [
+      "math-notebook.spec.ts",
+      "portable notebook keeps stored data inert and rejects invalid documents without disturbing the current one"
+    ],
+    [
+      "module-frames.spec.ts",
+      "adaptive graphics policies change real canvas draw cadence and suspension stops drawing"
+    ],
+    [
+      "module-manager.spec.ts",
+      "browser fixtures switch through the module manager and release workers, cache and canvas resources"
+    ],
+    [
+      "module-shell.spec.ts",
+      "real Workers time out, release foreground capacity, and return valid successors in every adaptive profile"
+    ],
+    [
+      "module-shell.spec.ts",
+      "real scheduler Workers recover from secondary hangs and release in-flight jobs on cancel, suspend, and switch"
+    ],
+    [
+      "module-shell.spec.ts",
+      "the real app shell selects heterogeneous modules and globally clears both active and suspended state"
+    ],
+    [
+      "module-shell.spec.ts",
+      "the same app shell isolates a hung module, retries and disposes a late runtime"
+    ],
+    [
+      "operations.spec.ts",
+      "offline mode persists through reload and blocks a real uncached same-origin request"
+    ],
+    [
+      "operations.spec.ts",
+      "operations, privacy and diagnostics fit 320 px and retain preferences in all seven locales"
+    ],
+    [
+      "operations.spec.ts",
+      "reset preferences clears DARS settings while preserving unrelated browser keys"
+    ],
+    [
+      "operations.spec.ts",
+      "resource profiles retire and wake a real worker without changing exact math"
+    ],
+    [
+      "operations.spec.ts",
+      "visibility suspension recovers exact session state and the privacy action discards it"
+    ],
+    [
+      "optimization-cancel.spec.ts",
+      "cancels a dispatched exact LP worker and solves a successor optimization"
+    ],
+    [
+      "programmer.spec.ts",
+      "Programmer distinguishes raw patterns, signed values, over-width shifts and rejected inputs"
+    ],
+    [
+      "programmer.spec.ts",
+      "Programmer exports and reopens the exact width and decimal-count rotation proof"
+    ],
+    [
+      "programmer.spec.ts",
+      "Programmer loads only its worker and WASM on demand and calculates offline"
+    ],
+    [
+      "programmer.spec.ts",
+      "Programmer preserves wide integer text and pages the full 1024-bit word"
+    ],
+    [
+      "programmer.spec.ts",
+      "Programmer runs all eleven operations with fixed-width results in four bases"
+    ],
+    [
+      "programmer.spec.ts",
+      "Programmer supports seven locales and accessible RTL bit positions at 320 px"
+    ],
+    [
+      "programmer.spec.ts",
+      "cancels unfinished work and resumes the input after switching modules"
+    ],
+    [
+      "science.spec.ts",
+      "Graph Lab draws real discontinuous curves and 3D surfaces, responds to the camera and exports locally"
+    ],
+    [
+      "science.spec.ts",
+      "all science workspace controls render at 320 pixels in Arabic with local-only requests"
+    ],
+    [
+      "science.spec.ts",
+      "science engines load on demand and all seven science workspaces calculate after an offline reload"
+    ],
+    [
+      "science.spec.ts",
+      "science notation ar → en preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation ar → es preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation ar → fr preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation ar → hi preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation ar → pt-BR preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation ar → zh-CN preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation en → ar preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation en → es preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation en → fr preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation en → hi preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation en → pt-BR preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation en → zh-CN preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation es → ar preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation es → en preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation es → fr preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation es → hi preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation es → pt-BR preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation es → zh-CN preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation fr → ar preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation fr → en preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation fr → es preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation fr → hi preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation fr → pt-BR preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation fr → zh-CN preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation hi → ar preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation hi → en preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation hi → es preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation hi → fr preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation hi → pt-BR preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation hi → zh-CN preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation pt-BR → ar preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation pt-BR → en preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation pt-BR → es preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation pt-BR → fr preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation pt-BR → hi preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation pt-BR → zh-CN preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation zh-CN → ar preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation zh-CN → en preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation zh-CN → es preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation zh-CN → fr preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation zh-CN → hi preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "science notation zh-CN → pt-BR preserves seven canonical results and proofs"
+    ],
+    [
+      "science.spec.ts",
+      "scientific labels keep their mathematical meaning in all seven languages"
+    ],
+    [
+      "science.spec.ts",
+      "scientific workspace proves sample conventions, analytic probability, optimization and dimensions"
+    ],
+    [
+      "science.spec.ts",
+      "simulation emits real monotone progress, releases a cancelled Worker and replays the same sample"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific assets are absent on initial opening and remain usable after explicit offline preparation"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific cancels an admitted worker and calculates on a fresh worker"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific computes the required vectors and preserves Standard and adaptive behavior"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific normalizes localized input and keeps its controls within a narrow RTL layout"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific options control working precision and engineering notation and expose domain failures"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific preserves log(8,2) and its proof across en → pt-BR"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific preserves log(8,2) and its proof across pt-BR → en"
+    ],
+    [
+      "scientific.spec.ts",
+      "Scientific preserves log(8;2) and its proof across pt-BR → en"
+    ],
+    [
+      "standard-revision.spec.ts",
+      "MC aborts a pending memory operation and late results cannot overwrite the next value"
+    ],
+    [
+      "standard-revision.spec.ts",
+      "MR immediately after M+ recalls an irrational absolute percentage without relative re-evaluation"
+    ],
+    [
+      "standard-revision.spec.ts",
+      "M−, negatives and large exact values survive recall, explicit percentages and powers"
+    ],
+    [
+      "standard-revision.spec.ts",
+      "a sequence of irrational additions preserves the original history value through MC, undo and locale change"
+    ],
+    [
+      "standard-revision.spec.ts",
+      "editing or explicitly cancelling rejects stale work and clearing history keeps it empty after an older result"
+    ],
+    [
+      "standard.spec.ts",
+      "Standard calculates exact decimal and rational results, precedence and roots through WASM"
+    ],
+    [
+      "standard.spec.ts",
+      "errors are recoverable and failed calculations are excluded from history"
+    ],
+    [
+      "standard.spec.ts",
+      "keypad insertion, keyboard editing, undo and redo operate on the expression"
+    ],
+    [
+      "standard.spec.ts",
+      "memory, result copying and history use session state only"
+    ],
+    [
+      "standard.spec.ts",
+      "production calculator confines assets to its own origin"
+    ],
+    [
+      "standard.spec.ts",
+      "regional decimal input, RTL and language/theme preferences work across reload"
+    ],
+    [
+      "standard.spec.ts",
+      "the dark layout is responsive and satisfies automated axe checks"
+    ],
+    [
+      "standard.spec.ts",
+      "the default is dark on a dark system and an explicit theme survives reload"
+    ],
+    [
+      "standard.spec.ts",
+      "the default is dark on a light system and an explicit theme survives reload"
+    ],
+    [
+      "standard.spec.ts",
+      "the light layout is responsive and satisfies automated axe checks"
+    ],
+    [
+      "worker.spec.ts",
+      "a hung production worker hits its deadline, terminates and restores calculation without reload"
+    ]
+  ],
+  "raw": {
+    "chrome.json": "8b99744210302be9e2a0c4e83f5157437cd801562028dedcd4140c5d657ee717",
+    "node.log": "72e849285bebe50e677a97e8a50d29b6b24765593474e65a2ac7a2709f18280f",
+    "desktop.log": "19a84b1fc7458c0536aa905fe371856edf2e6b32caaf211b8b1066994aa980c9",
+    "workspace.log": "e470324743669e9ecbd9a19692b7db9d3ffed84d11ca2c5384d0c3e4e12721d4"
+  }
+}

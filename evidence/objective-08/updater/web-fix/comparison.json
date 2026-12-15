@@ -1,0 +1,83 @@
+{
+  "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+  "package_source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "test": "apps/web/tests/distribution.mjs",
+  "test_git_blob": "5092b617f263262f2c7d7429d3510e30d23cb139",
+  "same_wasm_sha256": {
+    "assets/dars_tool_wasm_bg-BI3Vi8VU.wasm": "38647a6dab9d381c4cb61ab9510442b03dedcc2986dae55acb48532fd661c4c2",
+    "assets/dars_tool_wasm_bg-BKQsMosj.wasm": "a009098d34506ff4291b6e64d5a8827ca473356050233fd137d1d3d79f5fa2d1",
+    "assets/dars_tool_wasm_bg-Bu3GSSm1.wasm": "bd4a173dfdc2f802b86ad5783834a978560818f06de80503de09708150a2b88d",
+    "assets/dars_tool_wasm_bg-BU5vPSRr.wasm": "d5772176ba9c98f0d7d53a55aee8b7810918f83150e3fe07e8974b66cf3a0035",
+    "assets/dars_tool_wasm_bg-BvJK16pq.wasm": "a31d80e48526cea6802ca8b2ff3623eec932ca42edb67a8e42865a2b53eba073",
+    "assets/dars_tool_wasm_bg-BVjPpMrh.wasm": "0a2fb1906d576efe9e6347120994667066e044cd822dfb6ba725d87a09b6f157",
+    "assets/dars_tool_wasm_bg-C5qHqcwJ.wasm": "b5a564d9220e3df09bc999917ca16b543a6dfa7d8c0c7e7cb4d39390dd5648fa",
+    "assets/dars_tool_wasm_bg-CDJ3iTHx.wasm": "094d643adaa6677aae1d846041aa2bb7c63a67d7b211296b36db2716d3812ee0",
+    "assets/dars_tool_wasm_bg-CMT6L6Hs.wasm": "b4ea97f5985777009928698e07ba475d4454ac70c611e5a3f5cea9a365cfd633",
+    "assets/dars_tool_wasm_bg-CYIGGEMD.wasm": "a2ae6b03b74661907a5f5c40a5178c9a0dffa21debb938934ec9ca4a32bfe199",
+    "assets/dars_tool_wasm_bg-D915s5ht.wasm": "a26c03c8552119bcc1a59a78e2e70d0ad2a5692ff85895c73d53c420fb0cd7f3",
+    "assets/dars_tool_wasm_bg-DGBRP5cF.wasm": "7a206042816f5058c3bb8f153e6534bedf660221c39f23d13af826895566747f",
+    "assets/dars_tool_wasm_bg-Dgn1MbBx.wasm": "e8fa6474f3c19ac2b5e83959cda2d1ab291ed3807f29474e37e0ccd74ff43dea",
+    "assets/dars_tool_wasm_bg-DrAm5Tp4.wasm": "84eb65f09f458204ab28dafe1a483f59f869a02d16363cae2ac2f7c10bf3da49",
+    "assets/dars_tool_wasm_bg-DVV7ohpH.wasm": "2b248badca067aa1109da28ebd914b581db3b63439721375c8e50e1f573a7289",
+    "assets/dars_tool_wasm_bg-DwMhjDZV.wasm": "052ad74d6b65e27f36e5af76334073a584ef55e4ebeba88b1dc0e0c64e199bc1",
+    "assets/dars_tool_wasm_bg-DYebwRKs.wasm": "096d7a587e2d346aa2c4e46aa221f547dec256eda771ee070cf79c0485e84f8b",
+    "assets/dars_tool_wasm_bg-eFagUc8k.wasm": "b6e02fdb74f0fbcd3657eff84a56fb0f1922b1f38654156b96c4d210292fb300",
+    "assets/dars_tool_wasm_bg-VOvLIpK6.wasm": "0f6219ae6b270d85da30d40d81d27f239292db33a168940eb9c399695d616668",
+    "assets/dars_tool_wasm_bg-Y2xQrRhI.wasm": "6294667a2e7df91bd76d3dd83cec07f386424da85414e1a4309df506f7c92309",
+    "assets/dars_tool_wasm_bg-ZBtbUkkk.wasm": "663c9fb7292b27e21107192f6aa3c0e510b8ad67115ddd48604bbd41371f86d2",
+    "assets/dars_wasm_bg-BHpBihDy.wasm": "12abed4738bf230a9390835ca8270fb14ace557946a63e310bec2c68545602df"
+  },
+  "changed_product_paths": [
+    "apps/web/offline-worker.js",
+    "apps/web/src/offline.ts",
+    "apps/web/tests/distribution.mjs"
+  ],
+  "late_policy_control": {
+    "target": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "from": "e7088da8af732d4da2050efe400095dc8ac9127c",
+    "platform": "Windows, Chrome",
+    "assertion": "The new worker must honor a later offline decision",
+    "actual_offline": false,
+    "expected_offline": true,
+    "exit": 1
+  },
+  "corrected_replays": {
+    "chrome": {
+      "browser": "chrome",
+      "version": "158.0.8127.109",
+      "checks": 9
+    },
+    "msedge": {
+      "browser": "msedge",
+      "version": "159.0.4402.55",
+      "checks": 8
+    },
+    "firefox": {
+      "browser": "firefox",
+      "version": "159.0",
+      "checks": 8
+    },
+    "webkit": {
+      "browser": "webkit",
+      "version": "27.2",
+      "checks": 8
+    },
+    "cache-transition": {
+      "browser": "chrome",
+      "version": "158.0.8127.109",
+      "checks": 9
+    }
+  },
+  "cold_checks": [
+    {
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "evidence": "../../accessibility/short-screen-original.json",
+      "cold_notices_without_replacement": 5
+    },
+    {
+      "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+      "evidence": "../../accessibility/short-screen.json",
+      "cold_notices_without_replacement": 0
+    }
+  ]
+}

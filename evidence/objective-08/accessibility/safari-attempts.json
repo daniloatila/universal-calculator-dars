@@ -1,0 +1,94 @@
+{
+  "product_web": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+  "pages": "f1b60d0d4ef8f32e9cfd5715f45b4ba00851a1c3",
+  "scope": "The verification harness only serves the checked-in development Pages build on a disposable simulator. It does not change the application or its release channel.",
+  "attempts": [
+    {
+      "workflow": 49423038634,
+      "attempt": 1,
+      "job": 152128150081,
+      "harness": "443ab38a104d7f79dfb192374fe3e5db7d330d23",
+      "conclusion": "failure",
+      "stage": "build-for-testing",
+      "reason": "The Swift compiler rejected the legacy NSStringFromCGRect symbol. Frame formatting changed to String(describing:).",
+      "touch_attempted": false,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49423038634/job/152128150081"
+    },
+    {
+      "workflow": 49427201030,
+      "attempt": 1,
+      "job": 152142588651,
+      "harness": "e8867bc9842f90eae2a6fe367723be24e50a67e5",
+      "conclusion": "failure",
+      "stage": "simctl list devices available",
+      "reason": "The hosted runner did not return the list of available simulators within 90 seconds.",
+      "touch_attempted": false,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49427201030/job/152142588651"
+    },
+    {
+      "workflow": 49427201030,
+      "attempt": 2,
+      "job": 152147938774,
+      "harness": "e8867bc9842f90eae2a6fe367723be24e50a67e5",
+      "conclusion": "failure",
+      "stage": "XCTest receipt collection",
+      "reason": "The local Web server served the build. The command yielded no parseable touch record. A subsequent harness writes intermediate observations and a separate simulator screenshot.",
+      "touch_attempted": null,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49427201030/job/152147938774"
+    },
+    {
+      "workflow": 49433412100,
+      "attempt": 1,
+      "job": 152164059685,
+      "harness": "be84f6aaeac5a59ec47f7728677eedb0ee51dcce",
+      "conclusion": "failure",
+      "stage": "XCTest key hit test",
+      "reason": "After seven short drags, the 6 key remained below the viewport. The retained frame shows the Safari bookmarks tip over the gesture area. Causality is not established.",
+      "evidence": "safari-se-tip.json",
+      "screenshot": "safari-se-tip.png",
+      "touch_attempted": true,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49433412100/job/152164059685"
+    },
+    {
+      "workflow": 49437031915,
+      "attempt": 1,
+      "job": 152176573360,
+      "harness": "d2999567a21e89eff7187e3b9f6bdd3fe1d17328",
+      "conclusion": "success",
+      "stage": "XCTest key hit test and result readback",
+      "reason": "XCTest closed the named bookmarks tip, scrolled and tapped all four keys. It observed 6, 6*, 6*7 and 42. The final screenshot shows only the dark background in the page. The test did not record whether it used the optional final swipe.",
+      "evidence": "safari-se-readback.json",
+      "screenshot": "safari-se-readback.png",
+      "touch_attempted": true,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49437031915/job/152176573360"
+    },
+    {
+      "workflow": 49440583594,
+      "attempt": 1,
+      "job": 152188701433,
+      "harness": "63dcc179a4f526388e31de4fd9d54b164c93003c",
+      "conclusion": "failure",
+      "stage": "XCTest accessibility setup",
+      "reason": "XCTDaemonErrorDomain 18. The runner timed out waiting for the AX loaded notification before the test started. The simulator screenshot shows Standard and the Safari tip, without a touch trace.",
+      "screenshot": "safari-se-ax.png",
+      "screenshot_sha256": "6fd6dda8a2a0f104ba594eed1ab2ff18681eaec11a57dd12a4fb7dbb1a417de4",
+      "artifact": 16835426200,
+      "archive_digest": "sha256:bb26f10958ca52c75638c82f15f15b1dbdac1cdb47a25a118d7eb1340b1e9639",
+      "touch_attempted": false,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49440583594/job/152188701433"
+    },
+    {
+      "workflow": 49440583594,
+      "attempt": 2,
+      "job": 152201802203,
+      "harness": "63dcc179a4f526388e31de4fd9d54b164c93003c",
+      "conclusion": "success",
+      "stage": "XCTest key hit test and result readback",
+      "reason": "The named close action and coordinate drags exposed the keypad. XCTest confirmed 6, 6*, 6*7 and 42. The history showed 42 before the downward swipe. The primary result showed 42 in both subsequent frames.",
+      "evidence": "safari-se.json",
+      "screenshot": "safari-se.png",
+      "touch_attempted": true,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49440583594/job/152201802203"
+    }
+  ]
+}

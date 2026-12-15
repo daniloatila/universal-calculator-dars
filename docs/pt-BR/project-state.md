@@ -4,7 +4,9 @@
 
 ## Objetivo atual
 
-**Objetivo 08 · Auditoria global e preparação do lançamento · 1.0.0 · IN_PROGRESS**
+**Objetivo 08 · Auditoria global e preparação do lançamento · 1.0.0 · BLOCKED_EXTERNAL_DEPENDENCY**
+
+A 1.0.0 permanece em revisão na branch de auditoria. Os pacotes usam `11c8cfc`. A [correção da web](../../evidence/objective-08/updater/web-fix/README.pt-BR.md) usa `a2722b8`. A `main` mantém a 0.9.1 aprovada em `806ad3a`. A falta de inferência treinada autorizada e de custódia e assinaturas oficiais impede o lançamento. Os Objetivos 01 a 07 continuam `APPROVED` com 95/100 cada. Sem nota ou aprovação do Objetivo 08. [Auditoria](../../evidence/objective-08/REPORT.pt-BR.md) · [Bloqueios](../../evidence/objective-08/release-blockers.json)
 
 Em 14/12/2026, o proprietário aprovou a 0.9.1 com **95/100** após auditoria independente. Os sete objetivos anteriores estão aprovados com 95/100 cada. O Objetivo 08 abrange a auditoria global e a preparação da candidata. A integração final, o lançamento estável, a ativação do canal oficial e a promoção no perfil aguardam autorização separada. [Aprovação](../../evidence/objective-07/approval.json) · [Revisão da 0.9.1](../../evidence/objective-07/revision-01/REPORT.pt-BR.md)
 

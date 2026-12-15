@@ -1,0 +1,108 @@
+{
+  "readback": [
+    "6",
+    "6*",
+    "6*7",
+    "42"
+  ],
+  "observations": [
+    {
+      "button": "(189.0, 691.0, 81.0, 44.0)",
+      "hittable": false,
+      "step": 0,
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "exists": true,
+      "key": "6"
+    },
+    {
+      "exists": true,
+      "button": "(189.0, 491.0, 81.0, 44.0)",
+      "hittable": true,
+      "key": "6",
+      "step": 1,
+      "view": "(0.0, 0.0, 375.0, 667.0)"
+    },
+    {
+      "exists": true,
+      "step": 0,
+      "key": "Multiply",
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "hittable": true,
+      "button": "(273.0, 443.0, 82.0, 44.0)"
+    },
+    {
+      "button": "(21.0, 443.0, 81.0, 44.0)",
+      "exists": true,
+      "step": 0,
+      "hittable": true,
+      "key": "7",
+      "view": "(0.0, 0.0, 375.0, 667.0)"
+    },
+    {
+      "step": 0,
+      "key": "Calculate",
+      "exists": true,
+      "hittable": false,
+      "button": "(273.0, 587.0, 82.0, 44.0)",
+      "view": "(0.0, 0.0, 375.0, 667.0)"
+    },
+    {
+      "key": "Calculate",
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "step": 1,
+      "hittable": true,
+      "exists": true,
+      "button": "(273.0, 387.0, 82.0, 44.0)"
+    }
+  ],
+  "tipActions": [
+    "named-close"
+  ],
+  "frames": [
+    {
+      "end": 4.764839353999832,
+      "resultExists": true,
+      "start": 0.0001997329998175701,
+      "resultFrame": "(311.0, -56.0, 32.0, 33.0)",
+      "name": "readback",
+      "swipeRequested": true,
+      "sha256": "d89db75de7ef07eb6224a70228ac73688b6ad1f4bb4463106052a73396e9d979"
+    },
+    {
+      "resultExists": true,
+      "resultFrame": "(311.0, 344.0, 32.0, 33.0)",
+      "end": 7.364956850999988,
+      "start": 7.248514886999828,
+      "name": "first",
+      "swipeRequested": true,
+      "sha256": "2de4f311dd670e81d136b88bf64884753710498673744961f860b8aae4b02a58"
+    },
+    {
+      "end": 12.37046849599983,
+      "resultExists": true,
+      "swipeRequested": true,
+      "resultFrame": "(311.0, 344.0, 32.0, 33.0)",
+      "name": "settled",
+      "start": 12.26502835899987,
+      "sha256": "a7396f76af64b2311b5e4f35469545f1421986ee1f834c9c928ae59053f748cd"
+    }
+  ],
+  "success": true,
+  "device": "iPhone SE (3rd generation)",
+  "os": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+  "arch": "x86_64",
+  "pages": "f1b60d0d4ef8f32e9cfd5715f45b4ba00851a1c3",
+  "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+  "harness": "63dcc179a4f526388e31de4fd9d54b164c93003c",
+  "exit": 0,
+  "files": 114,
+  "runtime_sha256": "b84ac50030317987695ff37e8aa7d8f3c49a4aa1a071c1bfdead146b47faeec1",
+  "screenshot_sha256": "a7396f76af64b2311b5e4f35469545f1421986ee1f834c9c928ae59053f748cd",
+  "xcode": "Xcode 16.4\nBuild version 16F6",
+  "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49440583594/job/152201802203",
+  "attempt": 2,
+  "run": 49440583594,
+  "artifact": 16836461376,
+  "archive_digest": "sha256:45e87a8202704e29b244264e6bea53e86361dae9211b557703046ff82f1f9bdf",
+  "scope": "Separate Safari tab on a hosted Intel simulator. Only the pinned development web assets were served."
+}

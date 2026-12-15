@@ -1,0 +1,3198 @@
+{
+  "build": {
+    "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "run_id": 49385710668,
+    "artifact_id": 16807197979,
+    "exe_version": "1.0.0",
+    "exe_sha256": "62a396db0c3dc0b5123ad083db2ce3f729b5832fbbd030a16cb85f45568626f9",
+    "exe_bytes": 27276288
+  },
+  "environment": {
+    "began": "2026-12-14T20:59:26.566Z",
+    "platform": "Windows x64",
+    "os": "10.0.26200",
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logical": 20,
+    "totalBytes": 33752997888,
+    "sourceHashes": {
+      "windows-process-sampler.ps1": "6cc6c4c3b5a051e81fc08893ea5d016b908e3f16dd0df1df6042a98061a07aaf",
+      "observe.ps1": "d8797187047618520133a03b5dff8f8781c6c6243e79edc38ceaf0d8c5876436",
+      "desktop.mjs": "e6731f6fa4ebba1a42bdb0c45686cf2f8a82931cc7ad61cb7787520d27ed08bb",
+      "protocol.mjs": "eb25a4ddbaba00025fd18f553e04a0febaee826369ea0e9aa85b81c011dffaea",
+      "stats.mjs": "2e2fc1630689eef996f7c2ac8ce8fbd46657c8108e54b8e124e67a8bc65f656c",
+      "sustained.mjs": "1fa2487763321e717cace15286178f255c13f0ca3abcc7c261905bfe32ef5885"
+    },
+    "finished": "2026-12-14T22:20:43.866Z",
+    "rawDigests": {
+      "environment": "7fda2b2f43daa9971c239d2689c607c12bac08e5d885f0c09cd84a86cefc1cda",
+      "fresh-complete": "4c4832f50036c09323d77ce59969804778e291fd38f4d684382e981700256536",
+      "fresh-controls": "0efb353def8f06aee45cfc77383fde30aa3e56090701b1254f75322389e6611a",
+      "fresh-tolerance": "ac33b8bea7868122c3c54a9c7e3b0a9b2c383d203fd57961df7fe669293ba435",
+      "fresh-initial": "23dbf4b2ac62d6b850b9b7e7e68eeaeceee1331827afdbd71c90c4f6cf11f4ce",
+      "fresh-launches": "a9ba0fde4190a3ace5a04a53b8ab5adff0701e6a22e2b0de5d59789aed5cbd48",
+      "fresh-cycle-1": "102ca9bc64df0e01cb4de23805269e306ec7a9c19afe43fbea1e7e9a12de45bf",
+      "fresh-cycle-2": "bb7acf198f49b41b9092e3d09f418be4aff877ff163abae43649b2806383140f",
+      "fresh-cycle-3": "b7eb816eebbd34a21407c7177b1f59037f944cfdd8d94cf497395fc6685f5499",
+      "fresh-cycle-4": "cac37872c23b4700ee3f9a3248344dab759de99b9b83d457f3b05e029f9e78c1",
+      "fresh-cycle-5": "bca737cbb6ff755980195bbd0ed91f96ebd163d3d470f93bdea2caee3997c048",
+      "fresh-cycle-6": "0457c5a5f1a17682d328543c302c771bebd48a0d09ec0ae1af177af564a90a2b",
+      "fresh-cycle-7": "8144bcdfc460d2fbca7cbee1aba37007df0605c66f91b7f4baa3ccbcfc5f51ea",
+      "fresh-cycle-8": "d5cd08958c760a2799a078519ada876373ea1bf1dec6f99de3f8276017dccbf9",
+      "fresh-cycle-9": "ca28299cf6533d41253af9f83a850bda32d75482f582eff56568c79909f258b3",
+      "fresh-cycle-10": "3a4333a3aa713df4129da27f645da44afc7416e379141bba33ef30fb3a4ef24a",
+      "fresh-cycle-11": "f7d6160d5fad65fb3bf2c1eb9e54e572da2704ac5c5ad48961a160b37d4b220d",
+      "fresh-cycle-12": "598f43da96a5b02b32e1cc347fac70fd9fadf492a476b4bf2cd54a55bb352410",
+      "fresh-cycle-13": "1d81a42413786ebb2714a9106a18da7c020463f9a6231c432235664c2b542dff",
+      "fresh-cycle-14": "e68237eeeba8bb045115e9f2f5bb5b7acea745baed6f0d5e72acce73e99adbb0",
+      "fresh-cycle-15": "b4e4436a5f798c988a273893a35eb68404a6f7aaef22bcbff8060dcc1da45270",
+      "fresh-cycle-16": "e36d3a7701733e254378c3c9382dfd2c7f546a2ed35caa38098fde435cc7b2d9",
+      "fresh-cycle-17": "a53f80073947d68ac67150816cbe26e7ff58c9f02c8d3d9224c69d9cc768530e",
+      "fresh-cycle-18": "f2284c3c8d4d751c394fabd4522509ffa4921f7fdfe5ed23e844245f29731b8d",
+      "fresh-cycle-19": "fc94db33718e19e641dd163fbae4b5a18a038d7cfb31bdc86b8055a646fea6d8",
+      "fresh-cycle-20": "9280bd01242f1a4331324f2f32eb30224b65cd87b1d745b1053e31127abf3dbd",
+      "fresh-quiet": "f75d629f3ec0b7ea2ffaa4180a953f244abb4ed30efaf20acee348bca6b9f1a7",
+      "fresh-final": "925e67dded83d73d91582a8c3d6e10e5db7c4eaa7914a11870c0b6d0e8a382d2",
+      "fresh-close": "86a30ba5690d77032ee2cd27e7dc090002d490d86991a9ce4b1e8c64dd2c3752",
+      "fresh-ambient": "6c9c79926c21fa09465ab880d818fbe7d1c9f32a8d682d975f664c6c17028996",
+      "fresh-after": "a666b5f7713f7341ceacb9f1bea202d676b7bc094c04fc52bf80f0595327bfe5",
+      "warm-complete": "850e1dcea6fdebf0a4198c983f8fff262e1d9ed5294ac55bc7dc51a79d7e810c",
+      "warm-controls": "39d73f90b00aeeba2cf25240ac248352c1d485d5e012be8098c98c52d849bd0b",
+      "warm-tolerance": "8bbbe9e6573b955a2e1512e879e728d7b57ac449b5df87af4b00ab9287e52647",
+      "warm-initial": "532933d1cdb27400d4112058e569061c87314bc9ce05f14a663da30d02b83155",
+      "warm-launches": "773ef44102bfa9cf1a08cd423122d88081ff42c3779863fed8e8f4328b3f4bfd",
+      "warm-cycle-1": "a1712172d53be07597d7e4da92bcc1a1ce927ea08fbafa2d474f9301d1101513",
+      "warm-cycle-2": "8f8806f1f47686361314c499fb6c2005807d3bfb42c66e7023e417bae3f62a65",
+      "warm-cycle-3": "638e9a8f5c0aa88d0fb37709153705ad2e3d9de9ed83a73740fa8ba624cf7710",
+      "warm-cycle-4": "4cf72cf2c957f5a69b8a6393d688645607ba55ee641522bfb394cb7b1b2708c4",
+      "warm-cycle-5": "c3bfd895eaef63c5a306438333a22c1fcf4e22d87228c6526398d4ec2bc77b44",
+      "warm-cycle-6": "81a038d9b9058517c028858ee0804d3cae1db4999315292bf3ee5792fa10d134",
+      "warm-cycle-7": "f79a974838afc0c2313550e47101b808977f5aa2973882b7522da053ed0ee791",
+      "warm-cycle-8": "78c8c2a0c3b085462c488d850021b3f419052bfa87e7252ce03c25f1adbb6c02",
+      "warm-cycle-9": "38d6a68590084d6e2dfd77646cd5413f24ba162976bbcdf593b2ec306ad0f6de",
+      "warm-cycle-10": "752740744dd86c2482d945132644b72aa864d04c63e8487b67bdbfb10c8b7d6f",
+      "warm-cycle-11": "010c2131417635847b1bb8e19461f44338c044a90967c5df9631261e971f0595",
+      "warm-cycle-12": "2f72d64bd91ad1e4fdc5c95cdf86c3d80371ed68108a10d522e4bca38712a98a",
+      "warm-cycle-13": "0a2195ae038cc8b7ff935f1ace0b5123b3250704dbad077fde167bb2b5e5a753",
+      "warm-cycle-14": "5f050070deb8a57bf571d6d7b22b2472bb560d3b9c83e20b1b65ad5a5445cf41",
+      "warm-cycle-15": "d6243c34a31fcec87a7e87ec96fb8550591836d1ca8179ac7ce46876696f741a",
+      "warm-cycle-16": "708657eeabca65600fa44e853395c180307d2ce5f7b877e865aef55f3a1f80f1",
+      "warm-cycle-17": "3138342032a5efc41f9953929b5da148b7abc248dc5ea3d16d7859f2bba83f47",
+      "warm-cycle-18": "9aea18d4e55bd18b776f7feaf66beed8ecfaee0a05d9743ce722c86305ac0e48",
+      "warm-cycle-19": "cf03f2dfbe6ce678267e9900279a7a497bf1a6c5d5cfb73cee84af4c13ed1b79",
+      "warm-cycle-20": "641717314718d07bb3761337795d23de1ac708fa511d8437c0a1fe12c29d0d1f",
+      "warm-quiet": "00d65de96e26cf205b1a6be4fe2fa7fd7624b07866b892cf0636f24f7db2f46b",
+      "warm-final": "0a07212cc65ca08fa325914529a3bef5912ed4db3acc3010b96cbe352eafb2dd",
+      "warm-close": "c06dc07ab12a31a7fa76dbffcf457a7763e7fa464bbfc8049c3b94886c5050f1",
+      "warm-ambient": "fe5a663c0fa09579e806f9da2d5f64170ed82c8354da055a1a45c5e8e8350b06",
+      "warm-after": "91733e0dcb7ab8f77ff7c5e925f1089dc555ebfe2245d003f5cdde54670641ef"
+    }
+  },
+  "protocol": "sustained.mjs study",
+  "cohorts": [
+    {
+      "name": "fresh",
+      "webview": [
+        "158.0.4370.61"
+      ],
+      "config": {
+        "name": "fresh",
+        "slots": [
+          {
+            "replica": 0,
+            "workload": "control"
+          },
+          {
+            "replica": 0,
+            "workload": "standard"
+          },
+          {
+            "replica": 0,
+            "workload": "mixed"
+          },
+          {
+            "replica": 1,
+            "workload": "standard"
+          },
+          {
+            "replica": 1,
+            "workload": "mixed"
+          },
+          {
+            "replica": 1,
+            "workload": "control"
+          },
+          {
+            "replica": 2,
+            "workload": "mixed"
+          },
+          {
+            "replica": 2,
+            "workload": "control"
+          },
+          {
+            "replica": 2,
+            "workload": "standard"
+          }
+        ],
+        "phases": [
+          "loaded",
+          "idle",
+          "minimized",
+          "restored"
+        ],
+        "cycles": 20,
+        "pilot": false,
+        "started": "2026-12-14T20:59:26.974Z",
+        "graphics": [
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          }
+        ],
+        "beforeCycles": "2026-12-14T21:01:31.600Z",
+        "beforeIdle": "2026-12-14T21:08:42.614Z",
+        "afterIdle": "2026-12-14T21:38:57.687Z",
+        "ended": "2026-12-14T21:40:06.286Z"
+      },
+      "validation": {
+        "sessions": 9,
+        "cycles": 180,
+        "workers": 381,
+        "exited": 381,
+        "residual": 0,
+        "externalRequests": 0,
+        "shortestIdleMs": 1815000.57,
+        "longestIdleMs": 1815001.154,
+        "counters": 5868,
+        "dynamicProfiles": [
+          "balanced",
+          "ultra_light"
+        ],
+        "documentsStillVisibleWhenNativeMinimized": 180
+      },
+      "unavailable": [],
+      "witness": {
+        "hash": "23aad783b83be35e4dbb6e09a7f56e82b996530efde1941c93c41e21e3902ebc",
+        "started": "2026-12-14T21:00:34.0469820Z",
+        "finished": "2026-12-14T21:39:06.8020838Z",
+        "heartbeats": 38,
+        "exits": [
+          {
+            "slot": 7,
+            "utc": "2026-12-14T21:39:04.4870259Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 6,
+            "utc": "2026-12-14T21:39:04.2192938Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 5,
+            "utc": "2026-12-14T21:39:03.9521233Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 4,
+            "utc": "2026-12-14T21:39:03.6873562Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 3,
+            "utc": "2026-12-14T21:39:03.4404333Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 2,
+            "utc": "2026-12-14T21:39:03.1878265Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 1,
+            "utc": "2026-12-14T21:39:02.9006781Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 9,
+            "utc": "2026-12-14T21:39:05.0250602Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 8,
+            "utc": "2026-12-14T21:39:04.7520073Z",
+            "exitCode": 0
+          }
+        ]
+      },
+      "ambient": {
+        "elapsedMs": 61002.088,
+        "totalCpuPct": 4.982,
+        "physical": {
+          "n": 62,
+          "min": 16397111296,
+          "p50": 16583632896,
+          "p95": 16824664064,
+          "max": 16847880192
+        },
+        "committed": {
+          "n": 62,
+          "min": 20618260480,
+          "p50": 20819515392,
+          "p95": 21177901056,
+          "max": 21236330496
+        }
+      },
+      "after": {
+        "elapsedMs": 61016.196,
+        "totalCpuPct": 2.512,
+        "physical": {
+          "n": 62,
+          "min": 16176476160,
+          "p50": 16280909824,
+          "p95": 16305651712,
+          "max": 16335126528
+        },
+        "committed": {
+          "n": 62,
+          "min": 20508237824,
+          "p50": 20617478144,
+          "p95": 20654465024,
+          "max": 20682096640
+        }
+      },
+      "precommitted": {
+        "tree.privateWorkingSetBytes": {
+          "n": 54,
+          "madBytes": 1024000,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 17920,
+          "centeredToleranceBytes": 5242880
+        },
+        "tree.privateBytes": {
+          "n": 54,
+          "madBytes": 1607680,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 89088,
+          "centeredToleranceBytes": 5242880
+        },
+        "tree.workingSetBytes": {
+          "n": 54,
+          "madBytes": 1368064,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 16384,
+          "centeredToleranceBytes": 5242880
+        },
+        "tree.sharedCommitBytes": {
+          "n": 54,
+          "madBytes": 0,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 0,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.privateWorkingSetBytes": {
+          "n": 54,
+          "madBytes": 63488,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 2048,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.privateBytes": {
+          "n": 54,
+          "madBytes": 284672,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 2048,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.workingSetBytes": {
+          "n": 54,
+          "madBytes": 139264,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 2048,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.sharedCommitBytes": {
+          "n": 54,
+          "madBytes": 0,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 0,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.privateWorkingSetBytes": {
+          "n": 54,
+          "madBytes": 1539072,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 18944,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.privateBytes": {
+          "n": 54,
+          "madBytes": 1445888,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 90112,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.workingSetBytes": {
+          "n": 54,
+          "madBytes": 1659904,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 15360,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.sharedCommitBytes": {
+          "n": 54,
+          "madBytes": 0,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 0,
+          "centeredToleranceBytes": 5242880
+        }
+      },
+      "matchedTolerance": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": 7452672,
+          "tree.privateBytes": 5242880,
+          "tree.workingSetBytes": 9351168,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 6807552,
+          "helpers.privateBytes": 5242880,
+          "helpers.workingSetBytes": 7987200,
+          "helpers.sharedCommitBytes": 5242880
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": 5242880,
+          "tree.privateBytes": 7286784,
+          "tree.workingSetBytes": 5242880,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 5242880,
+          "helpers.privateBytes": 5242880,
+          "helpers.workingSetBytes": 5242880,
+          "helpers.sharedCommitBytes": 5242880
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": 5242880,
+          "tree.privateBytes": 5572608,
+          "tree.workingSetBytes": 5242880,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 5242880,
+          "helpers.privateBytes": 5283840,
+          "helpers.workingSetBytes": 5242880,
+          "helpers.sharedCommitBytes": 5242880
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": 5242880,
+          "tree.privateBytes": 5242880,
+          "tree.workingSetBytes": 5242880,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 6070272,
+          "helpers.privateBytes": 5242880,
+          "helpers.workingSetBytes": 5842944,
+          "helpers.sharedCommitBytes": 5242880
+        }
+      },
+      "conclusions": {
+        "control": {
+          "repeated": [],
+          "repeatedMatched": [],
+          "repeatedCentered": [],
+          "results": {
+            "tree.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -4.704,
+                -7.75,
+                -5.89
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.privateBytes": {
+              "recovered": 2,
+              "deltaMB": [
+                6.615,
+                3.342,
+                4.919
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -6.349,
+                -9.757,
+                -8.098
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "tree.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -4.26,
+                -4.26,
+                -4.26
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.639,
+                -0.016,
+                -0.377
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.582,
+                -0.074,
+                -0.745
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                1.049,
+                0.422,
+                0.061
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -5.341,
+                -7.729,
+                -5.513
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                6.033,
+                3.42,
+                5.665
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -7.397,
+                -10.174,
+                -8.159
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -4.26,
+                -4.26,
+                -4.26
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            }
+          },
+          "verifiedStandardCalculations": 0,
+          "initiallyDisabled": 0,
+          "quietCpuOneLogicalPct": {
+            "n": 3,
+            "min": 0.035,
+            "p50": 0.04,
+            "p95": 0.041,
+            "max": 0.041
+          },
+          "proofDisplayBytes": {
+            "n": 60,
+            "min": 476,
+            "p50": 476,
+            "p95": 476,
+            "max": 476
+          },
+          "linearBytes": {
+            "n": 57,
+            "min": 1114112,
+            "p50": 1114112,
+            "p95": 1114112,
+            "max": 1114112
+          },
+          "historyCap": 1,
+          "graphResultBytes": null,
+          "dataResultBytes": null,
+          "graphs": 0,
+          "datasets": 0
+        },
+        "standard": {
+          "repeated": [],
+          "repeatedMatched": [],
+          "repeatedCentered": [],
+          "results": {
+            "tree.privateWorkingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                11.67,
+                14.256,
+                -11.862
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "tree.privateBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                14.559,
+                16.056,
+                -10.31
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 2,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "tree.workingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                11.475,
+                14.383,
+                -12.268
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "tree.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -4.26,
+                -4.26,
+                -37.032
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -0.348,
+                -1.02,
+                -0.967
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -0.717,
+                -1.135,
+                -0.758
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.053,
+                -0.606,
+                -0.557
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateWorkingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                12.02,
+                15.278,
+                -10.899
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "helpers.privateBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                15.276,
+                17.191,
+                -9.554
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "helpers.workingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                11.424,
+                14.991,
+                -11.71
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "helpers.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -4.26,
+                -4.26,
+                -37.032
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            }
+          },
+          "verifiedStandardCalculations": 120,
+          "initiallyDisabled": 0,
+          "quietCpuOneLogicalPct": {
+            "n": 3,
+            "min": 0.023,
+            "p50": 0.033,
+            "p95": 0.046,
+            "max": 0.046
+          },
+          "proofDisplayBytes": {
+            "n": 60,
+            "min": 468,
+            "p50": 468,
+            "p95": 468,
+            "max": 468
+          },
+          "linearBytes": {
+            "n": 60,
+            "min": 1179648,
+            "p50": 1179648,
+            "p95": 1179648,
+            "max": 1179648
+          },
+          "historyCap": 32,
+          "graphResultBytes": null,
+          "dataResultBytes": null,
+          "graphs": 0,
+          "datasets": 0
+        },
+        "mixed": {
+          "repeated": [],
+          "repeatedMatched": [],
+          "repeatedCentered": [],
+          "results": {
+            "tree.privateWorkingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                34.738,
+                40.583,
+                -5.505
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.privateBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                59.621,
+                48.726,
+                18.215
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.workingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                38.025,
+                46.301,
+                -2.998
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                4.391,
+                4.391,
+                4.391
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.07,
+                0.029,
+                -0.26
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.598,
+                1.036,
+                -0.635
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                3.023,
+                2.99,
+                2.722
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateWorkingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                34.669,
+                40.559,
+                -5.247
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                59.023,
+                47.694,
+                18.85
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.workingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                35.004,
+                43.315,
+                -5.718
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                4.391,
+                4.391,
+                4.391
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            }
+          },
+          "verifiedStandardCalculations": 120,
+          "initiallyDisabled": 0,
+          "quietCpuOneLogicalPct": {
+            "n": 3,
+            "min": 0.034,
+            "p50": 0.034,
+            "p95": 0.036,
+            "max": 0.036
+          },
+          "proofDisplayBytes": {
+            "n": 60,
+            "min": 468,
+            "p50": 468,
+            "p95": 468,
+            "max": 468
+          },
+          "linearBytes": {
+            "n": 60,
+            "min": 1179648,
+            "p50": 1179648,
+            "p95": 1179648,
+            "max": 1179648
+          },
+          "historyCap": 32,
+          "graphResultBytes": {
+            "n": 60,
+            "min": 8828,
+            "p50": 8828,
+            "p95": 8828,
+            "max": 8828
+          },
+          "dataResultBytes": {
+            "n": 60,
+            "min": 781,
+            "p50": 781,
+            "p95": 781,
+            "max": 781
+          },
+          "graphs": 1,
+          "datasets": 1
+        }
+      }
+    },
+    {
+      "name": "warm",
+      "webview": [
+        "158.0.4370.61"
+      ],
+      "config": {
+        "name": "warm",
+        "slots": [
+          {
+            "replica": 0,
+            "workload": "control"
+          },
+          {
+            "replica": 0,
+            "workload": "standard"
+          },
+          {
+            "replica": 0,
+            "workload": "mixed"
+          },
+          {
+            "replica": 1,
+            "workload": "standard"
+          },
+          {
+            "replica": 1,
+            "workload": "mixed"
+          },
+          {
+            "replica": 1,
+            "workload": "control"
+          },
+          {
+            "replica": 2,
+            "workload": "mixed"
+          },
+          {
+            "replica": 2,
+            "workload": "control"
+          },
+          {
+            "replica": 2,
+            "workload": "standard"
+          }
+        ],
+        "phases": [
+          "loaded",
+          "idle",
+          "minimized",
+          "restored"
+        ],
+        "cycles": 20,
+        "pilot": false,
+        "started": "2026-12-14T21:40:06.287Z",
+        "graphics": [
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          },
+          {
+            "vendor": "Intel",
+            "api": "Direct3D11",
+            "compositing": "enabled",
+            "rasterization": "enabled",
+            "canvas": "enabled"
+          }
+        ],
+        "beforeCycles": "2026-12-14T21:42:09.670Z",
+        "beforeIdle": "2026-12-14T21:49:20.245Z",
+        "afterIdle": "2026-12-14T22:19:35.329Z",
+        "ended": "2026-12-14T22:20:43.866Z"
+      },
+      "validation": {
+        "sessions": 9,
+        "cycles": 180,
+        "workers": 381,
+        "exited": 381,
+        "residual": 0,
+        "externalRequests": 0,
+        "shortestIdleMs": 1815006.182,
+        "longestIdleMs": 1815010.955,
+        "counters": 5868,
+        "dynamicProfiles": [
+          "balanced",
+          "ultra_light"
+        ],
+        "documentsStillVisibleWhenNativeMinimized": 180
+      },
+      "unavailable": [],
+      "witness": {
+        "hash": "33b5371558aa41dea74d6de89dc2ca2b46b285deb03216eaead17f71dce49046",
+        "started": "2026-12-14T21:41:12.2681492Z",
+        "finished": "2026-12-14T22:19:43.1145131Z",
+        "heartbeats": 38,
+        "exits": [
+          {
+            "slot": 2,
+            "utc": "2026-12-14T22:19:40.7938049Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 1,
+            "utc": "2026-12-14T22:19:40.5366039Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 9,
+            "utc": "2026-12-14T22:19:42.6025914Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 8,
+            "utc": "2026-12-14T22:19:42.3431592Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 7,
+            "utc": "2026-12-14T22:19:42.0936209Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 6,
+            "utc": "2026-12-14T22:19:41.8316427Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 5,
+            "utc": "2026-12-14T22:19:41.5752034Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 4,
+            "utc": "2026-12-14T22:19:41.3303391Z",
+            "exitCode": 0
+          },
+          {
+            "slot": 3,
+            "utc": "2026-12-14T22:19:41.0560203Z",
+            "exitCode": 0
+          }
+        ]
+      },
+      "ambient": {
+        "elapsedMs": 61000.193,
+        "totalCpuPct": 2.251,
+        "physical": {
+          "n": 62,
+          "min": 16261115904,
+          "p50": 16270561280,
+          "p95": 16278147072,
+          "max": 16292421632
+        },
+        "committed": {
+          "n": 62,
+          "min": 20594909184,
+          "p50": 20606873600,
+          "p95": 20617216000,
+          "max": 20630630400
+        }
+      },
+      "after": {
+        "elapsedMs": 61015.641,
+        "totalCpuPct": 2.455,
+        "physical": {
+          "n": 62,
+          "min": 16429252608,
+          "p50": 16438917120,
+          "p95": 16461955072,
+          "max": 16593641472
+        },
+        "committed": {
+          "n": 62,
+          "min": 20680122368,
+          "p50": 20692183040,
+          "p95": 20727623680,
+          "max": 20872548352
+        }
+      },
+      "precommitted": {
+        "tree.privateWorkingSetBytes": {
+          "n": 54,
+          "madBytes": 1640448,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 22528,
+          "centeredToleranceBytes": 5242880
+        },
+        "tree.privateBytes": {
+          "n": 54,
+          "madBytes": 1335296,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 4096,
+          "centeredToleranceBytes": 5242880
+        },
+        "tree.workingSetBytes": {
+          "n": 54,
+          "madBytes": 1736704,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 39424,
+          "centeredToleranceBytes": 5242880
+        },
+        "tree.sharedCommitBytes": {
+          "n": 54,
+          "madBytes": 0,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 0,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.privateWorkingSetBytes": {
+          "n": 54,
+          "madBytes": 14336,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 2048,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.privateBytes": {
+          "n": 54,
+          "madBytes": 608256,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 2048,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.workingSetBytes": {
+          "n": 54,
+          "madBytes": 110592,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 2048,
+          "centeredToleranceBytes": 5242880
+        },
+        "host.sharedCommitBytes": {
+          "n": 54,
+          "madBytes": 0,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 0,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.privateWorkingSetBytes": {
+          "n": 54,
+          "madBytes": 1157120,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 20480,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.privateBytes": {
+          "n": 54,
+          "madBytes": 1318912,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 4096,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.workingSetBytes": {
+          "n": 54,
+          "madBytes": 1351680,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 37376,
+          "centeredToleranceBytes": 5242880
+        },
+        "helpers.sharedCommitBytes": {
+          "n": 54,
+          "madBytes": 0,
+          "toleranceBytes": 5242880,
+          "centeredMadBytes": 0,
+          "centeredToleranceBytes": 5242880
+        }
+      },
+      "matchedTolerance": {
+        "loaded": {
+          "tree.privateWorkingSetBytes": 5965824,
+          "tree.privateBytes": 5242880,
+          "tree.workingSetBytes": 6156288,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 6309888,
+          "helpers.privateBytes": 5242880,
+          "helpers.workingSetBytes": 5775360,
+          "helpers.sharedCommitBytes": 5242880
+        },
+        "idle": {
+          "tree.privateWorkingSetBytes": 5242880,
+          "tree.privateBytes": 6365184,
+          "tree.workingSetBytes": 5935104,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 5242880,
+          "helpers.privateBytes": 5861376,
+          "helpers.workingSetBytes": 5738496,
+          "helpers.sharedCommitBytes": 5242880
+        },
+        "minimized": {
+          "tree.privateWorkingSetBytes": 6340608,
+          "tree.privateBytes": 5242880,
+          "tree.workingSetBytes": 6414336,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 6389760,
+          "helpers.privateBytes": 5242880,
+          "helpers.workingSetBytes": 7292928,
+          "helpers.sharedCommitBytes": 5242880
+        },
+        "restored": {
+          "tree.privateWorkingSetBytes": 5242880,
+          "tree.privateBytes": 8269824,
+          "tree.workingSetBytes": 5242880,
+          "tree.sharedCommitBytes": 5242880,
+          "host.privateWorkingSetBytes": 5242880,
+          "host.privateBytes": 5242880,
+          "host.workingSetBytes": 5242880,
+          "host.sharedCommitBytes": 5242880,
+          "helpers.privateWorkingSetBytes": 5259264,
+          "helpers.privateBytes": 8282112,
+          "helpers.workingSetBytes": 5242880,
+          "helpers.sharedCommitBytes": 5242880
+        }
+      },
+      "conclusions": {
+        "control": {
+          "repeated": [],
+          "repeatedMatched": [],
+          "repeatedCentered": [],
+          "results": {
+            "tree.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -6.791,
+                -3.703,
+                2.839
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.privateBytes": {
+              "recovered": 2,
+              "deltaMB": [
+                6.726,
+                -1.323,
+                5.239
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 0
+              }
+            },
+            "tree.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -6.281,
+                -1.602,
+                4.604
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.995,
+                0.016,
+                0.324
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                1.249,
+                -0.029,
+                0.528
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                1.409,
+                0.414,
+                0.721
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -7.784,
+                -3.719,
+                2.515
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateBytes": {
+              "recovered": 2,
+              "deltaMB": [
+                5.476,
+                -1.294,
+                4.71
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                -7.69,
+                -2.015,
+                3.883
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            }
+          },
+          "verifiedStandardCalculations": 0,
+          "initiallyDisabled": 0,
+          "quietCpuOneLogicalPct": {
+            "n": 3,
+            "min": 0.023,
+            "p50": 0.034,
+            "p95": 0.05,
+            "max": 0.05
+          },
+          "proofDisplayBytes": {
+            "n": 60,
+            "min": 476,
+            "p50": 476,
+            "p95": 476,
+            "max": 476
+          },
+          "linearBytes": {
+            "n": 57,
+            "min": 1114112,
+            "p50": 1114112,
+            "p95": 1114112,
+            "max": 1114112
+          },
+          "historyCap": 1,
+          "graphResultBytes": null,
+          "dataResultBytes": null,
+          "graphs": 0,
+          "datasets": 0
+        },
+        "standard": {
+          "repeated": [],
+          "repeatedMatched": [],
+          "repeatedCentered": [],
+          "results": {
+            "tree.privateWorkingSetBytes": {
+              "recovered": 2,
+              "deltaMB": [
+                13.459,
+                -0.233,
+                1.139
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.privateBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                18.047,
+                15.634,
+                13.41
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.workingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                17.269,
+                3.375,
+                6.095
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 2,
+                "increasingMatched": 2
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "tree.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                -32.772
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.332,
+                -0.629,
+                -0.008
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.537,
+                -0.129,
+                -0.041
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.721,
+                -0.215,
+                0.385
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateWorkingSetBytes": {
+              "recovered": 2,
+              "deltaMB": [
+                13.132,
+                0.397,
+                1.147
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                17.514,
+                15.766,
+                13.451
+              ],
+              "loaded": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.workingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                16.552,
+                3.592,
+                5.71
+              ],
+              "loaded": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 2,
+                "increasingMatched": 2
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                -32.772
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            }
+          },
+          "verifiedStandardCalculations": 120,
+          "initiallyDisabled": 0,
+          "quietCpuOneLogicalPct": {
+            "n": 3,
+            "min": 0.03,
+            "p50": 0.032,
+            "p95": 0.038,
+            "max": 0.038
+          },
+          "proofDisplayBytes": {
+            "n": 60,
+            "min": 468,
+            "p50": 468,
+            "p95": 468,
+            "max": 468
+          },
+          "linearBytes": {
+            "n": 60,
+            "min": 1179648,
+            "p50": 1179648,
+            "p95": 1179648,
+            "max": 1179648
+          },
+          "historyCap": 32,
+          "graphResultBytes": null,
+          "dataResultBytes": null,
+          "graphs": 0,
+          "datasets": 0
+        },
+        "mixed": {
+          "repeated": [
+            [
+              "tree.privateWorkingSetBytes",
+              "loaded"
+            ],
+            [
+              "tree.privateBytes",
+              "loaded"
+            ],
+            [
+              "tree.privateBytes",
+              "restored"
+            ],
+            [
+              "tree.workingSetBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateWorkingSetBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateBytes",
+              "restored"
+            ],
+            [
+              "helpers.workingSetBytes",
+              "loaded"
+            ]
+          ],
+          "repeatedMatched": [
+            [
+              "tree.privateWorkingSetBytes",
+              "loaded"
+            ],
+            [
+              "tree.privateBytes",
+              "loaded"
+            ],
+            [
+              "tree.privateBytes",
+              "restored"
+            ],
+            [
+              "tree.workingSetBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateWorkingSetBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateBytes",
+              "restored"
+            ],
+            [
+              "helpers.workingSetBytes",
+              "loaded"
+            ]
+          ],
+          "repeatedCentered": [
+            [
+              "tree.privateWorkingSetBytes",
+              "loaded"
+            ],
+            [
+              "tree.privateBytes",
+              "loaded"
+            ],
+            [
+              "tree.privateBytes",
+              "restored"
+            ],
+            [
+              "tree.workingSetBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateWorkingSetBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateBytes",
+              "loaded"
+            ],
+            [
+              "helpers.privateBytes",
+              "restored"
+            ],
+            [
+              "helpers.workingSetBytes",
+              "loaded"
+            ]
+          ],
+          "results": {
+            "tree.privateWorkingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                9.605,
+                -2.859,
+                33.993
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "tree.privateBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                34.021,
+                20.656,
+                55.595
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 2,
+                "increasingMatched": 2
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              }
+            },
+            "tree.workingSetBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                18.6,
+                6.844,
+                42.963
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 2,
+                "increasingMatched": 2
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "tree.sharedCommitBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                8.651,
+                8.651,
+                8.651
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateWorkingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.401,
+                1.032,
+                -0.979
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.privateBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0.61,
+                1.249,
+                -1.319
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.workingSetBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                3.338,
+                3.973,
+                1.982
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "host.sharedCommitBytes": {
+              "recovered": 3,
+              "deltaMB": [
+                0,
+                0,
+                0
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            },
+            "helpers.privateWorkingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                9.208,
+                -3.891,
+                34.972
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 2,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 1,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "helpers.privateBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                33.415,
+                19.407,
+                56.914
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 2,
+                "increasingMatched": 2
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              }
+            },
+            "helpers.workingSetBytes": {
+              "recovered": 1,
+              "deltaMB": [
+                15.266,
+                2.871,
+                40.98
+              ],
+              "loaded": {
+                "bounded": 0,
+                "increasing": 3,
+                "increasingMatched": 3
+              },
+              "idle": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              },
+              "minimized": {
+                "bounded": 0,
+                "increasing": 2,
+                "increasingMatched": 1
+              },
+              "restored": {
+                "bounded": 0,
+                "increasing": 1,
+                "increasingMatched": 1
+              }
+            },
+            "helpers.sharedCommitBytes": {
+              "recovered": 0,
+              "deltaMB": [
+                8.651,
+                8.651,
+                8.651
+              ],
+              "loaded": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "idle": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "minimized": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              },
+              "restored": {
+                "bounded": 3,
+                "increasing": 0,
+                "increasingMatched": 0
+              }
+            }
+          },
+          "verifiedStandardCalculations": 120,
+          "initiallyDisabled": 5,
+          "quietCpuOneLogicalPct": {
+            "n": 3,
+            "min": 0.028,
+            "p50": 0.029,
+            "p95": 0.037,
+            "max": 0.037
+          },
+          "proofDisplayBytes": {
+            "n": 60,
+            "min": 468,
+            "p50": 468,
+            "p95": 468,
+            "max": 468
+          },
+          "linearBytes": {
+            "n": 60,
+            "min": 1179648,
+            "p50": 1179648,
+            "p95": 1179648,
+            "max": 1179648
+          },
+          "historyCap": 32,
+          "graphResultBytes": {
+            "n": 60,
+            "min": 8828,
+            "p50": 8828,
+            "p95": 8828,
+            "max": 8828
+          },
+          "dataResultBytes": {
+            "n": 60,
+            "min": 781,
+            "p50": 781,
+            "p95": 781,
+            "max": 781
+          },
+          "graphs": 1,
+          "datasets": 1
+        }
+      }
+    }
+  ]
+}

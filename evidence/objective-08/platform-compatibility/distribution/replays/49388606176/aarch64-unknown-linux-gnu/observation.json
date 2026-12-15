@@ -1,0 +1,89 @@
+{
+  "target": "aarch64-unknown-linux-gnu",
+  "source": {
+    "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "target": "aarch64-unknown-linux-gnu",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574",
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206952",
+    "archive_id": 16808090684,
+    "archive_digest": "sha256:dc8aca45b893b06f591a0f08661b100c1cdcaa602d8825d0439e42b7c7a03069",
+    "packages": [
+      {
+        "name": "Universal Calculator (DARS)-1.0.0-1.aarch64.rpm",
+        "bytes": 8531458,
+        "sha256": "d91f65ad5ddc8b483c975de595666b40af8363eca94d927ef98b05f27cea7184"
+      },
+      {
+        "name": "Universal Calculator (DARS)_1.0.0_aarch64.AppImage",
+        "bytes": 84720136,
+        "sha256": "1fbc8a871acec44eb4e84a975e0c55ca6f82da8a453732dd2c2998dcf196c336"
+      },
+      {
+        "name": "Universal Calculator (DARS)_1.0.0_arm64.deb",
+        "bytes": 8526670,
+        "sha256": "14894d3ef601f79631a3f9ebb92f623e43fb4d006d0a2547f5c52083af1744d7"
+      }
+    ]
+  },
+  "harness_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49388606176/job/152006348367",
+  "conclusion": "success",
+  "archive_id": 16805724561,
+  "archive_sha256": "sha256:0892108efe3dc7017b19fa1be65a240f1ffa37be0c79ad3f3d2e8bce4edef9e9",
+  "captures": {
+    "appimage-linux-screen.png": "d6a183c76bf2111d564971359e086f081d97e62eeb53a53cb1f0e871bf2d7c23",
+    "appimage-linux.png": "3ca323dbd9dfd46309efdc90854f0bb22133e5455fde2dac78a9a79613bf55cd",
+    "installed-linux-screen.png": "ec296da8df134b9fc9e4a871af89613573e049aa0eba22f0d69aef8b1d1a6ad5",
+    "installed-linux.png": "96f2f49a01c73868a906dde9078e8946ef5c2fb3604d7138c6c5a91ce24bcdf0"
+  },
+  "observations": {
+    "appimage-linux.json": {
+      "entry": "X11 pointer and keyboard",
+      "expression": "6*7",
+      "result": "42",
+      "readback": "OCR restricted to rendered Result panel",
+      "capture": "window"
+    },
+    "installed-linux.json": {
+      "entry": "X11 pointer and keyboard",
+      "expression": "6*7",
+      "result": "42",
+      "readback": "OCR restricted to rendered Result panel",
+      "capture": "window"
+    },
+    "smoke.json": {
+      "deb": [
+        "install",
+        "native-window",
+        "calculate-6-times-7",
+        "desktop-entry",
+        "uninstall"
+      ],
+      "rpm": [
+        "metadata"
+      ],
+      "appimage": [
+        "extract",
+        "native-window",
+        "calculate-6-times-7"
+      ],
+      "rendered": {
+        "deb": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        },
+        "appimage": {
+          "entry": "X11 pointer and keyboard",
+          "expression": "6*7",
+          "result": "42",
+          "readback": "OCR restricted to rendered Result panel",
+          "capture": "window"
+        }
+      },
+      "distribution": "Ubuntu 24.04.5 LTS"
+    }
+  }
+}

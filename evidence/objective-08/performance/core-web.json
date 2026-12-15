@@ -1,0 +1,182 @@
+{
+  "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "mode": "web",
+  "asset": {
+    "name": "dars_wasm_bg.wasm",
+    "sha256": "1dec638b027052e9b577362bb218704e1f6625a70412c4d595a4fcaf8ec175bf"
+  },
+  "glueSha256": "b964befbbef40f5ea7046f77abd833a80995096d46c51fb621254961a2c1e2a9",
+  "began": "2026-12-14T21:01:11.724Z",
+  "ended": "2026-12-14T21:01:11.792Z",
+  "environment": {
+    "platform": "win32",
+    "architecture": "x64",
+    "os": "10.0.26200",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255HX",
+    "node": "v24.22.3"
+  },
+  "method": "Node WASM evaluate_value_record_json + JSON.parse, assertions after timed region",
+  "warmup": 512,
+  "rounds": 1000,
+  "coldMs": 6.514,
+  "initialLinearBytes": 1114112,
+  "finalLinearBytes": 1179648,
+  "cpuUs": {
+    "user": 63000,
+    "system": 32000
+  },
+  "milliseconds": {
+    "n": 8000,
+    "min": 0.004,
+    "p50": 0.006,
+    "p95": 0.008,
+    "max": 0.396
+  },
+  "atOrAbove10ms": 0,
+  "cases": [
+    {
+      "expression": "0.1+0.2",
+      "expected": "3/10",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.005,
+        "p50": 0.006,
+        "p95": 0.008,
+        "max": 0.156
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 595,
+        "p50": 595,
+        "p95": 595,
+        "max": 595
+      }
+    },
+    {
+      "expression": "1/3",
+      "expected": "1/3",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.005,
+        "p50": 0.005,
+        "p95": 0.008,
+        "max": 0.054
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 607,
+        "p50": 607,
+        "p95": 607,
+        "max": 607
+      }
+    },
+    {
+      "expression": "(1+2)*3",
+      "expected": "9",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.005,
+        "p50": 0.006,
+        "p95": 0.008,
+        "max": 0.108
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 586,
+        "p50": 586,
+        "p95": 586,
+        "max": 586
+      }
+    },
+    {
+      "expression": "9007199254740993+2",
+      "expected": "9007199254740995",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.005,
+        "p50": 0.005,
+        "p95": 0.008,
+        "max": 0.024
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 668,
+        "p50": 668,
+        "p95": 668,
+        "max": 668
+      }
+    },
+    {
+      "expression": "125/5",
+      "expected": "25",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.005,
+        "p50": 0.005,
+        "p95": 0.007,
+        "max": 0.068
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 586,
+        "p50": 586,
+        "p95": 586,
+        "max": 586
+      }
+    },
+    {
+      "expression": "27*3",
+      "expected": "81",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.005,
+        "p50": 0.005,
+        "p95": 0.007,
+        "max": 0.089
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 584,
+        "p50": 584,
+        "p95": 584,
+        "max": 584
+      }
+    },
+    {
+      "expression": "2^10",
+      "expected": "1024",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.005,
+        "p50": 0.006,
+        "p95": 0.009,
+        "max": 0.026
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 592,
+        "p50": 592,
+        "p95": 592,
+        "max": 592
+      }
+    },
+    {
+      "expression": "5-19",
+      "expected": "-14",
+      "milliseconds": {
+        "n": 1000,
+        "min": 0.004,
+        "p50": 0.005,
+        "p95": 0.007,
+        "max": 0.396
+      },
+      "resultAndProofBytes": {
+        "n": 1000,
+        "min": 588,
+        "p50": 588,
+        "p95": 588,
+        "max": 588
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "readback": [],
+  "success": false,
+  "observations": [
+    {
+      "button": "(189.0, 691.0, 81.0, 44.0)",
+      "exists": true,
+      "step": 0,
+      "hittable": false,
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "key": "6"
+    },
+    {
+      "exists": true,
+      "hittable": false,
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "key": "6",
+      "step": 1,
+      "button": "(189.0, 691.0, 81.0, 44.0)"
+    },
+    {
+      "key": "6",
+      "hittable": false,
+      "button": "(189.0, 691.0, 81.0, 44.0)",
+      "exists": true,
+      "step": 2,
+      "view": "(0.0, 0.0, 375.0, 667.0)"
+    },
+    {
+      "key": "6",
+      "hittable": false,
+      "step": 3,
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "exists": true,
+      "button": "(189.0, 691.0, 81.0, 44.0)"
+    },
+    {
+      "button": "(189.0, 691.0, 81.0, 44.0)",
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "exists": true,
+      "key": "6",
+      "hittable": false,
+      "step": 4
+    },
+    {
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "button": "(189.0, 691.0, 81.0, 44.0)",
+      "exists": true,
+      "key": "6",
+      "hittable": false,
+      "step": 5
+    },
+    {
+      "step": 6,
+      "hittable": false,
+      "key": "6",
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "button": "(189.0, 691.0, 81.0, 44.0)",
+      "exists": true
+    },
+    {
+      "view": "(0.0, 0.0, 375.0, 667.0)",
+      "exists": true,
+      "key": "6",
+      "step": 7,
+      "hittable": false,
+      "button": "(189.0, 691.0, 81.0, 44.0)"
+    }
+  ],
+  "device": "iPhone SE (3rd generation)",
+  "os": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+  "arch": "x86_64",
+  "pages": "f1b60d0d4ef8f32e9cfd5715f45b4ba00851a1c3",
+  "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+  "harness": "be84f6aaeac5a59ec47f7728677eedb0ee51dcce",
+  "exit": 65,
+  "files": 114,
+  "runtime_sha256": "b84ac50030317987695ff37e8aa7d8f3c49a4aa1a071c1bfdead146b47faeec1",
+  "screenshot_sha256": "5261b9f12dd13cdef3f09f2703b110d1e5b38f98cdc84cc841d909510eed3b72",
+  "xcode": "Xcode 16.4\nBuild version 16F6",
+  "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49433412100/job/152164059685",
+  "attempt": 1,
+  "run": 49433412100,
+  "artifact": 16831610755,
+  "archive_digest": "sha256:ad1f9fadfffcbb8cf9eef13c4eda408d71acb5245e968ee51214b5442944d382",
+  "scope": "Separate Safari tab on a hosted Intel simulator. Only the pinned development web assets were served."
+}

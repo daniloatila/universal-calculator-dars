@@ -1,0 +1,1755 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "meaning": {
+    "false": "No verified claim at this scope from the cited receipts.",
+    "deployment_floor": "Configured packaging/compiler floor, not an independently validated oldest supported version.",
+    "distributed": "Public distribution to end users on this particular platform/channel. Temporary CI retention is listed separately.",
+    "external_dependencies": "Individual activities requiring external prerequisites; other recorded capabilities remain independently measured.",
+    "update_verified": "Observed version/cache transition in the identified source channel and environment.",
+    "officially_supported": "Formal support declared for the target. All builds in this milestone are review candidates."
+  },
+  "targets": [
+    {
+      "target": "Windows x64",
+      "architecture": "x64",
+      "deployment_floor": "Windows 10 (Rust target)",
+      "runtime": "Evergreen WebView2",
+      "package_types": [
+        "NSIS",
+        "MSI",
+        "portable ZIP"
+      ],
+      "update_owner": "authenticated updater for current-user NSIS; deployment owner for MSI/portable",
+      "environment": "Physical Windows and hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Authenticode trust",
+        "active Smart App Control test environment"
+      ],
+      "evidence": [
+        "windows/x86_64-pc-windows-msvc.json",
+        "../updater/windows/physical-provenance.json",
+        "../updater/windows/physical-upgrade.json",
+        "../integrated-audit/windows/hosted-executable.json",
+        "../integrated-audit/windows/physical-regression.json"
+      ],
+      "limits": [
+        "The portable ZIP contains the MSI build. Runtime checks cover the separately built NSIS payload.",
+        "The local upgrade used an isolated test identity and temporary review keys."
+      ],
+      "candidate_artifact_id": 16806808149,
+      "blocked_by_external_dependency": true,
+      "package_lifecycle": {
+        "nsis": [
+          "current-user-install",
+          "unicode-path",
+          "payload-version",
+          "launch-process",
+          "uninstall"
+        ],
+        "msi": [
+          "install",
+          "repair",
+          "uninstall"
+        ],
+        "portable_zip": {
+          "inspected": true,
+          "launch_from_zip_verified": false
+        }
+      },
+      "installed_payload_sha256": "f61c73ec8e663806b6d0c7dc04ef569fb40017a3b119359f096b3fc8247f6010",
+      "hosted_upgrade": {
+        "from": "0.9.1",
+        "to": "1.0.0",
+        "receipt": "windows/x86_64-pc-windows-msvc.json",
+        "identity": "isolated review application",
+        "gui_verified": false
+      },
+      "physical_execution": "physical Windows, current user, isolated test product",
+      "physical_update_from": "0.9.1",
+      "physical_update_to": "1.0.0",
+      "physical_offline_calculations": [
+        "before",
+        "after",
+        "reinstalled"
+      ],
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206722",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "portable_payload_sha256": "89edefb52a106063b5a18815db58267181e87a6c86f1e88c0393d5f2df85d943",
+      "separate_ci_executable": {
+        "run": 49385710668,
+        "artifact_id": 16807197979,
+        "sha256": "62a396db0c3dc0b5123ad083db2ce3f729b5832fbbd030a16cb85f45568626f9",
+        "matches_portable_payload": false,
+        "historical_checks_passed": 17,
+        "modules": 25,
+        "webview": "158.0.4370.61"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "dars-portable-x86_64-pc-windows-msvc.zip",
+          "sha256": "7437dfe2c19d990fd95d09aeb8399565bc0eb924b8aef699e5a5a36c25b356f6",
+          "publisher_signature": {
+            "method": "Windows Get-AuthenticodeSignature",
+            "status": "NotSigned",
+            "type": "None",
+            "signer_thumbprint": null,
+            "member": "dars-desktop.exe",
+            "member_sha256": "89edefb52a106063b5a18815db58267181e87a6c86f1e88c0393d5f2df85d943"
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_x64-setup.exe",
+          "sha256": "cb932d914869212cf28ca10ee7efc0bf19f8b6ff091f2eee9be662ee778f964b",
+          "publisher_signature": {
+            "method": "Windows Get-AuthenticodeSignature",
+            "status": "NotSigned",
+            "type": "None",
+            "signer_thumbprint": null
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_x64_en-US.msi",
+          "sha256": "d4421c3f30d02a1960b58424ef0f5761bf4c71c233d14784716a25564a16ae38",
+          "publisher_signature": {
+            "method": "Windows Get-AuthenticodeSignature",
+            "status": "NotSigned",
+            "type": "None",
+            "signer_thumbprint": null
+          }
+        }
+      ]
+    },
+    {
+      "target": "Windows ARM64",
+      "architecture": "ARM64",
+      "deployment_floor": "Windows 10 (Rust target)",
+      "runtime": "Evergreen WebView2",
+      "package_types": [
+        "NSIS",
+        "MSI",
+        "portable ZIP"
+      ],
+      "update_owner": "authenticated updater for current-user NSIS; deployment owner for MSI/portable",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Authenticode trust",
+        "active Smart App Control test environment"
+      ],
+      "evidence": [
+        "windows/aarch64-pc-windows-msvc.json"
+      ],
+      "limits": [
+        "The portable ZIP contains the MSI build. Runtime checks cover the separately built NSIS payload."
+      ],
+      "candidate_artifact_id": 16806104056,
+      "blocked_by_external_dependency": true,
+      "package_lifecycle": {
+        "nsis": [
+          "current-user-install",
+          "unicode-path",
+          "payload-version",
+          "launch-process",
+          "uninstall"
+        ],
+        "msi": [
+          "install",
+          "repair",
+          "uninstall"
+        ],
+        "portable_zip": {
+          "inspected": true,
+          "launch_from_zip_verified": false
+        }
+      },
+      "installed_payload_sha256": "604934e924ee029b012dad2cac2ada04872409739b4c2c627a884450721ee363",
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206780",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "portable_payload_sha256": "2b795b5b70795fa5d5ff8996f9a94596c380e68cf3adfb357e8cd091ecfed44c",
+      "candidate_package_signing": [
+        {
+          "package": "dars-portable-aarch64-pc-windows-msvc.zip",
+          "sha256": "c9ad60d32a9ae2da56b2c705cf357dd3cd8b36e7b1a1cec3931d100759c3e621",
+          "publisher_signature": {
+            "method": "Windows Get-AuthenticodeSignature",
+            "status": "NotSigned",
+            "type": "None",
+            "signer_thumbprint": null,
+            "member": "dars-desktop.exe",
+            "member_sha256": "2b795b5b70795fa5d5ff8996f9a94596c380e68cf3adfb357e8cd091ecfed44c"
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_arm64-setup.exe",
+          "sha256": "54612697aca97ad8dd3226e98e32d69875efe7978736934c77214a6ed60e9e60",
+          "publisher_signature": {
+            "method": "Windows Get-AuthenticodeSignature",
+            "status": "NotSigned",
+            "type": "None",
+            "signer_thumbprint": null
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_arm64_en-US.msi",
+          "sha256": "2d1ed4b6f30354cb98f490a75cf13627f6cd0a9ec83fbe73f1c61d5df45c264a",
+          "publisher_signature": {
+            "method": "Windows Get-AuthenticodeSignature",
+            "status": "NotSigned",
+            "type": "None",
+            "signer_thumbprint": null
+          }
+        }
+      ]
+    },
+    {
+      "target": "Linux x64",
+      "architecture": "x64",
+      "deployment_floor": "Ubuntu 24.04 build baseline",
+      "runtime": "GTK 3, WebKitGTK 4.1, compatible glibc",
+      "package_types": [
+        "DEB",
+        "RPM",
+        "AppImage"
+      ],
+      "update_owner": "native package manager or manual AppImage replacement",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "linux/x86_64-unknown-linux-gnu.json",
+        "distribution/replays/49388606176/x86_64-unknown-linux-gnu/observation.json"
+      ],
+      "limits": [
+        "The RPM lifecycle ran in a Fedora container. Rendered calculations cover DEB and AppImage."
+      ],
+      "candidate_artifact_id": 16807871246,
+      "blocked_by_external_dependency": false,
+      "package_lifecycle": {
+        "deb": [
+          "install",
+          "native-window",
+          "calculate-6-times-7",
+          "desktop-entry",
+          "uninstall"
+        ],
+        "appimage": [
+          "extract",
+          "native-window",
+          "calculate-6-times-7"
+        ],
+        "rpm": [
+          "metadata",
+          "package identity",
+          "dnf install",
+          "RPM verification",
+          "dynamic libraries resolved",
+          "dnf remove"
+        ]
+      },
+      "rendered_packages": [
+        "appimage",
+        "deb"
+      ],
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206948",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "Universal Calculator (DARS)-1.0.0-1.x86_64.rpm",
+          "sha256": "b02d012b0b3817c36f977f5399c8af30c6a8c998f9fe03737a910a3cb0eb663d",
+          "publisher_signature": {
+            "method": "RPM signature header tags",
+            "observed_tags": [
+              62,
+              269,
+              273,
+              1000,
+              1008
+            ],
+            "openpgp_tags": [],
+            "publisher_trust_verified": false,
+            "format_reference": "https://rpm.org/docs/6.0.x/manual/format_v4.html"
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_amd64.AppImage",
+          "sha256": "1b81fbd6e0a222e21cdbaf07b1dfb108556cfa9ec92d1e048f2c5bbf00c12a40",
+          "publisher_signature": {
+            "method": "ELF AppImage OpenPGP sections",
+            "slots": {
+              ".sha256_sig": {
+                "size": 1024,
+                "nonzero_bytes": false
+              },
+              ".sig_key": {
+                "size": 8192,
+                "nonzero_bytes": false
+              }
+            },
+            "publisher_trust_verified": false
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_amd64.deb",
+          "sha256": "61249d1044ac0820457bd8876baacc0d64d1d659ff848ee7e197b29ff7b3bb14",
+          "publisher_signature": {
+            "method": "Debian ar envelope",
+            "embedded_gpg_members": [],
+            "repository_release_signature_verified": false
+          }
+        }
+      ]
+    },
+    {
+      "target": "Linux ARM64",
+      "architecture": "ARM64",
+      "deployment_floor": "Ubuntu 24.04 build baseline",
+      "runtime": "GTK 3, WebKitGTK 4.1, compatible glibc",
+      "package_types": [
+        "DEB",
+        "RPM",
+        "AppImage"
+      ],
+      "update_owner": "native package manager or manual AppImage replacement",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "linux/aarch64-unknown-linux-gnu.json",
+        "distribution/replays/49388606176/aarch64-unknown-linux-gnu/observation.json"
+      ],
+      "limits": [
+        "The RPM lifecycle ran in a Fedora container. Rendered calculations cover DEB and AppImage."
+      ],
+      "candidate_artifact_id": 16808090684,
+      "blocked_by_external_dependency": false,
+      "package_lifecycle": {
+        "deb": [
+          "install",
+          "native-window",
+          "calculate-6-times-7",
+          "desktop-entry",
+          "uninstall"
+        ],
+        "appimage": [
+          "extract",
+          "native-window",
+          "calculate-6-times-7"
+        ],
+        "rpm": [
+          "metadata",
+          "package identity",
+          "dnf install",
+          "RPM verification",
+          "dynamic libraries resolved",
+          "dnf remove"
+        ]
+      },
+      "rendered_packages": [
+        "appimage",
+        "deb"
+      ],
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206952",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "Universal Calculator (DARS)-1.0.0-1.aarch64.rpm",
+          "sha256": "d91f65ad5ddc8b483c975de595666b40af8363eca94d927ef98b05f27cea7184",
+          "publisher_signature": {
+            "method": "RPM signature header tags",
+            "observed_tags": [
+              62,
+              269,
+              273,
+              1000,
+              1008
+            ],
+            "openpgp_tags": [],
+            "publisher_trust_verified": false,
+            "format_reference": "https://rpm.org/docs/6.0.x/manual/format_v4.html"
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_aarch64.AppImage",
+          "sha256": "1fbc8a871acec44eb4e84a975e0c55ca6f82da8a453732dd2c2998dcf196c336",
+          "publisher_signature": {
+            "method": "ELF AppImage OpenPGP sections",
+            "slots": {
+              ".sha256_sig": {
+                "size": 1024,
+                "nonzero_bytes": false
+              },
+              ".sig_key": {
+                "size": 8192,
+                "nonzero_bytes": false
+              }
+            },
+            "publisher_trust_verified": false
+          }
+        },
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_arm64.deb",
+          "sha256": "14894d3ef601f79631a3f9ebb92f623e43fb4d006d0a2547f5c52083af1744d7",
+          "publisher_signature": {
+            "method": "Debian ar envelope",
+            "embedded_gpg_members": [],
+            "repository_release_signature_verified": false
+          }
+        }
+      ]
+    },
+    {
+      "target": "macOS Intel x64",
+      "architecture": "Intel x64",
+      "deployment_floor": "macOS 13.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "DMG",
+        "application bundle"
+      ],
+      "update_owner": "verified manual replacement; no native update channel active",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Developer ID and notarization",
+        "physical device Gatekeeper verification"
+      ],
+      "evidence": [
+        "macos/x86_64-apple-darwin.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16809146156,
+      "blocked_by_external_dependency": true,
+      "package_lifecycle": {
+        "dmg": [
+          "read-only-mount",
+          "copy",
+          "bundle-identity",
+          "launch-process",
+          "exit"
+        ],
+        "app_zip": {
+          "inspected": true,
+          "launch_from_zip_verified": false
+        }
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206875",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_x64.dmg",
+          "sha256": "01f9f594275850b412cacae41ab0ce19b2749a309b22be5b6c12c749b63f36ed",
+          "publisher_signature": {
+            "format": "DMG",
+            "developer_id_verified": false,
+            "notarization_verified": false,
+            "scope": "Hosted mount and app launch have separate evidence. Developer ID and notarization require a production identity and a Gatekeeper assessment."
+          }
+        },
+        {
+          "package": "dars-app-x86_64-apple-darwin.zip",
+          "sha256": "c439a3a2f5bc88bf4b9eb4d9c5340e4f8132dc2ab0339bcce7b742e15eab5b23",
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": false,
+            "signature_slots": [],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        }
+      ]
+    },
+    {
+      "target": "macOS Apple Silicon ARM64",
+      "architecture": "Apple Silicon ARM64",
+      "deployment_floor": "macOS 13.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "DMG",
+        "application bundle"
+      ],
+      "update_owner": "verified manual replacement; no native update channel active",
+      "environment": "hosted native runner",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "production Developer ID and notarization",
+        "physical device Gatekeeper verification"
+      ],
+      "evidence": [
+        "macos/aarch64-apple-darwin.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16810705522,
+      "blocked_by_external_dependency": true,
+      "package_lifecycle": {
+        "dmg": [
+          "read-only-mount",
+          "copy",
+          "bundle-identity",
+          "launch-process",
+          "exit"
+        ],
+        "app_zip": {
+          "inspected": true,
+          "launch_from_zip_verified": false
+        }
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152014919160",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "Universal Calculator (DARS)_1.0.0_aarch64.dmg",
+          "sha256": "a46664a45d101c9246d160c45157687d7c239af432eebbd218bdc0580ec2e7ae",
+          "publisher_signature": {
+            "format": "DMG",
+            "developer_id_verified": false,
+            "notarization_verified": false,
+            "scope": "Hosted mount and app launch have separate evidence. Developer ID and notarization require a production identity and a Gatekeeper assessment."
+          }
+        },
+        {
+          "package": "dars-app-aarch64-apple-darwin.zip",
+          "sha256": "02917861b5ec9ccc9c0537b8a7fbf52ddc634de000c3f0bfeb1e564691c54ad5",
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": true,
+            "signature_slots": [
+              {
+                "slot": 0,
+                "ad_hoc": true
+              }
+            ],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        }
+      ]
+    },
+    {
+      "target": "Android emulator",
+      "architecture": "x86_64",
+      "deployment_floor": "API 26 (configured)",
+      "runtime": "Android System WebView",
+      "package_types": [
+        "debug APK",
+        "debug AAB"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "emulator",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "android/android.json",
+        "distribution/replays/49388606176/android/observation.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16805894026,
+      "blocked_by_external_dependency": false,
+      "observed_lifecycle": [
+        "install",
+        "launch",
+        "calculate-6-times-7",
+        "system-bar-clearance-and-contrast",
+        "show-keyboard-resize-dismiss-and-restore",
+        "home",
+        "resume",
+        "uninstall"
+      ],
+      "rendered_result": "42",
+      "package_lifecycle": {
+        "apk": [
+          "install",
+          "launch",
+          "calculate-6-times-7",
+          "system-bar-clearance-and-contrast",
+          "show-keyboard-resize-dismiss-and-restore",
+          "home",
+          "resume",
+          "uninstall"
+        ],
+        "aab": {
+          "store_install_verified": false
+        }
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538249",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "initial_emulator_job": {
+        "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152002433084",
+        "conclusion": "success",
+        "failed_steps": [],
+        "uiautomator_dump_exit": null
+      },
+      "runtime_replays": [
+        {
+          "target": "android",
+          "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+          "harness_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+          "run": 49388606176,
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49388606176/job/152006347494",
+          "conclusion": "success",
+          "receipt": "distribution/replays/49388606176/android/observation.json"
+        }
+      ],
+      "candidate_package_signing": [
+        {
+          "package": "dars-review-debug.aab",
+          "sha256": "e3ab2954c2d5ebbd1c5d1d41af1a639239850761562a9f8482c86c3087001097",
+          "publisher_signature": {
+            "method": "jarsigner -verify -strict and keytool -printcert",
+            "verified_content": true,
+            "strict_exit": 4,
+            "trust": "self-signed",
+            "publisher": "Android Debug",
+            "certificate_sha256": "b76c99eb25d8eab7b695d25fd2757be0fa31502d5e8b8a992cdc93d4b71c4660",
+            "production_identity": false
+          }
+        },
+        {
+          "package": "dars-review-debug.apk",
+          "sha256": "6612d11fd9756c4870e0f13ba175460a5380e5596a9e20cbb122348165de3a3e",
+          "publisher_signature": {
+            "method": "apksigner verify",
+            "v2_verified": true,
+            "signers": 1,
+            "publisher": "Android Debug",
+            "certificate_sha256": "b76c99eb25d8eab7b695d25fd2757be0fa31502d5e8b8a992cdc93d4b71c4660",
+            "production_identity": false
+          }
+        }
+      ]
+    },
+    {
+      "target": "Android phone/tablet",
+      "architecture": "ARM64",
+      "deployment_floor": "API 26 (configured)",
+      "runtime": "Android System WebView",
+      "package_types": [
+        "debug APK",
+        "debug AAB"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "physical device",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "authorized physical device",
+        "production signing identity and distribution account"
+      ],
+      "evidence": [
+        "android/android.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16805894026,
+      "blocked_by_external_dependency": true,
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538249",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "dars-review-debug.aab",
+          "sha256": "e3ab2954c2d5ebbd1c5d1d41af1a639239850761562a9f8482c86c3087001097",
+          "publisher_signature": {
+            "method": "jarsigner -verify -strict and keytool -printcert",
+            "verified_content": true,
+            "strict_exit": 4,
+            "trust": "self-signed",
+            "publisher": "Android Debug",
+            "certificate_sha256": "b76c99eb25d8eab7b695d25fd2757be0fa31502d5e8b8a992cdc93d4b71c4660",
+            "production_identity": false
+          }
+        },
+        {
+          "package": "dars-review-debug.apk",
+          "sha256": "6612d11fd9756c4870e0f13ba175460a5380e5596a9e20cbb122348165de3a3e",
+          "publisher_signature": {
+            "method": "apksigner verify",
+            "v2_verified": true,
+            "signers": 1,
+            "publisher": "Android Debug",
+            "certificate_sha256": "b76c99eb25d8eab7b695d25fd2757be0fa31502d5e8b8a992cdc93d4b71c4660",
+            "production_identity": false
+          }
+        }
+      ]
+    },
+    {
+      "target": "iOS simulator",
+      "architecture": "aarch64",
+      "deployment_floor": "iOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "simulator .app"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "simulator",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json",
+        "distribution/replays/49390925350/ios-ipados/observation.json",
+        "apple-simulators.json",
+        "apple-resume.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16809105709,
+      "blocked_by_external_dependency": false,
+      "observed_lifecycle": [
+        "install",
+        "launch",
+        "background-via-system-settings",
+        "return-to-foreground",
+        "screenshot",
+        "read-calculator-labels-in-simulator-frame",
+        "terminate",
+        "uninstall"
+      ],
+      "simulator_device": "iPhone 16e",
+      "runtime_observed": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "simulator_touch": {
+        "accessibility_result": "42",
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "surface": "native",
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "status": "passed",
+        "screenshot": "xcui-iPhone-native.png",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+        "screenshot_sha256": "e3202e3cb6df3c3f1290b843ce97ebbba851c1f14804691d6ad20a981e6d7827"
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538327",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "dars-simulator-app.zip",
+          "sha256": "2033199d00760827b07c42424c8b944951e74fcc084d34527027f4eef13c3b66",
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": true,
+            "signature_slots": [
+              {
+                "slot": 0,
+                "ad_hoc": true
+              }
+            ],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        }
+      ],
+      "touch_checks": [
+        {
+          "architecture": "aarch64",
+          "surface": "iPhone/native",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49390925350/job/152014613828",
+          "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+          "confirmed": true
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPhone/native",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+          "receipt": "intel/distribution/replays/49403785707/ios-ipados/observation.json",
+          "confirmed": true
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPhone/native",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+          "receipt": "intel/distribution/replays/49403785707/attempt-3/ios-ipados/observation.json",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "target": "iOS device",
+      "architecture": "aarch64",
+      "deployment_floor": "iOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "unsigned device IPA"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "physical device",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "authorized physical device",
+        "production signing identity and distribution account"
+      ],
+      "evidence": [
+        "ios-ipados/ios-ipados.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16809105709,
+      "blocked_by_external_dependency": true,
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538327",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "dars-device-unsigned.ipa",
+          "sha256": "6a7463705aaa7df22710035395f43105c657d98fa7f3723acf5251063a1a3fb4",
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": false,
+            "signature_slots": [],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        }
+      ]
+    },
+    {
+      "target": "iPadOS simulator",
+      "architecture": "aarch64",
+      "deployment_floor": "iPadOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "simulator .app"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "simulator",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json",
+        "distribution/replays/49390925350/ios-ipados/observation.json",
+        "apple-simulators.json",
+        "apple-resume.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16809105709,
+      "blocked_by_external_dependency": false,
+      "observed_lifecycle": [
+        "install",
+        "launch",
+        "background-via-system-settings",
+        "return-to-foreground",
+        "screenshot",
+        "read-calculator-labels-in-simulator-frame",
+        "terminate",
+        "uninstall"
+      ],
+      "simulator_device": "iPad Air 11-inch (M3)",
+      "runtime_observed": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "simulator_touch": {
+        "accessibility_result": "42",
+        "surface": "native",
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "status": "passed",
+        "screenshot": "xcui-iPad-native.png",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+        "screenshot_sha256": "dc067c54d62ab4254215f67dadbe94efcc750eb64999cabaf75c421f415e1a5b"
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538327",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "dars-simulator-app.zip",
+          "sha256": "2033199d00760827b07c42424c8b944951e74fcc084d34527027f4eef13c3b66",
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": true,
+            "signature_slots": [
+              {
+                "slot": 0,
+                "ad_hoc": true
+              }
+            ],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        }
+      ],
+      "touch_checks": [
+        {
+          "architecture": "aarch64",
+          "surface": "iPad/native",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49390925350/job/152014613828",
+          "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+          "confirmed": true
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPad/native",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+          "receipt": "intel/distribution/replays/49403785707/ios-ipados/observation.json",
+          "confirmed": true
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPad/native",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+          "receipt": "intel/distribution/replays/49403785707/attempt-3/ios-ipados/observation.json",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "target": "iPadOS device",
+      "architecture": "aarch64",
+      "deployment_floor": "iPadOS 17.0 (configured)",
+      "runtime": "system WKWebView",
+      "package_types": [
+        "unsigned device IPA"
+      ],
+      "update_owner": "store / managed installation",
+      "environment": "physical device",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "authorized physical device",
+        "production signing identity and distribution account"
+      ],
+      "evidence": [
+        "ios-ipados/ios-ipados.json"
+      ],
+      "limits": [],
+      "candidate_artifact_id": 16809105709,
+      "blocked_by_external_dependency": true,
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538327",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "dars-device-unsigned.ipa",
+          "sha256": "6a7463705aaa7df22710035395f43105c657d98fa7f3723acf5251063a1a3fb4",
+          "publisher_signature": {
+            "method": "Archive, bundle Info.plist and Mach-O LC_CODE_SIGNATURE inspection",
+            "native_signature_command": false,
+            "signature_slots": [],
+            "cms_slot_present": false,
+            "embedded_mobileprovision": false,
+            "developer_identity_verified": false,
+            "notarization_verified": false,
+            "scope": "Bundle structure; production certificate trust, store acceptance and physical-device trust require separate checks."
+          }
+        }
+      ]
+    },
+    {
+      "target": "Chrome",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "../updater/web-pwa/chrome.json",
+        "../updater/web-pwa/cache-transition.json",
+        "../updater/web-pwa/published-artifact-chrome.json"
+      ],
+      "limits": [],
+      "browser_version": "158.0.8127.109",
+      "blocked_by_external_dependency": false,
+      "local_browser_build": {
+        "receipt": "../updater/web-pwa/chrome.json",
+        "runtime_files": 114,
+        "runtime_digest": "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "worker_matches_hosted": true
+      },
+      "same_version_transition": {
+        "previous": "e6e3ad6a84daa45c2529fb2dd60fb787814b5a38",
+        "current": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+        "checks": 9,
+        "environment": "Chrome on local loopback"
+      },
+      "exact_hosted_frontend": {
+        "archive_id": 16806692536,
+        "archive_sha256": "sha256:c0d14db8f3b9f92609faec821564be63bb05b4d259832c2d748a2e708aba6400",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "checks_passed": 9,
+        "environment": "Chrome on local loopback using the downloaded review archive"
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    },
+    {
+      "target": "Edge",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "../updater/web-pwa/msedge.json"
+      ],
+      "limits": [],
+      "browser_version": "159.0.4402.55",
+      "blocked_by_external_dependency": false,
+      "local_browser_build": {
+        "receipt": "../updater/web-pwa/msedge.json",
+        "runtime_files": 114,
+        "runtime_digest": "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "worker_matches_hosted": true
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    },
+    {
+      "target": "Playwright Firefox",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "../updater/web-pwa/firefox.json"
+      ],
+      "limits": [],
+      "browser_version": "159.0",
+      "blocked_by_external_dependency": false,
+      "local_browser_build": {
+        "receipt": "../updater/web-pwa/firefox.json",
+        "runtime_files": 114,
+        "runtime_digest": "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "worker_matches_hosted": true
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    },
+    {
+      "target": "Playwright WebKit",
+      "architecture": "Windows x64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "../updater/web-pwa/webkit.json"
+      ],
+      "limits": [],
+      "browser_version": "27.2",
+      "blocked_by_external_dependency": false,
+      "local_browser_build": {
+        "receipt": "../updater/web-pwa/webkit.json",
+        "runtime_files": 114,
+        "runtime_digest": "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "worker_matches_hosted": true
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    },
+    {
+      "target": "Safari macOS",
+      "architecture": "ARM64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "hosted Apple Safari",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "macos/aarch64-apple-darwin.json"
+      ],
+      "limits": [],
+      "browser_version": "27.2",
+      "blocked_by_external_dependency": false,
+      "candidate_artifact_id": 16806692536,
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    },
+    {
+      "target": "Safari iPhone",
+      "architecture": "aarch64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "Apple simulator browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json",
+        "distribution/replays/49390925350/ios-ipados/observation.json",
+        "apple-simulators.json",
+        "apple-resume.json",
+        "intel/distribution/replays/49403785707/attempt-2.json",
+        "intel/distribution/replays/49403785707/attempt-3.json"
+      ],
+      "limits": [
+        "Intel simulator XCUITest could not tap 6 in iPhone Safari. The separate DOM calculation reached 42. See individual replay outcomes."
+      ],
+      "browser_version": "26.2",
+      "blocked_by_external_dependency": false,
+      "rendered_result": "42",
+      "simulator_touch": {
+        "accessibility_result": "42",
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "surface": "safari",
+        "status": "passed",
+        "screenshot": "xcui-iPhone-safari.png",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+        "screenshot_sha256": "67084ac5aae7b000239adfb20e4def10141fca43921264aa4e0402fd088acb36"
+      },
+      "candidate_artifact_id": 16806692536,
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ],
+      "touch_checks": [
+        {
+          "architecture": "aarch64",
+          "surface": "iPhone/safari",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49390925350/job/152014613828",
+          "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+          "confirmed": true
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPhone/safari",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+          "receipt": "intel/distribution/replays/49403785707/ios-ipados/observation.json",
+          "confirmed": false,
+          "observation": "XCTAssertTrue failed - 6 is not tappable in safari",
+          "incident_record": "intel/distribution/replays/49403785707/attempt-2.json"
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPhone/safari",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+          "receipt": "intel/distribution/replays/49403785707/attempt-3/ios-ipados/observation.json",
+          "confirmed": false,
+          "observation": "XCTAssertTrue failed - 6 is not tappable in safari",
+          "incident_record": "intel/distribution/replays/49403785707/attempt-3.json"
+        }
+      ]
+    },
+    {
+      "target": "Safari iPad",
+      "architecture": "aarch64",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "Apple simulator browser",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "ios-ipados/ios-ipados.json",
+        "distribution/replays/49390925350/ios-ipados/observation.json",
+        "apple-simulators.json",
+        "apple-resume.json"
+      ],
+      "limits": [],
+      "browser_version": "26.2",
+      "blocked_by_external_dependency": false,
+      "rendered_result": "42",
+      "simulator_touch": {
+        "surface": "safari",
+        "keys": [
+          "6",
+          "Multiply",
+          "7",
+          "Calculate"
+        ],
+        "keypad_readback": [
+          "6",
+          "6*",
+          "6*7"
+        ],
+        "accessibility_result": "42",
+        "status": "passed",
+        "screenshot": "xcui-iPad-safari.png",
+        "method": "Apple XCUITest accessibility and XCUIElement.tap",
+        "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+        "screenshot_sha256": "0a9ec6ba2cd6273b3e054d48cd64911e652062d4b28922d93f050031c67a5d0e"
+      },
+      "candidate_artifact_id": 16806692536,
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ],
+      "touch_checks": [
+        {
+          "architecture": "aarch64",
+          "surface": "iPad/safari",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49390925350/job/152014613828",
+          "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+          "confirmed": true
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPad/safari",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+          "receipt": "intel/distribution/replays/49403785707/ios-ipados/observation.json",
+          "confirmed": true
+        },
+        {
+          "architecture": "x86_64",
+          "surface": "iPad/safari",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+          "receipt": "intel/distribution/replays/49403785707/attempt-3/ios-ipados/observation.json",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "target": "PWA",
+      "architecture": "web",
+      "deployment_floor": null,
+      "runtime": "browser with modern JavaScript, WASM and workers",
+      "package_types": [
+        "static web assets"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "desktop browser PWA lifecycle",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": true,
+      "update_verified": true,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "../updater/web-pwa/chrome.json",
+        "../updater/web-pwa/cache-transition.json",
+        "../updater/web-pwa/published-artifact-chrome.json"
+      ],
+      "limits": [
+        "Physical Windows, isolated Chrome profile; other browsers have separate installation controls."
+      ],
+      "browser_version": "158.0.8127.109",
+      "blocked_by_external_dependency": false,
+      "local_browser_build": {
+        "receipt": "../updater/web-pwa/chrome.json",
+        "runtime_files": 114,
+        "runtime_digest": "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "worker_matches_hosted": true
+      },
+      "same_version_transition": {
+        "previous": "e6e3ad6a84daa45c2529fb2dd60fb787814b5a38",
+        "current": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+        "checks": 9,
+        "environment": "Chrome on local loopback"
+      },
+      "exact_hosted_frontend": {
+        "archive_id": 16806692536,
+        "archive_sha256": "sha256:c0d14db8f3b9f92609faec821564be63bb05b4d259832c2d748a2e708aba6400",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "checks_passed": 9,
+        "environment": "Chrome on local loopback using the downloaded review archive"
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    },
+    {
+      "target": "Mobile/tablet viewport",
+      "architecture": "emulated on Windows",
+      "deployment_floor": null,
+      "runtime": "desktop browser with touch emulation",
+      "package_types": [
+        "web"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "viewport and touch emulation",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [],
+      "evidence": [
+        "../updater/web-pwa/chrome.json"
+      ],
+      "limits": [],
+      "blocked_by_external_dependency": false,
+      "local_browser_build": {
+        "receipt": "../updater/web-pwa/chrome.json",
+        "runtime_files": 114,
+        "runtime_digest": "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+        "service_worker_sha256": "4a22d83232b3cca7c845868aa0b8baf075fb68f00f5bcde51d603c3cec7ec086",
+        "worker_matches_hosted": true
+      },
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    },
+    {
+      "target": "ChromeOS",
+      "architecture": "device-dependent",
+      "deployment_floor": null,
+      "runtime": "compatible browser/WASM/service worker",
+      "package_types": [
+        "web",
+        "PWA where eligible"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "physical Chromebook",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "matching authorized test device"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Android mobile browser",
+      "architecture": "device-dependent",
+      "deployment_floor": null,
+      "runtime": "compatible browser/WASM/service worker",
+      "package_types": [
+        "web",
+        "PWA where eligible"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "physical mobile browser",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "matching authorized test device"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Hybrid / tablet browser",
+      "architecture": "device-dependent",
+      "deployment_floor": null,
+      "runtime": "compatible browser/WASM/service worker",
+      "package_types": [
+        "web",
+        "PWA where eligible"
+      ],
+      "update_owner": "browser / site deployment",
+      "environment": "physical hybrid or tablet",
+      "planned": true,
+      "compiled": false,
+      "packaged": false,
+      "tested": false,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": false,
+      "officially_supported": false,
+      "external_dependencies": [
+        "matching authorized test device"
+      ],
+      "evidence": [],
+      "limits": [],
+      "blocked_by_external_dependency": true
+    },
+    {
+      "target": "Public web development demo",
+      "architecture": "static web / WASM",
+      "runtime": "browser with WebAssembly and Web Workers",
+      "deployment_floor": null,
+      "package_types": [
+        "static candidate website"
+      ],
+      "update_owner": "GitHub Pages development deployment",
+      "planned": true,
+      "compiled": true,
+      "packaged": true,
+      "tested": true,
+      "installation_verified": false,
+      "update_verified": false,
+      "distributed": true,
+      "officially_supported": false,
+      "evidence": [
+        "../updater/web-pwa/public-publish.json",
+        "../updater/web-pwa/public-demo.json"
+      ],
+      "limits": [],
+      "environment": "Development distribution",
+      "external_dependencies": [],
+      "blocked_by_external_dependency": false,
+      "url": "https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance",
+      "publication_commit": "98fe12f61e3e1b2af279addbc57ca9404a3c7622",
+      "package_producer": {
+        "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151996076096",
+        "conclusion": "success",
+        "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+      },
+      "candidate_package_signing": [
+        {
+          "package": "frontend.tar.gz",
+          "sha256": "61abee00370b96d0b4ad2757d28435d2bda5ce0e370cb7c85a029fa45df32678",
+          "publisher_signature": {
+            "format": "static frontend tarball",
+            "native_publisher_signature": "not applicable"
+          }
+        }
+      ]
+    }
+  ],
+  "source_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "scope": "Native packages and browser checks for this source. The web-only correction and final inventory have separate receipts.",
+  "web_revision": {
+    "en": "../updater/web-fix/README.md",
+    "pt-BR": "../updater/web-fix/README.pt-BR.md"
+  }
+}

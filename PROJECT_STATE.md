@@ -4,7 +4,9 @@
 
 ## Current objective
 
-**Objective 08 · Global audit and release preparation · 1.0.0 · IN_PROGRESS**
+**Objective 08 · Global audit and release preparation · 1.0.0 · BLOCKED_EXTERNAL_DEPENDENCY**
+
+The 1.0.0 candidate is on the audit branch. The packages use `11c8cfc`. The [web correction](evidence/objective-08/updater/web-fix/README.md) uses `a2722b8`. The approved 0.9.1 remains on `main` at `806ad3a`. Authorized trained inference and official signing and custody remain external blockers. Objectives 01 through 07 retain `APPROVED` at 95/100 each. Objective 08 is unscored and unapproved. [Audit](evidence/objective-08/REPORT.md) · [Release blockers](evidence/objective-08/release-blockers.json)
 
 On 2026-12-14 the owner approved 0.9.1 at **95/100** after independent review. All seven previous objectives are approved at 95/100 each. Objective 08 covers global verification and candidate preparation. Final integration, stable release, official channel activation and profile promotion require separate authorization. [Approval](evidence/objective-07/approval.json) · [0.9.1 review](evidence/objective-07/revision-01/REPORT.md)
 

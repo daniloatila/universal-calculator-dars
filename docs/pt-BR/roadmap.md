@@ -54,3 +54,7 @@ A versão candidata tem estado **READY_FOR_REVIEW**. O registro de aceitação i
 ## Revisão corretiva 0.9.1
 
 A candidata 0.9.1 descobre atualizações obrigatórias assinadas nas sessões com acesso online autorizado e preserva o trabalho offline. A main aprovada em 0.6.2 recebeu a correção da serde_json pelo PR #1 e a substituição dos pacotes retirados da família Serde pelo PR #2. Em 14/12/2026 o proprietário aprovou a 0.9.1 com 95/100 e autorizou a auditoria global. [Aprovação](../../evidence/objective-07/approval.json) [Estado atual](project-state.md) · [Revisão corretiva](../../evidence/objective-07/revision-01/REPORT.pt-BR.md)
+
+## Revisão global · 1.0.0 · BLOCKED_EXTERNAL_DEPENDENCY
+
+A 1.0.0 permanece em revisão na branch de auditoria. A fonte dos pacotes é `11c8cfc`. A `main` mantém a 0.9.1 aprovada em `806ad3a`. A falta de inferência treinada autorizada e de custódia e assinaturas oficiais impede o lançamento. Os Objetivos 01 a 07 continuam `APPROVED` com 95/100 cada. Sem nota ou aprovação do Objetivo 08. [Auditoria](../../evidence/objective-08/REPORT.pt-BR.md) · [Bloqueios](../../evidence/objective-08/release-blockers.json)

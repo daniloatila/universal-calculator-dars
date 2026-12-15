@@ -2,6 +2,17 @@
 
 [Português brasileiro](docs/pt-BR/changelog.md)
 
+## 1.0.0 · Review candidate · 2026-12-14
+
+- Preserve decimal boundaries in quantiles, narrow intervals, event tests and historical risk. Stabilize lognormal moments and reject shape parameters that lose their distinction at critical values.
+- Correct the input contract of nine optimization operations. Reject malformed UTF-8 while keeping previous proofs and migration requirements intact.
+- Keep dark navy as the default, improve contrast, keyboard use, graphs and labels in seven languages, and reduce redundant history rendering.
+- Apply retry backoff when a transfer fails during an authenticated block and protect the schedule against clock rollback.
+- Avoid a first-install update prompt and honor the latest offline choice when a waiting browser worker takes over.
+- Review 25 workspaces, 191 operations, packages and the public demo. Trained inference, official signing and launch approval remain open.
+
+[Audit](evidence/objective-08/REPORT.md) · [Candidate notes](evidence/objective-08/release-readiness/release-notes.md)
+
 ## 0.9.1 · Objective 07 corrective candidate
 
 The desktop app reads the authenticated local update state at startup. With online consent, it also checks automatically on a schedule and after connectivity returns. Switching offline cancels an active request or download. A verified mandatory update reaches other running instances while previously admitted calculations can finish and be exported. The isolated Windows upgrade from 0.9.0 retained six documents, a theme preference and a test credential. [Scheduling policy](evidence/objective-07/revision-01/update-scheduling.md) · [Corrective review](evidence/objective-07/revision-01/REPORT.md)

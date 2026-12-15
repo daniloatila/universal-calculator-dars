@@ -1,40 +1,53 @@
-# Universal Calculator (DARS)
+# Universal Calculator (DARS) — Compute anything. Anywhere.
 
-*Compute anything. Anywhere.*
+[Try the demo](https://daniloatila.github.io/universal-calculator-dars/candidate/) · [User guide](docs/en/user-guide.md) · [Build](docs/en/build.md) · [Português brasileiro](README.pt-BR.md)
 
-[Português brasileiro](README.pt-BR.md)
+DARS is a local-first calculator by Danilo Átila. Start with an exact fraction, plot a function or compare the cost of two loans. Open **Calculation record** to inspect the inputs, method and precision behind a result. Save the record to check it again later.
 
-DARS is a local-first computation platform by Danilo Átila. The 0.9.1 development candidate packages 25 workspaces for desktop, mobile and web verification. Rust computes the results, including exact rational table aggregates and reproducible seeded simulations. Each record carries the method, inputs and applicable limits. [Data Lab revision](evidence/objective-05/revision-01/REPORT.md) · [Objective 05](evidence/objective-05/REPORT.md)
+**1.0.0 review candidate.** The demo is a development build. Stable distribution, production signing and the official update channel remain closed. [Review report](evidence/objective-08/REPORT.md) · [Platform evidence](evidence/objective-08/compatibility.md)
 
-The finance demo runs its sample calculations in the browser. The desktop app starts offline. On an installation with a provisioned update channel, granting online access enables periodic checks for signed updates. [Open the development demo](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance) · [0.9.1 corrective review](evidence/objective-07/revision-01/REPORT.md) · [Update timing and consent](evidence/objective-07/revision-01/update-scheduling.md)
+![Graph Lab in the default navy theme](docs/images/objective-08/en/graph-lab.png)
 
-Search for a workspace by name or description. In a science workspace, select an operation and load its example to inspect the result and Calculation Proof.
+## Try it in a minute
 
-- **Productivity** — Math Notebook, Formula Studio and Automation Studio.
-- **Science, engineering and data** — Statistics, Probability, Simulation, Optimization, Physics & Engineering, Graph Lab and Data Lab.
-- **Finance and business** — Financial, Investment, Loans, Tax and Business, including the approved 0.4.1 Scenario Comparator.
-- **Arithmetic and analysis** — Standard, Scientific, Algebra, Calculus and Linear Algebra.
-- **Specialized tools** — Geometry, Discrete Mathematics, Programmer, Converter and Date & Time.
+1. Open **Standard**, choose exact output, enter `1/3+1/6` and press Enter. Inspect the fraction `1/2` and its proof.
+2. Press Ctrl+K or ⌘K and find **Graph Lab**. Inspect individual values alongside the plot.
+3. Open the [financial example](https://daniloatila.github.io/universal-calculator-dars/candidate/?demo=finance). Check the period, currency and rate convention before changing the assumptions.
 
-The active workspace loads its own mathematical resources. Calculation records can be inspected and downloaded locally. Standard is available offline after the web shell is prepared, and advanced workspaces become available offline once their resources are cached. [0.3.1 locale audit](evidence/objective-03/revision-01/REPORT.md) · [0.3.0 audit](evidence/objective-03/REPORT.md) · [Calculation records](evidence/objective-03/calculation-proof/contract.md)
+A new profile starts in dark navy with one selected workspace. Engines load on demand. The calculator works without an account or AI. Seven languages include right-to-left Arabic. A change of display language preserves the source notation.
 
-Version 0.6.2 checks the dimensions of compound-unit powers, products and quotients. Version 0.6.1 preserves currency and precision across linked calculations. A condition can return an indeterminate result when the available bounds overlap. Version 0.6.0 introduced Math Notebook, Formula Studio and Automation Studio. Each runs locally with AI disabled. The optional desktop Intelligence panel can inspect a model server on a selected loopback address. See the [review report](evidence/objective-06/revision-02/REPORT.md) and [community formula library](community/formulas/README.md).
+## Choose a workspace
 
-The owner approved 0.6.2 at 95/100. Check the candidate installation instructions, platform limits and integration examples. [Distribution](docs/distribution.md) · [CLI and SDK](docs/cli-sdk.md) · [0.6.2 approval](evidence/objective-06/approval.json)
+| Goal | Tools | What to check |
+| --- | --- | --- |
+| Evaluate an expression or solve a system | Standard, Scientific, Algebra, Calculus, Linear Algebra, Geometry, Discrete Mathematics | Exact fractions, domains, convergence and approximation labels |
+| Compare money over time | Financial, Investment, Loans, Tax, Business and the Scenario Comparator | Currency, compounding, dates, rounding and the scope of Brazilian 2026 estimates |
+| Explore a model | Statistics, Probability, Simulation, Optimization, Physics & Engineering, Graph Lab, Data Lab | Sample versus population, units, random seed, tolerances and missing data |
+| Work with representations | Programmer, Converter, Date & Time | Word width, dimensions, time zones and ambiguous local times |
+| Reuse a calculation | Math Notebook, Formula Studio, Automation Studio | Dependencies, registered operations and versioned replay |
 
-## Foundation
+| Exact arithmetic | Scenario inputs |
+| --- | --- |
+| ![Standard](docs/images/objective-08/en/standard.png) | ![Financial](docs/images/objective-08/en/financial.png) |
+| **Inspect a dataset** | **Reuse a formula** |
+| ![Data Lab](docs/images/objective-08/en/data-lab.png) | ![Formula Studio](docs/images/objective-08/en/formula-studio.png) |
 
-The owner approved Objective 01 revision 01 (0.1.1). Its Standard calculator uses one Rust math engine in the Windows x64 app, browser and CLI. It supports arithmetic, percentages, fractions, powers and roots, editable expressions, temporary history and memory based on evaluated values. Dark navy is the default theme on fresh profiles.
+## Run locally
 
-- [Build from source](docs/en/build.md)
-- [Use Standard](docs/en/standard.md)
-- [Operations, privacy and diagnostics](docs/en/operations.md)
-- [Architecture and numeric contract](docs/en/architecture.md)
-- [Privacy and security design](docs/en/security.md)
-- [Roadmap](ROADMAP.md) and [project state](PROJECT_STATE.md)
-- [Objective 01 revision 01](evidence/objective-01/revision-01/REPORT.md) and [0.1.0 baseline](evidence/objective-01/REPORT.md)
-- [Original mission](PROJECT_SPEC.md) and [English translation](docs/en/mission.md)
+Use the [platform instructions](docs/distribution.md) for temporary review packages. Check the architecture, hash, provenance and OS policy. To build from the reviewed source, use the [toolchain and prerequisites](docs/en/build.md). With Rust installed, the CLI is a short first example.
 
-The approved Objective 02 version 0.2.2 restores module scheduler capacity after an isolated task stops responding and serves as the regression baseline. [Objective 02 revision 02](evidence/objective-02/revision-02/REPORT.md) · [Native capabilities and performance](evidence/objective-02/revision-01/REPORT.md)
+```sh
+cargo run --locked --release -p dars-cli -- "1/3+1/6"
+cargo run --locked --release -p dars-cli -- proof "1/3"
+```
 
-DARS uses the [Apache License 2.0](LICENSE).
+The CLI, Rust SDK and TypeScript client share a catalog of 191 operations. The browser UI also manages notebooks, formulas and flows. Use the [interface guide](docs/cli-sdk.md) to select the right contract and handle errors. No registry installation is required.
+
+## Trust and limits
+
+- Rust computes the results. Read [mathematical conventions](docs/en/mathematics.md) before interpreting approximations or estimates. Financial examples are educational.
+- Save work before closing. The [privacy policy](PRIVACY.md) explains preferences, offline assets, exports and optional network requests. Intelligence is experimental, off by default and [awaiting trained-model validation](evidence/objective-08/intelligence/README.md).
+- [Architecture](docs/en/architecture.md) · [Performance](evidence/objective-08/benchmarks.json) · [Reproduction](evidence/objective-08/reproduction.md) · [Regression evidence](evidence/objective-08/regression.md) · [Security](SECURITY.md)
+- [Contribute](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Maintenance](docs/en/maintenance.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Original mission](PROJECT_SPEC.md)
+
+[Apache 2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [SBOM](evidence/objective-08/security-audit/components.cdx.json)

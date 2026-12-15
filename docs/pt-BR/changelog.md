@@ -2,6 +2,17 @@
 
 [English](../../CHANGELOG.md)
 
+## 1.0.0 · Candidata de revisão · 14/12/2026
+
+- Preserva limites decimais em quantis, intervalos estreitos, eventos e risco histórico. Melhora média e variância lognormais e rejeita parâmetros que perderiam distinção em pontos críticos.
+- Corrige o contrato de entrada de nove operações de otimização. Rejeita UTF-8 corrompido sem descartar provas anteriores ou liberar fluxos que exigem migração.
+- Mantém o tema azul-marinho, melhora contraste, navegação por teclado, gráficos e rótulos nos sete idiomas. Reduz renderização repetida do histórico.
+- Aplica retentativas progressivas após falha de transporte durante um bloqueio autenticado e protege a agenda contra recuos do relógio.
+- Evita o aviso de atualização na primeira instalação web e preserva a escolha de uso offline durante a troca de versão.
+- Revisa os 25 módulos, as 191 operações, os pacotes e a demonstração. IA treinada, assinatura oficial e aprovação de lançamento seguem pendentes.
+
+[Auditoria](../../evidence/objective-08/REPORT.pt-BR.md) · [Notas da candidata](../../evidence/objective-08/release-readiness/release-notes.pt-BR.md)
+
 ## 0.9.1 · Candidata corretiva do Objetivo 07
 
 Ao iniciar, o aplicativo desktop lê o estado local autenticado da atualização. Com autorização para ficar online, também faz consultas periódicas e volta a consultar ao recuperar a conexão. A mudança para offline cancela a consulta ou o download em andamento. Uma atualização obrigatória verificada alcança outras instâncias abertas e permite terminar e exportar os cálculos já admitidos. A atualização isolada da 0.9.0 no Windows preservou seis documentos, a preferência de tema e uma credencial de teste. [Política de consulta](../../evidence/objective-07/revision-01/update-scheduling.pt-BR.md) · [Revisão corretiva](../../evidence/objective-07/revision-01/REPORT.pt-BR.md)

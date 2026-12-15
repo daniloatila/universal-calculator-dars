@@ -1,0 +1,53 @@
+{
+  "target": "x86_64-apple-darwin",
+  "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206875",
+  "conclusion": "success",
+  "artifact_id": 16809146156,
+  "archive_digest_github": "sha256:23073c940310ffa872f347c93d3f4033267c28783bedbabb33f00ee5529f67b8",
+  "artifact_manifest_sha256": "38f3f235ef01eca9a60a2fc250aa7a017d29acbab632b19d41b4d5c9364aec80",
+  "files": [
+    {
+      "name": "Universal Calculator (DARS)_1.0.0_x64.dmg",
+      "bytes": 8660237,
+      "sha256": "01f9f594275850b412cacae41ab0ce19b2749a309b22be5b6c12c749b63f36ed"
+    },
+    {
+      "name": "dars-app-x86_64-apple-darwin.zip",
+      "bytes": 8628558,
+      "sha256": "c439a3a2f5bc88bf4b9eb4d9c5340e4f8132dc2ab0339bcce7b742e15eab5b23"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 279,
+      "sha256": "68f0bf09c7fd360c871a414056a2afea1e2b82c305ac5dc3398fb74a3eb15f17"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "dmg": [
+        "read-only-mount",
+        "copy",
+        "bundle-identity",
+        "launch-process",
+        "exit"
+      ],
+      "architecture": "x86_64",
+      "host_architecture": "x86_64",
+      "os": "15.8.3",
+      "xcode": "Xcode 16.4\nBuild version 16F6",
+      "gatekeeper_notarization": "not verified"
+    }
+  },
+  "inspected_binary_headers": {
+    "app_bundle": {
+      "architecture": "x86_64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "1.0.0",
+      "platforms": null,
+      "deployment_floor": "13.0"
+    }
+  },
+  "captures": []
+}

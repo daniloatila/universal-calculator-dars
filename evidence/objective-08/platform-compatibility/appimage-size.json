@@ -1,0 +1,129 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "threshold_decimal_bytes": 30000000,
+  "scope": "Package bytes are the delivered sizes. SquashFS member sizes are 7-Zip observations. Shared storage and duplicate removal prevent treating packed member sizes as an additive budget. No files were removed or repackaged. The executable payload includes its embedded assets.",
+  "targets": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206948",
+      "artifact_id": 16807871246,
+      "packages": {
+        ".rpm": {
+          "name": "Universal Calculator (DARS)-1.0.0-1.x86_64.rpm",
+          "bytes": 8634890,
+          "sha256": "b02d012b0b3817c36f977f5399c8af30c6a8c998f9fe03737a910a3cb0eb663d",
+          "below_30_decimal_MB": true
+        },
+        ".AppImage": {
+          "name": "Universal Calculator (DARS)_1.0.0_amd64.AppImage",
+          "bytes": 86854136,
+          "sha256": "1b81fbd6e0a222e21cdbaf07b1dfb108556cfa9ec92d1e048f2c5bbf00c12a40",
+          "below_30_decimal_MB": false
+        },
+        ".deb": {
+          "name": "Universal Calculator (DARS)_1.0.0_amd64.deb",
+          "bytes": 8626120,
+          "sha256": "61249d1044ac0820457bd8876baacc0d64d1d659ff848ee7e197b29ff7b3bb14",
+          "below_30_decimal_MB": true
+        }
+      },
+      "tool": "7-Zip 26.02",
+      "filesystem": "SquashFS 4.0",
+      "compression": "ZSTD",
+      "block_size": 131072,
+      "storage": "DUPLICATES_REMOVED EXPORTABLE",
+      "prefix_bytes": 944632,
+      "filesystem_bytes": 85909504,
+      "regular_file_paths": 376,
+      "appimage_dars": {
+        "bytes": 26508233,
+        "sha256": "35f6cd88f46b3d4c84a13a25aab4b3fa1a731fc72e8267c5363af688b6ffe678",
+        "packed_bytes_reported": 7531106
+      },
+      "deb_dars": {
+        "bytes": 26474288,
+        "sha256": "0aec1a59905159a404cfbd6dc5072466632ef95c96ae8ff0916ac46b467b5824"
+      },
+      "matching_dars_bytes": false,
+      "selected_runtime_members": {
+        "usr/lib/libwebkit2gtk-4.1.so.0": {
+          "bytes": 95204697,
+          "packed_bytes_reported": 31158723
+        },
+        "usr/lib/libjavascriptcoregtk-4.1.so.0": {
+          "bytes": 32556737,
+          "packed_bytes_reported": 9936373
+        },
+        "usr/lib/libicudata.so.74": {
+          "bytes": 30800033,
+          "packed_bytes_reported": 11153879
+        },
+        "usr/lib/libgtk-3.so.0": {
+          "bytes": 8381185,
+          "packed_bytes_reported": 2763238
+        }
+      }
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152001206952",
+      "artifact_id": 16808090684,
+      "packages": {
+        ".rpm": {
+          "name": "Universal Calculator (DARS)-1.0.0-1.aarch64.rpm",
+          "bytes": 8531458,
+          "sha256": "d91f65ad5ddc8b483c975de595666b40af8363eca94d927ef98b05f27cea7184",
+          "below_30_decimal_MB": true
+        },
+        ".AppImage": {
+          "name": "Universal Calculator (DARS)_1.0.0_aarch64.AppImage",
+          "bytes": 84720136,
+          "sha256": "1fbc8a871acec44eb4e84a975e0c55ca6f82da8a453732dd2c2998dcf196c336",
+          "below_30_decimal_MB": false
+        },
+        ".deb": {
+          "name": "Universal Calculator (DARS)_1.0.0_arm64.deb",
+          "bytes": 8526670,
+          "sha256": "14894d3ef601f79631a3f9ebb92f623e43fb4d006d0a2547f5c52083af1744d7",
+          "below_30_decimal_MB": true
+        }
+      },
+      "tool": "7-Zip 26.02",
+      "filesystem": "SquashFS 4.0",
+      "compression": "ZSTD",
+      "block_size": 131072,
+      "storage": "DUPLICATES_REMOVED EXPORTABLE",
+      "prefix_bytes": 936456,
+      "filesystem_bytes": 83783680,
+      "regular_file_paths": 374,
+      "appimage_dars": {
+        "bytes": 26049185,
+        "sha256": "0e1889c831e7b7ec0f62c1d3be4b40e73212ac8724f5ab173cf324ee39182177",
+        "packed_bytes_reported": 7389518
+      },
+      "deb_dars": {
+        "bytes": 25958816,
+        "sha256": "2c288a92f9dc366eacb08cb4273f5e68f5f66b474a594ec8c809622018cb5cc5"
+      },
+      "matching_dars_bytes": false,
+      "selected_runtime_members": {
+        "usr/lib/libwebkit2gtk-4.1.so.0": {
+          "bytes": 98866337,
+          "packed_bytes_reported": 30530658
+        },
+        "usr/lib/libjavascriptcoregtk-4.1.so.0": {
+          "bytes": 31471009,
+          "packed_bytes_reported": 9291409
+        },
+        "usr/lib/libicudata.so.74": {
+          "bytes": 30869729,
+          "packed_bytes_reported": 11168319
+        },
+        "usr/lib/libgtk-3.so.0": {
+          "bytes": 8872481,
+          "packed_bytes_reported": 2731492
+        }
+      }
+    }
+  ]
+}

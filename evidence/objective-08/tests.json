@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "verification_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "linux_source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "windows_source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "historical_baseline": "d3c5a95d9c059fceb19e6f4f50e7c4dd38be2fad",
+  "positions": 602,
+  "mapping": [
+    {
+      "suite": "rust_core",
+      "historical_positions": 16,
+      "current_suite_passed": 16,
+      "evidence": "integrated-audit/historical-native.json"
+    },
+    {
+      "suite": "cli_independent_oracle",
+      "historical_positions": 157,
+      "current_suite_passed": 157,
+      "evidence": "integrated-audit/historical-native.json"
+    },
+    {
+      "suite": "wasm_structured_independent_oracle",
+      "historical_positions": 291,
+      "current_suite_passed": 291,
+      "evidence": "integrated-audit/historical-native.json"
+    },
+    {
+      "suite": "cli_wasm_parity",
+      "historical_positions": 20,
+      "current_suite_passed": 20,
+      "evidence": "integrated-audit/historical-native.json"
+    },
+    {
+      "suite": "typescript_node",
+      "historical_positions": 57,
+      "current_suite_passed": 132,
+      "evidence": "integrated-audit/browser.json"
+    },
+    {
+      "suite": "physical_windows_chrome",
+      "historical_positions": 27,
+      "current_suite_passed": 272,
+      "evidence": "integrated-audit/browser.json"
+    },
+    {
+      "suite": "browser_explicit_offline",
+      "historical_positions": 10,
+      "current_suite_passed": 10,
+      "evidence": "integrated-audit/browser.json"
+    },
+    {
+      "suite": "native_windows_webview2_ui",
+      "historical_positions": 17,
+      "current_suite_passed": 17,
+      "evidence": "integrated-audit/windows/physical-regression.json"
+    },
+    {
+      "suite": "native_windows_provider_credentials",
+      "historical_positions": 2,
+      "current_suite_passed": 2,
+      "evidence": "integrated-audit/historical-native.json"
+    },
+    {
+      "suite": "native_windows_sensor_rust",
+      "historical_positions": 5,
+      "current_suite_passed": 5,
+      "evidence": "integrated-audit/historical-native.json"
+    }
+  ],
+  "modules": [
+    "standard",
+    "scientific",
+    "algebra",
+    "calculus",
+    "linear-algebra",
+    "geometry",
+    "discrete-mathematics",
+    "programmer",
+    "converter",
+    "date-time",
+    "financial",
+    "investment",
+    "loans",
+    "tax",
+    "business",
+    "statistics",
+    "probability",
+    "simulation",
+    "optimization",
+    "physics-engineering",
+    "graph-lab",
+    "data-lab",
+    "math-notebook",
+    "formula-studio",
+    "automation-studio"
+  ],
+  "advanced_math": 2355,
+  "cli_wasm_math": 305,
+  "independent_finance": 577,
+  "finance_projections": 306,
+  "simulation_replays": 36,
+  "data_lab_groups": 23,
+  "physical_windows_ui_checks": 17,
+  "offline_examples": {
+    "science": 7,
+    "finance": 5
+  },
+  "dimensional": {
+    "valid": 17,
+    "rejected": 13
+  },
+  "browser": {
+    "historical": 272,
+    "local_passed": 272,
+    "hosted_passed": 272,
+    "node": 132,
+    "locales": [
+      "ar",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "pt-BR",
+      "zh-CN"
+    ],
+    "module_comparisons": 1050,
+    "intelligence_comparisons": 42,
+    "automation": {
+      "finance": "verified",
+      "business": "verified",
+      "statistics": "verified",
+      "science": "verified"
+    }
+  },
+  "line_coverage": {
+    "science": {
+      "covered": 7267,
+      "total": 7597,
+      "percent": 95.66
+    },
+    "finance": {
+      "covered": 6068,
+      "total": 6239,
+      "percent": 97.26
+    }
+  },
+  "update_scenarios": {
+    "historical": 34,
+    "revision": 20
+  },
+  "method": "Original positions are mapped into the maintained suites. Overlapping results are not summed.",
+  "receipts": {
+    "mathematical-audit/native.json": 925,
+    "mathematical-audit/wasm.json": 925,
+    "mathematical-audit/workspaces.json": 29,
+    "cli-sdk/sdk/browser.json": 191
+  },
+  "catalog": {
+    "cli": 191,
+    "rust_sdk": 191,
+    "browser_sdk": 191,
+    "evidence": "cli-sdk/README.md"
+  },
+  "local_suite_sizes": {
+    "rust_debug_workspace": 224,
+    "rust_release_desktop": 36,
+    "node": 132,
+    "browser": 272
+  },
+  "automated_accessibility": {
+    "scans": 75,
+    "violations": 0,
+    "journeys": 15,
+    "conformance_claim": false
+  },
+  "offline_pwa": {
+    "chrome": 9,
+    "msedge": 8,
+    "firefox": 8,
+    "webkit": 8
+  },
+  "revised_web": {
+    "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+    "ci": 49416428515,
+    "browsers": {
+      "chrome": 9,
+      "msedge": 8,
+      "firefox": 8,
+      "webkit": 8
+    },
+    "safari_se": {
+      "history": "accessibility/safari-attempts.json",
+      "simulator_only": true,
+      "traces": [
+        {
+          "evidence": "accessibility/safari-se-tip.json",
+          "success": false,
+          "readback": []
+        },
+        {
+          "evidence": "accessibility/safari-se-readback.json",
+          "success": true,
+          "readback": [
+            "6",
+            "6*",
+            "6*7",
+            "42"
+          ]
+        },
+        {
+          "evidence": "accessibility/safari-se.json",
+          "success": true,
+          "readback": [
+            "6",
+            "6*",
+            "6*7",
+            "42"
+          ]
+        }
+      ]
+    },
+    "regression": "integrated-audit/web-regression.json",
+    "security": "security-audit/web-fix.json"
+  },
+  "security_rechecks": {
+    "security-audit/recheck/audit.json": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "security-audit/recheck/web-fix.json": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+    "security-audit/verification.json": "d2999567a21e89eff7187e3b9f6bdd3fe1d17328"
+  },
+  "additional_science_cli": {
+    "requests": 179,
+    "by_domain": {
+      "probability": 119,
+      "simulation": 25,
+      "optimization": 17,
+      "data-lab": 18
+    },
+    "verification_only": "e5a7704e145213e9b4c58e7b5fcec1a2ce55d069",
+    "run": 49403820726,
+    "evidence": "integrated-audit/extra-coverage.json",
+    "add_to_historical_total": false
+  }
+}

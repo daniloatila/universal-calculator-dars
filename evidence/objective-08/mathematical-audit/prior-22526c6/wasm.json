@@ -1,0 +1,130 @@
+{
+  "commit": "452a7dcaf078e3cab43205dc3183974c4eaeae83",
+  "sources_modified_since_commit": false,
+  "environment": {
+    "os": "win32",
+    "architecture": "x64",
+    "node": "v24.22.3"
+  },
+  "vectors_sha256": "32256a2e173681da6d8f026f409b08f9d478e4b82f674ed5f9e40d8099f75243",
+  "cli_sha256": "33ceebb8c2bd2964457713cc3fbcbcc9fda4011eceabc0e504fe10998297c284",
+  "runner_lf_sha256": "356d88b4a960c478efd3eb6ef22cda1ae618f816eaed7b4435f5a74f8e2f55b4",
+  "passed": 849,
+  "identical": 847,
+  "numeric_relative_tolerance": 1e-11,
+  "numeric_case_ids": [
+    "calculus/numerical_integral/boundary/quadrature",
+    "probability/distribution/metamorphic/00"
+  ],
+  "result_differences": [
+    {
+      "name": "probability/distribution/metamorphic/00.point.survival",
+      "wasm": 0.09516258196404047,
+      "cli": 0.09516258196404048,
+      "relative": 1.4583240094366629e-16
+    }
+  ],
+  "quadrature_differences": [
+    {
+      "key": "calculus/numerical_integral/boundary/quadrature",
+      "wasm": {
+        "estimate": 5.68917092140057e-10,
+        "actual": 5.284661597215745e-14
+      },
+      "cli": {
+        "estimate": 5.689170912148712e-10,
+        "actual": 5.284661597215745e-14
+      }
+    }
+  ],
+  "modules": {
+    "probability": {
+      "wasm_sha256": "1315ddae618037b941d24c92dd28620a860241295847ac2ed0c343ee10216978",
+      "passed": 107
+    },
+    "simulation": {
+      "wasm_sha256": "63e72921771b8b6453a34098b92ae1306412aa680f65cbd27d652f3233fbd9df",
+      "passed": 35
+    },
+    "financial": {
+      "wasm_sha256": "b0087a58b5770f8071ec3fbccc6795206449970b59d57c471059406a1dbe5a51",
+      "passed": 21
+    },
+    "date-time": {
+      "wasm_sha256": "3e7a9dd4f9b2d6ec32e76b99b1d13631a7b520326b212a333e4a6f0d7e91caf7",
+      "passed": 54
+    },
+    "standard": {
+      "wasm_sha256": "1dec638b027052e9b577362bb218704e1f6625a70412c4d595a4fcaf8ec175bf",
+      "passed": 177
+    },
+    "scientific": {
+      "wasm_sha256": "a7cf510b02e7143b40cec70840dc5300acb3dbd182a3069114c3c39fadb85c8f",
+      "passed": 34
+    },
+    "calculus": {
+      "wasm_sha256": "db5defc16701a488c86e2e45748187186da632291a5663d017b850a58adf53e2",
+      "passed": 34
+    },
+    "converter": {
+      "wasm_sha256": "90d451a75c0db4def47e53e2bef385cbb0516c8be8b94d1d8ca1ad72e13556ff",
+      "passed": 50
+    },
+    "optimization": {
+      "wasm_sha256": "739024e34b991193fb0200845049c6eb1b37635cdff6a7a463e550eafbc591e6",
+      "passed": 17
+    },
+    "algebra": {
+      "wasm_sha256": "17ed76bd5c709320b3b5626072c3f8e352e1385b7277c9cf5c355416e3950244",
+      "passed": 32
+    },
+    "linear_algebra": {
+      "wasm_sha256": "d90442621235ca99ce0693bb43c72455b1e7966d198dca4280f2b42f6438ae00",
+      "passed": 32
+    },
+    "geometry": {
+      "wasm_sha256": "1483246bdb5416050b53bbb25580c1daf927db7a2f619548e1f9cf64d6677b83",
+      "passed": 32
+    },
+    "discrete-mathematics": {
+      "wasm_sha256": "19efd6872616aa34e8339e27d1eed8383c14a6c97b744dfdc713a77e28da939e",
+      "passed": 32
+    },
+    "programmer": {
+      "wasm_sha256": "c96d0f10db53acba95d513655c4348497b7fc70dc809c744fbf496e531901c92",
+      "passed": 16
+    },
+    "physics-engineering": {
+      "wasm_sha256": "aaf096ad25a9c0aadeb560e43deede539bf08b3c4970308f4dd87b84270a08fa",
+      "passed": 48
+    },
+    "investment": {
+      "wasm_sha256": "8297bf32badacaa34c05099d41ab6e4b2fdda1e1eaf0db355ba14dddf3ac7f8c",
+      "passed": 16
+    },
+    "business": {
+      "wasm_sha256": "d826bad6d2b14c1c44073c3b601c2cb5f108443a5e3be11f21a5c01c70b6c88b",
+      "passed": 16
+    },
+    "loans": {
+      "wasm_sha256": "d60360de8c8654aead21d65c6af094c5bdf4fe96db9fcec2642a2fc6f05a01db",
+      "passed": 16
+    },
+    "tax": {
+      "wasm_sha256": "82ba89819095e8b3cb317f5a7819f9572dc3f1c768806b4db1e91254731ca470",
+      "passed": 16
+    },
+    "data-lab": {
+      "wasm_sha256": "c903dce22681f987e183a602c41c0ec949ca1d9c2b364585c00f98086e82be53",
+      "passed": 16
+    },
+    "statistics": {
+      "wasm_sha256": "e859ce200aa211b8caca41f1d3d7a4ab3166d618d9d1c93f7d6f17e60bae8b5e",
+      "passed": 32
+    },
+    "graph-lab": {
+      "wasm_sha256": "a1dcacf7be76707da93751c61a2abbb3b39b13f825d9c61a1b732c353fd1eacd",
+      "passed": 16
+    }
+  }
+}

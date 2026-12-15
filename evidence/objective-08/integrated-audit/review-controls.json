@@ -1,0 +1,42 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "platform": "Windows x64, Chrome, release WASM and controlled Tauri replies",
+  "earlier_source": "e6e3ad6a84daa45c2529fb2dd60fb787814b5a38",
+  "observation": {
+    "line": 64,
+    "expected": "42",
+    "actual": "0",
+    "timeout_ms": 5000,
+    "repetitions_passed": 3
+  },
+  "hypothesis_controls": {
+    "held_status": {
+      "first": "",
+      "result": "42",
+      "after": "42"
+    },
+    "held_wasm": {
+      "first": "Starting math engine…",
+      "result": "0",
+      "after": "42"
+    }
+  },
+  "method": "Delay status separately, then hold initial .wasm until Enter and the first observation. Release and check the original expression, enabled Calculate and retried Enter. These fault controls isolate plausible behavior and cannot determine the original event ordering.",
+  "fix": "Wait for the enabled Calculate button after filling 6*7. No timeout change. Re-run apps/web/tests/distribution-native.mjs.",
+  "evidence": "../updater/web/lock-export.json",
+  "final_result": "42",
+  "earlier_keyboard": {
+    "source": "22526c69ef15e8ea82a4176870950d91fea3c8eb",
+    "pages": "631babc99c52b55b8d5667cbc78f46229fea34cd",
+    "method": "Interactive keyboard walkthrough of hosted development page. Tab, skip to workspace, Enter, exact selection via Space, 10/30 and Enter. Result and history 1/3. Ctrl+K, graph, Escape returned to the search field and the expression was preserved. This is supplementary evidence on earlier bytes."
+  },
+  "later_keyboard": {
+    "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "pages": "98fe12f61e3e1b2af279addbc57ca9404a3c7622",
+    "method": "Interactive Chrome accessibility tree walk on the deployed demo. Tab focused Skip to workspace, Enter then two Tabs focused Exact, Space toggled, Tab selected Expression. 1/3+1/6 and Enter showed 1/2. Ctrl+K and graph exposed Graph Lab. Escape returned to Search tools. The expression was preserved.",
+    "magnification": "In the same tab Chrome emulated a 2x visual viewport with reduced motion. Viewport 2560x1271 to 1280x635.5 CSS pixels. A 7/9 calculation showed the exact result in output and history. Focus remained on the expression. Restored visual scale and media before closing the tab.",
+    "scope": "Visual scale, not desktop browser reflow zoom. Browser zoom stayed 1. No screen-reader listening session, physical touchscreen interaction or certification.",
+    "automated_reference": "../accessibility/audit.json"
+  },
+  "limitations": "No native screen-reader listening session, dictation or claim of WCAG certification."
+}

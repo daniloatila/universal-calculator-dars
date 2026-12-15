@@ -1,0 +1,178 @@
+{
+  "target": "android",
+  "source": {
+    "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "target": "android",
+    "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574",
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538249",
+    "archive_id": 16805894026,
+    "archive_digest": "sha256:7d550d0454d8339abc8f6464ad46ef947e5432351f25295e332938208ade838c",
+    "packages": [
+      {
+        "name": "dars-review-debug.aab",
+        "bytes": 96237971,
+        "sha256": "e3ab2954c2d5ebbd1c5d1d41af1a639239850761562a9f8482c86c3087001097"
+      },
+      {
+        "name": "dars-review-debug.apk",
+        "bytes": 359506167,
+        "sha256": "6612d11fd9756c4870e0f13ba175460a5380e5596a9e20cbb122348165de3a3e"
+      }
+    ]
+  },
+  "harness_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49388606176/job/152006347494",
+  "conclusion": "success",
+  "archive_id": 16808630800,
+  "archive_sha256": "sha256:f1adaf9db16b76b2415fb0028b5147c715ceb94d79b3f760cabae3a768c052f9",
+  "captures": {
+    "android-emulator.png": "61259b7925d01f88b30db3ce236243e419d75c63f89e0d0fc4e98ed5ebb90776",
+    "android-keyboard.png": "7ff99b716e1a64a0af5ebabcade9cfa298568bc5fc8ba16838257d9422569e0d",
+    "android-system-bars.png": "9144930945870709f4961582482b294b9524d16a10620c4e1067e449b39712f4"
+  },
+  "observations": {
+    "android-insets.json": {
+      "display_pixels": [
+        1080,
+        1920
+      ],
+      "system_bars": {
+        "navigationBars": [
+          0,
+          1857,
+          1080,
+          1920
+        ],
+        "statusBars": [
+          0,
+          0,
+          1080,
+          63
+        ]
+      },
+      "webview": [
+        0,
+        63,
+        1080,
+        1857
+      ],
+      "bar_pixels": {
+        "statusBars": {
+          "background_rgb": [
+            10,
+            20,
+            39
+          ],
+          "foreground_rgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast_ratio": 18.38,
+          "light_pixels": 2654
+        },
+        "navigationBars": {
+          "background_rgb": [
+            10,
+            20,
+            39
+          ],
+          "foreground_rgb": [
+            236,
+            237,
+            238
+          ],
+          "contrast_ratio": 15.68,
+          "light_pixels": 2816
+        }
+      },
+      "keyboard": [
+        0,
+        1048,
+        1080,
+        1920
+      ],
+      "webview_with_keyboard": [
+        0,
+        63,
+        1080,
+        1048
+      ],
+      "restored_webview": [
+        0,
+        63,
+        1080,
+        1857
+      ],
+      "geometry_source": "Android activity native view hierarchy in physical pixels",
+      "accessibility_webviews": {
+        "baseline": [
+          0,
+          63,
+          1080,
+          1857
+        ],
+        "keyboard": [
+          0,
+          63,
+          1080,
+          1050
+        ],
+        "restored": [
+          0,
+          63,
+          1080,
+          1859
+        ]
+      }
+    },
+    "android-webview.json": {
+      "engine": "Android System WebView",
+      "version": "124.0.6367.219",
+      "origin": "http://tauri.localhost",
+      "expression": "6*7",
+      "result": "42",
+      "viewport_css": {
+        "width": 412,
+        "height": 684,
+        "pixel_ratio": 2.625,
+        "tap_x_css": 206.0952491760254,
+        "tap_y_css": 439.38690185546875
+      },
+      "execution": "installed APK in Android emulator"
+    },
+    "emulator-startup.json": {
+      "status": "ready",
+      "api": 35,
+      "abi": "x86_64",
+      "renderer": "software",
+      "acceleration": "kvm",
+      "elapsed_seconds": 36,
+      "starting_free_mib": 81287,
+      "diagnostics": [
+        "INFO         |      Ok: Disk space requirements to run avd: `dars-review` are met",
+        "ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'",
+        "WARNING      | Failed to process .ini file <runner-path> for reading.",
+        "WARNING      | Failed to process .ini file <runner-path> for reading."
+      ]
+    },
+    "smoke.json": {
+      "apk": [
+        "install",
+        "launch",
+        "calculate-6-times-7",
+        "system-bar-clearance-and-contrast",
+        "show-keyboard-resize-dismiss-and-restore",
+        "home",
+        "resume",
+        "uninstall"
+      ],
+      "device": "emulator",
+      "api": "35",
+      "abi": "x86_64",
+      "aab": [
+        "packaged"
+      ]
+    }
+  }
+}

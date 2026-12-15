@@ -1,0 +1,134 @@
+{
+  "commit": "f2cbb5755ba5e871e428c15ba83e81e1ccc3af7c",
+  "receipts_sha256": {
+    "catalog.json": "9d25bc4b7d7a01e8f03f135e1ddc3e887de3cf0961829c51f55daf2b8501dd00",
+    "cli/verification.json": "1945d2ef4916c9659704ed36043b3ffe928f55d71b9fe8d211055014a853c539",
+    "sdk/verification.json": "9475b673c18e5b2b2ee8754c76fb00543756327d42cfb51a839a7336f0904fe8",
+    "sdk/browser.json": "7252efab73c4675fa65b791252cbf8961bd464b370f6eb4b64e991ffd86dd27c",
+    "sdk/rust.json": "aaeb6899dc33b4b8b68dddf3cb30b16405821fafb24cf13ff580efb07f85b669"
+  },
+  "summary": {
+    "catalog.json": {
+      "commit": "f2cbb5755ba5e871e428c15ba83e81e1ccc3af7c",
+      "cli_sha256": "33ceebb8c2bd2964457713cc3fbcbcc9fda4011eceabc0e504fe10998297c284",
+      "vectors_sha256": "fd1c783150622db096a5da0cdc30db18da1793997f9f28abb886b510742092be",
+      "environment": {
+        "os": "win32",
+        "architecture": "x64",
+        "node": "v24.22.3"
+      },
+      "modules": 22,
+      "passed": 191
+    },
+    "cli/verification.json": {
+      "version": "1.0.0",
+      "modules": 22,
+      "operations": 191,
+      "exact": "27021597764222980/3",
+      "replays": [
+        "standard",
+        "financial"
+      ],
+      "tamper": "proof_mismatch",
+      "previous_version": "historical_record",
+      "bounded_stdin": true,
+      "posix_sigint": null,
+      "os": "win32"
+    },
+    "sdk/verification.json": {
+      "packages": [
+        {
+          "file": "dars-core-1.0.0.crate",
+          "bytes": 23861,
+          "sha256": "f678c18e6d0ce8231711a1ceef025f4e55dcde2edf03e1b24f252da6414df95a",
+          "entries": 16,
+          "license": "Apache-2.0"
+        },
+        {
+          "file": "dars-universal-1.0.0.crate",
+          "bytes": 279691,
+          "sha256": "64b81f0a852f5b844f0cc479c8bcbf93b4b272682f9d66f2eb203b84b3d97a17",
+          "entries": 83,
+          "license": "Apache-2.0"
+        },
+        {
+          "file": "dars-calculator-sdk-1.0.0.tgz",
+          "bytes": 4849004,
+          "sha256": "a06e7b653fceb2d240627d247ffb3efb1dcd4138d9a8e3d2486d1d00e3e93623",
+          "entries": 55,
+          "license": "Apache-2.0"
+        }
+      ],
+      "browser": {
+        "version": "1.0.0",
+        "operations": 191,
+        "exact": "27021597764222980/3",
+        "money": "{\"amount\":\"11268.25\",\"amount_exact\":\"1126825030131969720661201/100000000000000000000\",\"interest\":\"1268.25\",\"interest_exact\":\"126825030131969720661201/100000000000000000000\"}",
+        "rows": 1,
+        "cancelled": "cancelled",
+        "error": "division_by_zero",
+        "recovered": "13",
+        "browser": "159.0.8154.6",
+        "initialWasm": 0,
+        "loadedWasm": 3,
+        "externalRequests": 0,
+        "packageSha256": "a06e7b653fceb2d240627d247ffb3efb1dcd4138d9a8e3d2486d1d00e3e93623",
+        "offlineNpmInstall": true,
+        "independentNativeHost": {
+          "value": "15/2",
+          "updaterCalls": 0
+        },
+        "vite": {
+          "version": "8.3.8",
+          "development": {
+            "result": "27021597764222980/3",
+            "wasm": 1,
+            "externalRequests": 0
+          },
+          "production": {
+            "result": "27021597764222980/3",
+            "wasm": 1,
+            "externalRequests": 0
+          },
+          "emittedAndVerifiedFiles": 45,
+          "engines": 22,
+          "modifiedEngineRejected": true
+        }
+      },
+      "rust_example_result": "27021597764222980/3",
+      "published_to_registry": false
+    },
+    "sdk/browser.json": {
+      "commit": "f2cbb5755ba5e871e428c15ba83e81e1ccc3af7c",
+      "environment": {
+        "os": "win32",
+        "arch": "x64",
+        "browser": "159.0.8154.6",
+        "node": "v24.22.3",
+        "typescript": "5.9.3"
+      },
+      "package_sha256": "a06e7b653fceb2d240627d247ffb3efb1dcd4138d9a8e3d2486d1d00e3e93623",
+      "vectors_sha256": "fd1c783150622db096a5da0cdc30db18da1793997f9f28abb886b510742092be",
+      "external_requests": 0,
+      "typed_example": "27021597764222980/3",
+      "strict_typecheck": true,
+      "proof_round_trips": 191,
+      "wasm_modules": 22,
+      "passed": 191,
+      "result_differences": 30
+    },
+    "sdk/rust.json": {
+      "matched_proofs": 191,
+      "commit": "f2cbb5755ba5e871e428c15ba83e81e1ccc3af7c",
+      "packages": {
+        "dars-core-1.0.0.crate": "f678c18e6d0ce8231711a1ceef025f4e55dcde2edf03e1b24f252da6414df95a",
+        "dars-universal-1.0.0.crate": "64b81f0a852f5b844f0cc479c8bcbf93b4b272682f9d66f2eb203b84b3d97a17"
+      },
+      "vectors_sha256": "fd1c783150622db096a5da0cdc30db18da1793997f9f28abb886b510742092be",
+      "os": "Windows",
+      "architecture": "AMD64",
+      "pinned_dependencies": 82,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+    }
+  }
+}

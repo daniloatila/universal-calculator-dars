@@ -1,0 +1,47 @@
+{
+  "source_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "system": "Windows",
+  "architecture": "AMD64",
+  "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "command": "cargo test --locked -p dars-desktop --lib updater::",
+  "passed": 17,
+  "failed": 0,
+  "ignored_by_default": 3,
+  "tests": [
+    "updater::tests::concurrent_cancel_and_refused_connection",
+    "updater::tests::creation_guard_denies_replacement_of_verified_bytes",
+    "updater::tests::current_optional_and_persisted_key_recovery",
+    "updater::tests::distinct_signatures_and_target_identity",
+    "updater::tests::failed_installer_keeps_data_and_lock",
+    "updater::tests::replay_downgrade_rotation_and_revocation",
+    "updater::tests::revision::abandoned_request_releases_runtime_and_transaction",
+    "updater::tests::revision::altered_manifest_and_unavailable_asset_have_distinct_results",
+    "updater::tests::revision::concurrent_processes_observe_new_floor",
+    "updater::tests::revision::consent_and_revocation_keep_a_single_store_after_resolution",
+    "updater::tests::revision::revoke_closes_metadata_and_partial_download_sockets",
+    "updater::tests::revision::storage_failure_preserves_only_a_previously_verified_floor",
+    "updater::tests::signed_check_restart_offline_and_version_confirmation",
+    "updater::tests::size_hash_atomic_persistence_and_process_lock",
+    "updater::tests::unavailable_space_and_name_resolution",
+    "updater::tests::unsuccessful_transfers_never_create_a_block",
+    "updater::transport::tests::redirects_are_confined"
+  ],
+  "source_sha256_lf": {
+    "apps/desktop/src/updater/policy.rs": "2ab62ff2b22f63d71f0bcdc77038157cf752b915bf59aee862616994725a4516",
+    "apps/desktop/src/updater/storage.rs": "43ed4b844ac6c749d2ab6b1255e113525591148babb9cdfddef0ad86ec08eac6",
+    "apps/desktop/src/updater/tests/browser_bridge.rs": "4cff38161e83c9df58f2a6af276db4d71d35e402c25d99436b8e60f8e40bb781",
+    "apps/desktop/src/updater/tests/revision.rs": "8cd63d28fbad72466ec586693be138ffb4f0fd90aa6d7b3de010965d7bc91796",
+    "apps/desktop/src/updater/tests.rs": "e94cd80e110a9f69fdc2fba978e8a62485ac09e6c2fe5cb04647468d4d37a501",
+    "apps/desktop/src/updater/transport.rs": "4c39ee7eb722b12d2efe2cbaafc73fb51e876ad111254456d0d551f5938d8d82",
+    "apps/desktop/src/updater/trust.json": "942ba298966fca72ad44aa92ced4f7227f8e94c52d2058faee2b1591ce2014e9",
+    "apps/desktop/src/updater.rs": "8de696e8665b142b5b8cdd998c3d5beb68abef0605201e6c353e69fdfeababc7"
+  },
+  "clippy": {
+    "command": "cargo clippy --locked -p dars-desktop --all-targets -- -D warnings",
+    "result": "passed"
+  },
+  "notes": [
+    "concurrent_processes_observe_new_floor starts the ignored observer_process in a second executable process.",
+    "The browser bridge and physical NSIS rehearsal have separately driven integration receipts."
+  ]
+}

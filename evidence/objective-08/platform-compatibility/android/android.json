@@ -1,0 +1,258 @@
+{
+  "target": "android",
+  "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538249",
+  "conclusion": "success",
+  "artifact_id": 16805894026,
+  "archive_digest_github": "sha256:7d550d0454d8339abc8f6464ad46ef947e5432351f25295e332938208ade838c",
+  "artifact_manifest_sha256": "83dd3eee56983da5db78e3bec8a144a68b3780cdb7f136f395e3fd7677d4a081",
+  "files": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 176,
+      "sha256": "3b7b81edf8b39e97829b64bcefde647a03ed9cb856953fb6b362209cfb2001a1"
+    },
+    {
+      "name": "android-emulator.png",
+      "bytes": 97088,
+      "sha256": "c53d362c0ed2bb460dae72b76870f1df70bcfbdf2b5c71421e062a6945ebd157"
+    },
+    {
+      "name": "android-insets.json",
+      "bytes": 1254,
+      "sha256": "abaf98b3df4bb5c4992571031e563beb8dd5d1cf546d7d670f4a771fbad78036"
+    },
+    {
+      "name": "android-keyboard.png",
+      "bytes": 137809,
+      "sha256": "f1dd3724cce5b23ab5ec2f07326d3a9e0696a85cae695b2742b63da95c1a8a09"
+    },
+    {
+      "name": "android-system-bars.png",
+      "bytes": 124323,
+      "sha256": "9d10fe6a9388abfa46d4afbdf7ec4dbc7e3cb0e7933686b05695459bc74afedb"
+    },
+    {
+      "name": "android-webview.json",
+      "bytes": 363,
+      "sha256": "60e14c59ffbc7f1539804767545e2aa23687375268c924491aa7efe433cd1a38"
+    },
+    {
+      "name": "dars-review-debug.aab",
+      "bytes": 96237971,
+      "sha256": "e3ab2954c2d5ebbd1c5d1d41af1a639239850761562a9f8482c86c3087001097"
+    },
+    {
+      "name": "dars-review-debug.apk",
+      "bytes": 359506167,
+      "sha256": "6612d11fd9756c4870e0f13ba175460a5380e5596a9e20cbb122348165de3a3e"
+    },
+    {
+      "name": "emulator-startup.json",
+      "bytes": 497,
+      "sha256": "0f4959ab9810262cb1a72110d26fcb14620824c8ca030484d6cdd0db887c8046"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 295,
+      "sha256": "580b8b0a914d078d826249f3054779b6e5ee878f27193e726f34d4a566d528e1"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "apk": [
+        "install",
+        "launch",
+        "calculate-6-times-7",
+        "system-bar-clearance-and-contrast",
+        "show-keyboard-resize-dismiss-and-restore",
+        "home",
+        "resume",
+        "uninstall"
+      ],
+      "device": "emulator",
+      "api": "35",
+      "abi": "x86_64",
+      "aab": [
+        "packaged"
+      ]
+    },
+    "emulator-startup.json": {
+      "status": "ready",
+      "api": 35,
+      "abi": "x86_64",
+      "renderer": "software",
+      "acceleration": "kvm",
+      "elapsed_seconds": 30,
+      "starting_free_mib": 84685,
+      "diagnostics": [
+        "INFO         |      Ok: Disk space requirements to run avd: `dars-review` are met",
+        "ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'",
+        "WARNING      | Failed to process .ini file <runner-path> for reading.",
+        "WARNING      | Failed to process .ini file <runner-path> for reading."
+      ]
+    },
+    "android-webview.json": {
+      "engine": "Android System WebView",
+      "version": "124.0.6367.219",
+      "origin": "http://tauri.localhost",
+      "expression": "6*7",
+      "result": "42",
+      "viewport_css": {
+        "width": 412,
+        "height": 684,
+        "pixel_ratio": 2.625,
+        "tap_x_css": 206.0952491760254,
+        "tap_y_css": 439.38690185546875
+      },
+      "execution": "installed APK in Android emulator"
+    },
+    "android-insets.json": {
+      "display_pixels": [
+        1080,
+        1920
+      ],
+      "system_bars": {
+        "navigationBars": [
+          0,
+          1857,
+          1080,
+          1920
+        ],
+        "statusBars": [
+          0,
+          0,
+          1080,
+          63
+        ]
+      },
+      "webview": [
+        0,
+        63,
+        1080,
+        1857
+      ],
+      "bar_pixels": {
+        "statusBars": {
+          "background_rgb": [
+            10,
+            20,
+            39
+          ],
+          "foreground_rgb": [
+            255,
+            255,
+            255
+          ],
+          "contrast_ratio": 18.38,
+          "light_pixels": 2613
+        },
+        "navigationBars": {
+          "background_rgb": [
+            10,
+            20,
+            39
+          ],
+          "foreground_rgb": [
+            236,
+            237,
+            238
+          ],
+          "contrast_ratio": 15.68,
+          "light_pixels": 2816
+        }
+      },
+      "keyboard": [
+        0,
+        1048,
+        1080,
+        1920
+      ],
+      "webview_with_keyboard": [
+        0,
+        63,
+        1080,
+        1048
+      ],
+      "restored_webview": [
+        0,
+        63,
+        1080,
+        1857
+      ],
+      "geometry_source": "Android activity native view hierarchy in physical pixels",
+      "accessibility_webviews": {
+        "baseline": [
+          0,
+          63,
+          1080,
+          1857
+        ],
+        "keyboard": [
+          0,
+          63,
+          1080,
+          1050
+        ],
+        "restored": [
+          0,
+          63,
+          1080,
+          1859
+        ]
+      }
+    }
+  },
+  "inspected_binary_headers": {
+    "apk": {
+      "abis": {
+        "arm64-v8a": "aarch64",
+        "x86_64": "x86_64"
+      }
+    },
+    "aab": {
+      "abis": {
+        "arm64-v8a": "aarch64",
+        "x86_64": "x86_64"
+      }
+    }
+  },
+  "captures": [
+    {
+      "path": "android/captures/android/android-emulator.png",
+      "sha256": "c53d362c0ed2bb460dae72b76870f1df70bcfbdf2b5c71421e062a6945ebd157"
+    },
+    {
+      "path": "android/captures/android/android-keyboard.png",
+      "sha256": "f1dd3724cce5b23ab5ec2f07326d3a9e0696a85cae695b2742b63da95c1a8a09"
+    },
+    {
+      "path": "android/captures/android/android-system-bars.png",
+      "sha256": "9d10fe6a9388abfa46d4afbdf7ec4dbc7e3cb0e7933686b05695459bc74afedb"
+    }
+  ],
+  "packaging_smoke_job": {
+    "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/152002433084",
+    "conclusion": "success",
+    "failed_steps": [],
+    "uiautomator_dump_exit": null
+  },
+  "producer_input": {
+    "archive_id": 16806664004,
+    "archive_sha256": "sha256:0ab2c8a468f9b87f9cbbd81fe4873fac4ae4bbaabe44cd41ef8558ff234ce052",
+    "archive_url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/artifacts/16806664004",
+    "verified_files": [
+      {
+        "name": "dars-review-debug.aab",
+        "bytes": 96237971,
+        "sha256": "e3ab2954c2d5ebbd1c5d1d41af1a639239850761562a9f8482c86c3087001097"
+      },
+      {
+        "name": "dars-review-debug.apk",
+        "bytes": 359506167,
+        "sha256": "6612d11fd9756c4870e0f13ba175460a5380e5596a9e20cbb122348165de3a3e"
+      }
+    ]
+  }
+}

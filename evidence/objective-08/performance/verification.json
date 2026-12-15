@@ -1,0 +1,1996 @@
+{
+  "protocol": "verification.mjs",
+  "builds": {
+    "0.9.0": {
+      "commit": "50deaefb61cffbbd3b0a7f8369765798c5b0eda7",
+      "run_id": 47832592130,
+      "artifact_id": 16064754617,
+      "exe_version": "0.9.0",
+      "exe_sha256": "5cdb3289824bbf29bb006cf64398a4351072be0ad1ddba0bb73ccd6e25011794",
+      "exe_bytes": 26828800
+    },
+    "0.9.1": {
+      "commit": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "run_id": 49291863792,
+      "artifact_id": 16755705090,
+      "exe_version": "0.9.1",
+      "exe_sha256": "2cc8d00c66d1e400da3451550a5f7cb9b068a76aac8c251ddcce15ee89d0abda",
+      "exe_bytes": 26853376
+    }
+  },
+  "environment": {
+    "began": "2026-12-14T19:48:55.518Z",
+    "platform": "Windows x64",
+    "os": "10.0.26200",
+    "node": "v24.22.3",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logical": 20,
+    "totalBytes": 33752997888,
+    "sourceHashes": {
+      "windows-process-sampler.ps1": "6cc6c4c3b5a051e81fc08893ea5d016b908e3f16dd0df1df6042a98061a07aaf",
+      "observe.ps1": "d8797187047618520133a03b5dff8f8781c6c6243e79edc38ceaf0d8c5876436",
+      "desktop.mjs": "59818fa2e65afe82394b6db2862e6e73eadc69a7aaa6c66496e96a8c97d9deba",
+      "verification.mjs": "f8798a110739cba4affd271b9e5361e75c7b945bcc945264636d6e530113e76d"
+    },
+    "finished": "2026-12-14T19:50:04.668Z",
+    "rawDigests": {
+      "environment": "e8131eb2f25b484f992ed1c8f4f2f4112d010cb7b18bc6af1e83dbd9b9fef33f",
+      "session-0-0": "7637747d287451bf4e71b2b9fee2fd702807951504f50e1a3cc8ae35fd47db26",
+      "session-0-1": "f22ee504553e861d8ceb34e7cfcf5c5083674aafc573b89589cda74577a5a4e1",
+      "session-1-0": "57cbe0299b9dec6722c9ad8698284a5904774374244cfc6a0d01b2132aa68907",
+      "session-1-1": "f206d7ec0a2e32db204247dc1eb93fd9fa3aab0cc3d9c35a33cd9ae63fc6a415",
+      "session-2-0": "0e29d1e88a2929872726b091c803f3dfee82618d29409ed48fcc4075a07caaf6",
+      "session-2-1": "707ac7168bd5a1cd7bdaae1f95de7570815a58c04981ff9f02fa4cc5289f823d",
+      "session-3-0": "ddd8ec73256205239197cc49f3909781295355a66337b7aca67b52540b1b26db",
+      "session-3-1": "fccd91d3fe18087b9321f3a4b42b4d1bb75ed2fa2ea9ea7aca3471c73bcc1af0",
+      "session-4-0": "c7221d06a2581d8fcffd566ccfc29bb5720e4e871bbeee62086010fccf97a372",
+      "session-4-1": "76a3b79f5c6590adfdcac7dc129d7111bc2f9c198018e987ed6673a335a8cb4f",
+      "session-5-0": "2c25120b4b65c24c92ae653042f73cc5bb45a0476d85a0039a834e896b1fa2b9",
+      "session-5-1": "84a829189855089296e278e3d916e2f1abb14ee059e4f7ac46544b45139d0e37"
+    }
+  },
+  "summary": [
+    {
+      "version": "0.9.0",
+      "observation": "expect",
+      "totalMs": {
+        "n": 72,
+        "min": 23.015,
+        "p50": 30.077,
+        "p95": 57.1,
+        "max": 62.306
+      },
+      "throughClickMs": {
+        "n": 72,
+        "min": 17.186,
+        "p50": 23.482,
+        "p95": 29.273,
+        "max": 36.377
+      },
+      "verifyMs": {
+        "n": 72,
+        "min": 1.501,
+        "p50": 3.389,
+        "p95": 37.296,
+        "max": 38.522
+      },
+      "verificationAtLeast20ms": 24
+    },
+    {
+      "version": "0.9.0",
+      "observation": "observer",
+      "totalMs": {
+        "n": 72,
+        "min": 21.398,
+        "p50": 31.373,
+        "p95": 44.122,
+        "max": 56.146
+      },
+      "throughClickMs": {
+        "n": 72,
+        "min": 17.526,
+        "p50": 24.775,
+        "p95": 31.547,
+        "max": 35.37
+      },
+      "verifyMs": {
+        "n": 72,
+        "min": 3.66,
+        "p50": 5.671,
+        "p95": 18.625,
+        "max": 25.97
+      },
+      "verificationAtLeast20ms": 3
+    },
+    {
+      "version": "0.9.1",
+      "observation": "expect",
+      "totalMs": {
+        "n": 72,
+        "min": 22.106,
+        "p50": 50.433,
+        "p95": 57.27,
+        "max": 62.693
+      },
+      "throughClickMs": {
+        "n": 72,
+        "min": 17.396,
+        "p50": 19.969,
+        "p95": 26.465,
+        "max": 30.462
+      },
+      "verifyMs": {
+        "n": 72,
+        "min": 1.747,
+        "p50": 31.099,
+        "p95": 37.042,
+        "max": 38.27
+      },
+      "verificationAtLeast20ms": 45
+    },
+    {
+      "version": "0.9.1",
+      "observation": "observer",
+      "totalMs": {
+        "n": 72,
+        "min": 21.581,
+        "p50": 26.15,
+        "p95": 41.688,
+        "max": 42.146
+      },
+      "throughClickMs": {
+        "n": 72,
+        "min": 17.623,
+        "p50": 21.164,
+        "p95": 27.345,
+        "max": 30.699
+      },
+      "verifyMs": {
+        "n": 72,
+        "min": 3.822,
+        "p50": 4.821,
+        "p95": 18.476,
+        "max": 21.34
+      },
+      "verificationAtLeast20ms": 1
+    }
+  ],
+  "sessions": [
+    {
+      "pair": 1,
+      "position": 1,
+      "version": "0.9.0",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "expect",
+          "totalMs": 32.233,
+          "verifyMs": 3.834,
+          "throughClickMs": 28.399
+        },
+        {
+          "observation": "observer",
+          "totalMs": 56.146,
+          "verifyMs": 24.588,
+          "throughClickMs": 31.558
+        },
+        {
+          "observation": "expect",
+          "totalMs": 31.82,
+          "verifyMs": 2.547,
+          "throughClickMs": 29.273
+        },
+        {
+          "observation": "observer",
+          "totalMs": 37.645,
+          "verifyMs": 9.583,
+          "throughClickMs": 28.062
+        },
+        {
+          "observation": "expect",
+          "totalMs": 25.983,
+          "verifyMs": 2.651,
+          "throughClickMs": 23.332
+        },
+        {
+          "observation": "observer",
+          "totalMs": 41.475,
+          "verifyMs": 9.928,
+          "throughClickMs": 31.547
+        },
+        {
+          "observation": "expect",
+          "totalMs": 39.028,
+          "verifyMs": 2.65,
+          "throughClickMs": 36.377
+        },
+        {
+          "observation": "observer",
+          "totalMs": 41.318,
+          "verifyMs": 10.541,
+          "throughClickMs": 30.777
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.036,
+          "verifyMs": 2.206,
+          "throughClickMs": 24.83
+        },
+        {
+          "observation": "observer",
+          "totalMs": 37.405,
+          "verifyMs": 10.642,
+          "throughClickMs": 26.763
+        },
+        {
+          "observation": "expect",
+          "totalMs": 39.233,
+          "verifyMs": 5.53,
+          "throughClickMs": 33.704
+        },
+        {
+          "observation": "observer",
+          "totalMs": 37.037,
+          "verifyMs": 6.369,
+          "throughClickMs": 30.668
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.327,
+          "verifyMs": 3.027,
+          "throughClickMs": 25.3
+        },
+        {
+          "observation": "observer",
+          "totalMs": 31.108,
+          "verifyMs": 4.799,
+          "throughClickMs": 26.309
+        },
+        {
+          "observation": "expect",
+          "totalMs": 31.02,
+          "verifyMs": 2.145,
+          "throughClickMs": 28.875
+        },
+        {
+          "observation": "observer",
+          "totalMs": 32.133,
+          "verifyMs": 5.881,
+          "throughClickMs": 26.252
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.884,
+          "verifyMs": 1.501,
+          "throughClickMs": 26.383
+        },
+        {
+          "observation": "observer",
+          "totalMs": 32.573,
+          "verifyMs": 5.89,
+          "throughClickMs": 26.683
+        },
+        {
+          "observation": "expect",
+          "totalMs": 29.388,
+          "verifyMs": 1.737,
+          "throughClickMs": 27.652
+        },
+        {
+          "observation": "observer",
+          "totalMs": 35.493,
+          "verifyMs": 10.284,
+          "throughClickMs": 25.209
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.344,
+          "verifyMs": 2.888,
+          "throughClickMs": 25.455
+        },
+        {
+          "observation": "observer",
+          "totalMs": 33.07,
+          "verifyMs": 5.976,
+          "throughClickMs": 27.095
+        },
+        {
+          "observation": "expect",
+          "totalMs": 29.82,
+          "verifyMs": 2.072,
+          "throughClickMs": 27.748
+        },
+        {
+          "observation": "observer",
+          "totalMs": 33.562,
+          "verifyMs": 7.911,
+          "throughClickMs": 25.651
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "position": 2,
+      "version": "0.9.1",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "expect",
+          "totalMs": 27.786,
+          "verifyMs": 3.29,
+          "throughClickMs": 24.497
+        },
+        {
+          "observation": "observer",
+          "totalMs": 42.146,
+          "verifyMs": 21.34,
+          "throughClickMs": 20.807
+        },
+        {
+          "observation": "expect",
+          "totalMs": 25.122,
+          "verifyMs": 3.904,
+          "throughClickMs": 21.219
+        },
+        {
+          "observation": "observer",
+          "totalMs": 31.386,
+          "verifyMs": 4.972,
+          "throughClickMs": 26.415
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.969,
+          "verifyMs": 3.15,
+          "throughClickMs": 25.819
+        },
+        {
+          "observation": "observer",
+          "totalMs": 35.546,
+          "verifyMs": 8.738,
+          "throughClickMs": 26.808
+        },
+        {
+          "observation": "expect",
+          "totalMs": 25.451,
+          "verifyMs": 4.244,
+          "throughClickMs": 21.207
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.527,
+          "verifyMs": 5.24,
+          "throughClickMs": 19.287
+        },
+        {
+          "observation": "expect",
+          "totalMs": 62.693,
+          "verifyMs": 37.573,
+          "throughClickMs": 25.12
+        },
+        {
+          "observation": "observer",
+          "totalMs": 29.285,
+          "verifyMs": 5.499,
+          "throughClickMs": 23.786
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.929,
+          "verifyMs": 3.513,
+          "throughClickMs": 24.416
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.082,
+          "verifyMs": 5.504,
+          "throughClickMs": 20.578
+        },
+        {
+          "observation": "expect",
+          "totalMs": 29.279,
+          "verifyMs": 4.471,
+          "throughClickMs": 24.808
+        },
+        {
+          "observation": "observer",
+          "totalMs": 30.645,
+          "verifyMs": 10.014,
+          "throughClickMs": 20.631
+        },
+        {
+          "observation": "expect",
+          "totalMs": 29.305,
+          "verifyMs": 3.366,
+          "throughClickMs": 25.938
+        },
+        {
+          "observation": "observer",
+          "totalMs": 31.94,
+          "verifyMs": 5.361,
+          "throughClickMs": 26.579
+        },
+        {
+          "observation": "expect",
+          "totalMs": 62.678,
+          "verifyMs": 38.27,
+          "throughClickMs": 24.408
+        },
+        {
+          "observation": "observer",
+          "totalMs": 28.906,
+          "verifyMs": 5.623,
+          "throughClickMs": 23.282
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.788,
+          "verifyMs": 3.574,
+          "throughClickMs": 24.214
+        },
+        {
+          "observation": "observer",
+          "totalMs": 32.111,
+          "verifyMs": 5.178,
+          "throughClickMs": 26.933
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.656,
+          "verifyMs": 3.566,
+          "throughClickMs": 25.09
+        },
+        {
+          "observation": "observer",
+          "totalMs": 30.09,
+          "verifyMs": 8.38,
+          "throughClickMs": 21.71
+        },
+        {
+          "observation": "expect",
+          "totalMs": 30.569,
+          "verifyMs": 3.618,
+          "throughClickMs": 26.951
+        },
+        {
+          "observation": "observer",
+          "totalMs": 31.163,
+          "verifyMs": 4.951,
+          "throughClickMs": 26.212
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "position": 1,
+      "version": "0.9.1",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "observer",
+          "totalMs": 41.688,
+          "verifyMs": 19.842,
+          "throughClickMs": 21.846
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.444,
+          "verifyMs": 1.813,
+          "throughClickMs": 26.631
+        },
+        {
+          "observation": "observer",
+          "totalMs": 29.287,
+          "verifyMs": 4.802,
+          "throughClickMs": 24.485
+        },
+        {
+          "observation": "expect",
+          "totalMs": 23.214,
+          "verifyMs": 2.718,
+          "throughClickMs": 20.496
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.506,
+          "verifyMs": 5.261,
+          "throughClickMs": 21.246
+        },
+        {
+          "observation": "expect",
+          "totalMs": 62.432,
+          "verifyMs": 38.267,
+          "throughClickMs": 24.165
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.524,
+          "verifyMs": 5.211,
+          "throughClickMs": 22.313
+        },
+        {
+          "observation": "expect",
+          "totalMs": 51.063,
+          "verifyMs": 32.688,
+          "throughClickMs": 18.375
+        },
+        {
+          "observation": "observer",
+          "totalMs": 31.801,
+          "verifyMs": 8.027,
+          "throughClickMs": 23.773
+        },
+        {
+          "observation": "expect",
+          "totalMs": 25.084,
+          "verifyMs": 2.387,
+          "throughClickMs": 22.697
+        },
+        {
+          "observation": "observer",
+          "totalMs": 33.11,
+          "verifyMs": 6.18,
+          "throughClickMs": 26.929
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.385,
+          "verifyMs": 2.616,
+          "throughClickMs": 24.77
+        },
+        {
+          "observation": "observer",
+          "totalMs": 37.225,
+          "verifyMs": 6.785,
+          "throughClickMs": 30.44
+        },
+        {
+          "observation": "expect",
+          "totalMs": 23.377,
+          "verifyMs": 3.424,
+          "throughClickMs": 19.953
+        },
+        {
+          "observation": "observer",
+          "totalMs": 38.299,
+          "verifyMs": 7.6,
+          "throughClickMs": 30.699
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.023,
+          "verifyMs": 2.667,
+          "throughClickMs": 25.356
+        },
+        {
+          "observation": "observer",
+          "totalMs": 30.355,
+          "verifyMs": 8.306,
+          "throughClickMs": 22.049
+        },
+        {
+          "observation": "expect",
+          "totalMs": 26.164,
+          "verifyMs": 1.747,
+          "throughClickMs": 24.417
+        },
+        {
+          "observation": "observer",
+          "totalMs": 29.865,
+          "verifyMs": 4.835,
+          "throughClickMs": 25.03
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.746,
+          "verifyMs": 2.281,
+          "throughClickMs": 26.465
+        },
+        {
+          "observation": "observer",
+          "totalMs": 36.484,
+          "verifyMs": 8.773,
+          "throughClickMs": 27.711
+        },
+        {
+          "observation": "expect",
+          "totalMs": 24.288,
+          "verifyMs": 2.381,
+          "throughClickMs": 21.908
+        },
+        {
+          "observation": "observer",
+          "totalMs": 36.387,
+          "verifyMs": 9.041,
+          "throughClickMs": 27.345
+        },
+        {
+          "observation": "expect",
+          "totalMs": 32.562,
+          "verifyMs": 2.1,
+          "throughClickMs": 30.462
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "position": 2,
+      "version": "0.9.0",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "observer",
+          "totalMs": 53.309,
+          "verifyMs": 25.97,
+          "throughClickMs": 27.339
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.383,
+          "verifyMs": 1.778,
+          "throughClickMs": 26.606
+        },
+        {
+          "observation": "observer",
+          "totalMs": 35.959,
+          "verifyMs": 6.961,
+          "throughClickMs": 28.998
+        },
+        {
+          "observation": "expect",
+          "totalMs": 29.267,
+          "verifyMs": 2.119,
+          "throughClickMs": 27.148
+        },
+        {
+          "observation": "observer",
+          "totalMs": 33.419,
+          "verifyMs": 5.502,
+          "throughClickMs": 27.917
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.107,
+          "verifyMs": 2.169,
+          "throughClickMs": 24.938
+        },
+        {
+          "observation": "observer",
+          "totalMs": 34.318,
+          "verifyMs": 6.533,
+          "throughClickMs": 27.785
+        },
+        {
+          "observation": "expect",
+          "totalMs": 26.03,
+          "verifyMs": 3.246,
+          "throughClickMs": 22.784
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.113,
+          "verifyMs": 5.674,
+          "throughClickMs": 20.439
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.342,
+          "verifyMs": 3.465,
+          "throughClickMs": 24.876
+        },
+        {
+          "observation": "observer",
+          "totalMs": 33.748,
+          "verifyMs": 5.868,
+          "throughClickMs": 27.88
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.352,
+          "verifyMs": 3.536,
+          "throughClickMs": 23.816
+        },
+        {
+          "observation": "observer",
+          "totalMs": 33.199,
+          "verifyMs": 6.384,
+          "throughClickMs": 26.815
+        },
+        {
+          "observation": "expect",
+          "totalMs": 26.347,
+          "verifyMs": 2.99,
+          "throughClickMs": 23.357
+        },
+        {
+          "observation": "observer",
+          "totalMs": 29.182,
+          "verifyMs": 6.54,
+          "throughClickMs": 22.642
+        },
+        {
+          "observation": "expect",
+          "totalMs": 26.334,
+          "verifyMs": 3.154,
+          "throughClickMs": 23.18
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.962,
+          "verifyMs": 4.668,
+          "throughClickMs": 20.294
+        },
+        {
+          "observation": "expect",
+          "totalMs": 29.678,
+          "verifyMs": 3.279,
+          "throughClickMs": 26.399
+        },
+        {
+          "observation": "observer",
+          "totalMs": 35.597,
+          "verifyMs": 6.039,
+          "throughClickMs": 29.559
+        },
+        {
+          "observation": "expect",
+          "totalMs": 24.912,
+          "verifyMs": 3.422,
+          "throughClickMs": 21.49
+        },
+        {
+          "observation": "observer",
+          "totalMs": 39.429,
+          "verifyMs": 8.315,
+          "throughClickMs": 31.114
+        },
+        {
+          "observation": "expect",
+          "totalMs": 30.628,
+          "verifyMs": 2.178,
+          "throughClickMs": 28.451
+        },
+        {
+          "observation": "observer",
+          "totalMs": 37.595,
+          "verifyMs": 10.146,
+          "throughClickMs": 27.449
+        },
+        {
+          "observation": "expect",
+          "totalMs": 32.085,
+          "verifyMs": 2.904,
+          "throughClickMs": 29.182
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "position": 1,
+      "version": "0.9.0",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "expect",
+          "totalMs": 26.139,
+          "verifyMs": 3.611,
+          "throughClickMs": 22.528
+        },
+        {
+          "observation": "observer",
+          "totalMs": 41.942,
+          "verifyMs": 21.167,
+          "throughClickMs": 20.775
+        },
+        {
+          "observation": "expect",
+          "totalMs": 25.917,
+          "verifyMs": 3.199,
+          "throughClickMs": 22.718
+        },
+        {
+          "observation": "observer",
+          "totalMs": 31.77,
+          "verifyMs": 5.668,
+          "throughClickMs": 26.101
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.46,
+          "verifyMs": 3.415,
+          "throughClickMs": 24.045
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.978,
+          "verifyMs": 6.121,
+          "throughClickMs": 20.857
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.971,
+          "verifyMs": 3.915,
+          "throughClickMs": 24.056
+        },
+        {
+          "observation": "observer",
+          "totalMs": 33.122,
+          "verifyMs": 6.097,
+          "throughClickMs": 27.025
+        },
+        {
+          "observation": "expect",
+          "totalMs": 26.568,
+          "verifyMs": 2.671,
+          "throughClickMs": 23.897
+        },
+        {
+          "observation": "observer",
+          "totalMs": 36.589,
+          "verifyMs": 8.691,
+          "throughClickMs": 27.898
+        },
+        {
+          "observation": "expect",
+          "totalMs": 31.825,
+          "verifyMs": 3.296,
+          "throughClickMs": 28.53
+        },
+        {
+          "observation": "observer",
+          "totalMs": 39.657,
+          "verifyMs": 9.82,
+          "throughClickMs": 29.837
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.96,
+          "verifyMs": 2.543,
+          "throughClickMs": 26.418
+        },
+        {
+          "observation": "observer",
+          "totalMs": 44.122,
+          "verifyMs": 8.752,
+          "throughClickMs": 35.37
+        },
+        {
+          "observation": "expect",
+          "totalMs": 34.41,
+          "verifyMs": 2.725,
+          "throughClickMs": 31.685
+        },
+        {
+          "observation": "observer",
+          "totalMs": 47.968,
+          "verifyMs": 13.17,
+          "throughClickMs": 34.799
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.354,
+          "verifyMs": 2.876,
+          "throughClickMs": 24.477
+        },
+        {
+          "observation": "observer",
+          "totalMs": 39.422,
+          "verifyMs": 8.884,
+          "throughClickMs": 30.538
+        },
+        {
+          "observation": "expect",
+          "totalMs": 32.711,
+          "verifyMs": 4.688,
+          "throughClickMs": 28.023
+        },
+        {
+          "observation": "observer",
+          "totalMs": 34.896,
+          "verifyMs": 6.598,
+          "throughClickMs": 28.299
+        },
+        {
+          "observation": "expect",
+          "totalMs": 26.289,
+          "verifyMs": 2.683,
+          "throughClickMs": 23.606
+        },
+        {
+          "observation": "observer",
+          "totalMs": 37.564,
+          "verifyMs": 9.532,
+          "throughClickMs": 28.032
+        },
+        {
+          "observation": "expect",
+          "totalMs": 29.23,
+          "verifyMs": 3.161,
+          "throughClickMs": 26.069
+        },
+        {
+          "observation": "observer",
+          "totalMs": 38.022,
+          "verifyMs": 9.978,
+          "throughClickMs": 28.043
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "position": 2,
+      "version": "0.9.1",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "expect",
+          "totalMs": 54.311,
+          "verifyMs": 31.674,
+          "throughClickMs": 22.637
+        },
+        {
+          "observation": "observer",
+          "totalMs": 42.056,
+          "verifyMs": 18.967,
+          "throughClickMs": 23.089
+        },
+        {
+          "observation": "expect",
+          "totalMs": 52.773,
+          "verifyMs": 35.165,
+          "throughClickMs": 17.609
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.826,
+          "verifyMs": 5.471,
+          "throughClickMs": 19.355
+        },
+        {
+          "observation": "expect",
+          "totalMs": 22.376,
+          "verifyMs": 3.214,
+          "throughClickMs": 19.162
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.664,
+          "verifyMs": 4.583,
+          "throughClickMs": 21.081
+        },
+        {
+          "observation": "expect",
+          "totalMs": 50.675,
+          "verifyMs": 31.529,
+          "throughClickMs": 19.145
+        },
+        {
+          "observation": "observer",
+          "totalMs": 28.364,
+          "verifyMs": 4.615,
+          "throughClickMs": 23.75
+        },
+        {
+          "observation": "expect",
+          "totalMs": 50.191,
+          "verifyMs": 31.529,
+          "throughClickMs": 18.663
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.755,
+          "verifyMs": 4.457,
+          "throughClickMs": 23.298
+        },
+        {
+          "observation": "expect",
+          "totalMs": 51.097,
+          "verifyMs": 31.249,
+          "throughClickMs": 19.848
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.077,
+          "verifyMs": 4.228,
+          "throughClickMs": 22.849
+        },
+        {
+          "observation": "expect",
+          "totalMs": 50.168,
+          "verifyMs": 30.48,
+          "throughClickMs": 19.688
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.668,
+          "verifyMs": 5.368,
+          "throughClickMs": 18.3
+        },
+        {
+          "observation": "expect",
+          "totalMs": 54.77,
+          "verifyMs": 36.116,
+          "throughClickMs": 18.653
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.401,
+          "verifyMs": 4.806,
+          "throughClickMs": 18.595
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.284,
+          "verifyMs": 33.972,
+          "throughClickMs": 19.312
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.096,
+          "verifyMs": 4.38,
+          "throughClickMs": 20.716
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.711,
+          "verifyMs": 34.258,
+          "throughClickMs": 19.454
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.789,
+          "verifyMs": 4.026,
+          "throughClickMs": 20.763
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.871,
+          "verifyMs": 34.28,
+          "throughClickMs": 19.591
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.509,
+          "verifyMs": 3.961,
+          "throughClickMs": 20.548
+        },
+        {
+          "observation": "expect",
+          "totalMs": 25.287,
+          "verifyMs": 3.476,
+          "throughClickMs": 21.811
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.759,
+          "verifyMs": 5.558,
+          "throughClickMs": 20.201
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "position": 1,
+      "version": "0.9.1",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "observer",
+          "totalMs": 41.503,
+          "verifyMs": 18.105,
+          "throughClickMs": 23.398
+        },
+        {
+          "observation": "expect",
+          "totalMs": 45.347,
+          "verifyMs": 27.951,
+          "throughClickMs": 17.396
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.688,
+          "verifyMs": 4.804,
+          "throughClickMs": 20.884
+        },
+        {
+          "observation": "expect",
+          "totalMs": 52.189,
+          "verifyMs": 32.694,
+          "throughClickMs": 19.495
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.401,
+          "verifyMs": 4.203,
+          "throughClickMs": 22.198
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.063,
+          "verifyMs": 33.679,
+          "throughClickMs": 19.384
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.702,
+          "verifyMs": 4.139,
+          "throughClickMs": 20.562
+        },
+        {
+          "observation": "expect",
+          "totalMs": 54.575,
+          "verifyMs": 34.003,
+          "throughClickMs": 20.571
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.555,
+          "verifyMs": 4.155,
+          "throughClickMs": 20.4
+        },
+        {
+          "observation": "expect",
+          "totalMs": 54.224,
+          "verifyMs": 34.935,
+          "throughClickMs": 19.289
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.158,
+          "verifyMs": 4.43,
+          "throughClickMs": 20.727
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.498,
+          "verifyMs": 34.376,
+          "throughClickMs": 19.122
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.134,
+          "verifyMs": 4.485,
+          "throughClickMs": 20.649
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.245,
+          "verifyMs": 33.87,
+          "throughClickMs": 19.374
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.163,
+          "verifyMs": 4.462,
+          "throughClickMs": 20.7
+        },
+        {
+          "observation": "expect",
+          "totalMs": 54.271,
+          "verifyMs": 34.14,
+          "throughClickMs": 20.131
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.483,
+          "verifyMs": 4.792,
+          "throughClickMs": 19.691
+        },
+        {
+          "observation": "expect",
+          "totalMs": 52.599,
+          "verifyMs": 32.903,
+          "throughClickMs": 19.696
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.066,
+          "verifyMs": 4.744,
+          "throughClickMs": 21.322
+        },
+        {
+          "observation": "expect",
+          "totalMs": 51.997,
+          "verifyMs": 32.433,
+          "throughClickMs": 19.563
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.101,
+          "verifyMs": 4.662,
+          "throughClickMs": 22.44
+        },
+        {
+          "observation": "expect",
+          "totalMs": 49.87,
+          "verifyMs": 30.817,
+          "throughClickMs": 19.054
+        },
+        {
+          "observation": "observer",
+          "totalMs": 22.493,
+          "verifyMs": 4.269,
+          "throughClickMs": 18.224
+        },
+        {
+          "observation": "expect",
+          "totalMs": 56.315,
+          "verifyMs": 36.974,
+          "throughClickMs": 19.341
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "position": 2,
+      "version": "0.9.0",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "observer",
+          "totalMs": 43.248,
+          "verifyMs": 18.625,
+          "throughClickMs": 24.623
+        },
+        {
+          "observation": "expect",
+          "totalMs": 43.858,
+          "verifyMs": 26.672,
+          "throughClickMs": 17.186
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.902,
+          "verifyMs": 4.53,
+          "throughClickMs": 21.372
+        },
+        {
+          "observation": "expect",
+          "totalMs": 52.601,
+          "verifyMs": 32.903,
+          "throughClickMs": 19.698
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.749,
+          "verifyMs": 4.106,
+          "throughClickMs": 21.642
+        },
+        {
+          "observation": "expect",
+          "totalMs": 51.323,
+          "verifyMs": 31.302,
+          "throughClickMs": 20.022
+        },
+        {
+          "observation": "observer",
+          "totalMs": 22.181,
+          "verifyMs": 4.171,
+          "throughClickMs": 18.01
+        },
+        {
+          "observation": "expect",
+          "totalMs": 57.53,
+          "verifyMs": 38.522,
+          "throughClickMs": 19.009
+        },
+        {
+          "observation": "observer",
+          "totalMs": 28.292,
+          "verifyMs": 4.391,
+          "throughClickMs": 23.9
+        },
+        {
+          "observation": "expect",
+          "totalMs": 48.985,
+          "verifyMs": 30.88,
+          "throughClickMs": 18.105
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.056,
+          "verifyMs": 4.732,
+          "throughClickMs": 18.324
+        },
+        {
+          "observation": "expect",
+          "totalMs": 56.382,
+          "verifyMs": 37.296,
+          "throughClickMs": 19.086
+        },
+        {
+          "observation": "observer",
+          "totalMs": 30.298,
+          "verifyMs": 5.372,
+          "throughClickMs": 24.926
+        },
+        {
+          "observation": "expect",
+          "totalMs": 62.306,
+          "verifyMs": 38.196,
+          "throughClickMs": 24.11
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.809,
+          "verifyMs": 5.451,
+          "throughClickMs": 22.358
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.754,
+          "verifyMs": 3.774,
+          "throughClickMs": 24.979
+        },
+        {
+          "observation": "observer",
+          "totalMs": 31.638,
+          "verifyMs": 5.009,
+          "throughClickMs": 26.628
+        },
+        {
+          "observation": "expect",
+          "totalMs": 55.458,
+          "verifyMs": 36.728,
+          "throughClickMs": 18.73
+        },
+        {
+          "observation": "observer",
+          "totalMs": 29.907,
+          "verifyMs": 5.462,
+          "throughClickMs": 24.445
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.703,
+          "verifyMs": 3.363,
+          "throughClickMs": 25.34
+        },
+        {
+          "observation": "observer",
+          "totalMs": 32.467,
+          "verifyMs": 5.867,
+          "throughClickMs": 26.6
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.325,
+          "verifyMs": 3.315,
+          "throughClickMs": 24.01
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.807,
+          "verifyMs": 4.591,
+          "throughClickMs": 20.216
+        },
+        {
+          "observation": "expect",
+          "totalMs": 30.334,
+          "verifyMs": 3.529,
+          "throughClickMs": 26.805
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "position": 1,
+      "version": "0.9.0",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "expect",
+          "totalMs": 23.279,
+          "verifyMs": 2.91,
+          "throughClickMs": 20.369
+        },
+        {
+          "observation": "observer",
+          "totalMs": 37.837,
+          "verifyMs": 17.252,
+          "throughClickMs": 20.584
+        },
+        {
+          "observation": "expect",
+          "totalMs": 23.523,
+          "verifyMs": 3.88,
+          "throughClickMs": 19.643
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.128,
+          "verifyMs": 4.25,
+          "throughClickMs": 19.878
+        },
+        {
+          "observation": "expect",
+          "totalMs": 57.1,
+          "verifyMs": 37.241,
+          "throughClickMs": 19.859
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.956,
+          "verifyMs": 3.66,
+          "throughClickMs": 23.295
+        },
+        {
+          "observation": "expect",
+          "totalMs": 24.283,
+          "verifyMs": 2.91,
+          "throughClickMs": 21.373
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.638,
+          "verifyMs": 4.434,
+          "throughClickMs": 20.204
+        },
+        {
+          "observation": "expect",
+          "totalMs": 47.368,
+          "verifyMs": 27.201,
+          "throughClickMs": 20.167
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.3,
+          "verifyMs": 4.15,
+          "throughClickMs": 21.149
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.52,
+          "verifyMs": 33.912,
+          "throughClickMs": 19.608
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.836,
+          "verifyMs": 3.91,
+          "throughClickMs": 20.926
+        },
+        {
+          "observation": "expect",
+          "totalMs": 54.315,
+          "verifyMs": 33.812,
+          "throughClickMs": 20.503
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.957,
+          "verifyMs": 3.801,
+          "throughClickMs": 21.156
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.361,
+          "verifyMs": 33.839,
+          "throughClickMs": 19.522
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.248,
+          "verifyMs": 4.014,
+          "throughClickMs": 21.234
+        },
+        {
+          "observation": "expect",
+          "totalMs": 24.353,
+          "verifyMs": 2.573,
+          "throughClickMs": 21.779
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.646,
+          "verifyMs": 4.25,
+          "throughClickMs": 20.396
+        },
+        {
+          "observation": "expect",
+          "totalMs": 23.966,
+          "verifyMs": 2.822,
+          "throughClickMs": 21.145
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.9,
+          "verifyMs": 5.425,
+          "throughClickMs": 20.475
+        },
+        {
+          "observation": "expect",
+          "totalMs": 28.722,
+          "verifyMs": 3.246,
+          "throughClickMs": 25.476
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.706,
+          "verifyMs": 5.068,
+          "throughClickMs": 20.638
+        },
+        {
+          "observation": "expect",
+          "totalMs": 30.504,
+          "verifyMs": 1.886,
+          "throughClickMs": 28.618
+        },
+        {
+          "observation": "observer",
+          "totalMs": 30.196,
+          "verifyMs": 5.002,
+          "throughClickMs": 25.194
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "position": 2,
+      "version": "0.9.1",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "expect",
+          "totalMs": 55.914,
+          "verifyMs": 33.331,
+          "throughClickMs": 22.583
+        },
+        {
+          "observation": "observer",
+          "totalMs": 38.956,
+          "verifyMs": 17.679,
+          "throughClickMs": 21.276
+        },
+        {
+          "observation": "expect",
+          "totalMs": 22.106,
+          "verifyMs": 2.44,
+          "throughClickMs": 19.666
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.701,
+          "verifyMs": 4.551,
+          "throughClickMs": 20.15
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.704,
+          "verifyMs": 33.73,
+          "throughClickMs": 19.974
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.316,
+          "verifyMs": 3.988,
+          "throughClickMs": 20.328
+        },
+        {
+          "observation": "expect",
+          "totalMs": 51.727,
+          "verifyMs": 31.702,
+          "throughClickMs": 20.024
+        },
+        {
+          "observation": "observer",
+          "totalMs": 30.603,
+          "verifyMs": 5.05,
+          "throughClickMs": 25.553
+        },
+        {
+          "observation": "expect",
+          "totalMs": 47.394,
+          "verifyMs": 24.148,
+          "throughClickMs": 23.247
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.827,
+          "verifyMs": 5.101,
+          "throughClickMs": 18.726
+        },
+        {
+          "observation": "expect",
+          "totalMs": 55.138,
+          "verifyMs": 30.723,
+          "throughClickMs": 24.415
+        },
+        {
+          "observation": "observer",
+          "totalMs": 22.161,
+          "verifyMs": 4.098,
+          "throughClickMs": 18.063
+        },
+        {
+          "observation": "expect",
+          "totalMs": 56.38,
+          "verifyMs": 36.761,
+          "throughClickMs": 19.619
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.237,
+          "verifyMs": 4.222,
+          "throughClickMs": 19.015
+        },
+        {
+          "observation": "expect",
+          "totalMs": 54.103,
+          "verifyMs": 35.041,
+          "throughClickMs": 19.062
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.522,
+          "verifyMs": 4.521,
+          "throughClickMs": 20.002
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.363,
+          "verifyMs": 33.943,
+          "throughClickMs": 19.419
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.494,
+          "verifyMs": 4.56,
+          "throughClickMs": 20.934
+        },
+        {
+          "observation": "expect",
+          "totalMs": 23.55,
+          "verifyMs": 3.882,
+          "throughClickMs": 19.668
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.873,
+          "verifyMs": 4.378,
+          "throughClickMs": 20.495
+        },
+        {
+          "observation": "expect",
+          "totalMs": 22.882,
+          "verifyMs": 2.99,
+          "throughClickMs": 19.892
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.896,
+          "verifyMs": 5.056,
+          "throughClickMs": 20.84
+        },
+        {
+          "observation": "expect",
+          "totalMs": 49.122,
+          "verifyMs": 30.221,
+          "throughClickMs": 18.902
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.929,
+          "verifyMs": 4.565,
+          "throughClickMs": 19.364
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "position": 1,
+      "version": "0.9.1",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "observer",
+          "totalMs": 41.796,
+          "verifyMs": 18.476,
+          "throughClickMs": 23.32
+        },
+        {
+          "observation": "expect",
+          "totalMs": 42.611,
+          "verifyMs": 24.629,
+          "throughClickMs": 17.982
+        },
+        {
+          "observation": "observer",
+          "totalMs": 21.581,
+          "verifyMs": 3.958,
+          "throughClickMs": 17.623
+        },
+        {
+          "observation": "expect",
+          "totalMs": 57.27,
+          "verifyMs": 37.042,
+          "throughClickMs": 20.228
+        },
+        {
+          "observation": "observer",
+          "totalMs": 29.227,
+          "verifyMs": 5.598,
+          "throughClickMs": 23.629
+        },
+        {
+          "observation": "expect",
+          "totalMs": 49.027,
+          "verifyMs": 30.949,
+          "throughClickMs": 18.078
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.087,
+          "verifyMs": 3.929,
+          "throughClickMs": 19.158
+        },
+        {
+          "observation": "expect",
+          "totalMs": 55.027,
+          "verifyMs": 36.279,
+          "throughClickMs": 18.748
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.062,
+          "verifyMs": 4.012,
+          "throughClickMs": 20.051
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.486,
+          "verifyMs": 34.615,
+          "throughClickMs": 18.871
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.515,
+          "verifyMs": 3.822,
+          "throughClickMs": 19.693
+        },
+        {
+          "observation": "expect",
+          "totalMs": 55.022,
+          "verifyMs": 34.372,
+          "throughClickMs": 20.651
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.149,
+          "verifyMs": 3.923,
+          "throughClickMs": 20.225
+        },
+        {
+          "observation": "expect",
+          "totalMs": 52.744,
+          "verifyMs": 32.782,
+          "throughClickMs": 19.963
+        },
+        {
+          "observation": "observer",
+          "totalMs": 25.878,
+          "verifyMs": 3.859,
+          "throughClickMs": 22.018
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.408,
+          "verifyMs": 32.815,
+          "throughClickMs": 20.594
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.218,
+          "verifyMs": 4.948,
+          "throughClickMs": 21.27
+        },
+        {
+          "observation": "expect",
+          "totalMs": 50.873,
+          "verifyMs": 31.354,
+          "throughClickMs": 19.519
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.667,
+          "verifyMs": 4.127,
+          "throughClickMs": 23.54
+        },
+        {
+          "observation": "expect",
+          "totalMs": 49.422,
+          "verifyMs": 29.897,
+          "throughClickMs": 19.526
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.469,
+          "verifyMs": 4.383,
+          "throughClickMs": 19.086
+        },
+        {
+          "observation": "expect",
+          "totalMs": 24.005,
+          "verifyMs": 3.504,
+          "throughClickMs": 20.501
+        },
+        {
+          "observation": "observer",
+          "totalMs": 32.521,
+          "verifyMs": 5.555,
+          "throughClickMs": 26.965
+        },
+        {
+          "observation": "expect",
+          "totalMs": 27.837,
+          "verifyMs": 3.499,
+          "throughClickMs": 24.338
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "position": 2,
+      "version": "0.9.0",
+      "webview": "158.0.4370.61",
+      "profile": "balanced",
+      "readings": [
+        {
+          "observation": "observer",
+          "totalMs": 43.886,
+          "verifyMs": 18.303,
+          "throughClickMs": 25.583
+        },
+        {
+          "observation": "expect",
+          "totalMs": 55.532,
+          "verifyMs": 37.884,
+          "throughClickMs": 17.648
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.033,
+          "verifyMs": 4.448,
+          "throughClickMs": 22.586
+        },
+        {
+          "observation": "expect",
+          "totalMs": 52.501,
+          "verifyMs": 32.843,
+          "throughClickMs": 19.658
+        },
+        {
+          "observation": "observer",
+          "totalMs": 27.094,
+          "verifyMs": 5.218,
+          "throughClickMs": 21.876
+        },
+        {
+          "observation": "expect",
+          "totalMs": 49.905,
+          "verifyMs": 31.135,
+          "throughClickMs": 18.77
+        },
+        {
+          "observation": "observer",
+          "totalMs": 22.823,
+          "verifyMs": 4.524,
+          "throughClickMs": 18.299
+        },
+        {
+          "observation": "expect",
+          "totalMs": 55.459,
+          "verifyMs": 35.949,
+          "throughClickMs": 19.51
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.889,
+          "verifyMs": 5.115,
+          "throughClickMs": 18.774
+        },
+        {
+          "observation": "expect",
+          "totalMs": 54.266,
+          "verifyMs": 36.449,
+          "throughClickMs": 17.816
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.45,
+          "verifyMs": 4.303,
+          "throughClickMs": 19.147
+        },
+        {
+          "observation": "expect",
+          "totalMs": 55.058,
+          "verifyMs": 36.016,
+          "throughClickMs": 19.042
+        },
+        {
+          "observation": "observer",
+          "totalMs": 22.537,
+          "verifyMs": 3.992,
+          "throughClickMs": 18.545
+        },
+        {
+          "observation": "expect",
+          "totalMs": 57.598,
+          "verifyMs": 37.192,
+          "throughClickMs": 20.406
+        },
+        {
+          "observation": "observer",
+          "totalMs": 21.398,
+          "verifyMs": 3.872,
+          "throughClickMs": 17.526
+        },
+        {
+          "observation": "expect",
+          "totalMs": 56.5,
+          "verifyMs": 36.204,
+          "throughClickMs": 20.295
+        },
+        {
+          "observation": "observer",
+          "totalMs": 23.516,
+          "verifyMs": 4.471,
+          "throughClickMs": 19.045
+        },
+        {
+          "observation": "expect",
+          "totalMs": 53.956,
+          "verifyMs": 35.198,
+          "throughClickMs": 18.758
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.801,
+          "verifyMs": 4.8,
+          "throughClickMs": 20.001
+        },
+        {
+          "observation": "expect",
+          "totalMs": 23.015,
+          "verifyMs": 3.223,
+          "throughClickMs": 19.792
+        },
+        {
+          "observation": "observer",
+          "totalMs": 24.223,
+          "verifyMs": 3.981,
+          "throughClickMs": 20.242
+        },
+        {
+          "observation": "expect",
+          "totalMs": 52.198,
+          "verifyMs": 32.043,
+          "throughClickMs": 20.155
+        },
+        {
+          "observation": "observer",
+          "totalMs": 26.801,
+          "verifyMs": 4.094,
+          "throughClickMs": 22.707
+        },
+        {
+          "observation": "expect",
+          "totalMs": 51.554,
+          "verifyMs": 30.664,
+          "throughClickMs": 20.89
+        }
+      ]
+    }
+  ]
+}

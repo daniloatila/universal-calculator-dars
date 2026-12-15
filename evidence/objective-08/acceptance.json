@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "objective": "08",
+  "version": "1.0.0",
+  "status": "BLOCKED_EXTERNAL_DEPENDENCY",
+  "audited_source_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "branch": "codex/objective-08-global-audit",
+  "main": "806ad3aeb6d1c9ca899749e3f55679d1171a9119",
+  "source_date": "2026-12-14",
+  "prior": [
+    {
+      "objective": "01",
+      "status": "APPROVED",
+      "score": 95,
+      "authority": "Explicit owner confirmation for Objective 08",
+      "version": "0.1.1",
+      "record": "../objective-01/approval.json"
+    },
+    {
+      "objective": "02",
+      "status": "APPROVED",
+      "score": 95,
+      "authority": "Explicit owner confirmation for Objective 08",
+      "version": "0.2.2",
+      "record": "../objective-02/approval.json"
+    },
+    {
+      "objective": "03",
+      "status": "APPROVED",
+      "score": 95,
+      "authority": "Explicit owner confirmation for Objective 08",
+      "version": "0.3.1",
+      "record": "../objective-03/approval.json"
+    },
+    {
+      "objective": "04",
+      "status": "APPROVED",
+      "score": 95,
+      "authority": "Explicit owner confirmation for Objective 08",
+      "version": "0.4.1",
+      "record": "../objective-04/approval.json"
+    },
+    {
+      "objective": "05",
+      "status": "APPROVED",
+      "score": 95,
+      "authority": "Explicit owner confirmation for Objective 08",
+      "version": "0.5.1",
+      "record": "../objective-05/approval.json"
+    },
+    {
+      "objective": "06",
+      "status": "APPROVED",
+      "score": 95,
+      "authority": "Explicit owner confirmation for Objective 08",
+      "version": "0.6.2",
+      "record": "../objective-06/approval.json"
+    },
+    {
+      "objective": "07",
+      "status": "APPROVED",
+      "score": 95,
+      "authority": "Explicit owner confirmation for Objective 08",
+      "version": "0.9.1",
+      "record": "../objective-07/approval.json"
+    }
+  ],
+  "minimum": 95,
+  "score": null,
+  "independent_final_decision": null,
+  "assessment": "Category weights are maxima. No category or total score is assigned by the implementation team.",
+  "rubric": [
+    {
+      "category": "Functionality",
+      "maximum": 25,
+      "evidence": [
+        "integrated-audit/tests.json",
+        "cli-sdk/README.md",
+        "intelligence/README.md"
+      ],
+      "limits": "Real model inference blocked.",
+      "score": null
+    },
+    {
+      "category": "Architecture",
+      "maximum": 15,
+      "evidence": [
+        "../../docs/en/architecture.md",
+        "integrated-audit/session.json",
+        "cli-sdk/identity.json"
+      ],
+      "limits": "Profile behavior and offline lifecycle are bounded by tested environments.",
+      "score": null
+    },
+    {
+      "category": "Mathematical precision",
+      "maximum": 15,
+      "evidence": [
+        "mathematical-audit/native.json",
+        "mathematical-audit/wasm.json",
+        "mathematical-audit/brazil.md"
+      ],
+      "limits": "Approximation and validity windows documented.",
+      "score": null
+    },
+    {
+      "category": "Security and privacy",
+      "maximum": 15,
+      "evidence": [
+        "security.md",
+        "privacy.md",
+        "updater/updater-regression.json",
+        "security-audit/web-fix.json",
+        "updater/web-fix/comparison.json"
+      ],
+      "limits": "Production publisher identities and key custody still require external setup.",
+      "score": null
+    },
+    {
+      "category": "Performance",
+      "maximum": 10,
+      "evidence": [
+        "benchmarks.json",
+        "performance/standard-render.json"
+      ],
+      "limits": "Review paired timing and the memory target separately.",
+      "score": null
+    },
+    {
+      "category": "Testing and reliability",
+      "maximum": 10,
+      "evidence": [
+        "tests.json",
+        "coverage.json",
+        "regression.md",
+        "compatibility.md"
+      ],
+      "limits": "Hosted and physical exercises are distinct.",
+      "score": null
+    },
+    {
+      "category": "Interface and accessibility",
+      "maximum": 5,
+      "evidence": [
+        "accessibility/README.md",
+        "internationalization/README.md",
+        "accessibility/short-screen.json",
+        "updater/web-fix/ux/audit.json"
+      ],
+      "limits": "No full screen-reader or WCAG conformance claim.",
+      "score": null
+    },
+    {
+      "category": "Documentation",
+      "maximum": 5,
+      "evidence": [
+        "documentation/links.json",
+        "documentation/showcase.md",
+        "release-readiness/release-notes.md"
+      ],
+      "limits": "Launch content is draft only.",
+      "score": null
+    }
+  ],
+  "launch_authorized": false,
+  "blockers": "release-blockers.json",
+  "web_source": "a2722b8a5c0390441436f0a4c7748c14be114ad3"
+}

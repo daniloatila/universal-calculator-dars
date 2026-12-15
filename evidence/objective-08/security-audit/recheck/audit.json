@@ -1,0 +1,137 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "utc": "2026-12-15T01:21:43.524272+00:00",
+  "checksums": {
+    "Cargo.lock": "f3ac5be8e863c85833b1559953881e71c3ee4242e23a6ada31aa2f93b2007f84",
+    "apps/web/package-lock.json": "f1c67f682a7b9d1aacb270f722ab53678d0943008aeea9b3dcb8304fc947d067",
+    "scripts/distribution/package-lock.json": "4697361b1f269096bb2dbc94efc7cfc572f048c4e83319ab33fd9c499c075b4a"
+  },
+  "rustsec": {
+    "advisory-count": 1650,
+    "last-commit": "e38d1f9528843c0beafa140dfd9f646e74728dec",
+    "last-updated": "2026-12-14T17:45:40-07:00"
+  },
+  "cargo_audit": "cargo-audit-audit 0.23.0",
+  "deny_yanked": true,
+  "npm": {
+    "apps/web": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 4,
+        "dev": 59,
+        "optional": 34,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 62
+      }
+    },
+    "scripts/distribution": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 1,
+        "dev": 12,
+        "optional": 11,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 12
+      }
+    }
+  },
+  "vulnerabilities": {
+    "found": false,
+    "count": 0,
+    "list": []
+  },
+  "notices": [
+    {
+      "id": "RUSTSEC-2026-0543",
+      "kind": "unmaintained",
+      "crate": "chrono",
+      "version": "0.4.45",
+      "title": "chrono is unmaintained",
+      "selected_by_metadata": true,
+      "direct_parents": [
+        "serde_with@3.25.0"
+      ],
+      "shown_in_all_target_tree": false
+    },
+    {
+      "id": "RUSTSEC-2024-0370",
+      "kind": "unmaintained",
+      "crate": "proc-macro-error",
+      "version": "1.0.4",
+      "title": "proc-macro-error is unmaintained",
+      "selected_by_metadata": true,
+      "direct_parents": [
+        "glib-macros@0.18.5",
+        "gtk3-macros@0.18.2"
+      ],
+      "shown_in_all_target_tree": true
+    },
+    {
+      "id": "RUSTSEC-2024-0429",
+      "kind": "unsound",
+      "crate": "glib",
+      "version": "0.18.5",
+      "title": "Unsoundness in `Iterator` and `DoubleEndedIterator` impls for `glib::VariantStrIter`",
+      "selected_by_metadata": true,
+      "direct_parents": [
+        "atk@0.18.2",
+        "cairo-rs@0.18.5",
+        "gdk-pixbuf@0.18.5",
+        "gdk@0.18.2",
+        "gio@0.18.4",
+        "gtk@0.18.2",
+        "javascriptcore-rs@1.1.2",
+        "pango@0.18.3",
+        "soup3@0.5.0",
+        "webkit2gtk@2.0.2"
+      ],
+      "shown_in_all_target_tree": true
+    }
+  ],
+  "chrono_in_lockfile": [
+    "serde_with"
+  ],
+  "glib_references": {
+    "glib@0.18.5": [
+      "src/lib.rs",
+      "src/variant.rs",
+      "src/variant_iter.rs"
+    ]
+  },
+  "rust_files": 14715,
+  "inspection": "Literal API names in src/**/*.rs of cargo metadata packages. Includes test-only references, excludes generated code, macros expanded at build and FFI outside those trees. No dynamic reachability claim.",
+  "actionlint": "1.7.12",
+  "actions": [
+    "./.github/actions/candidate-assets",
+    "./.github/workflows/distribution.yml",
+    "actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6",
+    "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+    "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+    "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+  ],
+  "policy": {
+    "csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+    "capabilities": []
+  },
+  "trust": {
+    "stable": null,
+    "experimental": null
+  }
+}

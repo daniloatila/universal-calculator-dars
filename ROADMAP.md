@@ -54,3 +54,7 @@ The 0.9.0 candidate is **READY_FOR_REVIEW**. Its acceptance record lists demonst
 ## Corrective revision 0.9.1
 
 The 0.9.1 candidate discovers signed mandatory updates in authorized online sessions and preserves offline work. The approved 0.6.2 main received the serde_json fix in PR #1 and replaced the withdrawn Serde packages in PR #2. The owner approved 0.9.1 at 95/100 and authorized the global audit on 2026-12-14. [Approval](evidence/objective-07/approval.json) [Current state](PROJECT_STATE.md) · [Corrective review](evidence/objective-07/revision-01/REPORT.md)
+
+## Global review · 1.0.0 · BLOCKED_EXTERNAL_DEPENDENCY
+
+The 1.0.0 candidate is on the audit branch. Package source is `11c8cfc`. The approved 0.9.1 remains on `main` at `806ad3a`. Authorized trained inference and official signing and custody remain external blockers. Objectives 01 through 07 retain `APPROVED` at 95/100 each. Objective 08 is unscored and unapproved. [Audit](evidence/objective-08/REPORT.md) · [Release blockers](evidence/objective-08/release-blockers.json)

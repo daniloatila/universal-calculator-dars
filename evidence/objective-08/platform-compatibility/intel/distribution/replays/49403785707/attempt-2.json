@@ -1,0 +1,31 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "run": 49403785707,
+  "attempt": 2,
+  "artifact": {
+    "name": "rendered-ios-ipados",
+    "id": 16818593604,
+    "digest": "sha256:a5ead6b9f0f0edc040214436ba1d8979dffe8cc85729a71bc9b8d9e31fc71b1d",
+    "bytes": 1129365,
+    "created_at": "2026-12-14T23:01:56Z"
+  },
+  "reference": {
+    "target": "ios-ipados",
+    "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "harness_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "run": 49403785707,
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+    "conclusion": "success",
+    "receipt": "distribution/replays/49403785707/ios-ipados/observation.json"
+  },
+  "receipt_sha256_lf": "0c01d6d66f858072cc96f12c16edac8d5765032fe9e7afa7a072a697b3465b04",
+  "xcui_incident": {
+    "test": "Tests/CalculatorTouchTests.swift:33",
+    "surface": "iPhone/safari",
+    "control": "6",
+    "observation": "XCTAssertTrue failed - 6 is not tappable in safari",
+    "xcodebuild_exit": 65,
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+    "scope": "The workflow passed. The iPhone native surface passed. A DOM calculation was observed separately in Safari. No XCUITest readback or screenshot confirmed the Safari tap."
+  }
+}

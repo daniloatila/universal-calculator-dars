@@ -1,0 +1,277 @@
+{
+  "target": "ios-ipados",
+  "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385714375",
+  "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385714375/job/151997540516",
+  "conclusion": "success",
+  "artifact_id": 16814506689,
+  "archive_digest_github": "sha256:7978e3181a4a55dc8288bc10e93fd3825be6051897ad1b7e40412cb58c3158c4",
+  "artifact_manifest_sha256": "4fdf835cc9443be1172544acba504a3e52bd0e157766aa0b70bab81329c08db2",
+  "files": [
+    {
+      "name": "dars-device-unsigned.ipa",
+      "bytes": 7601058,
+      "sha256": "1a61845d312665fc55b9d2e5561bfc1ffffb29df8bd17cc5fde338bae4a977c7"
+    },
+    {
+      "name": "dars-simulator-app.zip",
+      "bytes": 21848996,
+      "sha256": "803c2a759de3f8ad24669202453da5422da25663d6ee528cf316d38cb9d07fc5"
+    },
+    {
+      "name": "iPad-simulator.png",
+      "bytes": 276027,
+      "sha256": "f71dc7a074cc48a21ecabf8a07d09da11b71ca4164dc814384e31db606f70e86"
+    },
+    {
+      "name": "iPhone-simulator.png",
+      "bytes": 118855,
+      "sha256": "359a08153705ca1aa8d908bdf5555c396ad6dfcffebd5dbaa87b714d7156325f"
+    },
+    {
+      "name": "safari-iPad.json",
+      "bytes": 579,
+      "sha256": "f18997035bedc1e587d6f2f12b6914421556a3feaa02938fffe56b7f2364d4c1"
+    },
+    {
+      "name": "safari-iPad.png",
+      "bytes": 252403,
+      "sha256": "b2578b9c6383d9db67d812ff70051a13363a8835c344cbdff1fc27eef158d93a"
+    },
+    {
+      "name": "safari-iPhone.json",
+      "bytes": 177,
+      "sha256": "0ab0be893050a314ba0fbe003ad430d1bc878998616e2cfa54fcebe9f7c30158"
+    },
+    {
+      "name": "smoke.json",
+      "bytes": 3869,
+      "sha256": "1207f7178ce1a94eb171355cf799a74792171f69a459f941a327802713655cd8"
+    }
+  ],
+  "smoke": {
+    "smoke.json": {
+      "devices": [
+        {
+          "device": "iPhone SE (3rd generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "resume_trials": [
+            {
+              "background_s": 3,
+              "frames": [
+                {
+                  "elapsed_s": 45.2,
+                  "sha256": "8de22a209e53f6b9f341014d739714c19dd0816bc1a9ca034db44ff816d04c11",
+                  "labels": [
+                    "standard",
+                    "result",
+                    "expression",
+                    "decimal"
+                  ]
+                }
+              ]
+            },
+            {
+              "background_s": 1,
+              "frames": [
+                {
+                  "elapsed_s": 49.34,
+                  "sha256": "9fdb1c4e0026847426948d9c705865d15a2e94ba3c5117f97ac7ac70627a6e12",
+                  "labels": [
+                    "standard",
+                    "result",
+                    "expression",
+                    "decimal"
+                  ]
+                }
+              ]
+            },
+            {
+              "background_s": 8,
+              "frames": [
+                {
+                  "elapsed_s": 10.33,
+                  "sha256": "359a08153705ca1aa8d908bdf5555c396ad6dfcffebd5dbaa87b714d7156325f",
+                  "labels": [
+                    "standard",
+                    "result",
+                    "expression",
+                    "decimal"
+                  ]
+                }
+              ]
+            }
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ]
+        },
+        {
+          "device": "iPad (10th generation)",
+          "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+          "kind": "simulator",
+          "checks": [
+            "install",
+            "launch",
+            "background-via-system-settings",
+            "return-to-foreground",
+            "screenshot",
+            "read-calculator-labels-in-simulator-frame",
+            "terminate",
+            "uninstall"
+          ],
+          "resume_trials": [
+            {
+              "background_s": 3,
+              "frames": [
+                {
+                  "elapsed_s": 28.14,
+                  "sha256": "c80df025132f85eefc1ba2eaf2d386ffda4ac27b67d626c377d624f6205ea66a",
+                  "labels": [
+                    "standard",
+                    "result",
+                    "expression",
+                    "decimal",
+                    "calculate",
+                    "history"
+                  ]
+                }
+              ]
+            },
+            {
+              "background_s": 1,
+              "frames": [
+                {
+                  "elapsed_s": 32.73,
+                  "sha256": "b7f756e3fae10ee61096e528e22981afcc20529cbc5560de93ea9139f824e4a4",
+                  "labels": [
+                    "standard",
+                    "result",
+                    "expression",
+                    "decimal",
+                    "calculate",
+                    "history"
+                  ]
+                }
+              ]
+            },
+            {
+              "background_s": 8,
+              "frames": [
+                {
+                  "elapsed_s": 12.05,
+                  "sha256": "f71dc7a074cc48a21ecabf8a07d09da11b71ca4164dc814384e31db606f70e86",
+                  "labels": [
+                    "standard",
+                    "result",
+                    "expression",
+                    "decimal",
+                    "calculate",
+                    "history"
+                  ]
+                }
+              ]
+            }
+          ],
+          "same_process_after_background": true,
+          "rendered_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ]
+        }
+      ],
+      "host_architecture": "x86_64",
+      "os": "15.8.3",
+      "xcode": "Xcode 16.4\nBuild version 16F6",
+      "failures": []
+    },
+    "safari-iPhone.json": {
+      "browser": "Safari",
+      "environment": "iPhone",
+      "kind": "simulator",
+      "status": "unavailable",
+      "reason": "Apple driver could not create session: session not created"
+    },
+    "safari-iPad.json": {
+      "browser": "Safari",
+      "environment": "iPad",
+      "kind": "simulator",
+      "version": "26.2",
+      "input_method": "visible-keypad-dom-activation",
+      "keypad_readback": [
+        "6",
+        "6*",
+        "6*7"
+      ],
+      "rendered_result": "42",
+      "canonical_result": "42",
+      "status": "passed",
+      "checks": [
+        "open-local-production-app",
+        "calculate-6-times-7",
+        "observe-result-42",
+        "capture-screenshot"
+      ],
+      "touch": {
+        "method": "webdriver-single-finger-tap",
+        "keypad_readback": [],
+        "stage": "tap-6",
+        "status": "unconfirmed",
+        "reason": "TimeoutError"
+      }
+    }
+  },
+  "inspected_binary_headers": {
+    "simulator": {
+      "architecture": "x86_64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "1.0.0",
+      "platforms": [
+        "iPhoneSimulator"
+      ],
+      "deployment_floor": "17.0"
+    },
+    "device": {
+      "architecture": "aarch64",
+      "identifier": "io.github.daniloatila.dars",
+      "version": "1.0.0",
+      "platforms": [
+        "iPhoneOS"
+      ],
+      "deployment_floor": "17.0"
+    }
+  },
+  "captures": [
+    {
+      "path": "ios-ipados/captures/ios-ipados/iPad-simulator.png",
+      "sha256": "f71dc7a074cc48a21ecabf8a07d09da11b71ca4164dc814384e31db606f70e86"
+    },
+    {
+      "path": "ios-ipados/captures/ios-ipados/iPhone-simulator.png",
+      "sha256": "359a08153705ca1aa8d908bdf5555c396ad6dfcffebd5dbaa87b714d7156325f"
+    },
+    {
+      "path": "ios-ipados/captures/ios-ipados/safari-iPad.png",
+      "sha256": "b2578b9c6383d9db67d812ff70051a13363a8835c344cbdff1fc27eef158d93a"
+    }
+  ]
+}

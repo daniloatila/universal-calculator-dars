@@ -1,0 +1,796 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "historical": [
+    {
+      "stage": "legacy-initial",
+      "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705/job/151693063052",
+      "conclusion": "failure",
+      "processor": "x86_64",
+      "device": "iPhone SE (3rd generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [],
+      "trials": [],
+      "confirmed_returns": null,
+      "last_frame": {
+        "path": "evidence/objective-07/revision-01/ios-ipados/intel-supplement/iPhone-simulator.png",
+        "sha256": "f914d55e35ca9ec12dc81c61795139a073c24d4a49c50ec9a4bf6dadd0b475ca",
+        "width": 750,
+        "height": 1334,
+        "samples": 2304,
+        "distinct_rgb": 1,
+        "most_frequent_count": 2304
+      }
+    },
+    {
+      "stage": "legacy-initial",
+      "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49300626705/job/151693063052",
+      "conclusion": "failure",
+      "processor": "x86_64",
+      "device": "iPad (10th generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "history"
+      ],
+      "trials": [],
+      "confirmed_returns": null,
+      "last_frame": {
+        "path": "evidence/objective-07/revision-01/ios-ipados/intel-supplement/iPad-simulator.png",
+        "sha256": "02e3c5e0813b3c51ce8e1613fdd8ea2817c15625b59ab2ea7ad2cf0a18b2bb09",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 954
+      }
+    },
+    {
+      "stage": "legacy-replay",
+      "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49317655121/job/151751987676",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPad (10th generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "history"
+      ],
+      "trials": [],
+      "confirmed_returns": null,
+      "last_frame": {
+        "path": "evidence/objective-07/revision-01/distribution/replays/49317655121/ios-ipados/iPad-simulator.png",
+        "sha256": "edbe73950dc207d045ba548d2fd57dae2ce16e1f9c3370caa2cb49f338079dd4",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 954
+      }
+    },
+    {
+      "stage": "legacy-replay",
+      "source": "d77e0da44f206489232efefea62de1b4d0d1a820",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49317655121/job/151751987676",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPhone SE (3rd generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [],
+      "confirmed_returns": null,
+      "last_frame": {
+        "path": "evidence/objective-07/revision-01/distribution/replays/49317655121/ios-ipados/iPhone-simulator.png",
+        "sha256": "ade0bfa0604c4a2202f4d1d6a3d74fbc3aea93dcf41140afca06cc21685e4edc",
+        "width": 750,
+        "height": 1334,
+        "samples": 2304,
+        "distinct_rgb": 44,
+        "most_frequent_count": 873
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "stage": "candidate-initial",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538327",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPhone 16e",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 14.97
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 4.31
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 3.74
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/ios-ipados/captures/ios-ipados/iPhone-simulator.png",
+        "sha256": "f1ba830e905de6028691d7177f8bdc4f77160404ec8a8d3770b683c30b10021c",
+        "width": 1170,
+        "height": 2532,
+        "samples": 2304,
+        "distinct_rgb": 47,
+        "most_frequent_count": 1021
+      }
+    },
+    {
+      "stage": "candidate-initial",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538327",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPad Air 11-inch (M3)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "calculate",
+        "history"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 18.15
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 7.77
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 3.81
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/ios-ipados/captures/ios-ipados/iPad-simulator.png",
+        "sha256": "11499dce2da61c2a8808bb58454a1eb9f5ed0c72f20822d0a418ceaefedf7530",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 940
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49390925350/job/152014613828",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPad Air 11-inch (M3)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "calculate",
+        "history"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 16.99
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 5.33
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 9.27
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/distribution/replays/49390925350/ios-ipados/iPad-simulator.png",
+        "sha256": "0be2573a4d04a5145e96c8b9f91ee80ba5cc02b4a22cca04a1b506785449a4c4",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 940
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49390925350/job/152014613828",
+      "conclusion": "success",
+      "processor": "aarch64",
+      "device": "iPhone 16e",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 21.62
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 14.72
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 5.94
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/distribution/replays/49390925350/ios-ipados/iPhone-simulator.png",
+        "sha256": "b17c6ae1dab60a2204cc3a9f930533aceea4c5947463b83d02fc6c3b5cfcfb9e",
+        "width": 1170,
+        "height": 2532,
+        "samples": 2304,
+        "distinct_rgb": 47,
+        "most_frequent_count": 1021
+      }
+    },
+    {
+      "stage": "candidate-initial",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385714375/job/151997540516",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPhone SE (3rd generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 45.2
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 49.34
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 10.33
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/intel/ios-ipados/captures/ios-ipados/iPhone-simulator.png",
+        "sha256": "359a08153705ca1aa8d908bdf5555c396ad6dfcffebd5dbaa87b714d7156325f",
+        "width": 750,
+        "height": 1334,
+        "samples": 2304,
+        "distinct_rgb": 70,
+        "most_frequent_count": 1072
+      }
+    },
+    {
+      "stage": "candidate-initial",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385714375/job/151997540516",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPad (10th generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "calculate",
+        "history"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 28.14
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 32.73
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 12.05
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/intel/ios-ipados/captures/ios-ipados/iPad-simulator.png",
+        "sha256": "f71dc7a074cc48a21ecabf8a07d09da11b71ca4164dc814384e31db606f70e86",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 940
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPad (10th generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "calculate",
+        "history"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 26.72
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 8.75
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 6.04
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/intel/distribution/replays/49403785707/ios-ipados/iPad-simulator.png",
+        "sha256": "c4fa61e5bb7078046053aecaa9a29b2b9d36dbfffb3b4af9ac8d0eea287fbadb",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 940
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPhone SE (3rd generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 22.52
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 9.54
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 5.64
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/intel/distribution/replays/49403785707/ios-ipados/iPhone-simulator.png",
+        "sha256": "383ddb7127a9dc15119d955409a2ecccd8c9e18e04f783f4db72db5ca07c50a6",
+        "width": 750,
+        "height": 1334,
+        "samples": 2304,
+        "distinct_rgb": 59,
+        "most_frequent_count": 1091
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPad (10th generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal",
+        "calculate",
+        "history"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 6.96
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 11.36
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal",
+            "calculate",
+            "history"
+          ],
+          "last_elapsed_s": 4.74
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/intel/distribution/replays/49403785707/attempt-3/ios-ipados/iPad-simulator.png",
+        "sha256": "df70480fd95f1a3cdbaba37b7d0112103832d7d6cb521e08ce3a16618420e85d",
+        "width": 1640,
+        "height": 2360,
+        "samples": 2304,
+        "distinct_rgb": 29,
+        "most_frequent_count": 940
+      }
+    },
+    {
+      "stage": "candidate-replay",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+      "conclusion": "success",
+      "processor": "x86_64",
+      "device": "iPhone SE (3rd generation)",
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+      "same_process": true,
+      "labels_at_end": [
+        "standard",
+        "result",
+        "expression",
+        "decimal"
+      ],
+      "trials": [
+        {
+          "background_s": 3,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 6.08
+        },
+        {
+          "background_s": 1,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 6.13
+        },
+        {
+          "background_s": 8,
+          "frames_observed": 1,
+          "frames_below_two_labels": 0,
+          "last_labels": [
+            "standard",
+            "result",
+            "expression",
+            "decimal"
+          ],
+          "last_elapsed_s": 4.38
+        }
+      ],
+      "confirmed_returns": 3,
+      "last_frame": {
+        "path": "evidence/objective-08/platform-compatibility/intel/distribution/replays/49403785707/attempt-3/ios-ipados/iPhone-simulator.png",
+        "sha256": "e32e5a68f913904f3de69ea3ea860a61bbe2a396356f5c1ddce317d0acb567fc",
+        "width": 750,
+        "height": 1334,
+        "samples": 2304,
+        "distinct_rgb": 59,
+        "most_frequent_count": 1091
+      }
+    }
+  ],
+  "measurement": "48 by 48 RGB samples across the center 80 percent of each retained simulator frame.",
+  "scope": "Only the last frame is retained for each device in a run. Earlier frames have Vision text labels, timings and hashes. A process ID or a non-uniform image alone cannot establish responsiveness.",
+  "physical_devices": false,
+  "cause_of_historical_incident": "undetermined"
+}

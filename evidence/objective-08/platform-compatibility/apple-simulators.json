@@ -1,0 +1,263 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "runs": [
+    {
+      "architecture": "aarch64",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "initial_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574/job/151997538327",
+      "initial_conclusion": "success",
+      "initial_frames": 4,
+      "initial_safari": {
+        "iPhone": {
+          "status": "passed",
+          "input_method": "visible-keypad-dom-activation",
+          "rendered_result": "42",
+          "reason": null,
+          "web_driver_touch": "unconfirmed",
+          "touch_stage": "tap-6",
+          "touch_reason": "TimeoutError"
+        },
+        "iPad": {
+          "status": "passed",
+          "input_method": "visible-keypad-dom-activation",
+          "rendered_result": "42",
+          "reason": null,
+          "web_driver_touch": "unconfirmed",
+          "touch_stage": "tap-6",
+          "touch_reason": "TimeoutError"
+        }
+      },
+      "physical_device_verified": false,
+      "replays": [
+        {
+          "receipt": "distribution/replays/49390925350/ios-ipados/observation.json",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49390925350/job/152014613828",
+          "conclusion": "success",
+          "archive_id": 16810941991,
+          "xcui_suites": {
+            "iPhone": {
+              "status": "passed",
+              "xcodebuild_exit": 0
+            },
+            "iPad": {
+              "status": "passed",
+              "xcodebuild_exit": 0
+            }
+          },
+          "safari": {
+            "iPhone": {
+              "status": "unavailable",
+              "input_method": null,
+              "rendered_result": null,
+              "reason": "Apple driver could not create session: session not created",
+              "web_driver_touch": null,
+              "touch_stage": null,
+              "touch_reason": null
+            },
+            "iPad": {
+              "status": "unavailable",
+              "input_method": null,
+              "rendered_result": null,
+              "reason": "Apple driver could not create session: session not created",
+              "web_driver_touch": null,
+              "touch_stage": null,
+              "touch_reason": null
+            }
+          },
+          "verified_frames": 6,
+          "verified_lifecycle": [
+            "iPhone",
+            "iPad"
+          ],
+          "touch_confirmed": [
+            "iPad/native",
+            "iPad/safari",
+            "iPhone/native",
+            "iPhone/safari"
+          ],
+          "touch_unconfirmed": []
+        }
+      ],
+      "touch_confirmed": [
+        "iPad/native",
+        "iPad/safari",
+        "iPhone/native",
+        "iPhone/safari"
+      ],
+      "touch_unconfirmed_in_any_replay": [],
+      "xcui_observations": {
+        "confirmed": 4,
+        "unconfirmed": 0
+      }
+    },
+    {
+      "architecture": "x86_64",
+      "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "initial_job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385714375/job/151997540516",
+      "initial_conclusion": "success",
+      "initial_frames": 3,
+      "initial_safari": {
+        "iPhone": {
+          "status": "unavailable",
+          "input_method": null,
+          "rendered_result": null,
+          "reason": "Apple driver could not create session: session not created",
+          "web_driver_touch": null,
+          "touch_stage": null,
+          "touch_reason": null
+        },
+        "iPad": {
+          "status": "passed",
+          "input_method": "visible-keypad-dom-activation",
+          "rendered_result": "42",
+          "reason": null,
+          "web_driver_touch": "unconfirmed",
+          "touch_stage": "tap-6",
+          "touch_reason": "TimeoutError"
+        }
+      },
+      "physical_device_verified": false,
+      "replays": [
+        {
+          "receipt": "intel/distribution/replays/49403785707/ios-ipados/observation.json",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+          "conclusion": "success",
+          "archive_id": 16818593604,
+          "xcui_suites": {
+            "iPhone": {
+              "status": "failed",
+              "xcodebuild_exit": 65
+            },
+            "iPad": {
+              "status": "passed",
+              "xcodebuild_exit": 0
+            }
+          },
+          "safari": {
+            "iPhone": {
+              "status": "passed",
+              "input_method": "visible-keypad-dom-activation",
+              "rendered_result": "42",
+              "reason": null,
+              "web_driver_touch": "unconfirmed",
+              "touch_stage": "tap-6",
+              "touch_reason": "TimeoutError"
+            },
+            "iPad": {
+              "status": "passed",
+              "input_method": "visible-keypad-dom-activation",
+              "rendered_result": "42",
+              "reason": null,
+              "web_driver_touch": "unconfirmed",
+              "touch_stage": "tap-6",
+              "touch_reason": "TimeoutError"
+            }
+          },
+          "verified_frames": 7,
+          "verified_lifecycle": [
+            "iPhone",
+            "iPad"
+          ],
+          "touch_confirmed": [
+            "iPad/native",
+            "iPad/safari",
+            "iPhone/native"
+          ],
+          "touch_unconfirmed": [
+            "iPhone/safari"
+          ],
+          "incident": {
+            "test": "Tests/CalculatorTouchTests.swift:33",
+            "surface": "iPhone/safari",
+            "control": "6",
+            "observation": "XCTAssertTrue failed - 6 is not tappable in safari",
+            "xcodebuild_exit": 65,
+            "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152066238957",
+            "scope": "The workflow passed. The iPhone native surface passed. A DOM calculation was observed separately in Safari. No XCUITest readback or screenshot confirmed the Safari tap."
+          },
+          "attempt": 2,
+          "incident_record": "intel/distribution/replays/49403785707/attempt-2.json"
+        },
+        {
+          "receipt": "intel/distribution/replays/49403785707/attempt-3/ios-ipados/observation.json",
+          "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+          "conclusion": "success",
+          "archive_id": 16825412701,
+          "xcui_suites": {
+            "iPhone": {
+              "status": "failed",
+              "xcodebuild_exit": 65
+            },
+            "iPad": {
+              "status": "passed",
+              "xcodebuild_exit": 0
+            }
+          },
+          "safari": {
+            "iPhone": {
+              "status": "passed",
+              "input_method": "visible-keypad-dom-activation",
+              "rendered_result": "42",
+              "reason": null,
+              "web_driver_touch": "unconfirmed",
+              "touch_stage": "tap-6",
+              "touch_reason": "TimeoutError"
+            },
+            "iPad": {
+              "status": "passed",
+              "input_method": "visible-keypad-dom-activation",
+              "rendered_result": "42",
+              "reason": null,
+              "web_driver_touch": "unconfirmed",
+              "touch_stage": "tap-6",
+              "touch_reason": "TimeoutError"
+            }
+          },
+          "verified_frames": 7,
+          "verified_lifecycle": [
+            "iPhone",
+            "iPad"
+          ],
+          "touch_confirmed": [
+            "iPad/native",
+            "iPad/safari",
+            "iPhone/native"
+          ],
+          "touch_unconfirmed": [
+            "iPhone/safari"
+          ],
+          "incident": {
+            "test": "Tests/CalculatorTouchTests.swift:33",
+            "surface": "iPhone/safari",
+            "control": "6",
+            "observation": "XCTAssertTrue failed - 6 is not tappable in safari",
+            "xcodebuild_exit": 65,
+            "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+            "scope": "The same failure recurred. The workflow passed, the native iPhone sequence reached 42 and a separate Safari session reached 42 by DOM activation. The XCUITest produced no Safari readback or frame for this iPhone."
+          },
+          "attempt": 3,
+          "incident_record": "intel/distribution/replays/49403785707/attempt-3.json"
+        }
+      ],
+      "touch_confirmed": [
+        "iPad/native",
+        "iPad/safari",
+        "iPhone/native"
+      ],
+      "touch_unconfirmed_in_any_replay": [
+        "iPhone/safari"
+      ],
+      "xcui_observations": {
+        "confirmed": 6,
+        "unconfirmed": 2
+      }
+    }
+  ],
+  "matching_frontend_archives": false,
+  "matching_frontend_runtime_files": true,
+  "runtime_digests": [
+    "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+    "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad"
+  ],
+  "scope": "Simulator launches and automated touch readback do not establish physical-device or App Store acceptance."
+}

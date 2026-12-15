@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "browser": "webkit",
+  "version": "27.2",
+  "platform": "win32",
+  "prior_worker_sha256": "13ccf463d34f5b56b18eea70a36593e437753541880c5126e6a1a8bb325793d7",
+  "worker_sha256": "dc7ab0ff6078c6ae9379147f5a646bd387ff060c17d7d2c73dcff4c34d7443d6",
+  "synthetic_prior": false,
+  "prior_cold": {
+    "requests": 22,
+    "wasm": 1,
+    "gzip_bytes_per_unique_resource": 279873
+  },
+  "current_cold": {
+    "requests": 22,
+    "wasm": 1,
+    "spurious_update_panel": false,
+    "gzip_bytes_per_unique_resource": 283171,
+    "navigation_to_control_ms": 125,
+    "control_to_tested_result_ms": 232
+  },
+  "external_origins": [],
+  "results": [
+    {
+      "name": "Repository subpath, manifest, both PNG icons, offline shell and one initial Rust engine",
+      "passed": true,
+      "elapsed_ms": 363
+    },
+    {
+      "name": "Visited financial engine prepared for offline reuse",
+      "passed": true,
+      "elapsed_ms": 685
+    },
+    {
+      "name": "Incomplete release rejected; open document and both tabs stay on previous release",
+      "passed": true,
+      "elapsed_ms": 61
+    },
+    {
+      "name": "Coherent generation waits for all tabs and permits proof export",
+      "passed": true,
+      "elapsed_ms": 231
+    },
+    {
+      "name": "New generation opens offline and reuses visited financial workspace",
+      "passed": true,
+      "elapsed_ms": 818
+    },
+    {
+      "name": "Synthetic financial demo opens for review and runs locally",
+      "passed": true,
+      "elapsed_ms": 744
+    },
+    {
+      "name": "Current production shell uses only its Standard engine on a cold English visit",
+      "passed": true,
+      "elapsed_ms": 447
+    },
+    {
+      "name": "Touch input and Arabic RTL on a simulated mobile/tablet viewport",
+      "passed": true,
+      "elapsed_ms": 658
+    }
+  ],
+  "artifact_binding": {
+    "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+    "candidate_tree": "3db38b57ace0e602a1c31d38be3b03c0f4573957",
+    "runtime_files": 114,
+    "sorted_path_nul_raw_sha256_set_sha256": "b84ac50030317987695ff37e8aa7d8f3c49a4aa1a071c1bfdead146b47faeec1",
+    "service_worker_sha256": "dc7ab0ff6078c6ae9379147f5a646bd387ff060c17d7d2c73dcff4c34d7443d6",
+    "extraction": "Unmodified Git blobs from the candidate tree created by the verified Actions artifact dry run."
+  }
+}

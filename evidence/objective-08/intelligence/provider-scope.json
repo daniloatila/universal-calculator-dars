@@ -1,0 +1,115 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "observed": {
+    "measuredUtc": "2026-12-14T20:31:23.7755445+00:00",
+    "source": "Windows provider-specific inspection and four inventory GETs with empty bodies and no credentials",
+    "registeredApplications": [],
+    "executableCommands": [],
+    "applicationFiles": {
+      "ollama": false,
+      "lmStudio": false,
+      "lmStudioCli": false
+    },
+    "providerProcessCount": 0,
+    "providerServiceCount": 0,
+    "defaultOrProviderOwnedListeners": [],
+    "ollama": {
+      "customModelDirectory": true,
+      "modelDirectoryInspected": true,
+      "manifests": 0,
+      "manifestsV2": 0,
+      "blobs": 0,
+      "customEndpointPresent": false
+    },
+    "lmStudio": {
+      "conventionalModelDirectoriesFound": 0,
+      "conventionalGgufFiles": 0.0
+    },
+    "providerLogFilesInKnownLocations": 0.0,
+    "queries": [
+      {
+        "provider": "ollama",
+        "endpoint": "http://127.0.0.1:11434/api/tags",
+        "result": "ConnectionRefused",
+        "httpStatus": null
+      },
+      {
+        "provider": "ollama",
+        "endpoint": "http://[::1]:11434/api/tags",
+        "result": "ConnectionRefused",
+        "httpStatus": null
+      },
+      {
+        "provider": "lm_studio",
+        "endpoint": "http://127.0.0.1:1234/api/v1/models",
+        "result": "ConnectionRefused",
+        "httpStatus": null
+      },
+      {
+        "provider": "lm_studio",
+        "endpoint": "http://[::1]:1234/api/v1/models",
+        "result": "ConnectionRefused",
+        "httpStatus": null
+      }
+    ],
+    "changes": {
+      "vpn": false,
+      "killSwitch": false,
+      "networkPolicy": false,
+      "securityPolicy": false,
+      "installation": false,
+      "modelDownloads": false,
+      "serviceStarts": false
+    },
+    "scope": "Conventional Windows locations, configured local Ollama model root, command path, Windows services/processes and model-provider listeners. No arbitrary ports, other drives, WSL, or unrelated caches were scanned. Logs are counted without reading their contents."
+  },
+  "inference": "BLOCKED_EXTERNAL_DEPENDENCY",
+  "classification": "experimental, off by default",
+  "native": [
+    "intelligence::tests::factory_off_and_offline_refuse_external_calls_and_cross_mode_routes",
+    "intelligence::tests::window_limits_and_cancellation_do_not_retry",
+    "intelligence::tests::extended_deadline_is_exclusive_to_local_generation_and_keeps_discovery_bounded",
+    "intelligence::tests::consent_bound_to_body_origin_and_one_use_with_output_and_context_limits",
+    "intelligence::tests::local_inventory_refuses_cloud_alias_and_missing_weights_before_disclosing_content",
+    "intelligence::tests::model_cannot_set_url_credentials_or_return_verified_data",
+    "intelligence::tests::editing_destination_content_or_provider_replaces_the_grant_and_expiry_prevents_sending",
+    "intelligence::tests::empty_invalid_and_remote_inventories_are_distinct",
+    "intelligence::tests::six_protocols_fixed_destinations_and_response_shapes",
+    "intelligence::tests::replacing_credentials_or_enabling_offline_revokes_the_previous_grant_before_io",
+    "intelligence::tests::real_loopback_http_mock_transmits_only_the_reviewed_payload_after_grant",
+    "intelligence::tests::cancelling_an_inflight_request_drops_transport_and_recovers",
+    "intelligence::tests::host_selected_ipv4_ipv6_inventory_is_get_only_and_secrets_are_opt_in",
+    "intelligence::tests::controlled_redirect_http_limit_and_external_failure_return_stable_errors"
+  ],
+  "browser": [
+    [
+      "intelligence.spec.ts",
+      "A fresh Rust replay survives the 42 directed language transitions"
+    ],
+    [
+      "intelligence.spec.ts",
+      "A well-formed proposal still needs Rust to validate its mathematical expression"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Five allowlisted calculations replay through local Rust and export their mathematical context"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Imported suggestion, clarification and model explanation stay unverified; unregistered effects get no controls"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Installed voice availability is observed without capturing or playing audio; invalid images cannot produce a calculation"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Intelligence is off by default; synthetic financial proposal replays with the real Rust engine and zero external calls"
+    ],
+    [
+      "intelligence.spec.ts",
+      "Local OCR on selected synthetic PNG requires human review before Rust computation"
+    ]
+  ],
+  "limits": "Only configured locations and authorized loopback inventory. No provider starts, external inference, paid calls, downloads or claim about every possible custom endpoint."
+}

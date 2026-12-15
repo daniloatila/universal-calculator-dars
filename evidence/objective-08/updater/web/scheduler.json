@@ -1,0 +1,19 @@
+{
+  "command": "node --experimental-strip-types --test --test-reporter=tap apps/web/tests/update-policy.test.mts apps/web/tests/update-schedule.test.mts apps/web/tests/update-transport.test.mts",
+  "node": "v24.22.3",
+  "passed": 10,
+  "failed": 0,
+  "scenarios": [
+    "admitted multi-step computation drains under an authenticated block, while new work waits",
+    "offline is silent, consent checks immediately, periodic timer runs even with no panels open",
+    "resume is throttled; transient network loss preserves consent at the host and never bypasses cooldown",
+    "manual and automatic checks join one operation; stale completion after revocation cannot arm another timer",
+    "rapid toggles serialize transitions; an old grant cannot authorize a check",
+    "failed checks back off 1, 2, 4, 8, 16, 32, 60 and 60 minutes; successful checks restore the normal interval",
+    "a missing production root or unsupported package does not retry a permanent denial",
+    "a new document revokes an inherited permit; missing acknowledgement keeps grants closed and visible as pending",
+    "an early timer in a retry window re-arms once without another request",
+    "an authenticated floor survives network failure and retries without a manual check"
+  ],
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+}

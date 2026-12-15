@@ -1,0 +1,48 @@
+{
+  "commit": "f2cbb5755ba5e871e428c15ba83e81e1ccc3af7c",
+  "runner_lf_sha256": "e3742aa356f35015d9b31094f81bcdc43f5c97f367b3dd9027b6c3a86adc6911",
+  "environment": {
+    "os": "win32",
+    "architecture": "x64",
+    "node": "v24.22.3"
+  },
+  "cli_sha256": "33ceebb8c2bd2964457713cc3fbcbcc9fda4011eceabc0e504fe10998297c284",
+  "tests": [
+    "tests/formula-studio.test.mts",
+    "tests/notebook.test.mts"
+  ],
+  "unit": [
+    "four offline community formulas agree between Rust CLI and WASM, with exact integer and rational cases",
+    "formula records are version-pinned, detached, and reproducible offline in a fresh library",
+    "failed tests, schema violations, oversized input and undefined references never register a formula",
+    "pinned dependencies validate input and output dimensions, detect cycles and retain child proof",
+    "bounds and dimensional expression grammar use exact validation, typed roots and certified tolerances",
+    "refuse an unaudited answer, respect cancellation, discard stale session writes, and recover",
+    "chained irrational formulas replay the child expression and retain the original Rust proof",
+    "affine temperatures require an explicit difference and matching scale",
+    "the dependency graph orders reversed input, identifies cycles and missing dependencies independently",
+    "a rate change only invalidates its descendants; document reordering does not recalculate",
+    "notebook import is closed, bounded and inert; the documented ASCII draft migrates explicitly",
+    "temporary graph work enforces abort, cumulative document budget and dependency failure without a value",
+    "numeric dependencies refuse incompatible units and preserve uncertain scientific inputs",
+    "repeated JSON records are charged before serialization, with exact UTF-8 quoting cost"
+  ],
+  "automation": [
+    "speed-squared-7",
+    "reject-acceleration-7",
+    "speed-squared-11",
+    "reject-acceleration-11",
+    "speed-squared-13",
+    "reject-acceleration-13",
+    "speed-squared-17",
+    "reject-acceleration-17",
+    "equal-currencies",
+    "reject-opaque-projection",
+    "reject-mixed-currencies",
+    "uncertain-root-2",
+    "uncertain-root-3",
+    "uncertain-root-5",
+    "uncertain-root-7"
+  ],
+  "passed": 29
+}

@@ -1,0 +1,969 @@
+{
+  "commit": "22526c69ef15e8ea82a4176870950d91fea3c8eb",
+  "cli_sha256": "33ceebb8c2bd2964457713cc3fbcbcc9fda4011eceabc0e504fe10998297c284",
+  "vectors_sha256": "fd1c783150622db096a5da0cdc30db18da1793997f9f28abb886b510742092be",
+  "environment": {
+    "os": "win32",
+    "architecture": "x64",
+    "node": "v24.22.3"
+  },
+  "modules": 22,
+  "passed": 191,
+  "operations": [
+    {
+      "id": "standard/evaluate",
+      "algorithm": "standard/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "scientific/evaluate",
+      "algorithm": "scientific/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "algebra/simplify",
+      "algorithm": "algebra/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "algebra/expand",
+      "algorithm": "algebra/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "algebra/factor",
+      "algorithm": "algebra/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "algebra/polynomial",
+      "algorithm": "algebra/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "algebra/solve",
+      "algorithm": "algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "algebra/inequality",
+      "algorithm": "algebra/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "algebra/system",
+      "algorithm": "algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "algebra/substitute",
+      "algorithm": "algebra/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "algebra/verify",
+      "algorithm": "algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "calculus/derivative",
+      "algorithm": "calculus/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "calculus/antiderivative",
+      "algorithm": "calculus/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "calculus/integral",
+      "algorithm": "calculus/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "calculus/limit",
+      "algorithm": "calculus/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "calculus/series",
+      "algorithm": "calculus/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "calculus/numerical_integral",
+      "algorithm": "calculus/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "linear_algebra/add",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/subtract",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/multiply",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/transpose",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/determinant",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/inverse",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/rank",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/dot",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/cross",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/solve",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/eigenvalues",
+      "algorithm": "linear_algebra/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "linear_algebra/eigenvectors",
+      "algorithm": "linear_algebra/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "linear_algebra/lu",
+      "algorithm": "linear_algebra/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "linear_algebra/qr",
+      "algorithm": "linear_algebra/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "geometry/rectangle",
+      "algorithm": "geometry/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "geometry/circle",
+      "algorithm": "geometry/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "geometry/triangle",
+      "algorithm": "geometry/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "geometry/polygon",
+      "algorithm": "geometry/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "geometry/sphere",
+      "algorithm": "geometry/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "geometry/cylinder",
+      "algorithm": "geometry/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "geometry/cone",
+      "algorithm": "geometry/1",
+      "exactness": "symbolic"
+    },
+    {
+      "id": "geometry/prism",
+      "algorithm": "geometry/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "geometry/distance",
+      "algorithm": "geometry/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "geometry/angle",
+      "algorithm": "geometry/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "geometry/segments",
+      "algorithm": "geometry/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/permutations",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/arrangements",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/combinations",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/set_union",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/set_intersection",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/set_difference",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/set_symmetric_difference",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/set_subset",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/logic",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/truth_table",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/prime",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/factor",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/gcd",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/lcm",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/modular",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "discrete-mathematics/sequence",
+      "algorithm": "discrete-mathematics/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/convert",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/and",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/or",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/xor",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/not",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/shift_left",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/shift_right_logical",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/shift_right_arithmetic",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/rotate_left",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/rotate_right",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "programmer/twos_complement",
+      "algorithm": "programmer/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "converter/convert",
+      "algorithm": "converter/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "converter/currency",
+      "algorithm": "converter/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/difference",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/age",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/period",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/calendar",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/business_days",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/deadline",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/timezone",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "date-time/duration",
+      "algorithm": "date-time/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/simple_interest",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/compound_interest",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/nominal_effective",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/equivalent_rate",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/present_value",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/future_value",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/annuity_present_value",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/annuity_future_value",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/annuity_payment",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/periods",
+      "algorithm": "financial/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "financial/rate",
+      "algorithm": "financial/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "financial/discount",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/npv",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/irr",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/mirr",
+      "algorithm": "financial/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "financial/payback",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/discounted_payback",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/profitability_index",
+      "algorithm": "financial/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "financial/scenario_compare",
+      "algorithm": "finance-comparison/2",
+      "exactness": "exact"
+    },
+    {
+      "id": "investment/project",
+      "algorithm": "investment/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "investment/scenario_compare",
+      "algorithm": "finance-comparison/2",
+      "exactness": "exact"
+    },
+    {
+      "id": "loans/price",
+      "algorithm": "loans/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "loans/sac",
+      "algorithm": "loans/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "loans/uniform",
+      "algorithm": "loans/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "loans/bullet",
+      "algorithm": "loans/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "loans/single_payment",
+      "algorithm": "loans/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "loans/payoff",
+      "algorithm": "loans/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "loans/effective_cost",
+      "algorithm": "loans/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "loans/scenario_compare",
+      "algorithm": "finance-comparison/2",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_inss",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_irrf",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_irpf",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_payroll",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_investment_tax",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_iof",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_icms",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/br_ibs_cbs",
+      "algorithm": "tax/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "tax/scenario_compare",
+      "algorithm": "finance-comparison/2",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/price",
+      "algorithm": "business/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/margins",
+      "algorithm": "business/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/break_even",
+      "algorithm": "business/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/ratios",
+      "algorithm": "business/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/ebitda",
+      "algorithm": "business/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/cycle",
+      "algorithm": "business/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/plan",
+      "algorithm": "business/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "business/scenario_compare",
+      "algorithm": "finance-comparison/2",
+      "exactness": "exact"
+    },
+    {
+      "id": "statistics/descriptive",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/relationship",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/regression",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/mean_test",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/difference_test",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/proportion_test",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/chi_square",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/chi_square_independence",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/anova",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/rank_test",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "statistics/sign_test",
+      "algorithm": "statistics/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "probability/distribution",
+      "algorithm": "probability/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "probability/events",
+      "algorithm": "probability/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "simulation/monte_carlo",
+      "algorithm": "simulation/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/bisection",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/newton",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/secant",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/hybrid",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/minimize_univariate",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/maximize_univariate",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/gradient_descent",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/bfgs",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/nelder_mead",
+      "algorithm": "optimization/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "optimization/linear_program",
+      "algorithm": "optimization/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/ohm",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/uniform_motion",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/accelerated_motion",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/force",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/work",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/energy",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/power",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/momentum",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/impulse",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/circular_motion",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/gravitation",
+      "algorithm": "physics-engineering/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "physics-engineering/electrical_power",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/electrical_energy",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/resistors_series",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/resistors_parallel",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/capacitance",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/inductance",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/rlc_series",
+      "algorithm": "physics-engineering/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "physics-engineering/temperature",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/heat",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/heat_conduction",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/ideal_gas",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/pressure",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/thermodynamic_work",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/efficiency",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/density",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/hydrostatic_pressure",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/buoyancy",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/flow_rate",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/continuity",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/bernoulli",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/stress_strain",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/elasticity",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/torque",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "physics-engineering/wave",
+      "algorithm": "physics-engineering/1",
+      "exactness": "exact"
+    },
+    {
+      "id": "graph-lab/explicit",
+      "algorithm": "graph-lab/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "graph-lab/parametric",
+      "algorithm": "graph-lab/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "graph-lab/polar",
+      "algorithm": "graph-lab/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "graph-lab/implicit",
+      "algorithm": "graph-lab/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "graph-lab/surface",
+      "algorithm": "graph-lab/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "graph-lab/space_curve",
+      "algorithm": "graph-lab/1",
+      "exactness": "approximate"
+    },
+    {
+      "id": "data-lab/dataset",
+      "algorithm": "data-lab/2",
+      "exactness": "exact"
+    }
+  ]
+}

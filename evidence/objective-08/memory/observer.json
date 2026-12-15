@@ -1,0 +1,1828 @@
+{
+  "environment": {
+    "began": "2026-12-14T22:37:59.384Z",
+    "platform": "Windows x64",
+    "os": "10.0.26200",
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255HX",
+    "logical": 20,
+    "totalBytes": 33752997888,
+    "sourceHashes": {
+      "windows-process-sampler.ps1": "6cc6c4c3b5a051e81fc08893ea5d016b908e3f16dd0df1df6042a98061a07aaf",
+      "observe.ps1": "d8797187047618520133a03b5dff8f8781c6c6243e79edc38ceaf0d8c5876436",
+      "desktop.mjs": "686754654cdacd33e215b8ca0c558a2749fce65790cce00d15b5d6a7bc2300d7",
+      "protocol.mjs": "eb25a4ddbaba00025fd18f553e04a0febaee826369ea0e9aa85b81c011dffaea",
+      "stats.mjs": "2e2fc1630689eef996f7c2ac8ce8fbd46657c8108e54b8e124e67a8bc65f656c",
+      "sustained.mjs": "717b6b850299914365e6094173a47d826e1312f82fb976643eecaa7953702490"
+    },
+    "finished": "2026-12-14T22:39:42.557Z",
+    "rawDigests": {
+      "environment": "bd3ac5cb6eb7fda2588d847e2bfbc9ff94fc06efa6861253d5d0cb8a1451e052",
+      "probe": "ea2c75bb77c493dc2b2f40a56ebef6cdb3945194f1bbc12d15915a792198428a",
+      "launches": "0082c98e6776957b3db1638a1e097b9ff62f7a8b84973772cea0442d1fd5ef27",
+      "exits": "62ad6f02f1636f16902a62f75d027ecb6bfbbc4d3225be127c44e6d7d734fb55",
+      "start": "3c2a7b71211574f59e819696a332d9128cd8d56cdf9b77db6599060d3f40b4cc",
+      "reconnected": "153a716efdc6089d876d9fe6f78ead1369c0c25a8fd717e3df6a8e1c0bf22bf1",
+      "after-20": "068f88c08ce92f073ef990c28ad22b464177450ff3348e7e4d90a0e4a257785f",
+      "all-reconnected": "513b5e1d2e2f3bcaef2ea76bf6a67570e4c664eeecd58d945c9ba56bc5d029f6",
+      "before-20": "e981113d1ac97d3fb9da61bfd62799819a14f35bc1c96cde7b73f04f4df32023",
+      "collected": "0899ac94018cc5c5f1cab863f99604e69e69fbbec08f34533fbe3d69fe222d84",
+      "cycle-1": "316a7eab4c0cfb2a02a3730ca7e35d281350f07c4ba2e0702e860844a8f3fb5a",
+      "cycle-2": "dcdbbda6a8adffb5246e3d9e3a34368cb7a0c6b387fb41fd18c260a84a77df40",
+      "cycle-3": "66a0d06db4399c84f5fa4d645bd616ce65c3912f71d588701c6bec2c45e94c08",
+      "cycle-4": "70c146295f4a090641c6f7064e0c1f4d2c47e0bb70931aec306aa93fee7a1f05",
+      "cycle-5": "b8e17f5483873f10b78e3295a2242eeca51748814779a6cb2d7bba5217e51213",
+      "cycle-6": "fffff75ed52f31a9f5dc828730380fc289f378e88eef7040436a1b4157408a05",
+      "cycle-7": "a755705f77b6dd7406df8c39005c7fd08b33a61a4cad2faa1297d42a03309433",
+      "cycle-8": "e85f3661d50ab76033559a2200add9b00daac3c424b0bed8958c464e88b28458",
+      "cycle-9": "a48faede711ce0707ef137908cb54c17496003be60fc64a4a0c4c7a64391d74c",
+      "cycle-10": "6a7ef9d65073929b44a4f768dbe7a2bd62422742888c442ce97bf258aad53dc7",
+      "cycle-11": "0fe92c417603e0d490124e22a7a06580da21d31215a6132528ef5801169e2aa3",
+      "cycle-12": "18987c53e06b609f52fdda232607aa6ef511a417e61e3a49bef44b377b3d96e3",
+      "cycle-13": "e18cca5d116d34f481982e735a69d90ffe2410d1e43600ef4ce728bf39e6cde6",
+      "cycle-14": "8835ce304fc7981be5c8cb50ae59171322a79ae62cc0f98da91fdb15f088a44c",
+      "cycle-15": "2560f27745d8482a985fc47b3605da5d91db1d175c45e5f9906b294f0cb7aa82",
+      "cycle-16": "da1d3663e71919ab1847cb527b88172c46711d0e87bc3006450504744da7071d",
+      "cycle-17": "28bb1e2a7ce8891826e6e2bd9e58580a9116d0dcee5e3ca011edfacf5056a9ae",
+      "cycle-18": "ecc436429e5749f0c2e5f119ef11996320dba4f62012a4408d224a55a4e5b74d",
+      "cycle-19": "016baf6e3b9ac623aa7c949faee1001cbabb2e3b722394e10fdce8f71f5db1c2",
+      "cycle-20": "65ff6c8b089ff7fa7367023f98637c411f50204270b08ba241bbd9e026f9ee10"
+    }
+  },
+  "build": {
+    "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "run_id": 49385710668,
+    "artifact_id": 16807197979,
+    "exe_version": "1.0.0",
+    "exe_sha256": "62a396db0c3dc0b5123ad083db2ce3f729b5832fbbd030a16cb85f45568626f9",
+    "exe_bytes": 27276288
+  },
+  "scriptSha256": "f1d0efeeb1094504e0abbfa6f9a59f0b941b1e97fb755aa8877e5823c2d87c60",
+  "crossover": true,
+  "cycles": 20,
+  "disconnectFirst": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "requestedCollection": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "sizes": {
+    "linearWasmBytes": {
+      "n": 120,
+      "min": 1179648,
+      "p50": 1179648,
+      "p95": 1179648,
+      "max": 1179648
+    },
+    "proofDisplayBytes": {
+      "n": 120,
+      "min": 468,
+      "p50": 468,
+      "p95": 468,
+      "max": 468
+    },
+    "graphBytes": {
+      "n": 120,
+      "min": 8828,
+      "p50": 8828,
+      "p95": 8828,
+      "max": 8828
+    },
+    "dataBytes": {
+      "n": 120,
+      "min": 781,
+      "p50": 781,
+      "p95": 781,
+      "max": 781
+    }
+  },
+  "sessions": [
+    {
+      "slot": 1,
+      "requestedCollection": true,
+      "disconnectFirst": true,
+      "webview": "158.0.4370.61",
+      "closedWorkers": 81,
+      "residual": 0,
+      "points": {
+        "start": {
+          "attached": 343,
+          "handlers": {
+            "window": 6,
+            "document": 195,
+            "released": true
+          },
+          "history": 1,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 5204700,
+            "totalSize": 8196096,
+            "embedderHeapUsedSize": 4006336,
+            "backingStorageSize": 386670
+          },
+          "dom": {
+            "documents": 3,
+            "nodes": 643,
+            "jsEventListeners": 456
+          },
+          "tree": {
+            "privateWorkingSetBytes": 134488064,
+            "privateBytes": 199643136,
+            "workingSetBytes": 457879552,
+            "sharedCommitBytes": 49070080,
+            "oneLogicalPct": 1.555,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 32854016,
+            "privateBytes": 45314048,
+            "workingSetBytes": 101281792,
+            "sharedCommitBytes": 4677632,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 57692160,
+            "privateBytes": 88432640,
+            "workingSetBytes": 111833088,
+            "sharedCommitBytes": 14168064,
+            "oneLogicalPct": 1.555,
+            "unmatched": 0
+          }
+        },
+        "before-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8930384,
+            "totalSize": 10625024,
+            "embedderHeapUsedSize": 7057736,
+            "backingStorageSize": 518920
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1416
+          },
+          "tree": {
+            "privateWorkingSetBytes": 234528768,
+            "privateBytes": 316137472,
+            "workingSetBytes": 544182272,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 67977216,
+            "privateBytes": 95215616,
+            "workingSetBytes": 107573248,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 119705600,
+            "privateBytes": 150745088,
+            "workingSetBytes": 178769920,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "after-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8611100,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 6846504,
+            "backingStorageSize": 499580
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 234278912,
+            "privateBytes": 314658816,
+            "workingSetBytes": 544055296,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0.775,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 67698688,
+            "privateBytes": 93659136,
+            "workingSetBytes": 107405312,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 119705600,
+            "privateBytes": 150745088,
+            "workingSetBytes": 178769920,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8867420,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 7788056,
+            "backingStorageSize": 499580
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17573,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 240930816,
+            "privateBytes": 320282624,
+            "workingSetBytes": 552431616,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 65933312,
+            "privateBytes": 90529792,
+            "workingSetBytes": 107331584,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 128299008,
+            "privateBytes": 159653888,
+            "workingSetBytes": 187375616,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "collected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7372912,
+            "totalSize": 8265728,
+            "embedderHeapUsedSize": 3179568,
+            "backingStorageSize": 499570
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 206413824,
+            "privateBytes": 284995584,
+            "workingSetBytes": 517939200,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 59035648,
+            "privateBytes": 83001344,
+            "workingSetBytes": 100458496,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 101101568,
+            "privateBytes": 132411392,
+            "workingSetBytes": 160178176,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "all-reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7373276,
+            "totalSize": 8265728,
+            "embedderHeapUsedSize": 3178792,
+            "backingStorageSize": 499570
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 205537280,
+            "privateBytes": 283770880,
+            "workingSetBytes": 517259264,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 59138048,
+            "privateBytes": 83017728,
+            "workingSetBytes": 100737024,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 100737024,
+            "privateBytes": 131760128,
+            "workingSetBytes": 159813632,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "requestedCollection": true,
+      "disconnectFirst": false,
+      "webview": "158.0.4370.61",
+      "closedWorkers": 81,
+      "residual": 0,
+      "points": {
+        "start": {
+          "attached": 343,
+          "handlers": {
+            "window": 6,
+            "document": 195,
+            "released": true
+          },
+          "history": 1,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 5041700,
+            "totalSize": 7933952,
+            "embedderHeapUsedSize": 4013584,
+            "backingStorageSize": 386682
+          },
+          "dom": {
+            "documents": 3,
+            "nodes": 643,
+            "jsEventListeners": 456
+          },
+          "tree": {
+            "privateWorkingSetBytes": 134492160,
+            "privateBytes": 200339456,
+            "workingSetBytes": 457396224,
+            "sharedCommitBytes": 49070080,
+            "oneLogicalPct": 2.333,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 32972800,
+            "privateBytes": 45051904,
+            "workingSetBytes": 101253120,
+            "sharedCommitBytes": 4677632,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 57667584,
+            "privateBytes": 88387584,
+            "workingSetBytes": 111767552,
+            "sharedCommitBytes": 14168064,
+            "oneLogicalPct": 2.333,
+            "unmatched": 0
+          }
+        },
+        "before-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8887888,
+            "totalSize": 10362880,
+            "embedderHeapUsedSize": 7507280,
+            "backingStorageSize": 518920
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1416
+          },
+          "tree": {
+            "privateWorkingSetBytes": 245661696,
+            "privateBytes": 325283840,
+            "workingSetBytes": 554827776,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 76779520,
+            "privateBytes": 102379520,
+            "workingSetBytes": 116137984,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 122380288,
+            "privateBytes": 153350144,
+            "workingSetBytes": 181424128,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "after-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8567356,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 7117512,
+            "backingStorageSize": 499580
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 246059008,
+            "privateBytes": 324464640,
+            "workingSetBytes": 555347968,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 1.55,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 77025280,
+            "privateBytes": 101322752,
+            "workingSetBytes": 116494336,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 122380288,
+            "privateBytes": 153350144,
+            "workingSetBytes": 181424128,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8583472,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 7325544,
+            "backingStorageSize": 499580
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 246362112,
+            "privateBytes": 324743168,
+            "workingSetBytes": 555659264,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 77025280,
+            "privateBytes": 101322752,
+            "workingSetBytes": 116498432,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 122380288,
+            "privateBytes": 153350144,
+            "workingSetBytes": 181424128,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "collected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8573340,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 7117512,
+            "backingStorageSize": 499580
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 246013952,
+            "privateBytes": 324321280,
+            "workingSetBytes": 555417600,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 76746752,
+            "privateBytes": 101056512,
+            "workingSetBytes": 116326400,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 122380288,
+            "privateBytes": 153350144,
+            "workingSetBytes": 181424128,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "all-reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7384336,
+            "totalSize": 8265728,
+            "embedderHeapUsedSize": 3486616,
+            "backingStorageSize": 499570
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 230461440,
+            "privateBytes": 307826688,
+            "workingSetBytes": 541585408,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 62242816,
+            "privateBytes": 85192704,
+            "workingSetBytes": 103493632,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 122359808,
+            "privateBytes": 153657344,
+            "workingSetBytes": 181415936,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "requestedCollection": true,
+      "disconnectFirst": false,
+      "webview": "158.0.4370.61",
+      "closedWorkers": 81,
+      "residual": 0,
+      "points": {
+        "start": {
+          "attached": 343,
+          "handlers": {
+            "window": 6,
+            "document": 195,
+            "released": true
+          },
+          "history": 1,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 5055724,
+            "totalSize": 7671808,
+            "embedderHeapUsedSize": 4014544,
+            "backingStorageSize": 386681
+          },
+          "dom": {
+            "documents": 3,
+            "nodes": 643,
+            "jsEventListeners": 456
+          },
+          "tree": {
+            "privateWorkingSetBytes": 133586944,
+            "privateBytes": 198488064,
+            "workingSetBytes": 457256960,
+            "sharedCommitBytes": 49004544,
+            "oneLogicalPct": 1.556,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 32849920,
+            "privateBytes": 44699648,
+            "workingSetBytes": 101752832,
+            "sharedCommitBytes": 4677632,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 57327616,
+            "privateBytes": 88129536,
+            "workingSetBytes": 111480832,
+            "sharedCommitBytes": 14168064,
+            "oneLogicalPct": 1.556,
+            "unmatched": 0
+          }
+        },
+        "before-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8856468,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 7011472,
+            "backingStorageSize": 518912
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1416
+          },
+          "tree": {
+            "privateWorkingSetBytes": 218001408,
+            "privateBytes": 303017984,
+            "workingSetBytes": 527720448,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 68902912,
+            "privateBytes": 99598336,
+            "workingSetBytes": 108707840,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 102387712,
+            "privateBytes": 133328896,
+            "workingSetBytes": 161460224,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "after-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8537140,
+            "totalSize": 9576448,
+            "embedderHeapUsedSize": 6833352,
+            "backingStorageSize": 499572
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 216739840,
+            "privateBytes": 298364928,
+            "workingSetBytes": 526569472,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0.775,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 67162112,
+            "privateBytes": 94482432,
+            "workingSetBytes": 107077632,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 102387712,
+            "privateBytes": 133328896,
+            "workingSetBytes": 161460224,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8553256,
+            "totalSize": 9576448,
+            "embedderHeapUsedSize": 7000152,
+            "backingStorageSize": 499572
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 216637440,
+            "privateBytes": 298184704,
+            "workingSetBytes": 526479360,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 67059712,
+            "privateBytes": 94216192,
+            "workingSetBytes": 106979328,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 102387712,
+            "privateBytes": 133328896,
+            "workingSetBytes": 161460224,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "collected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8537140,
+            "totalSize": 9576448,
+            "embedderHeapUsedSize": 6833352,
+            "backingStorageSize": 499572
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 216510464,
+            "privateBytes": 298139648,
+            "workingSetBytes": 526360576,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 66965504,
+            "privateBytes": 94216192,
+            "workingSetBytes": 106889216,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 102387712,
+            "privateBytes": 133328896,
+            "workingSetBytes": 161460224,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "all-reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7352976,
+            "totalSize": 8265728,
+            "embedderHeapUsedSize": 3210376,
+            "backingStorageSize": 499562
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 215244800,
+            "privateBytes": 294559744,
+            "workingSetBytes": 526835712,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 57012224,
+            "privateBytes": 81612800,
+            "workingSetBytes": 98623488,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 110931968,
+            "privateBytes": 142217216,
+            "workingSetBytes": 170016768,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "requestedCollection": true,
+      "disconnectFirst": true,
+      "webview": "158.0.4370.61",
+      "closedWorkers": 81,
+      "residual": 0,
+      "points": {
+        "start": {
+          "attached": 343,
+          "handlers": {
+            "window": 6,
+            "document": 195,
+            "released": true
+          },
+          "history": 1,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 5120120,
+            "totalSize": 7933952,
+            "embedderHeapUsedSize": 4016312,
+            "backingStorageSize": 386681
+          },
+          "dom": {
+            "documents": 3,
+            "nodes": 643,
+            "jsEventListeners": 456
+          },
+          "tree": {
+            "privateWorkingSetBytes": 133652480,
+            "privateBytes": 200040448,
+            "workingSetBytes": 456654848,
+            "sharedCommitBytes": 49004544,
+            "oneLogicalPct": 0.778,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 32555008,
+            "privateBytes": 44871680,
+            "workingSetBytes": 100864000,
+            "sharedCommitBytes": 4677632,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 57401344,
+            "privateBytes": 89206784,
+            "workingSetBytes": 111525888,
+            "sharedCommitBytes": 14168064,
+            "oneLogicalPct": 0.778,
+            "unmatched": 0
+          }
+        },
+        "before-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8861452,
+            "totalSize": 10100736,
+            "embedderHeapUsedSize": 7075624,
+            "backingStorageSize": 518922
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1416
+          },
+          "tree": {
+            "privateWorkingSetBytes": 209862656,
+            "privateBytes": 293679104,
+            "workingSetBytes": 518266880,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0.776,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 71311360,
+            "privateBytes": 99913728,
+            "workingSetBytes": 109834240,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 91717632,
+            "privateBytes": 123777024,
+            "workingSetBytes": 150781952,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "after-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8544900,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 6816928,
+            "backingStorageSize": 499586
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 207544320,
+            "privateBytes": 288231424,
+            "workingSetBytes": 516059136,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 69091328,
+            "privateBytes": 94650368,
+            "workingSetBytes": 107724800,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 91717632,
+            "privateBytes": 123777024,
+            "workingSetBytes": 150781952,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8801220,
+            "totalSize": 10100736,
+            "embedderHeapUsedSize": 7805624,
+            "backingStorageSize": 499586
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17573,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 214315008,
+            "privateBytes": 294260736,
+            "workingSetBytes": 524599296,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 68177920,
+            "privateBytes": 92626944,
+            "workingSetBytes": 108544000,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 100270080,
+            "privateBytes": 132681728,
+            "workingSetBytes": 159342592,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "collected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7361428,
+            "totalSize": 8527872,
+            "embedderHeapUsedSize": 3175736,
+            "backingStorageSize": 499576
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 193257472,
+            "privateBytes": 272830464,
+            "workingSetBytes": 503590912,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0.781,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 60444672,
+            "privateBytes": 84553728,
+            "workingSetBytes": 100859904,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 87293952,
+            "privateBytes": 119681024,
+            "workingSetBytes": 146366464,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "all-reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7361808,
+            "totalSize": 8527872,
+            "embedderHeapUsedSize": 3174960,
+            "backingStorageSize": 499576
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 193851392,
+            "privateBytes": 273125376,
+            "workingSetBytes": 504369152,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 60362752,
+            "privateBytes": 84119552,
+            "workingSetBytes": 100941824,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 87293952,
+            "privateBytes": 119681024,
+            "workingSetBytes": 146366464,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "requestedCollection": true,
+      "disconnectFirst": true,
+      "webview": "158.0.4370.61",
+      "closedWorkers": 81,
+      "residual": 0,
+      "points": {
+        "start": {
+          "attached": 343,
+          "handlers": {
+            "window": 6,
+            "document": 195,
+            "released": true
+          },
+          "history": 1,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 5167828,
+            "totalSize": 7933952,
+            "embedderHeapUsedSize": 4018928,
+            "backingStorageSize": 386678
+          },
+          "dom": {
+            "documents": 3,
+            "nodes": 643,
+            "jsEventListeners": 456
+          },
+          "tree": {
+            "privateWorkingSetBytes": 136941568,
+            "privateBytes": 203362304,
+            "workingSetBytes": 459935744,
+            "sharedCommitBytes": 48939008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 35696640,
+            "privateBytes": 48082944,
+            "workingSetBytes": 104054784,
+            "sharedCommitBytes": 4677632,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 57659392,
+            "privateBytes": 88440832,
+            "workingSetBytes": 111783936,
+            "sharedCommitBytes": 14168064,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "before-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8854604,
+            "totalSize": 10100736,
+            "embedderHeapUsedSize": 7074000,
+            "backingStorageSize": 518839
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 252633088,
+            "privateBytes": 336556032,
+            "workingSetBytes": 562601984,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 2.324,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 69038080,
+            "privateBytes": 98578432,
+            "workingSetBytes": 108716032,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 136818688,
+            "privateBytes": 167849984,
+            "workingSetBytes": 195874816,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "after-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8574180,
+            "totalSize": 9576448,
+            "embedderHeapUsedSize": 7071288,
+            "backingStorageSize": 499598
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 252317696,
+            "privateBytes": 335970304,
+            "workingSetBytes": 562409472,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 68784128,
+            "privateBytes": 98054144,
+            "workingSetBytes": 108564480,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 136818688,
+            "privateBytes": 167849984,
+            "workingSetBytes": 195874816,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8835724,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 8039200,
+            "backingStorageSize": 499598
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17573,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 255025152,
+            "privateBytes": 337219584,
+            "workingSetBytes": 566681600,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 7.778,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 67166208,
+            "privateBytes": 94638080,
+            "workingSetBytes": 108482560,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 141012992,
+            "privateBytes": 172384256,
+            "workingSetBytes": 200081408,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "collected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7394860,
+            "totalSize": 8527872,
+            "embedderHeapUsedSize": 3465936,
+            "backingStorageSize": 499588
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 213884928,
+            "privateBytes": 294805504,
+            "workingSetBytes": 526073856,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 60215296,
+            "privateBytes": 86376448,
+            "workingSetBytes": 101629952,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 105558016,
+            "privateBytes": 136867840,
+            "workingSetBytes": 164626432,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "all-reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7395216,
+            "totalSize": 8527872,
+            "embedderHeapUsedSize": 3465160,
+            "backingStorageSize": 499588
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 212307968,
+            "privateBytes": 293134336,
+            "workingSetBytes": 524681216,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 1.556,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 60231680,
+            "privateBytes": 86380544,
+            "workingSetBytes": 101830656,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 105558016,
+            "privateBytes": 136867840,
+            "workingSetBytes": 164626432,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        }
+      }
+    },
+    {
+      "slot": 6,
+      "requestedCollection": true,
+      "disconnectFirst": false,
+      "webview": "158.0.4370.61",
+      "closedWorkers": 81,
+      "residual": 0,
+      "points": {
+        "start": {
+          "attached": 343,
+          "handlers": {
+            "window": 6,
+            "document": 195,
+            "released": true
+          },
+          "history": 1,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 5169152,
+            "totalSize": 7671808,
+            "embedderHeapUsedSize": 4015728,
+            "backingStorageSize": 386682
+          },
+          "dom": {
+            "documents": 3,
+            "nodes": 643,
+            "jsEventListeners": 456
+          },
+          "tree": {
+            "privateWorkingSetBytes": 137338880,
+            "privateBytes": 202629120,
+            "workingSetBytes": 463106048,
+            "sharedCommitBytes": 81842176,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 35409920,
+            "privateBytes": 47321088,
+            "workingSetBytes": 104280064,
+            "sharedCommitBytes": 4677632,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 57286656,
+            "privateBytes": 88092672,
+            "workingSetBytes": 111382528,
+            "sharedCommitBytes": 14168064,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "before-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8889552,
+            "totalSize": 10100736,
+            "embedderHeapUsedSize": 7156104,
+            "backingStorageSize": 518922
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1416
+          },
+          "tree": {
+            "privateWorkingSetBytes": 243544064,
+            "privateBytes": 325341184,
+            "workingSetBytes": 557166592,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 1.548,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 78446592,
+            "privateBytes": 105881600,
+            "workingSetBytes": 117731328,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 116310016,
+            "privateBytes": 147255296,
+            "workingSetBytes": 175374336,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "after-20": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8572984,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 6829880,
+            "backingStorageSize": 499582
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 240091136,
+            "privateBytes": 318353408,
+            "workingSetBytes": 553848832,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0.774,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 76562432,
+            "privateBytes": 100528128,
+            "workingSetBytes": 115982336,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 116310016,
+            "privateBytes": 147255296,
+            "workingSetBytes": 175374336,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8589100,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 7015280,
+            "backingStorageSize": 499582
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 240087040,
+            "privateBytes": 318328832,
+            "workingSetBytes": 553848832,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 76582912,
+            "privateBytes": 100528128,
+            "workingSetBytes": 116006912,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 116310016,
+            "privateBytes": 147255296,
+            "workingSetBytes": 175374336,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "collected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 8578948,
+            "totalSize": 9838592,
+            "embedderHeapUsedSize": 6829880,
+            "backingStorageSize": 499582
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 17571,
+            "jsEventListeners": 1375
+          },
+          "tree": {
+            "privateWorkingSetBytes": 239480832,
+            "privateBytes": 317661184,
+            "workingSetBytes": 553373696,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 75907072,
+            "privateBytes": 99704832,
+            "workingSetBytes": 115445760,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 116310016,
+            "privateBytes": 147255296,
+            "workingSetBytes": 175374336,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        },
+        "all-reconnected": {
+          "attached": 600,
+          "handlers": {
+            "window": 19,
+            "document": 195,
+            "released": true
+          },
+          "history": 32,
+          "profile": "balanced",
+          "workers": 0,
+          "heap": {
+            "usedSize": 7393764,
+            "totalSize": 8527872,
+            "embedderHeapUsedSize": 3236304,
+            "backingStorageSize": 499572
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 1451,
+            "jsEventListeners": 275
+          },
+          "tree": {
+            "privateWorkingSetBytes": 239923200,
+            "privateBytes": 317083648,
+            "workingSetBytes": 555442176,
+            "sharedCommitBytes": 57499648,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "renderer": {
+            "privateWorkingSetBytes": 68100096,
+            "privateBytes": 90640384,
+            "workingSetBytes": 109223936,
+            "sharedCommitBytes": 9003008,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          },
+          "graphics": {
+            "privateWorkingSetBytes": 124891136,
+            "privateBytes": 156184576,
+            "workingSetBytes": 183975936,
+            "sharedCommitBytes": 18497536,
+            "oneLogicalPct": 0,
+            "unmatched": 0
+          }
+        }
+      }
+    }
+  ]
+}

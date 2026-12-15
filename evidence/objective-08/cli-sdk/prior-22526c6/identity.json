@@ -1,0 +1,26 @@
+{
+  "first": "f2cbb5755ba5e871e428c15ba83e81e1ccc3af7c",
+  "second": "22526c69ef15e8ea82a4176870950d91fea3c8eb",
+  "matching_git_objects": {
+    "Cargo.toml": "cb7e3c89dbc59502ab2280d1e0593960cf8ffa07",
+    "Cargo.lock": "7602d896cda4b927793223e684a37bba99a4939f",
+    "crates": "c6b4a6c2fb2d2bc80b7ea559e697d14c3ab786fd",
+    "sdk/javascript": "6a959dc997442bcc76f1c45c19348fc43b627485",
+    "scripts/build-sdk.mjs": "150774a2d6d253757de47a6061a2bd0515cda98c",
+    "scripts/build-wasm.mjs": "f0f7f23a720eab758133fc59a0f6fa643eec1eb3",
+    "apps/web/package-lock.json": "23e5b42d7b9a027d4b4ca21329b2447c0395e462",
+    "apps/web/src/capability-catalog.ts": "aa1349d2710284a4e8b79f04b7e8347bbb6942c0",
+    "schemas/cli-capabilities-v1.json": "8c031560df4967c59ac0c3f6e4e8d5de780a96bc"
+  },
+  "changed_web_sources": [
+    "apps/web/src/native-updates.ts",
+    "apps/web/src/science-runtime.tsx",
+    "apps/web/src/update-schedule.ts"
+  ],
+  "math_engine_commit_with_identical_crates": "452a7dcaf078e3cab43205dc3183974c4eaeae83",
+  "cli_sha256": "33ceebb8c2bd2964457713cc3fbcbcc9fda4011eceabc0e504fe10998297c284",
+  "npm_archive_sha256": "a06e7b653fceb2d240627d247ffb3efb1dcd4138d9a8e3d2486d1d00e3e93623",
+  "catalog_vectors_sha256": "fd1c783150622db096a5da0cdc30db18da1793997f9f28abb886b510742092be",
+  "browser_numeric_differences": 30,
+  "max_relative_difference": 1.3776716878665587e-15
+}

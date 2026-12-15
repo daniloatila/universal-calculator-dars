@@ -8,7 +8,7 @@ Run the commands from the repository root. Use Rustup, the Rust toolchain in `ru
 
 ```sh
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
-npm ci --prefix apps/web
+npm ci --prefix apps/web --ignore-scripts
 node scripts/build-wasm.mjs
 npm run build --prefix apps/web
 npm run preview --prefix apps/web
@@ -49,9 +49,19 @@ Build the web assets first so the desktop crate can embed them. Then run:
 
 ```sh
 cargo test --locked
+cargo build --locked --release -p dars-cli
+node scripts/cli-catalog.mjs
 npm test --prefix apps/web
 npm exec --prefix apps/web -- playwright install chromium
 npm run test:e2e --prefix apps/web
 ```
 
 The reproduction notes cover the locked toolchain, independent oracles, CLI/WASM parity, actual Windows and browser checks, and benchmarks. [Objective 03 reproduction](../../evidence/objective-03/reproduction.md)
+
+## Verify a 1.0.0 candidate
+
+The release CLI used by the frontend tests belongs under `target/release/`. The WASM build generates `apps/web/src/wasm/` and `apps/web/src/tool-wasm/`. A build can be stale if a generated directory predates a Rust edit. Regenerate the bindings, rebuild the web frontend and then rebuild any embedded host. The local test server uses port 4174. Stop any previous preview on that port before a browser run.
+
+- [Mathematical checks](../../evidence/objective-08/mathematical-audit/README.md) compare independent references, native results and WASM across the engine set.
+- [SDK checks](../../evidence/objective-08/cli-sdk/README.md) build local packages and run independent clients. Package checks record the source commit, so use committed crate sources.
+- [Maintenance guide](maintenance.md) covers focused regressions, dependency review and failure recovery. [Platform distribution](../distribution.md) describes the different evidence needed for installers and update channels.

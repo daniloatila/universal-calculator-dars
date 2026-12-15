@@ -1,0 +1,82 @@
+{
+  "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+  "run": 49416428515,
+  "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515",
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "security",
+      "databaseId": 152105090806,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105090806",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-14T23:09:52Z",
+      "completedAt": "2026-12-14T23:13:33Z"
+    },
+    {
+      "name": "verify (windows-latest)",
+      "databaseId": 152105091185,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105091185",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-14T23:09:51Z",
+      "completedAt": "2026-12-14T23:22:53Z"
+    },
+    {
+      "name": "verify (ubuntu-latest)",
+      "databaseId": 152105091220,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105091220",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-14T23:09:51Z",
+      "completedAt": "2026-12-14T23:26:42Z"
+    },
+    {
+      "name": "verify (macos-latest)",
+      "databaseId": 152105091344,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105091344",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-14T23:09:53Z",
+      "completedAt": "2026-12-14T23:25:59Z"
+    },
+    {
+      "name": "ios-runtime",
+      "databaseId": 152105092749,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105092749",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-14T23:09:49Z",
+      "completedAt": "2026-12-14T23:09:48Z"
+    },
+    {
+      "name": "distribution",
+      "databaseId": 152105093580,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105093580",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-14T23:09:49Z",
+      "completedAt": "2026-12-14T23:09:48Z"
+    },
+    {
+      "name": "android-runtime",
+      "databaseId": 152105094342,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105094342",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-14T23:09:49Z",
+      "completedAt": "2026-12-14T23:09:48Z"
+    },
+    {
+      "name": "linux-render",
+      "databaseId": 152105094446,
+      "url": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49416428515/job/152105094446",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-14T23:09:49Z",
+      "completedAt": "2026-12-14T23:09:48Z"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "run": 49403785707,
+  "attempt": 3,
+  "artifact": {
+    "name": "rendered-ios-ipados",
+    "id": 16825412701,
+    "digest": "sha256:62b32dfd2ff5f43b623b6228f2f6c0cde639f2f8b979a67261ffc67db97cbd77",
+    "bytes": 1125912,
+    "created_at": "2026-12-14T23:46:23Z"
+  },
+  "reference": {
+    "target": "ios-ipados",
+    "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "harness_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+    "run": 49403785707,
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+    "conclusion": "success",
+    "receipt": "distribution/replays/49403785707/attempt-3/ios-ipados/observation.json"
+  },
+  "receipt_sha256_lf": "4ef77a0737cd1fc3c80c4517f5ec645683edc37078726a2787ddac8174e5a9ee",
+  "xcui_incident": {
+    "test": "Tests/CalculatorTouchTests.swift:33",
+    "surface": "iPhone/safari",
+    "control": "6",
+    "observation": "XCTAssertTrue failed - 6 is not tappable in safari",
+    "xcodebuild_exit": 65,
+    "job": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49403785707/job/152101448811",
+    "scope": "The same failure recurred. The workflow passed, the native iPhone sequence reached 42 and a separate Safari session reached 42 by DOM activation. The XCUITest produced no Safari readback or frame for this iPhone."
+  }
+}

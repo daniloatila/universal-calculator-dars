@@ -1,0 +1,55 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "browser": {
+    "channel": "chrome",
+    "version": "158.0.8127.109"
+  },
+  "runtime": "60dda7a758878c05a480abeeb5364e0a50c5da2e8db971b64d9c25e7ba6573de",
+  "worker_sha256": "d05be8d1966dbf3074b3a32d48cec30091b425a0427181a904cd671e2beb9359",
+  "tests_passed": 272,
+  "previous_identities_verified": 272,
+  "node_passed": 132,
+  "raw_sha256": "8b99744210302be9e2a0c4e83f5157437cd801562028dedcd4140c5d657ee717",
+  "locales": [
+    "ar",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "pt-BR",
+    "zh-CN"
+  ],
+  "module_language_checks": 1050,
+  "locale_categories": {
+    "mathematics": 420,
+    "finance": 210,
+    "science": 294,
+    "productivity": 126
+  },
+  "intelligence_language_checks": 42,
+  "offline": [
+    {
+      "suite": "production-web-offline-and-lazy-locales",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "suite": "production-finance-offline",
+      "modules": [
+        "financial",
+        "investment",
+        "loans",
+        "tax",
+        "business"
+      ],
+      "passed": 5,
+      "failed": 0
+    }
+  ],
+  "flows": {
+    "finance": "verified",
+    "business": "verified",
+    "statistics": "verified",
+    "science": "verified"
+  }
+}

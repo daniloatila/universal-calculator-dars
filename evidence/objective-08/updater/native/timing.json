@@ -1,0 +1,32 @@
+{
+  "artifact_bytes": 30,
+  "ed25519_authenticate_envelope": {
+    "p50_us": 104.6,
+    "p95_us": 144.6,
+    "samples": 31
+  },
+  "empty_journal_first_status": {
+    "p50_us": 13.1,
+    "p95_us": 21.3,
+    "samples": 51
+  },
+  "loopback_requests": 2,
+  "offline_requests": 0,
+  "profile": "release",
+  "request_line_and_headers_bytes": 250,
+  "response_body_bytes": 1402,
+  "scope": "Windows native library methods and real HTTP on loopback; TCP/TLS framing, WebView startup and process working set excluded",
+  "signed_feed_and_verified_artifact_us": 32684.699999999997,
+  "signed_journal_first_status": {
+    "p50_us": 3570.4,
+    "p95_us": 4004.2999999999997,
+    "samples": 31
+  },
+  "unchanged_signed_journal_poll": {
+    "p50_us": 3330.5,
+    "p95_us": 4083.7,
+    "samples": 31
+  },
+  "command": "cargo test --locked -p dars-desktop --lib --release updater::tests::revision::native_timing -- --exact --ignored --nocapture",
+  "source_commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8"
+}

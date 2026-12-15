@@ -1,0 +1,719 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "version": "1.0.0",
+  "scope": "Review builds. Times in milliseconds unless marked otherwise.",
+  "reference": {
+    "0.9.1": "../objective-07/revision-01/benchmarks.json",
+    "protocol": "../objective-02/revision-02/memory-debt.md",
+    "original_short_fixed_order_0.9.0_then_0.9.1": {
+      "startup_ms": {
+        "baseline": 637.9229999999998,
+        "candidate": 576.5224999999991
+      },
+      "standard_p50_ms": {
+        "baseline": 26.80805000000055,
+        "candidate": 44.62705000000278
+      },
+      "idle_cpu_one_logical_percent": {
+        "baseline": 1.5352716200585064,
+        "candidate": 1.8476484106587485
+      },
+      "idle_private_resident_bytes": {
+        "baseline": 183652352,
+        "candidate": 183492608
+      },
+      "system_idle_delta_bytes": {
+        "baseline": 286142464,
+        "candidate": 231768064
+      }
+    },
+    "alternating_0.9.0_and_0.9.1_standard_ms": {
+      "0.9.0": {
+        "n": 72,
+        "min": 21.749,
+        "p50": 29.254,
+        "p95": 55.742,
+        "max": 61.025
+      },
+      "0.9.1": {
+        "n": 72,
+        "min": 21.793,
+        "p50": 47.086,
+        "p95": 62.01,
+        "max": 62.606
+      }
+    },
+    "history": "performance/history.json",
+    "observation_control": "performance/verification.json",
+    "interpretation": "performance/latency.md",
+    "historical_0.9.1_minus_0.9.0_paired_ms": {
+      "secondMinusFirst": [
+        "0.9.0",
+        "0.9.1"
+      ],
+      "totalMs": {
+        "n": 6,
+        "min": -0.198,
+        "p50": 16.198,
+        "p95": 22.966,
+        "max": 22.966
+      },
+      "domMs": {
+        "n": 6,
+        "min": -0.15,
+        "p50": 0.175,
+        "p95": 0.3,
+        "max": 0.3
+      },
+      "verifyMs": {
+        "n": 6,
+        "min": -0.35,
+        "p50": 16.091,
+        "p95": 23.72,
+        "max": 23.72
+      }
+    }
+  },
+  "single_pass_windows": {
+    "evidence": "integrated-audit/windows/physical-benchmark.json",
+    "scope": "Physical-in-use delta subtracts the ambient median of the same run from its idle median. Private resident memory and private commit measure different resources. Summing working sets can count shared pages more than once. The whole-system delta includes other applications and cannot prove DARS increment alone. Fixed order and a short idle interval. Keep separate from the paired study.",
+    "0.9.1": {
+      "sha256": "2cc8d00c66d1e400da3451550a5f7cb9b068a76aac8c251ddcce15ee89d0abda",
+      "startup_to_result_ms": 603.3729000000003,
+      "median_standard_ui_ms": 24.4028500000004,
+      "standard_idle_memory": {
+        "tree_private_resident_p50_bytes": 185065472,
+        "tree_private_commit_p50_bytes": 255664128,
+        "tree_working_set_p50_bytes": 501178368,
+        "tree_shared_working_set_sum_p50_bytes": 316059648,
+        "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 84271104
+      }
+    },
+    "1.0.0": {
+      "sha256": "62a396db0c3dc0b5123ad083db2ce3f729b5832fbbd030a16cb85f45568626f9",
+      "startup_to_result_ms": 513.6268999999957,
+      "median_standard_ui_ms": 46.471999999997934,
+      "standard_idle_memory": {
+        "tree_private_resident_p50_bytes": 184348672,
+        "tree_private_commit_p50_bytes": 252829696,
+        "tree_working_set_p50_bytes": 503386112,
+        "tree_shared_working_set_sum_p50_bytes": 318980096,
+        "system_physical_in_use_delta_idle_minus_ambient_p50_bytes": 278704128
+      }
+    }
+  },
+  "wasm_standard": {
+    "evidence": "performance/core-web.json",
+    "method": "Node WASM evaluate_value_record_json + JSON.parse, assertions after timed region",
+    "ms": {
+      "n": 8000,
+      "min": 0.004,
+      "p50": 0.006,
+      "p95": 0.008,
+      "max": 0.396
+    },
+    "at_or_above_10ms": 0
+  },
+  "history_rendering": {
+    "evidence": "performance/standard-render.json",
+    "method": "Isolated Chromium contexts, no service worker. HTTP gzip level 6 bodies to first Standard result, including duplicate transfers. Renderer CDP milliseconds for 132 keyboard characters with empty and 32-result history. Warm-up before each pair. Keyboard and nested click recalls checked.",
+    "control": "The Vite pre-transform removes only the history row useMemo call in the control. Local browser, not WebView2. Six AB/BA pairs with warm-up. ScriptDuration is aggregate renderer time, not latency per click.",
+    "median_ms": {
+      "control": {
+        "empty": {
+          "ScriptDuration": 20.855,
+          "TaskDuration": 76.254,
+          "LayoutDuration": 7.129,
+          "RecalcStyleDuration": 1.917
+        },
+        "full": {
+          "ScriptDuration": 28.997,
+          "TaskDuration": 91.892,
+          "LayoutDuration": 7.397,
+          "RecalcStyleDuration": 1.926
+        }
+      },
+      "memoized": {
+        "empty": {
+          "ScriptDuration": 21.203,
+          "TaskDuration": 77.571,
+          "LayoutDuration": 7.115,
+          "RecalcStyleDuration": 1.905
+        },
+        "full": {
+          "ScriptDuration": 20.498,
+          "TaskDuration": 81.932,
+          "LayoutDuration": 7.215,
+          "RecalcStyleDuration": 1.905
+        }
+      }
+    }
+  },
+  "web": {
+    "method": "Local replay of the exact review files. Sum gzip sizes once per distinct initial resource. Full deployed raw bytes measured separately.",
+    "first_standard": {
+      "chrome": {
+        "requests": 22,
+        "wasm": 1,
+        "spurious_update_panel": false,
+        "gzip_bytes_per_unique_resource": 283171,
+        "navigation_to_control_ms": 147,
+        "control_to_tested_result_ms": 51
+      },
+      "msedge": {
+        "requests": 22,
+        "wasm": 1,
+        "spurious_update_panel": false,
+        "gzip_bytes_per_unique_resource": 283171,
+        "navigation_to_control_ms": 118,
+        "control_to_tested_result_ms": 67
+      },
+      "firefox": {
+        "requests": 22,
+        "wasm": 1,
+        "spurious_update_panel": false,
+        "gzip_bytes_per_unique_resource": 283171,
+        "navigation_to_control_ms": 176,
+        "control_to_tested_result_ms": 64
+      },
+      "webkit": {
+        "requests": 22,
+        "wasm": 1,
+        "spurious_update_panel": false,
+        "gzip_bytes_per_unique_resource": 283171,
+        "navigation_to_control_ms": 125,
+        "control_to_tested_result_ms": 232
+      }
+    },
+    "target_bytes": 2000000,
+    "under_target": true,
+    "full_runtime_files": 114,
+    "full_runtime_raw_bytes": 17109450,
+    "source": "a2722b8a5c0390441436f0a4c7748c14be114ad3",
+    "evidence": "updater/web-fix/public-publish.json",
+    "browsers": [
+      "updater/web-fix/chrome.json",
+      "updater/web-fix/msedge.json",
+      "updater/web-fix/firefox.json",
+      "updater/web-fix/webkit.json"
+    ]
+  },
+  "desktop_installers_and_images": [
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "name": "Universal Calculator (DARS)_1.0.0_x64-setup.exe",
+      "bytes": 4366255,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "name": "Universal Calculator (DARS)_1.0.0_x64_en-US.msi",
+      "bytes": 8949760,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "name": "Universal Calculator (DARS)_1.0.0_arm64-setup.exe",
+      "bytes": 4060235,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "aarch64-pc-windows-msvc",
+      "name": "Universal Calculator (DARS)_1.0.0_arm64_en-US.msi",
+      "bytes": 8712192,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "name": "Universal Calculator (DARS)-1.0.0-1.x86_64.rpm",
+      "bytes": 8634890,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "name": "Universal Calculator (DARS)_1.0.0_amd64.AppImage",
+      "bytes": 86854136,
+      "below_30_decimal_MB_as_delivered": false
+    },
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "name": "Universal Calculator (DARS)_1.0.0_amd64.deb",
+      "bytes": 8626120,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "name": "Universal Calculator (DARS)-1.0.0-1.aarch64.rpm",
+      "bytes": 8531458,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "name": "Universal Calculator (DARS)_1.0.0_aarch64.AppImage",
+      "bytes": 84720136,
+      "below_30_decimal_MB_as_delivered": false
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "name": "Universal Calculator (DARS)_1.0.0_arm64.deb",
+      "bytes": 8526670,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "x86_64-apple-darwin",
+      "name": "Universal Calculator (DARS)_1.0.0_x64.dmg",
+      "bytes": 8660237,
+      "below_30_decimal_MB_as_delivered": true
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "name": "Universal Calculator (DARS)_1.0.0_aarch64.dmg",
+      "bytes": 8611727,
+      "below_30_decimal_MB_as_delivered": true
+    }
+  ],
+  "sizes": "platform-compatibility/artifact-manifest.json",
+  "appimage_runtime": "platform-compatibility/appimage-size.json",
+  "desktop_wasm_standard": {
+    "evidence": "performance/core.json",
+    "method": "Node WASM evaluate_value_record_json + JSON.parse, assertions after timed region",
+    "ms": {
+      "n": 8000,
+      "min": 0.005,
+      "p50": 0.006,
+      "p95": 0.009,
+      "max": 2.978
+    },
+    "at_or_above_10ms": 0
+  },
+  "windows_alternating": {
+    "evidence": "performance/candidate.json",
+    "pairs": 6,
+    "method": "Windows x64 WebView2. Alternate AB and BA. Compare within-pair medians separately from pooled trial percentiles. CDP slowdown is a renderer simulation.",
+    "observations": {
+      "0.9.1": {
+        "startup_to_checked_result_ms": {
+          "n": 6,
+          "min": 450.22,
+          "p50": 458.948,
+          "p95": 574.01,
+          "max": 574.01
+        },
+        "over_1s": 0,
+        "count": 216,
+        "at_or_above_100ms": 0,
+        "click_and_confirmation_ms": {
+          "n": 72,
+          "min": 21.706,
+          "p50": 46.55,
+          "p95": 56.785,
+          "max": 61.409
+        },
+        "click_to_dom_ms": {
+          "n": 72,
+          "min": 4.1,
+          "p50": 4.8,
+          "p95": 5.3,
+          "max": 5.4
+        },
+        "enter_and_confirmation_ms": {
+          "n": 72,
+          "min": 10.351,
+          "p50": 12.683,
+          "p95": 47.248,
+          "max": 49.299
+        },
+        "ultra_light_4x_simulated_ms": {
+          "n": 72,
+          "min": 42.602,
+          "p50": 67.122,
+          "p95": 81.778,
+          "max": 86.7
+        }
+      },
+      "1.0.0": {
+        "startup_to_checked_result_ms": {
+          "n": 6,
+          "min": 467.321,
+          "p50": 486.503,
+          "p95": 520.984,
+          "max": 520.984
+        },
+        "over_1s": 0,
+        "count": 216,
+        "at_or_above_100ms": 0,
+        "click_and_confirmation_ms": {
+          "n": 72,
+          "min": 21.534,
+          "p50": 29.777,
+          "p95": 57.166,
+          "max": 61.896
+        },
+        "click_to_dom_ms": {
+          "n": 72,
+          "min": 2.7,
+          "p50": 4.75,
+          "p95": 5.1,
+          "max": 6.8
+        },
+        "enter_and_confirmation_ms": {
+          "n": 72,
+          "min": 10.443,
+          "p50": 12.543,
+          "p95": 48.831,
+          "max": 50.732
+        },
+        "ultra_light_4x_simulated_ms": {
+          "n": 72,
+          "min": 41.473,
+          "p50": 66.598,
+          "p95": 82.082,
+          "max": 88.62
+        }
+      }
+    },
+    "standard_paired_delta_ms": {
+      "secondMinusFirst": [
+        "0.9.1",
+        "1.0.0"
+      ],
+      "totalMs": {
+        "n": 6,
+        "min": -17.317,
+        "p50": -4.913,
+        "p95": 0.337,
+        "max": 0.337
+      },
+      "domMs": {
+        "n": 6,
+        "min": -0.35,
+        "p50": 0.025,
+        "p95": 0.25,
+        "max": 0.25
+      },
+      "verifyMs": {
+        "n": 6,
+        "min": -24.18,
+        "p50": -7.545,
+        "p95": 0.544,
+        "max": 0.544
+      }
+    }
+  },
+  "windows_visible_standard": {
+    "evidence": "performance/single.json",
+    "summary": {
+      "checkedMs": {
+        "n": 3,
+        "min": 450.267,
+        "p50": 457.279,
+        "p95": 512.953,
+        "max": 512.953
+      },
+      "checkedOver1s": 0,
+      "interactionCount": 0,
+      "atOrAbove100ms": 0,
+      "measured": {},
+      "standardAtOrAbove100ms": 0,
+      "privateVisibleBytes": {
+        "n": 3,
+        "min": 135241728,
+        "p50": 135245824,
+        "p95": 135649280,
+        "max": 135649280
+      },
+      "privateGpuBytes": {
+        "n": 3,
+        "min": 61091840,
+        "p50": 61599744,
+        "p95": 61652992,
+        "max": 61652992
+      },
+      "ambientDeltaBytes": {
+        "n": 3,
+        "min": 194332672,
+        "p50": 209944576,
+        "p95": 212560896,
+        "max": 212560896
+      },
+      "singleLaunchAccounting": {
+        "targetBytes": 100000000,
+        "isolatedIncrementalPhysicalBytes": null,
+        "proportionalLower": {
+          "n": 3,
+          "min": 129441792,
+          "p50": 129486848,
+          "p95": 129966080,
+          "max": 129966080
+        },
+        "proportionalUpper": {
+          "n": 3,
+          "min": 175525888,
+          "p50": 175751168,
+          "p95": 176221038,
+          "max": 176221038
+        },
+        "targetStatus": "unverified"
+      },
+      "totalSystemCpuDuringVisiblePct": {
+        "n": 3,
+        "min": 2.303,
+        "p50": 2.312,
+        "p95": 2.728,
+        "max": 2.728
+      },
+      "visibleCpuOneLogicalPct": {
+        "n": 3,
+        "min": 0.794,
+        "p50": 0.82,
+        "p95": 0.896,
+        "max": 0.896
+      }
+    },
+    "private_commit_bytes": [
+      199454720,
+      200544256,
+      199065600
+    ],
+    "working_set_bytes_including_shared": [
+      460990464,
+      462694400,
+      462733312
+    ],
+    "method": "Three isolated application launches. Shared page counts saturate at seven. Changes in the machine total include unrelated activity.",
+    "physical_increment_under_100_decimal_MB": "unverified"
+  },
+  "windows_longitudinal": {
+    "build": {
+      "commit": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+      "run_id": 49385710668,
+      "artifact_id": 16807197979,
+      "exe_version": "1.0.0",
+      "exe_sha256": "62a396db0c3dc0b5123ad083db2ce3f729b5832fbbd030a16cb85f45568626f9",
+      "exe_bytes": 27276288
+    },
+    "evidence": "memory/retention.json",
+    "method": "memory/protocol.md",
+    "interpretation": "memory/README.md",
+    "cohorts": {
+      "fresh": {
+        "evidence": "memory/fresh.json",
+        "checks": {
+          "sessions": 9,
+          "cycles": 180,
+          "workers": 381,
+          "exited": 381,
+          "residual": 0,
+          "externalRequests": 0,
+          "shortestIdleMs": 1815000.57,
+          "longestIdleMs": 1815001.154,
+          "counters": 5868,
+          "dynamicProfiles": [
+            "balanced",
+            "ultra_light"
+          ],
+          "documentsStillVisibleWhenNativeMinimized": 180
+        },
+        "by_workload": {
+          "control": {
+            "sustained": [],
+            "quiet_cpu_one_logical_percent": {
+              "n": 3,
+              "min": 0.035,
+              "p50": 0.04,
+              "p95": 0.041,
+              "max": 0.041
+            },
+            "private_commit_above_baseline_after_rest_decimal_MB": [
+              6.615,
+              3.342,
+              4.919
+            ],
+            "linear_bytes": {
+              "n": 57,
+              "min": 1114112,
+              "p50": 1114112,
+              "p95": 1114112,
+              "max": 1114112
+            }
+          },
+          "standard": {
+            "sustained": [],
+            "quiet_cpu_one_logical_percent": {
+              "n": 3,
+              "min": 0.023,
+              "p50": 0.033,
+              "p95": 0.046,
+              "max": 0.046
+            },
+            "private_commit_above_baseline_after_rest_decimal_MB": [
+              14.559,
+              16.056,
+              -10.31
+            ],
+            "linear_bytes": {
+              "n": 60,
+              "min": 1179648,
+              "p50": 1179648,
+              "p95": 1179648,
+              "max": 1179648
+            }
+          },
+          "mixed": {
+            "sustained": [],
+            "quiet_cpu_one_logical_percent": {
+              "n": 3,
+              "min": 0.034,
+              "p50": 0.034,
+              "p95": 0.036,
+              "max": 0.036
+            },
+            "private_commit_above_baseline_after_rest_decimal_MB": [
+              59.621,
+              48.726,
+              18.215
+            ],
+            "linear_bytes": {
+              "n": 60,
+              "min": 1179648,
+              "p50": 1179648,
+              "p95": 1179648,
+              "max": 1179648
+            }
+          }
+        }
+      },
+      "warm": {
+        "evidence": "memory/warm.json",
+        "checks": {
+          "sessions": 9,
+          "cycles": 180,
+          "workers": 381,
+          "exited": 381,
+          "residual": 0,
+          "externalRequests": 0,
+          "shortestIdleMs": 1815006.182,
+          "longestIdleMs": 1815010.955,
+          "counters": 5868,
+          "dynamicProfiles": [
+            "balanced",
+            "ultra_light"
+          ],
+          "documentsStillVisibleWhenNativeMinimized": 180
+        },
+        "by_workload": {
+          "control": {
+            "sustained": [],
+            "quiet_cpu_one_logical_percent": {
+              "n": 3,
+              "min": 0.023,
+              "p50": 0.034,
+              "p95": 0.05,
+              "max": 0.05
+            },
+            "private_commit_above_baseline_after_rest_decimal_MB": [
+              6.726,
+              -1.323,
+              5.239
+            ],
+            "linear_bytes": {
+              "n": 57,
+              "min": 1114112,
+              "p50": 1114112,
+              "p95": 1114112,
+              "max": 1114112
+            }
+          },
+          "standard": {
+            "sustained": [],
+            "quiet_cpu_one_logical_percent": {
+              "n": 3,
+              "min": 0.03,
+              "p50": 0.032,
+              "p95": 0.038,
+              "max": 0.038
+            },
+            "private_commit_above_baseline_after_rest_decimal_MB": [
+              18.047,
+              15.634,
+              13.41
+            ],
+            "linear_bytes": {
+              "n": 60,
+              "min": 1179648,
+              "p50": 1179648,
+              "p95": 1179648,
+              "max": 1179648
+            }
+          },
+          "mixed": {
+            "sustained": [
+              [
+                "tree.privateWorkingSetBytes",
+                "loaded"
+              ],
+              [
+                "tree.privateBytes",
+                "loaded"
+              ],
+              [
+                "tree.privateBytes",
+                "restored"
+              ],
+              [
+                "tree.workingSetBytes",
+                "loaded"
+              ],
+              [
+                "helpers.privateWorkingSetBytes",
+                "loaded"
+              ],
+              [
+                "helpers.privateBytes",
+                "loaded"
+              ],
+              [
+                "helpers.privateBytes",
+                "restored"
+              ],
+              [
+                "helpers.workingSetBytes",
+                "loaded"
+              ]
+            ],
+            "quiet_cpu_one_logical_percent": {
+              "n": 3,
+              "min": 0.028,
+              "p50": 0.029,
+              "p95": 0.037,
+              "max": 0.037
+            },
+            "private_commit_above_baseline_after_rest_decimal_MB": [
+              34.021,
+              20.656,
+              55.595
+            ],
+            "linear_bytes": {
+              "n": 60,
+              "min": 1179648,
+              "p50": 1179648,
+              "p95": 1179648,
+              "max": 1179648
+            }
+          }
+        }
+      }
+    },
+    "incomplete_attempts": [
+      "memory/preliminary.json",
+      "memory/attempt-01.json"
+    ],
+    "diagnostic_only": [
+      "memory/renderer.json",
+      "memory/observer.json",
+      "memory/renderer.md"
+    ],
+    "decision": "memory/decision.md",
+    "caveat": "The observer connection affected retained DOM counts. Elevated renderer commit still needs separate attribution. Treat private commit, private working set and physical increment separately."
+  }
+}

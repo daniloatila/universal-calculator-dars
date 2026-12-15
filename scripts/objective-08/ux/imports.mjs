@@ -8,8 +8,9 @@ import { readUtf8 } from '../../../apps/web/src/read-utf8.ts';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const app = join(root, 'apps/web');
-const artifacts = join(root, 'artifacts/objective-08/ux');
-const dist = process.argv.includes('--isolated') ? join(artifacts, 'dist') : join(app, 'dist');
+const webFix = process.argv.includes('--web-fix');
+const artifacts = join(root, 'artifacts/objective-08/ux', webFix ? 'web-fix' : '');
+const dist = webFix || process.argv.includes('--isolated') ? join(artifacts, 'dist') : join(app, 'dist');
 const require = createRequire(join(app, 'package.json'));
 const unicode = 'café 🌍 हिंदी العربية 中文 e\u0301 \uFFFD';
 const malformed = {

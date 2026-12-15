@@ -1,0 +1,27 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "previous_source": "e7088da8af732d4da2050efe400095dc8ac9127c",
+  "historical_failure": "0xc0000374 STATUS_HEAP_CORRUPTION in dars-desktop build_script_build before the timing test. Application execution was not reached.",
+  "evidence": {
+    "enabled": true,
+    "covers": true,
+    "eventCount": 0,
+    "related": 0,
+    "observed": "2026-12-14T13:00:16.8169328Z"
+  },
+  "query": "Windows Application log, IDs 1000, 1001, 1002 within three minutes either side of the historical log timestamp",
+  "concurrency": 3,
+  "checks": [
+    "workspace debug",
+    "release clippy",
+    "release desktop tests including ignored",
+    "isolated x64 NSIS package"
+  ],
+  "hashes": {
+    "clippy.log": "1d47cd0de808c3718b4f1411320f14b18826bdc1c0b57680305a4a9141f028fb",
+    "workspace.log": "e470324743669e9ecbd9a19692b7db9d3ffed84d11ca2c5384d0c3e4e12721d4",
+    "build-nsis.log": "9e422d59fc24eb1f53f2579cdd9c5f5e874e009ebc72544b7f8420d563a7481f",
+    "desktop.log": "19a84b1fc7458c0536aa905fe371856edf2e6b32caaf211b8b1066994aa980c9"
+  },
+  "status": "Not reproduced. The log timestamp approximates the exit time. No dump was acquired or uploaded. Parallelism, memory pressure, toolchain and system policy are not established causes."
+}

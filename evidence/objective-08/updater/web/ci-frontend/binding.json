@@ -1,0 +1,13 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "run": "https://github.com/daniloatila/universal-calculator-dars/actions/runs/49385708574",
+  "archive_digest": "sha256:c0d14db8f3b9f92609faec821564be63bb05b4d259832c2d748a2e708aba6400",
+  "candidate_tree": "1c8e5ca2c7c1a26906ad7957301e6b28a2000574",
+  "runtime_sha256": "d9a4c2c387253b371a0491578c69a5e3ea4adba74053a849409af13fbe4492ad",
+  "rust_source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "launcher": "scripts/distribution/verify-update-schedule.py --dist <exact Actions frontend>",
+  "checks": [
+    "after.json",
+    "periodic.json"
+  ]
+}

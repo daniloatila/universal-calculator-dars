@@ -1,0 +1,55 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "capability_session": {
+    "standard": "27021597764222980/3",
+    "scientific": "9",
+    "finance": {
+      "amount": "11268.25",
+      "amount_exact": "1126825030131969720661201/100000000000000000000",
+      "interest": "1268.25",
+      "interest_exact": "126825030131969720661201/100000000000000000000"
+    },
+    "data": {
+      "max": "5/2",
+      "mean": "15/8",
+      "min": "5/4",
+      "n": 2,
+      "sum": "15/4"
+    },
+    "unknown": "unsupported",
+    "cancelled": "cancelled",
+    "recovered": "5",
+    "modules": 22,
+    "capabilities": 191
+  },
+  "bridge": {
+    "schema": 1,
+    "browser": "158.0.8127.109",
+    "transport": "simulated Tauri response on the packaged origin; browser and Rust WASM calculation real",
+    "state_source": "isolated test fixture",
+    "proof": "42",
+    "assertions": [
+      "startup reads local status offline",
+      "explicit offline disables remote check",
+      "online consent automatically discovers the update",
+      "update IPC contains only action, mode and permit",
+      "prior result export while locked",
+      "install requires saved-work confirmation",
+      "optional installer restart gates new math until local recovery status arrives",
+      "offline reopening honors native status",
+      "Standard and workspace forms refuse new calculations",
+      "new Automation Studio flow refused",
+      "seven translations and RTL"
+    ],
+    "locales": {
+      "en": "Verified update required",
+      "pt-BR": "Atualização verificada obrigatória",
+      "es": "Actualización verificada obligatoria",
+      "fr": "Mise à jour vérifiée obligatoire",
+      "zh-CN": "必须安装已验证的更新",
+      "hi": "सत्यापित अपडेट आवश्यक है",
+      "ar": "يلزم تثبيت تحديث موثّق"
+    },
+    "external_origins": []
+  }
+}

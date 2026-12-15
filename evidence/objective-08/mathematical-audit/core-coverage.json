@@ -1,0 +1,95 @@
+{
+  "source": "11c8cfcc8e1c715d3d09fa6a3e32ba7e0c1d2aa8",
+  "platform": "Windows x64",
+  "original": {
+    "count": 733,
+    "covered": 726,
+    "percent": 99.0450204638472,
+    "files": {
+      "arithmetic.rs": {
+        "count": 261,
+        "covered": 255,
+        "percent": 97.70114942528735,
+        "missed_lines": [
+          85,
+          97,
+          114,
+          127,
+          158,
+          177
+        ]
+      },
+      "lib.rs": {
+        "count": 64,
+        "covered": 64,
+        "percent": 100.0,
+        "missed_lines": []
+      },
+      "parser.rs": {
+        "count": 215,
+        "covered": 215,
+        "percent": 100.0,
+        "missed_lines": []
+      },
+      "proof.rs": {
+        "count": 88,
+        "covered": 88,
+        "percent": 100.0,
+        "missed_lines": []
+      },
+      "stored_value.rs": {
+        "count": 105,
+        "covered": 104,
+        "percent": 99.04761904761905,
+        "missed_lines": [
+          52
+        ]
+      }
+    }
+  },
+  "extended": {
+    "count": 733,
+    "covered": 731,
+    "percent": 99.72714870395635,
+    "files": {
+      "arithmetic.rs": {
+        "count": 261,
+        "covered": 259,
+        "percent": 99.2337164750958,
+        "missed_lines": [
+          85,
+          97
+        ]
+      },
+      "lib.rs": {
+        "count": 64,
+        "covered": 64,
+        "percent": 100.0,
+        "missed_lines": []
+      },
+      "parser.rs": {
+        "count": 215,
+        "covered": 215,
+        "percent": 100.0,
+        "missed_lines": []
+      },
+      "proof.rs": {
+        "count": 88,
+        "covered": 88,
+        "percent": 100.0,
+        "missed_lines": []
+      },
+      "stored_value.rs": {
+        "count": 105,
+        "covered": 105,
+        "percent": 100.0,
+        "missed_lines": []
+      }
+    }
+  },
+  "added_test_sha256_lf": "33889d66cfa2cfd0b2f631cabc657e1ab35fe1fcd39f4940350082698d901795",
+  "command": "cargo llvm-cov --locked -p dars-core --json --output-path <output> ; cargo llvm-cov report --text --output-dir <folder>",
+  "scope": "Only dars-core library lines. Both original and extended instrumented the same five source files. Four additional integration tests in preflight.rs are verification-only.",
+  "failed_control": "A first positive case used noncanonical 2/100 as an upper bound. The decoder correctly rejected it. The final test checks rejection and then passes reduced 1/50.",
+  "remaining": "Two unreachable Power arms after dispatch to power(). No lines suppressed or subtracted."
+}
