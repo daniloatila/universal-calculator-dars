@@ -14,7 +14,6 @@ final class ShortScreenTests: XCTestCase {
                 if prompt.exists && prompt.isHittable { prompt.tap() }
             }
         }
-        guard view.waitForExistence(timeout: 30) else { return XCTFail("Safari has no page") }
         var observations: [[String: Any]] = []
         var values: [String] = []
         var success = false
@@ -27,6 +26,7 @@ final class ShortScreenTests: XCTestCase {
                 print("DARS_SAFARI_SE " + String(decoding: bytes, as: UTF8.self))
             }
         }
+        guard view.waitForExistence(timeout: 30) else { return XCTFail("Safari has no page") }
         let keys = ["6", "Multiply", "7", "Calculate"]
         let expected = ["6", "6*", "6*7"]
         for (index, label) in keys.enumerated() {
@@ -37,7 +37,7 @@ final class ShortScreenTests: XCTestCase {
                 let tappable = exists && button.isHittable
                 let rect: CGRect = exists ? button.frame : .zero
                 observations.append(["key": label, "step": step, "exists": exists,
-                    "hittable": tappable, "view": NSStringFromCGRect(pageFrame), "button": NSStringFromCGRect(rect)])
+                    "hittable": tappable, "view": String(describing: pageFrame), "button": String(describing: rect)])
                 if tappable || step == 7 { break }
                 // Small drags allow correction if a full swipe passes the requested row.
                 let down = exists && !rect.isEmpty && rect.midY < pageFrame.midY

@@ -84,9 +84,12 @@ def run():
     if len(results) != 1:
         raise RuntimeError(f"Expected exactly one touch record, got {len(results)}")
     data = results[0]
-    frame = Path(data.pop("screenshot")).resolve(strict=True)
-    device_home = Path.home() / "Library/Developer/CoreSimulator/Devices" / device
-    if frame.name != "dars-safari-se.png" or not frame.is_relative_to(device_home.resolve()):
+    frame = Path(data.pop("screenshot")).resolve()
+    device_home = (Path.home() / "Library/Developer/CoreSimulator/Devices" / device / "data").resolve()
+    if not frame.is_relative_to(device_home):
+        container = capture(*sim, "get_app_container", device, "io.github.daniloatila.dars.reviewtests.xctrunner", "data")
+        frame = (Path(container) / "tmp" / frame.name).resolve(strict=True)
+    if frame.name != "dars-safari-se.png" or not frame.is_relative_to(device_home):
         raise ValueError("Unexpected screenshot location")
     shutil.copyfile(frame, OUT / frame.name)
     data.update(device=dev["name"], os=runtime, arch=platform.machine(), pages=PAGES, source=SOURCE,
