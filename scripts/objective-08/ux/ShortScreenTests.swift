@@ -7,10 +7,11 @@ final class ShortScreenTests: XCTestCase {
     func testPage() throws {
         var observations: [[String: Any]] = []
         var values: [String] = []
+        var tipActions: [String] = []
         var success = false
         func report() {
             let path = FileManager.default.temporaryDirectory.appendingPathComponent("dars-safari-se.png")
-            let receipt: [String: Any] = ["observations": observations, "readback": values,
+            let receipt: [String: Any] = ["observations": observations, "readback": values, "tipActions":tipActions,
                 "success": success, "screenshot": path.path]
             if let bytes = try? JSONSerialization.data(withJSONObject: receipt) {
                 print("DARS_SAFARI_SE " + String(decoding: bytes, as: UTF8.self))
@@ -33,6 +34,25 @@ final class ShortScreenTests: XCTestCase {
             }
         }
         guard view.waitForExistence(timeout: 30) else { return XCTFail("Safari has no page") }
+        // A fresh iOS 26 simulator can put Safari's bookmarks tip above the bottom bar.
+        // Only dismiss that specific tip in the disposable simulator, without changing settings.
+        let tip = safari.descendants(matching: .any).matching(NSPredicate(
+            format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@", "View Bookmarks", "Share Menu, and Open Tabs")).firstMatch
+        @MainActor func dismissBookmarksTip() {
+            guard tip.exists else { return }
+            let close = safari.buttons.matching(NSPredicate(
+                format: "label ==[c] %@ OR label ==[c] %@", "Close", "Dismiss")).allElementsBoundByIndex
+            if let x = close.first(where: { $0.isHittable && $0.frame.midX > 300 && $0.frame.midY > 350 && $0.frame.midY < 500 }) {
+                x.tap()
+                tipActions.append("named-close")
+            } else if safari.frame.width == 375 && safari.frame.height == 667 && tip.frame.midY > 380 {
+                // Center of the close glyph in the captured 375 x 667 simulator frame.
+                safari.coordinate(withNormalizedOffset: CGVector(dx: 337.0 / 375.0, dy: 413.0 / 667.0)).tap()
+                tipActions.append("identified-tip-close")
+            }
+            report()
+        }
+        dismissBookmarksTip()
         let keys = ["6", "Multiply", "7", "Calculate"]
         let expected = ["6", "6*", "6*7"]
         for (index, label) in keys.enumerated() {
@@ -46,10 +66,11 @@ final class ShortScreenTests: XCTestCase {
                     "hittable": tappable, "view": String(describing: pageFrame), "button": String(describing: rect)])
                 report()
                 if tappable || step == 7 { break }
+                if index == 0 && step == 1 { dismissBookmarksTip() }
                 // Small drags allow correction if a full swipe passes the requested row.
                 let down = exists && !rect.isEmpty && rect.midY < pageFrame.midY
-                let a = view.coordinate(withNormalizedOffset: CGVector(dx: 0.12, dy: down ? 0.33 : 0.72))
-                let b = view.coordinate(withNormalizedOffset: CGVector(dx: 0.12, dy: down ? 0.72 : 0.33))
+                let a = view.coordinate(withNormalizedOffset: CGVector(dx: 0.14, dy: down ? 0.17 : 0.49))
+                let b = view.coordinate(withNormalizedOffset: CGVector(dx: 0.14, dy: down ? 0.49 : 0.17))
                 a.press(forDuration: 0.08, thenDragTo: b, withVelocity: .slow, thenHoldForDuration: 0.25)
             }
             guard button.exists && button.isHittable else { return XCTFail("\(label) remained out of reach") }
